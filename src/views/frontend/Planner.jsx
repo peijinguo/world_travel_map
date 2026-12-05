@@ -751,10 +751,10 @@ const namedPlaces = [
     id: "yakumo-panorama-road-birch",
     name: "パノラマロード（白樺並木）",
     // 八雲PA 東側、南北向的パノラマロード上的白樺並木。位置依使用者提供的
-    // Google Maps 截圖，對照 OpenStreetMap 的パノラマ館、エルフィン與停車場：
-    // パノラマ館北方約 200 公尺的道路上。
-    latitude: 42.229,
-    longitude: 140.31475,
+    // Google Maps 截圖，對照 OpenStreetMap：在北側兩座停車場（P）與
+    // パノラマ館之間的道路上，パノラマ館北北東方約 120 公尺。
+    latitude: 42.2283,
+    longitude: 140.31472,
     displayName: "北海道二海郡八雲町（噴火湾パノラマパーク北側）",
     types: ["tourist_attraction", "point_of_interest", "establishment"],
     aliases: [
