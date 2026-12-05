@@ -816,6 +816,38 @@ const namedPlaces = [
     ],
   },
   {
+    id: "shizukari-pa-down",
+    name: "静狩PA（下り）",
+    // 道央自動車道 静狩パーキングエリア 下り線（長万部町静狩，往函館方向）；
+    // 座標取自 OpenStreetMap「静狩PA (下り)」休息區設施中心，上り線在其南側約 80 公尺。
+    latitude: 42.563634,
+    longitude: 140.394016,
+    displayName: "北海道山越郡長万部町静狩（道央自動車道 静狩PA 下り）",
+    types: ["parking", "point_of_interest", "establishment"],
+    aliases: [
+      "静狩休息站（下行）",
+      "静狩休息站(下行)",
+      "静狩休息站 下行",
+      "静狩休息站下行",
+      "静狩休息區（下行）",
+      "静狩休息區 下行",
+      "靜狩休息站（下行）",
+      "靜狩休息站 下行",
+      "静狩パーキングエリア（下り）",
+      "静狩パーキングエリア(下り)",
+      "静狩パーキングエリア 下り",
+      "静狩パーキングエリア下り",
+      "静狩休息站（下行） 静狩パーキングエリア（下り）",
+      "静狩PA（下り）",
+      "静狩PA(下り)",
+      "静狩PA 下り",
+      "静狩PA下り",
+      "道央自動車道 静狩PA 下り",
+      "Shizukari PA",
+      "Shizukari Parking Area",
+    ],
+  },
+  {
     id: "makkari-river-park-parking",
     name: "真狩川河川公園駐車場",
     // 公園（OpenStreetMap「真狩河川敷公園」，真狩村真狩）東側緊鄰的停車場；
