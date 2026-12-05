@@ -941,6 +941,7 @@ const namedPlaces = [
     displayName: "北海道虻田郡真狩村社（羊蹄山 真狩コース登山口 登山者用駐車場）",
     types: ["parking", "point_of_interest", "establishment"],
     aliases: [
+      "真狩キャンプ場 駐車場、登山者用駐車場",
       "登山者用駐車場",
       "登山者用 駐車場",
       "登山者専用駐車場",
@@ -1424,8 +1425,7 @@ function findKnownLocationForText(text) {
 const MEAL_WORDS_PATTERN =
   /餐廳|餐厅|餐館|餐馆|レストラン|早餐|午餐|晚餐|宵夜|用餐|吃飯|吃饭|ランチ|ディナー|restaurant|breakfast|lunch|dinner|[:：]/giu;
 
-function findNamedPlaceForText(text) {
-  const query = getLocationQuery(text);
+function findNamedPlaceForQuery(query) {
   const normalized = normalizeText(query);
   if (!normalized) return null;
   const withoutMealWords = normalized.replace(MEAL_WORDS_PATTERN, "");
@@ -1440,6 +1440,20 @@ function findNamedPlaceForText(text) {
         }),
     ) ?? null
   );
+}
+
+// A stop may list two names for one spot (「真狩キャンプ場 駐車場、登山者用駐車場」);
+// when the whole text is not a known name, the first part that is wins.
+const NAME_LIST_SEPARATOR = /[、，,；;]/u;
+function findNamedPlaceForText(text) {
+  const query = getLocationQuery(text);
+  const place = findNamedPlaceForQuery(query);
+  if (place || !NAME_LIST_SEPARATOR.test(query)) return place;
+  for (const part of query.split(NAME_LIST_SEPARATOR)) {
+    const partPlace = findNamedPlaceForQuery(part.trim());
+    if (partPlace) return partPlace;
+  }
+  return null;
 }
 
 const getLocationQuery = (text) => text.split(/[｜|\n]/)[0].trim();
@@ -1462,6 +1476,17 @@ const getGeocodingErrorMessage = (error) =>
     "map-service-rate-limited": "地點搜尋太頻繁，請稍等一下再試一次。",
   })[error?.message] ?? "定位服務暫時無法使用，請稍後再試。";
 
+// Each free-map request has its own timeout, but a long stop name tries up to
+// eight queries against several services in turn, which could leave the stop
+// showing 「定位中…」 for minutes. Past this deadline the search gives up as
+// "not found" so the stop is queued for lookup instead.
+const GEOCODE_DEADLINE_MS = 30000;
+const withSearchDeadline = (search) =>
+  Promise.race([
+    search,
+    new Promise((resolve) => window.setTimeout(() => resolve(null), GEOCODE_DEADLINE_MS)),
+  ]);
+
 function geocodeJapanesePlace(text) {
   const query = getLocationQuery(text);
   if (!query) return Promise.resolve(null);
@@ -1476,7 +1501,7 @@ function geocodeJapanesePlace(text) {
     // 快取損壞時直接重新查詢。
   }
   if (pendingGeocodes.has(cacheKey)) return pendingGeocodes.get(cacheKey);
-  const task = (async () => {
+  const task = withSearchDeadline((async () => {
     let location = null;
     const coordinates = findCoordinatesInText(text);
     if (coordinates) {
@@ -1518,7 +1543,7 @@ function geocodeJapanesePlace(text) {
       // 無法使用 localStorage 時仍可完成本次定位。
     }
     return location;
-  })();
+  })());
   pendingGeocodes.set(cacheKey, task);
   task.then(
     () => pendingGeocodes.delete(cacheKey),
