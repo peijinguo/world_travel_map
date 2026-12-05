@@ -768,6 +768,29 @@ const namedPlaces = [
     ],
   },
   {
+    id: "yakumo-pa",
+    name: "八雲PA",
+    // 道央自動車道 八雲パーキングエリア（上下線共用，和噴火湾パノラマパーク相連）；
+    // 座標取自 OpenStreetMap 的休息區設施位置。
+    latitude: 42.226488,
+    longitude: 140.311711,
+    displayName: "北海道二海郡八雲町（道央自動車道 八雲PA）",
+    types: ["parking", "point_of_interest", "establishment"],
+    aliases: [
+      "八雲休息區",
+      "八雲 休息區",
+      "八雲休息站",
+      "八雲PA",
+      "八雲 PA",
+      "八雲パーキングエリア",
+      "八雲 パーキングエリア",
+      "道央自動車道 八雲PA",
+      "道央道 八雲PA",
+      "Yakumo PA",
+      "Yakumo Parking Area",
+    ],
+  },
+  {
     id: "makkari-river-park-parking",
     name: "真狩川河川公園駐車場",
     // 公園（OpenStreetMap「真狩河川敷公園」，真狩村真狩）東側緊鄰的停車場；
