@@ -1752,21 +1752,35 @@ const TRANSIT_NOTE_PATTERN = /搭車|電車|火車|巴士|公車|客運|新幹�
 const EXPLICIT_TRANSIT_NOTE_PATTERN = /搭車|電車|火車|巴士|公車|客運|新幹線|地鐵|捷運|機捷|高鐵|台鐵|臺鐵|輕軌|列車|\b(?:MRT|HSR|train|bus|transit)\b/iu;
 const WALKING_NOTE_PATTERN = /走路|步行|徒步|散步|walk(?:ing)?/iu;
 
-// A stop's note can name the road to the next stop (「走97號公路」); the
-// driving route is then sent through these points. 道道97號（豊浦京極線）is
-// driven north from 静狩PA: first along 道央道 to 豊浦IC (without that point
-// the route server U-turns at 長万部IC and follows the coast), then up 97.
+// A stop's note can name the road to the next stop (「走自動車道」,
+// 「走97號公路」); the driving route is then sent through these points, in
+// order. They are set for the trip north from 静狩PA: left alone, the route
+// server U-turns at 長万部IC and follows the coast on 国道37號 instead of
+// staying on 道央道 to 豊浦IC.
+const DOO_EXPRESSWAY_TOYOURA = { latitude: 42.6414, longitude: 140.5213 };
 const ROUTE_VIA_NOTES = [
   {
+    pattern: /自動車道|自动车道|道央道/u,
+    via: [DOO_EXPRESSWAY_TOYOURA],
+  },
+  {
+    // 道道97號（豊浦京極線）, reached from 道央道 at 豊浦IC.
     pattern: /(?:道道|公路|國道|国道|縣道|县道|走|經|经|via)\s*97\s*(?:號|号|線|线)?|97\s*(?:號|号)|豊浦京極線|豐浦京極線/iu,
-    via: [
-      { latitude: 42.6414, longitude: 140.5213 },
-      { latitude: 42.6583, longitude: 140.7472 },
-    ],
+    via: [DOO_EXPRESSWAY_TOYOURA, { latitude: 42.6583, longitude: 140.7472 }],
   },
 ];
-function getRouteVia(note = "") {
-  return ROUTE_VIA_NOTES.find(({ pattern }) => pattern.test(note))?.via ?? [];
+// Only for legs that start near those points (about 30 km), so the same
+// words in another trip's note never pull its route to 豊浦.
+const ROUTE_VIA_MAX_DEGREES = 0.3;
+function getRouteVia(note = "", from) {
+  const points = [
+    ...new Set(ROUTE_VIA_NOTES.filter(({ pattern }) => pattern.test(note)).flatMap(({ via }) => via)),
+  ];
+  const [first] = points;
+  if (!first || !from) return [];
+  const near =
+    Math.hypot(first.latitude - from.latitude, first.longitude - from.longitude) <= ROUTE_VIA_MAX_DEGREES;
+  return near ? points : [];
 }
 
 function makeGoogleDirectionsUrl(from, to, travelMode) {
@@ -3532,7 +3546,7 @@ function Planner() {
           to,
           needsWalking: WALKING_NOTE_PATTERN.test(item.text),
           needsTransit: TRANSIT_NOTE_PATTERN.test(item.text),
-          via: getRouteVia(item.text),
+          via: getRouteVia(item.text, from),
         }];
       }),
     [items],
