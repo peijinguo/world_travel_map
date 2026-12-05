@@ -3730,8 +3730,13 @@ function Planner() {
     persistItemDrafts(itemDraftsRef.current);
     setItems((current) => current.filter((item) => item.id !== id));
   };
-  const addItem = (text = "") =>
-    setItems((current) => [...current, makeItem(text)]);
+  // 新增或上下移動行程後，畫面跟著那一列捲動，新增的空白框也直接可以輸入。
+  const followItemRef = useRef(null);
+  const addItem = (text = "") => {
+    const item = makeItem(text);
+    followItemRef.current = { id: item.id, focus: true };
+    setItems((current) => [...current, item]);
+  };
 
   const openBackupList = () => {
     if (!cloudKey) return;
@@ -3802,7 +3807,8 @@ function Planner() {
     );
   }, [cloudKey]);
 
-  const moveItem = (id, direction) =>
+  const moveItem = (id, direction) => {
+    followItemRef.current = { id, focus: false };
     setItems((current) => {
       const from = current.findIndex((item) => item.id === id);
       const to = from + direction;
@@ -3811,6 +3817,21 @@ function Planner() {
       [next[from], next[to]] = [next[to], next[from]];
       return next;
     });
+  };
+  useEffect(() => {
+    const follow = followItemRef.current;
+    if (!follow) return;
+    followItemRef.current = null;
+    const row = document.querySelector(`.planner-list > li[data-item-id="${CSS.escape(follow.id)}"]`);
+    if (!row) return;
+    userScrollUntilRef.current = Date.now() + 8000;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const { top, bottom } = row.getBoundingClientRect();
+    if (top < 80 || bottom > window.innerHeight - 40) {
+      row.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    }
+    if (follow.focus) row.querySelector("textarea")?.focus({ preventScroll: true });
+  }, [items]);
 
   const dropItem = (targetId) => {
     if (!draggedId || draggedId === targetId) return;
