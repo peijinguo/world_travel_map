@@ -771,6 +771,28 @@ const namedPlaces = [
     ],
   },
   {
+    id: "yakumo-panorama-park-parking",
+    name: "パノラマパーク駐車場",
+    // 噴火湾パノラマパーク（八雲町）北側的一般道停車場，兩座 P 中較靠南、較大的那座
+    // （OpenStreetMap way 429028413）；パノラマ館北方約 230 公尺，
+    // パノラマロード（白樺並木）西側。座標取自 OSM 停車場中心點。
+    latitude: 42.229248,
+    longitude: 140.313791,
+    displayName: "北海道二海郡八雲町（噴火湾パノラマパーク 駐車場）",
+    types: ["parking", "point_of_interest", "establishment"],
+    aliases: [
+      "パノラマパーク駐車場",
+      "パノラマパーク 駐車場",
+      "Panorama Park Parking Lot",
+      "Panorama Park Parking Lot パノラマパーク駐車場",
+      "Panorama Park Parking",
+      "噴火湾パノラマパーク駐車場",
+      "噴火湾パノラマパーク 駐車場",
+      "八雲 パノラマパーク駐車場",
+      "パノラマパーク停車場",
+    ],
+  },
+  {
     id: "yakumo-pa",
     name: "八雲PA",
     // 道央自動車道 八雲パーキングエリア（上下線共用，和噴火湾パノラマパーク相連）；
