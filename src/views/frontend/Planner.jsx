@@ -1752,6 +1752,23 @@ const TRANSIT_NOTE_PATTERN = /搭車|電車|火車|巴士|公車|客運|新幹�
 const EXPLICIT_TRANSIT_NOTE_PATTERN = /搭車|電車|火車|巴士|公車|客運|新幹線|地鐵|捷運|機捷|高鐵|台鐵|臺鐵|輕軌|列車|\b(?:MRT|HSR|train|bus|transit)\b/iu;
 const WALKING_NOTE_PATTERN = /走路|步行|徒步|散步|walk(?:ing)?/iu;
 
+// A stop's note can name the road to the next stop (「走97號公路」); the
+// driving route is then sent through these points. 道道97號（豊浦京極線）is
+// driven north from 静狩PA: first along 道央道 to 豊浦IC (without that point
+// the route server U-turns at 長万部IC and follows the coast), then up 97.
+const ROUTE_VIA_NOTES = [
+  {
+    pattern: /(?:道道|公路|國道|国道|縣道|县道|走|經|经|via)\s*97\s*(?:號|号|線|线)?|97\s*(?:號|号)|豊浦京極線|豐浦京極線/iu,
+    via: [
+      { latitude: 42.6414, longitude: 140.5213 },
+      { latitude: 42.6583, longitude: 140.7472 },
+    ],
+  },
+];
+function getRouteVia(note = "") {
+  return ROUTE_VIA_NOTES.find(({ pattern }) => pattern.test(note))?.via ?? [];
+}
+
 function makeGoogleDirectionsUrl(from, to, travelMode) {
   const parameters = new URLSearchParams({
     api: "1",
@@ -3515,6 +3532,7 @@ function Planner() {
           to,
           needsWalking: WALKING_NOTE_PATTERN.test(item.text),
           needsTransit: TRANSIT_NOTE_PATTERN.test(item.text),
+          via: getRouteVia(item.text),
         }];
       }),
     [items],
@@ -3525,6 +3543,7 @@ function Planner() {
       [
         pair.needsWalking,
         pair.needsTransit,
+        pair.via.map(({ latitude, longitude }) => `${latitude},${longitude}`).join(";"),
         pair.fromItemId,
         pair.from.id,
         pair.from.latitude,
@@ -3556,7 +3575,7 @@ function Planner() {
 
     const loadSegments = async () => {
       for (const pair of currentTravelPairs) {
-        const driving = await requestRoute(pair.from, pair.to, "driving").catch(() => null);
+        const driving = await requestRoute(pair.from, pair.to, "driving", pair.via).catch(() => null);
         const walking = pair.needsWalking
           ? await requestRoute(pair.from, pair.to, "walking").catch(() => null)
           : null;

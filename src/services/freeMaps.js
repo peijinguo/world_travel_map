@@ -510,8 +510,9 @@ export async function requestTransitTime(from, to) {
 
 // mode is "driving" or "walking". Resolves to null when no road connects the
 // two points, for example across the sea.
-export async function requestRoute(from, to, mode) {
-  const coordinates = [from, to].map(toRouteCoordinates).join(";");
+// `via` lists points the route must pass, in order (a road named in the note).
+export async function requestRoute(from, to, mode, via = []) {
+  const coordinates = [from, ...via, to].map(toRouteCoordinates).join(";");
   const cacheKey = `${mode}-v2:${coordinates}`;
   const cached = readRouteCache()[cacheKey];
   if (cached) return cached;
