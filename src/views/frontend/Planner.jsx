@@ -886,6 +886,29 @@ const namedPlaces = [
     ],
   },
   {
+    id: "makkari-yotei-nature-park",
+    name: "羊蹄山自然公園",
+    // 真狩村側山腳的羊蹄山自然公園（不是羊蹄山山頂）；座標取自 OpenStreetMap
+    // 「羊蹄自然公園入口」（node 13591297541），緊鄰入口停車場（way 429221850），
+    // 羊蹄の湧き水南方約 150 公尺。
+    latitude: 42.781859,
+    longitude: 140.778653,
+    displayName: "北海道虻田郡真狩村社（羊蹄山自然公園 入口）",
+    types: ["park", "tourist_attraction", "point_of_interest", "establishment"],
+    aliases: [
+      "羊蹄山自然公園",
+      "羊蹄自然公園",
+      "羊蹄山自然公園入口",
+      "羊蹄自然公園入口",
+      "真狩 羊蹄山自然公園",
+      "羊蹄山自然公園（真狩）",
+      "Mount Yotei Nature Park",
+      "Mt. Yotei Nature Park",
+      "Mt Yotei Nature Park",
+      "Yotei Nature Park",
+    ],
+  },
+  {
     id: "makkari-campground-parking",
     name: "真狩キャンプ場 駐車場",
     // 羊蹄山自然公園真狩キャンプ場（真狩村社）的停車場，營地南側；
