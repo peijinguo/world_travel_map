@@ -150,6 +150,8 @@ const getItineraryMotif = (location, itineraryText = "") => {
   if (/道の駅|道之驛|道之驿|公路休息站|michi[\s-]*no[\s-]*eki|road(?:side)?\s*station/iu.test(headline)) return "michiNoEki";
   // After the shop rules, so 「駐車場(…吉田商店)」 keeps its shop's icon.
   if (/駐車場|停車場|パーキング|parking/iu.test(headline)) return "parking";
+  // Birch avenues (白樺並木), after parking so a birch-road car park keeps its sign.
+  if (/白樺|しらかば|シラカバ|birch/iu.test(headline)) return "shirakaba";
   // Parks, after parking so 「大沼公園 南駐車場」 stays a car park; shops named
   // after a park (「五稜郭公園前店」, 「大沼公園インター店」) keep their own icon.
   if (/公園|公园|(?:^|[^a-z])park(?:[^a-z]|$)/iu.test(headline) &&
@@ -231,6 +233,7 @@ const getItineraryMotifLabel = (motif) =>
     yakitoriBento: "烤雞肉串便當",
     chairlift: "滑雪場",
     park: "公園",
+    shirakaba: "白樺",
     skiTow: "滑雪場",
   })[motif] ?? "吃的";
 
