@@ -1,0 +1,89 @@
+name: Deploy website
+
+# Every code change pushed to main is built and published right away, so a
+# change no longer needs a manual "force publish" run of the ski status sync.
+# Commits pushed by the sync workflows use GITHUB_TOKEN and therefore do not
+# trigger this workflow; those workflows publish on their own.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "functions/**"
+      - "firestore.rules"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/**"
+      - "LICENSE"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push makes an older, still-running deploy pointless.
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Reuse the whole node_modules folder while package-lock.json is
+      # unchanged; npm ci only runs when the dependencies change.
+      - name: Restore dependencies
+        id: deps
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+
+      - name: Install dependencies
+        if: steps.deps.outputs.cache-hit != 'true'
+        run: npm ci
+
+      # The whole .env.local lives in the ENVLOCAL secret; without the Firebase
+      # settings the site would lose cloud sync, so skip publishing instead.
+      - name: Restore build settings
+        id: build-env
+        shell: bash
+        env:
+          ENV_LOCAL: ${{ secrets.ENVLOCAL }}
+        run: |
+          printf '%s\n' "$ENV_LOCAL" | tr -d '\r' > .env.local
+          if grep -Eq '^VITE_FIREBASE_API_KEY=.+' .env.local; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::The ENVLOCAL secret is missing the Firebase settings; skipped publishing."
+          fi
+
+      # Plain vite build: the live-data sync is the sync workflows' job, so
+      # the prebuild scraping is skipped here.
+      - name: Build website
+        run: npx vite build
+
+      - name: Publish website
+        if: steps.build-env.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The sync workflow can publish at the same moment; retry if its
+          # push to gh-pages lands first.
+          for attempt in 1 2 3; do
+            npx gh-pages -d dist --dotfiles -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && exit 0
+            echo "Publish attempt $attempt failed; retrying."
+            npx gh-pages-clean || true
+            sleep $((attempt * 5))
+          done
+          exit 1

@@ -14,8 +14,10 @@
     "sync:lift-status": "npm run sync:live-data",
     "predev": "npm run sync:lift-status",
     "dev": "vite",
+    "dev:quick": "vite",
     "prebuild": "npm run sync:lift-status",
     "build": "vite build",
+    "build:quick": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist"
