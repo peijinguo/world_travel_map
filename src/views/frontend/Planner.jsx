@@ -1238,7 +1238,8 @@ const chineseVariantMap = {
 const normalizeText = (text) =>
   // A dash standing alone between words (「Worldnet Car Rental ー 函館空港営業所」)
   // is a separator, not the katakana long vowel.
-  [...text.toLocaleLowerCase().replace(/(^|\s)[ー—–―-](?=\s|$)/gu, "$1")]
+  // NFKC folds full-width letters and digits (「静狩ＰＡ上り」) into ASCII.
+  [...text.normalize("NFKC").toLocaleLowerCase().replace(/(^|\s)[ー—–―-](?=\s|$)/gu, "$1")]
     .map((character) => chineseVariantMap[character] ?? character)
     .join("")
     .replace(
