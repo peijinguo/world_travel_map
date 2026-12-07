@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.06 17:22",
+  "updatedAt": "2026.12.07 8:53",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -16,24 +16,24 @@ export const teineLiftStatus = {
       "zone": "Highland Zone",
       "name": "Panorama No. 2",
       "officialName": "パノラマ2号",
-      "status": "運行予定",
-      "detail": "9:00〜15:30 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:30 運行中"
     },
     {
       "id": 3,
       "zone": "Highland Zone",
       "name": "Summit Express",
       "officialName": "サミットエクスプレス",
-      "status": "運行予定",
-      "detail": "9:00〜15:30 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:30 運行中"
     },
     {
       "id": 4,
       "zone": "Highland Zone",
       "name": "Paradise Lift",
       "officialName": "パラダイスリフト",
-      "status": "運行予定",
-      "detail": "9:00〜16:00 運行予定 OLYMPIA ZONE"
+      "status": "運行中",
+      "detail": "9:00〜16:00 運行中 OLYMPIA ZONE"
     },
     {
       "id": 5,
@@ -89,13 +89,13 @@ export const teineLiftStatus = {
       "id": "HZ-1",
       "zone": "Highland Zone",
       "officialName": "シティビュークルーズ",
-      "status": "關閉"
+      "status": "部分開放"
     },
     {
       "id": "HZ-2",
       "zone": "Highland Zone",
       "officialName": "シティビューパノラマ",
-      "status": "關閉"
+      "status": "部分開放"
     },
     {
       "id": "HZ-3",
@@ -113,7 +113,7 @@ export const teineLiftStatus = {
       "id": "HZ-5",
       "zone": "Highland Zone",
       "officialName": "ナチュラル",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "HZ-6",
@@ -125,7 +125,7 @@ export const teineLiftStatus = {
       "id": "HZ-7",
       "zone": "Highland Zone",
       "officialName": "パラダイス",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-1",
