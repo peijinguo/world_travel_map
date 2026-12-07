@@ -559,7 +559,7 @@ const namedPlaces = [
   },
   {
     id: "livemax-resort-hakodate-greenpia-onuma",
-    name: "リブマックスリゾート函館 グリーンピア大沼",
+    name: "Greenpia Onuma",
     // 免費搜尋時而找到園區、時而找到園內露營場，失敗時還會退回函館市中心；
     // 固定使用 OSM 上的飯店主建築。
     latitude: 42.0009,
