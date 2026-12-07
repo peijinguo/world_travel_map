@@ -7,6 +7,9 @@ import { prepStarterFor } from "../../data/prepStarters";
 import usePrepSnowfall from "../../component/PrepSnowfall";
 import { storageKeyFor } from "../../services/syncCode";
 
+// How long a finger rests on a row before the row is picked up to move.
+const LONG_PRESS_MS = 380;
+
 // 行前準備: a hand-drawn notebook checklist. Tapping an item ticks its box and
 // strikes it through; items can be added and removed. It syncs with the
 // chosen trip, or stays on this device when no trip is chosen.
@@ -115,7 +118,31 @@ function Prep() {
 
   const toggle = (id) =>
     commit((list) => list.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
-  const remove = (id) => commit((list) => list.filter((item) => item.id !== id));
+  // Removing shows an undo bar for a few seconds, so a stray tap on × is
+  // never final.
+  const [removed, setRemoved] = useState(null);
+  const undoTimer = useRef(null);
+  const remove = (id) => {
+    const index = latestRef.current.findIndex((item) => item.id === id);
+    if (index < 0) return;
+    setRemoved({ item: latestRef.current[index], index });
+    clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setRemoved(null), 6000);
+    commit((list) => list.filter((item) => item.id !== id));
+  };
+  const undoRemove = () => {
+    if (!removed) return;
+    clearTimeout(undoTimer.current);
+    const { item, index } = removed;
+    setRemoved(null);
+    commit((list) => {
+      if (list.some((other) => other.id === item.id)) return list;
+      const next = [...list];
+      next.splice(Math.min(index, next.length), 0, item);
+      return next;
+    });
+  };
+  useEffect(() => () => clearTimeout(undoTimer.current), []);
   const add = (event) => {
     event.preventDefault();
     const text = draft.trim();
@@ -139,16 +166,54 @@ function Prep() {
     next.splice(target, 0, moved);
     return next;
   };
+  const beginDrag = (id) => {
+    draggingRef.current = id;
+    setDraggingId(id);
+  };
+  // The grip starts a drag at once (mouse or finger).
   const startDrag = (event, id) => {
     if (event.button > 0) return;
     event.preventDefault();
     event.stopPropagation();
     event.currentTarget.setPointerCapture?.(event.pointerId);
-    draggingRef.current = id;
-    setDraggingId(id);
+    beginDrag(id);
   };
-  const dragMove = (event, id) => {
-    if (draggingRef.current !== id) return;
+  // On a touch screen, holding a finger still on a row for a moment also
+  // picks it up; moving before then is a scroll and cancels it.
+  const pressRef = useRef(null);
+  // A click right after a long press or drag must not tick the item.
+  const suppressClickRef = useRef(false);
+  const cancelPress = () => {
+    if (pressRef.current) clearTimeout(pressRef.current.timer);
+    pressRef.current = null;
+  };
+  const rowPointerDown = (event, id) => {
+    if (event.pointerType === "mouse" || draggingRef.current) return;
+    if (event.target.closest(".prep-grip, .prep-remove")) return;
+    cancelPress();
+    const press = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, target: event.target };
+    press.timer = setTimeout(() => {
+      pressRef.current = null;
+      suppressClickRef.current = true;
+      press.target.setPointerCapture?.(press.pointerId);
+      navigator.vibrate?.(15);
+      beginDrag(id);
+    }, LONG_PRESS_MS);
+    pressRef.current = press;
+  };
+  const rowPointerMove = (event) => {
+    const press = pressRef.current;
+    if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 8) cancelPress();
+    dragMove(event);
+  };
+  const rowPointerEnd = () => {
+    cancelPress();
+    endDrag();
+  };
+  const dragMove = (event) => {
+    const id = draggingRef.current;
+    if (!id) return;
+    event.stopPropagation();
     const rows = [...(listRef.current?.children ?? [])];
     // The row the finger is over (by the rows' middles) is where it goes.
     let target = rows.findIndex((row) => {
@@ -162,11 +227,32 @@ function Prep() {
     latestRef.current = moveTo(latestRef.current, id, target);
     setItems(latestRef.current);
   };
-  const endDrag = (id) => {
-    if (draggingRef.current !== id) return;
+  const endDrag = () => {
+    if (!draggingRef.current) return;
     draggingRef.current = null;
     setDraggingId(null);
+    suppressClickRef.current = true;
+    setTimeout(() => { suppressClickRef.current = false; }, 400);
     commit((list) => list);
+  };
+  // While an item is being dragged, the finger moves it instead of scrolling
+  // the page (React's touch listeners are passive, so this one is native).
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    const holdScroll = (event) => {
+      if (draggingRef.current && event.cancelable) event.preventDefault();
+    };
+    list.addEventListener("touchmove", holdScroll, { passive: false });
+    return () => list.removeEventListener("touchmove", holdScroll);
+  }, []);
+  useEffect(() => cancelPress, []);
+  const tick = (id) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    toggle(id);
   };
   const stepMove = (event, id) => {
     const delta = { ArrowUp: -1, ArrowDown: 1 }[event.key];
@@ -208,11 +294,19 @@ function Prep() {
             {status && <span className="prep-status"> · {status}</span>}
           </p>
         </header>
-        <ul className="prep-list" ref={listRef}>
+        <ul
+          className="prep-list"
+          ref={listRef}
+          onContextMenu={(event) => event.preventDefault()}
+        >
           {items.map((item) => (
             <li
               key={item.id}
               className={[item.done && "is-done", draggingId === item.id && "is-dragging"].filter(Boolean).join(" ") || undefined}
+              onPointerDown={(event) => rowPointerDown(event, item.id)}
+              onPointerMove={rowPointerMove}
+              onPointerUp={rowPointerEnd}
+              onPointerCancel={rowPointerEnd}
             >
               <button
                 type="button"
@@ -220,9 +314,6 @@ function Prep() {
                 aria-label={`移動「${item.text}」（拖曳，或按上下鍵）`}
                 title="拖曳調整順序"
                 onPointerDown={(event) => startDrag(event, item.id)}
-                onPointerMove={(event) => dragMove(event, item.id)}
-                onPointerUp={() => endDrag(item.id)}
-                onPointerCancel={() => endDrag(item.id)}
                 onKeyDown={(event) => stepMove(event, item.id)}
               >
                 <svg viewBox="0 0 12 20" aria-hidden="true">
@@ -235,7 +326,7 @@ function Prep() {
                 type="button"
                 className="prep-check"
                 aria-pressed={item.done}
-                onClick={() => toggle(item.id)}
+                onClick={() => tick(item.id)}
               >
                 <HandBox done={item.done} />
                 <span className="prep-text">{item.text}</span>
@@ -244,13 +335,19 @@ function Prep() {
                 type="button"
                 className="prep-remove"
                 aria-label={`刪除「${item.text}」`}
-                onClick={() => remove(item.id)}
+                onClick={() => !draggingId && remove(item.id)}
               >
                 ×
               </button>
             </li>
           ))}
         </ul>
+        {removed && (
+          <p className="prep-undo" role="status">
+            <span>已刪除「{removed.item.text}」</span>
+            <button type="button" onClick={undoRemove}>復原</button>
+          </p>
+        )}
         <form className="prep-add" onSubmit={add}>
           <HandBox done={false} />
           <input

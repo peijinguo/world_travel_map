@@ -207,3 +207,24 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 @media (max-width: 600px) {
   .prep-grip { opacity: .55; }
 }
+
+// Holding a finger on a row picks it up to move, so the list's words are not
+// selectable and the long-press menu never opens over them.
+.prep-list { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.prep-list li.is-dragging { transform: scale(1.02); transition: transform .12s ease; }
+@media (max-width: 600px) {
+  // A bigger grip for a fingertip.
+  .prep-grip { width: 32px; height: 40px; margin-left: -12px; }
+  // The × keeps clear of the text, so a tap beside a row does not delete it.
+  .prep-remove { margin-left: 8px; }
+}
+
+// After a delete: a short-lived bar to bring the item back.
+.prep-undo { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; width: min(420px, calc(100% - 32px)); box-sizing: border-box; transform: translateX(-50%); background: #fff; box-shadow: 0 6px 18px rgba(52, 67, 74, .18); display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 8px 10px 8px 14px; border: 1.8px solid #34434a; border-radius: 12px 14px 11px 15px; color: #5d6a72; font-size: 15px; font-weight: 600; animation: prep-undo-in .2s ease-out; }
+.prep-undo span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prep-undo button { flex: 0 0 auto; padding: 4px 14px; border: 1.8px solid $prep-red; border-radius: 10px 12px 9px 13px; background: transparent; color: $prep-red; font: inherit; font-weight: 700; cursor: pointer; }
+@keyframes prep-undo-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .prep-undo { animation: none; }
+  .prep-list li.is-dragging { transform: none; }
+}
