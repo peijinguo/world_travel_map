@@ -102,6 +102,11 @@ const isSameSpot = (first, second) => {
   return Math.hypot(north, east) <= SAME_SPOT_METRES;
 };
 
+// The other ids a hotel's nights were found under, where its price and
+// meals may still be kept from when one of them was the most common.
+const otherIds = (lodging) =>
+  [...new Set(lodging.ids ?? [])].filter((id) => id && id !== lodging.id);
+
 const mostCommon = (values) => {
   const counts = new Map();
   values.filter(Boolean).forEach((value) => counts.set(value, (counts.get(value) ?? 0) + 1));
@@ -355,12 +360,23 @@ function Hotel() {
                       )}
                       <LodgingMeals
                         stayKey={`${selectedVersion}:${lodging.id || lodging.name}:${entry.checkout ? `checkout-${entry.date}` : entry.dayId}`}
+                        oldStayKeys={otherIds(lodging).map(
+                          (id) => `${selectedVersion}:${id}:${entry.checkout ? `checkout-${entry.date}` : entry.dayId}`,
+                        )}
+                        near={{
+                          prefix: `${selectedVersion}:`,
+                          suffix: `:${entry.checkout ? `checkout-${entry.date}` : entry.dayId}`,
+                          latitude: lodging.latitude,
+                          longitude: lodging.longitude,
+                        }}
                       />
                     </div>
                   ))}
                 </div>
                 <LodgingPrice
                   priceKey={`${selectedVersion}:${lodging.id || lodging.name}`}
+                  oldPriceKeys={otherIds(lodging).map((id) => `${selectedVersion}:${id}`)}
+                  near={{ prefix: `${selectedVersion}:`, suffix: "", latitude: lodging.latitude, longitude: lodging.longitude }}
                   nights={new Set(lodging.stayEntries.map((entry) => entry.key)).size}
                 />
               </div>

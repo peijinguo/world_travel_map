@@ -114,10 +114,38 @@ const cloudField = (key) => key.replace(/[./\[\]*~`]/gu, "_");
 
 // One value of a stay shared on the trip (or kept on this device without one):
 // the yen total, or the free-cancellation date.
-function useLodgingValue(key) {
+// `oldKeys` are where the stay's value may have been kept before: a hotel
+// whose nights were found under another id keeps its price under that id.
+// A value found there is moved to `key`.
+// `near` ({ prefix, suffix, latitude, longitude }) also takes a value kept
+// under a searched pin (id 「lookup-lat,lng」) of the same hotel.
+const NEAR_METRES = 300;
+function findNearValue(prices, near) {
+  if (!near || !Number.isFinite(near.latitude) || !Number.isFinite(near.longitude)) return undefined;
+  const start = cloudField(`${near.prefix}lookup-`);
+  const end = cloudField(near.suffix);
+  for (const [field, value] of Object.entries(prices)) {
+    if (!value || !field.startsWith(start) || !field.endsWith(end)) continue;
+    const spot = field.slice(start.length, field.length - end.length).match(/^(-?\d+)_(\d+),(-?\d+)_(\d+)$/u);
+    if (!spot) continue;
+    const latitude = Number(`${spot[1]}.${spot[2]}`);
+    const longitude = Number(`${spot[3]}.${spot[4]}`);
+    const north = (latitude - near.latitude) * 111320;
+    const east = (longitude - near.longitude) * 111320 * Math.cos((near.latitude * Math.PI) / 180);
+    if (Math.hypot(north, east) <= NEAR_METRES) return value;
+  }
+  return undefined;
+}
+
+function useLodgingValue(key, oldKeys = [], near = null) {
   const { user, syncSpaceId } = useAuth();
   const cloudKey = user && syncSpaceId ? syncSpaceId : null;
-  const [value, setValue] = useState(() => readJson(PRICE_STORAGE_KEY, {})[key] ?? "");
+  const oldKeysKey = oldKeys.join("\n");
+  const nearKey = near ? [near.prefix, near.suffix, near.latitude, near.longitude].join("\n") : "";
+  const [value, setValue] = useState(() => {
+    const local = readJson(PRICE_STORAGE_KEY, {});
+    return local[key] ?? oldKeys.map((old) => local[old]).find(Boolean) ?? "";
+  });
 
   // The trip's shared value for this stay, kept up to date as others type.
   useEffect(() => {
@@ -125,7 +153,21 @@ function useLodgingValue(key) {
     return subscribeLodgingPricesCloud(
       cloudKey,
       (prices) => {
-        const shared = prices[cloudField(key)];
+        let shared = prices[cloudField(key)];
+        if (!shared) {
+          const [prefix, suffix, latitude, longitude] = nearKey.split("\n");
+          const moved =
+            (oldKeysKey
+              ? oldKeysKey.split("\n").map((old) => prices[cloudField(old)]).find(Boolean)
+              : undefined) ??
+            (nearKey
+              ? findNearValue(prices, { prefix, suffix, latitude: Number(latitude), longitude: Number(longitude) })
+              : undefined);
+          if (moved) {
+            shared = moved;
+            saveLodgingPriceCloud(cloudKey, cloudField(key), moved).catch(() => {});
+          }
+        }
         const local = readJson(PRICE_STORAGE_KEY, {})[key];
         // A value typed on this device before it was shared: share it.
         if (!shared && local) {
@@ -138,7 +180,7 @@ function useLodgingValue(key) {
       },
       (error) => console.error("無法同步住宿資料", error),
     );
-  }, [cloudKey, key]);
+  }, [cloudKey, key, oldKeysKey, nearKey]);
 
   const save = (next) => {
     setValue(next);
@@ -162,8 +204,8 @@ const MEALS = [
   ["breakfast", "早餐"],
   ["dinner", "晚餐"],
 ];
-function MealCheck({ valueKey, label }) {
-  const [value, save] = useLodgingValue(valueKey);
+function MealCheck({ valueKey, oldKeys, near, label }) {
+  const [value, save] = useLodgingValue(valueKey, oldKeys, near);
   const checked = value === "1";
   return (
     <button
@@ -180,24 +222,34 @@ function MealCheck({ valueKey, label }) {
   );
 }
 
-export function LodgingMeals({ stayKey }) {
+export function LodgingMeals({ stayKey, oldStayKeys = [], near = null }) {
   return (
     <span className="lodging-meals">
       {MEALS.map(([meal, label]) => (
-        <MealCheck key={meal} valueKey={`${stayKey}|${meal}`} label={label} />
+        <MealCheck
+          key={meal}
+          valueKey={`${stayKey}|${meal}`}
+          oldKeys={oldStayKeys.map((old) => `${old}|${meal}`)}
+          near={near && { ...near, suffix: `${near.suffix}|${meal}` }}
+          label={label}
+        />
       ))}
     </span>
   );
 }
 
-function LodgingPrice({ priceKey, nights }) {
+function LodgingPrice({ priceKey, oldPriceKeys = [], near = null, nights }) {
   const { country } = useAuth();
   const currency = countryCurrency(country);
   const isTwd = currency.code === "TWD";
   const rate = useTwdRate(currency.code);
   const symbol = currency.prefix?.trim() ?? currency.suffix.trim();
-  const [total, saveTotal] = useLodgingValue(priceKey);
-  const [cancelBy, saveCancelBy] = useLodgingValue(`${priceKey}|cancel`);
+  const [total, saveTotal] = useLodgingValue(priceKey, oldPriceKeys, near);
+  const [cancelBy, saveCancelBy] = useLodgingValue(
+    `${priceKey}|cancel`,
+    oldPriceKeys.map((old) => `${old}|cancel`),
+    near && { ...near, suffix: `${near.suffix}|cancel` },
+  );
   // While the field is being typed in it shows the plain digits as typed (no
   // thousands commas) and waits for a Chinese input method to finish composing,
   // so a key press is never entered twice. Full-width digits count as digits.
