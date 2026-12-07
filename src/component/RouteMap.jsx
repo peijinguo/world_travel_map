@@ -280,7 +280,7 @@ function makeStopMarker(map, stop, index, coordinate, offset, allCoordinates = [
   const stopName = document.createElement("span");
   content.className = "planner-route-popup";
   stopNumber.textContent = String(stopOrder).padStart(2, "0");
-  stopName.textContent = stop.town.name;
+  stopName.textContent = stop.label || stop.town.name;
   content.append(stopNumber, stopName);
 
   // Hovering shows the stop's card; a click keeps it open until it is closed.
@@ -648,8 +648,8 @@ function RouteMap({ stops, paths = [], label = "行程路線地圖", focus = nul
     Boolean(document.createElement("canvas").getContext("webgl2")),
   );
   const stopsKey = stops
-    .map(({ item, town, order }) =>
-      [item.id, order, town.id, town.latitude, town.longitude, town.name].join(":"),
+    .map(({ item, town, label, order }) =>
+      [item.id, order, town.id, town.latitude, town.longitude, town.name, label].join(":"),
     )
     .join("|");
   const timesKey = stops
