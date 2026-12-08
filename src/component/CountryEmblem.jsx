@@ -14,12 +14,13 @@ const emblems = {
     </>
   ),
   // Japan: Mt Fuji under snow.
+  // Shifted up so the mountain (y 15-42) sits centred in the circle.
   japan: (
-    <>
+    <g transform="translate(0 -4.5)">
       <path fill="#78aeca" d="M3 41c7-6 11-16 16-26h10c5 10 9 20 16 26z" />
       <path fill="#fff" d="M14 25c2-4 3-7 5-10h10c2 3 3 6 5 10l-4-2-3 3-3-3-3 3-3-3z" />
       <path fill="none" d="M2 42c12-2 31 2 44-1" />
-    </>
+    </g>
   ),
   // Iceland: aurora over a volcano.
   iceland: (
