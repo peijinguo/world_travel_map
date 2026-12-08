@@ -13,10 +13,9 @@ const emblems = {
       <path fill="none" d="M10 44h28" />
     </>
   ),
-  // Japan: Mt Fuji under snow with the rising sun.
+  // Japan: Mt Fuji under snow.
   japan: (
     <>
-      <circle fill="#e95459" cx="35" cy="12" r="6" />
       <path fill="#78aeca" d="M3 41c7-6 11-16 16-26h10c5 10 9 20 16 26z" />
       <path fill="#fff" d="M14 25c2-4 3-7 5-10h10c2 3 3 6 5 10l-4-2-3 3-3-3-3 3-3-3z" />
       <path fill="none" d="M2 42c12-2 31 2 44-1" />
