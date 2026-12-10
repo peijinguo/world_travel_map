@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/09 22:16",
+  "syncedAt": "2026/12/10 13:17",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -64,7 +64,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "30°",
       "averageSlope": "15°",
       "distance": "2.2 km",
-      "status": "未開放"
+      "status": "開放中"
     },
     {
       "id": 8,
