@@ -1,12 +1,12 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/10 16:59",
+  "updatedAt": "12/11 10:19",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
       "officialName": "センタートリプル",
-      "status": "停止運行",
-      "hours": ""
+      "status": "運行中",
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "オレンジペア",
@@ -27,18 +27,18 @@ export const bankeiStatus = {
   "courses": [
     {
       "officialName": "センターAコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "センターBコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "センターCコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "オレンジコース",
