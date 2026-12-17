@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/18 3:38",
+  "updatedAt": "12/18 7:29",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
