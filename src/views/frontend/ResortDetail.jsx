@@ -1172,7 +1172,7 @@ function ResortDetail() {
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className="trail-card resort-info-card">
-          <h2><span className="brush-title">雪道資訊</span></h2>
+          <h2><span className="brush-title">{isGreenpiaOnuma ? "雪場地圖" : "雪道資訊"}</span></h2>
           {isSapporoMoiwa ? (
             <>
               <figure className="official-trail-map sapporo-moiwa-official-map">
@@ -1257,7 +1257,7 @@ function ResortDetail() {
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-labelledby="greenpia-course-guide-title">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="greenpia-course-guide-title">雪道一覽</h3>
+                    <h3 id="greenpia-course-guide-title">雪道資訊</h3>
                   </div>
                   <small>共 {greenpiaOnumaCourses.length} 條雪道</small>
                 </div>
@@ -1304,7 +1304,7 @@ function ResortDetail() {
               <section className="sapporo-moiwa-course-guide zao-sarukura-course-guide" aria-labelledby="zao-sarukura-course-guide-title">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="zao-sarukura-course-guide-title">雪道一覽</h3>
+                    <h3 id="zao-sarukura-course-guide-title">雪道資訊</h3>
                   </div>
                   <small>共 6 條雪道</small>
                 </div>
