@@ -1248,16 +1248,16 @@ function ResortDetail() {
             </figure>
           ) : isGreenpiaOnuma ? (
             <>
+              <GreenpiaLiveCamera />
               <figure className="official-trail-map">
                 <a href={greenpiaOnumaCourseMapUrl} target="_blank" rel="noreferrer">
                   <img src={greenpiaOnumaCourseMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
                 </a>
               </figure>
-              <GreenpiaLiveCamera />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-labelledby="greenpia-course-guide-title">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="greenpia-course-guide-title">雪道資訊</h3>
+                    <h3 id="greenpia-course-guide-title">雪道一覽</h3>
                   </div>
                   <small>共 {greenpiaOnumaCourses.length} 條雪道</small>
                 </div>
@@ -1304,7 +1304,7 @@ function ResortDetail() {
               <section className="sapporo-moiwa-course-guide zao-sarukura-course-guide" aria-labelledby="zao-sarukura-course-guide-title">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="zao-sarukura-course-guide-title">雪道資訊</h3>
+                    <h3 id="zao-sarukura-course-guide-title">雪道一覽</h3>
                   </div>
                   <small>共 6 條雪道</small>
                 </div>
