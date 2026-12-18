@@ -122,9 +122,12 @@ function GreenpiaLiveCamera() {
           <span>{failed ? "攝影機影像暫時無法取得，請到 Weathernews 查看" : "載入即時影像中…"}</span>
         )}
       </a>
-      <p className="zao-sarukura-course-note">
-        影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
-      </p>
+      <details className="weather-source">
+        <summary aria-label="影像來源">i</summary>
+        <p>
+          影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
+        </p>
+      </details>
     </section>
   );
 }
