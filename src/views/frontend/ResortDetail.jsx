@@ -1172,7 +1172,7 @@ function ResortDetail() {
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className="trail-card resort-info-card">
-          <h2><span className="brush-title">{isGreenpiaOnuma ? "雪場地圖" : "雪道資訊"}</span></h2>
+          {!isGreenpiaOnuma && <h2><span className="brush-title">雪道資訊</span></h2>}
           {isSapporoMoiwa ? (
             <>
               <figure className="official-trail-map sapporo-moiwa-official-map">
