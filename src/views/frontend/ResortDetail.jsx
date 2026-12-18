@@ -61,6 +61,74 @@ const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
 const greenpiaOnumaCourseMapUrl =
   "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_22.pdf";
 const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-onuma-course-map.jpg`;
+const greenpiaOnumaLiveCamId = "7CDDE907A6B7";
+const greenpiaOnumaLiveCamPage = "https://weathernews.jp/ski/spot/31613/";
+const greenpiaOnumaLiveCamBase = `https://gvs.weathernews.jp/livecam/${greenpiaOnumaLiveCamId}/640/`;
+const LIVE_CAM_MAX_LOOKBACK_MIN = 30;
+
+// Weathernews keeps one frame per minute named by Japan time (YYYYMMDDHHmm00.webp).
+function liveCamFrame(minutesAgo) {
+  const jst = new Date(Date.now() + 9 * 3600000 - minutesAgo * 60000);
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp = `${jst.getUTCFullYear()}${pad(jst.getUTCMonth() + 1)}${pad(jst.getUTCDate())}${pad(jst.getUTCHours())}${pad(jst.getUTCMinutes())}00`;
+  return {
+    url: `${greenpiaOnumaLiveCamBase}${stamp}.webp`,
+    label: `${jst.getUTCMonth() + 1}/${jst.getUTCDate()} ${pad(jst.getUTCHours())}:${pad(jst.getUTCMinutes())}`,
+  };
+}
+
+function GreenpiaLiveCamera() {
+  const [frame, setFrame] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    let probe = null;
+    const findLatest = (minutesAgo = 0) => {
+      if (cancelled) return;
+      if (minutesAgo > LIVE_CAM_MAX_LOOKBACK_MIN) {
+        setFailed(true);
+        return;
+      }
+      const candidate = liveCamFrame(minutesAgo);
+      probe = new Image();
+      probe.onload = () => {
+        if (cancelled) return;
+        setFrame(candidate);
+        setFailed(false);
+      };
+      probe.onerror = () => findLatest(minutesAgo + 1);
+      probe.src = candidate.url;
+    };
+    findLatest();
+    const timer = setInterval(() => findLatest(), 60000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      if (probe) probe.onload = probe.onerror = null;
+    };
+  }, []);
+
+  return (
+    <section className="greenpia-live-camera" aria-labelledby="greenpia-live-camera-title">
+      <div className="greenpia-live-camera-heading">
+        <h3 id="greenpia-live-camera-title"><span className="greenpia-live-dot" aria-hidden="true" />即時影像</h3>
+        <small>{frame ? `${frame.label}（日本時間）· 每分鐘自動更新` : failed ? "" : "載入中…"}</small>
+      </div>
+      <a className="greenpia-live-camera-frame" href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">
+        {frame ? (
+          <img src={frame.url} alt={`グリーンピア大沼スキー場即時影像 ${frame.label}`} />
+        ) : (
+          <span>{failed ? "攝影機影像暫時無法取得，請到 Weathernews 查看" : "載入即時影像中…"}</span>
+        )}
+      </a>
+      <p className="zao-sarukura-course-note">
+        影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
+      </p>
+    </section>
+  );
+}
+
 const greenpiaOnumaCourses = [
   { id: 1, name: "ファミリーロード", level: "初級〜中級", length: 1200, maximum: 14 },
   { id: 2, name: "ミルキーウェイ", level: "初級〜中級", length: 550, maximum: 17 },
@@ -1182,6 +1250,7 @@ function ResortDetail() {
                   <img src={greenpiaOnumaCourseMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
                 </a>
               </figure>
+              <GreenpiaLiveCamera />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-labelledby="greenpia-course-guide-title">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
