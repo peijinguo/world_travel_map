@@ -1273,10 +1273,13 @@ function ResortDetail() {
                     </article>
                   ))}
                 </div>
-                <p className="zao-sarukura-course-note">
-                  另有兒童專用的キッズゲレンデ與そりゲレンデ。資料來源：
-                  <a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
-                </p>
+                <p className="zao-sarukura-course-note">另有兒童專用的キッズゲレンデ與そりゲレンデ。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
+                  </p>
+                </details>
               </section>
             </>
           ) : isPippu ? (
