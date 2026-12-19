@@ -71,6 +71,9 @@ const liveCameras = {
   "札幌藻岩山滑雪場": { id: "7CDDE9085EE6", spot: 31406 },
   "幌立滑雪場": { id: "7CDDE907C5A1", spot: 31302 },
   "暑寒別岳滑雪場": { id: "7CDDE907C5BF", spot: 31303 },
+  "安比高原滑雪場": { id: "7CDDE907C6DE", spot: 33301 },
+  "八幡平度假村 Panorama 滑雪場": { id: "7CDDE907C38E", spot: 33311 },
+  "關溫泉滑雪場": { id: "7CDDE907C4E8", spot: 35437 },
 };
 const LIVE_CAM_MAX_LOOKBACK_MIN = 30;
 
