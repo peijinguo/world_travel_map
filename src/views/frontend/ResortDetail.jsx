@@ -93,6 +93,20 @@ function liveCamFrameAt(camId, ms) {
   };
 }
 
+// How wide a title is, in ems, so CSS can shrink it to fit on one line
+// (titles use letter-spacing -.04em; a little slack keeps the last glyph in).
+function titleEm(text) {
+  let width = 0;
+  for (const char of text) {
+    if (/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/u.test(char)) width += 0.96;
+    else if (char === " ") width += 0.24;
+    else if (/[A-Z]/.test(char)) width += 0.68;
+    else if (/[a-z0-9]/.test(char)) width += 0.54;
+    else width += 0.4;
+  }
+  return Math.max(width * 1.04, 1).toFixed(2);
+}
+
 function LiveCamera({ resort, camId, spot }) {
   const pageUrl = `https://weathernews.jp/ski/spot/${spot}/`;
   const [latest, setLatest] = useState(null);
@@ -1252,7 +1266,7 @@ function ResortDetail() {
         <div>
           <Link className="back-to-map" to="/japan">← 返回地圖</Link>
           <p className="resort-location">{town.prefecture} · {town.name}</p>
-          <h1><span className="brush-title">{resort}</span></h1>
+          <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}><span className="brush-title">{resort}</span></h1>
         </div>
         <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
       </section>
@@ -1260,7 +1274,7 @@ function ResortDetail() {
         <section className="compact-resort-hero" aria-label={`${resort} resort heading`}>
           <div>
             <p className="resort-location">{town.prefecture} · {town.name}</p>
-            <h1><span className="brush-title">{resort}</span></h1>
+            <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}><span className="brush-title">{resort}</span></h1>
           </div>
           <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
         </section>
