@@ -1,17 +1,17 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/19 7:26",
+  "updatedAt": "12/19 10:28",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
       "officialName": "センタートリプル",
       "status": "運行中",
-      "hours": "9:00-16:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "オレンジペア",
-      "status": "停止運行",
-      "hours": ""
+      "status": "運行中",
+      "hours": "9:00-20:50"
     },
     {
       "officialName": "ウエストペア",
@@ -28,32 +28,32 @@ export const bankeiStatus = {
     {
       "officialName": "センターAコース",
       "status": "開放",
-      "hours": "9:00-16:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "センターBコース",
       "status": "開放",
-      "hours": "9:00-16:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "センターCコース",
       "status": "開放",
-      "hours": "9:00-16:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "オレンジコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "くるみコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00~15:30"
     },
     {
       "officialName": "どんぐりコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00~15:30"
     },
     {
       "officialName": "きのこコース",
@@ -112,8 +112,8 @@ export const bankeiStatus = {
     },
     {
       "officialName": "ウエスト林間コース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-15:30"
     },
     {
       "officialName": "わくわくスノーランド",
