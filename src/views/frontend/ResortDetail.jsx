@@ -66,9 +66,14 @@ const greenpiaOnumaLiveCamPage = "https://weathernews.jp/ski/spot/31613/";
 const greenpiaOnumaLiveCamBase = `https://gvs.weathernews.jp/livecam/${greenpiaOnumaLiveCamId}/640/`;
 const LIVE_CAM_MAX_LOOKBACK_MIN = 30;
 
+const LIVE_CAM_MODES = {
+  "10min": { label: "10 分鐘", count: 10, stepMin: 1 },
+  "24hour": { label: "24 小時", count: 144, stepMin: 10 },
+};
+
 // Weathernews keeps one frame per minute named by Japan time (YYYYMMDDHHmm00.webp).
-function liveCamFrame(minutesAgo) {
-  const jst = new Date(Date.now() + 9 * 3600000 - minutesAgo * 60000);
+function liveCamFrameAt(ms) {
+  const jst = new Date(ms + 9 * 3600000);
   const pad = (n) => String(n).padStart(2, "0");
   const stamp = `${jst.getUTCFullYear()}${pad(jst.getUTCMonth() + 1)}${pad(jst.getUTCDate())}${pad(jst.getUTCHours())}${pad(jst.getUTCMinutes())}00`;
   return {
@@ -78,9 +83,15 @@ function liveCamFrame(minutesAgo) {
 }
 
 function GreenpiaLiveCamera() {
-  const [frame, setFrame] = useState(null);
+  const [latest, setLatest] = useState(null);
   const [failed, setFailed] = useState(false);
+  const [mode, setMode] = useState("10min");
+  // null follows the newest frame; a number is a frame the viewer picked or is playing.
+  const [pickedIndex, setIndex] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const [broken, setBroken] = useState(() => new Set());
 
+  // Find the newest frame, then look again every minute.
   useEffect(() => {
     let cancelled = false;
     let probe = null;
@@ -90,15 +101,15 @@ function GreenpiaLiveCamera() {
         setFailed(true);
         return;
       }
-      const candidate = liveCamFrame(minutesAgo);
+      const ms = Math.floor(Date.now() / 60000) * 60000 - minutesAgo * 60000;
       probe = new Image();
       probe.onload = () => {
         if (cancelled) return;
-        setFrame(candidate);
+        setLatest(ms);
         setFailed(false);
       };
       probe.onerror = () => findLatest(minutesAgo + 1);
-      probe.src = candidate.url;
+      probe.src = liveCamFrameAt(ms).url;
     };
     findLatest();
     const timer = setInterval(() => findLatest(), 60000);
@@ -109,25 +120,97 @@ function GreenpiaLiveCamera() {
     };
   }, []);
 
+  const { count, stepMin } = LIVE_CAM_MODES[mode];
+  const frames = latest === null
+    ? []
+    : Array.from({ length: count }, (_, i) => liveCamFrameAt(latest - (count - 1 - i) * stepMin * 60000));
+  const frameKey = frames.map((frame) => frame.url).join();
+  const index = pickedIndex === null ? frames.length - 1 : Math.min(pickedIndex, frames.length - 1);
+
+  // Preload the loop so playback runs smoothly; frames that are missing get skipped.
+  useEffect(() => {
+    const images = frames.map((frame) => {
+      const image = new Image();
+      image.onerror = () => setBroken((prev) => new Set(prev).add(frame.url));
+      image.src = frame.url;
+      return image;
+    });
+    return () => images.forEach((image) => { image.onerror = null; });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [frameKey]);
+
+  // Like Weathernews: 0.3 s per frame, then rest 3 s on the newest one.
+  useEffect(() => {
+    if (!playing || frames.length < 2) return undefined;
+    const last = frames.length - 1;
+    const timer = setTimeout(() => {
+      let next = index;
+      for (let step = 0; step < frames.length; step += 1) {
+        next = (next + 1) % frames.length;
+        if (!broken.has(frames[next].url)) break;
+      }
+      setIndex(next);
+    }, index === last ? 3000 : 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, index, frameKey, broken]);
+
+  const changeMode = (next) => {
+    if (next === mode) return;
+    setPlaying(false);
+    setIndex(null);
+    setMode(next);
+  };
+
+  const frame = frames[index];
+  const togglePlaying = () => {
+    if (!playing && index === frames.length - 1) setIndex(0);
+    else setIndex(index);
+    setPlaying(!playing);
+  };
+
   return (
     <section className="greenpia-live-camera" aria-labelledby="greenpia-live-camera-title">
       <div className="greenpia-live-camera-heading">
         <h3 id="greenpia-live-camera-title"><span className="greenpia-live-dot" aria-hidden="true" />即時影像</h3>
-        <small>{frame ? `${frame.label}（日本時間）· 每分鐘自動更新` : failed ? "" : "載入中…"}</small>
+        <small>{frame ? `日本時間 ${frame.label}` : failed ? "" : "載入中…"}</small>
       </div>
-      <a className="greenpia-live-camera-frame" href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">
+      <div className="greenpia-live-camera-frame">
         {frame ? (
-          <img src={frame.url} alt={`グリーンピア大沼スキー場即時影像 ${frame.label}`} />
+          <button type="button" onClick={togglePlaying} aria-label={playing ? "暫停播放" : "播放影像"}>
+            <img src={frame.url} alt={`グリーンピア大沼スキー場即時影像 ${frame.label}`} />
+            {!playing && <span className="greenpia-live-camera-play" aria-hidden="true">▶</span>}
+          </button>
         ) : (
           <span>{failed ? "攝影機影像暫時無法取得，請到 Weathernews 查看" : "載入即時影像中…"}</span>
         )}
-      </a>
-      <details className="weather-source">
-        <summary aria-label="影像來源">i</summary>
-        <p>
-          影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
-        </p>
-      </details>
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>
+            影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
+          </p>
+        </details>
+      </div>
+      {frame && (
+        <div className="greenpia-live-camera-controls">
+          <button type="button" className="greenpia-live-camera-toggle" onClick={togglePlaying} aria-label={playing ? "暫停" : "播放"}>
+            {playing ? "❚❚" : "▶"}
+          </button>
+          <input
+            type="range"
+            min="0"
+            max={frames.length - 1}
+            value={index}
+            onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
+            aria-label="選擇影像時間"
+          />
+          <div className="greenpia-live-camera-modes" role="group" aria-label="播放範圍">
+            {Object.entries(LIVE_CAM_MODES).map(([key, option]) => (
+              <button type="button" key={key} aria-pressed={mode === key} onClick={() => changeMode(key)}>{option.label}</button>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
