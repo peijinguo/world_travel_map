@@ -61,9 +61,17 @@ const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
 const greenpiaOnumaCourseMapUrl =
   "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_22.pdf";
 const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-onuma-course-map.jpg`;
-const greenpiaOnumaLiveCamId = "7CDDE907A6B7";
-const greenpiaOnumaLiveCamPage = "https://weathernews.jp/ski/spot/31613/";
-const greenpiaOnumaLiveCamBase = `https://gvs.weathernews.jp/livecam/${greenpiaOnumaLiveCamId}/640/`;
+// Weathernews ski live cameras (https://weathernews.jp/ski/camera/) for resorts on the map:
+// camera id and the Weathernews spot page.
+const liveCameras = {
+  "グリーンピア大沼スキー場": { id: "7CDDE907A6B7", spot: 31613 },
+  "Niseko Moiwa": { id: "7CDDE907C613", spot: 31611 },
+  "Niseko Hanazono": { id: "7CDDE907C37C", spot: 31618 },
+  "Niseko Village": { id: "7CDDE907C381", spot: 31604 },
+  "札幌藻岩山滑雪場": { id: "7CDDE9085EE6", spot: 31406 },
+  "幌立滑雪場": { id: "7CDDE907C5A1", spot: 31302 },
+  "暑寒別岳滑雪場": { id: "7CDDE907C5BF", spot: 31303 },
+};
 const LIVE_CAM_MAX_LOOKBACK_MIN = 30;
 
 const LIVE_CAM_MODES = {
@@ -72,17 +80,18 @@ const LIVE_CAM_MODES = {
 };
 
 // Weathernews keeps one frame per minute named by Japan time (YYYYMMDDHHmm00.webp).
-function liveCamFrameAt(ms) {
+function liveCamFrameAt(camId, ms) {
   const jst = new Date(ms + 9 * 3600000);
   const pad = (n) => String(n).padStart(2, "0");
   const stamp = `${jst.getUTCFullYear()}${pad(jst.getUTCMonth() + 1)}${pad(jst.getUTCDate())}${pad(jst.getUTCHours())}${pad(jst.getUTCMinutes())}00`;
   return {
-    url: `${greenpiaOnumaLiveCamBase}${stamp}.webp`,
+    url: `https://gvs.weathernews.jp/livecam/${camId}/640/${stamp}.webp`,
     label: `${jst.getUTCMonth() + 1}/${jst.getUTCDate()} ${pad(jst.getUTCHours())}:${pad(jst.getUTCMinutes())}`,
   };
 }
 
-function GreenpiaLiveCamera() {
+function LiveCamera({ resort, camId, spot }) {
+  const pageUrl = `https://weathernews.jp/ski/spot/${spot}/`;
   const [latest, setLatest] = useState(null);
   const [failed, setFailed] = useState(false);
   const [mode, setMode] = useState("10min");
@@ -109,7 +118,7 @@ function GreenpiaLiveCamera() {
         setFailed(false);
       };
       probe.onerror = () => findLatest(minutesAgo + 1);
-      probe.src = liveCamFrameAt(ms).url;
+      probe.src = liveCamFrameAt(camId, ms).url;
     };
     findLatest();
     const timer = setInterval(() => findLatest(), 60000);
@@ -118,12 +127,12 @@ function GreenpiaLiveCamera() {
       clearInterval(timer);
       if (probe) probe.onload = probe.onerror = null;
     };
-  }, []);
+  }, [camId]);
 
   const { count, stepMin } = LIVE_CAM_MODES[mode];
   const frames = latest === null
     ? []
-    : Array.from({ length: count }, (_, i) => liveCamFrameAt(latest - (count - 1 - i) * stepMin * 60000));
+    : Array.from({ length: count }, (_, i) => liveCamFrameAt(camId, latest - (count - 1 - i) * stepMin * 60000));
   const frameKey = frames.map((frame) => frame.url).join();
   const index = pickedIndex === null ? frames.length - 1 : Math.min(pickedIndex, frames.length - 1);
 
@@ -170,30 +179,30 @@ function GreenpiaLiveCamera() {
   };
 
   return (
-    <section className="greenpia-live-camera" aria-labelledby="greenpia-live-camera-title">
-      <div className="greenpia-live-camera-heading">
-        <h3 id="greenpia-live-camera-title"><span className="greenpia-live-dot" aria-hidden="true" />即時影像</h3>
+    <section className="live-camera" aria-labelledby="live-camera-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-title">{!failed && <span className="live-camera-dot" aria-hidden="true" />}即時影像</h3>
         <small>{frame ? `日本時間 ${frame.label}` : failed ? "" : "載入中…"}</small>
       </div>
-      <div className="greenpia-live-camera-frame">
+      <div className="live-camera-frame">
         {frame ? (
           <button type="button" onClick={togglePlaying} aria-label={playing ? "暫停播放" : "播放影像"}>
-            <img src={frame.url} alt={`グリーンピア大沼スキー場即時影像 ${frame.label}`} />
-            {!playing && <span className="greenpia-live-camera-play" aria-hidden="true">▶</span>}
+            <img src={frame.url} alt={`${resort}即時影像 ${frame.label}`} />
+            {!playing && <span className="live-camera-play" aria-hidden="true">▶</span>}
           </button>
         ) : (
-          <span>{failed ? "攝影機影像暫時無法取得，請到 Weathernews 查看" : "載入即時影像中…"}</span>
+          <span className="live-camera-empty">{failed ? "攝影機目前離線，暫無最新影像" : "載入即時影像中…"}</span>
         )}
         <details className="weather-source">
           <summary aria-label="影像來源">i</summary>
           <p>
-            影像來源：<a href={greenpiaOnumaLiveCamPage} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
+            影像來源：<a href={pageUrl} target="_blank" rel="noreferrer">Weathernews 滑雪場 Live Camera ↗</a>
           </p>
         </details>
       </div>
       {frame && (
-        <div className="greenpia-live-camera-controls">
-          <button type="button" className="greenpia-live-camera-toggle" onClick={togglePlaying} aria-label={playing ? "暫停" : "播放"}>
+        <div className="live-camera-controls">
+          <button type="button" className="live-camera-toggle" onClick={togglePlaying} aria-label={playing ? "暫停" : "播放"}>
             {playing ? "❚❚" : "▶"}
           </button>
           <input
@@ -204,7 +213,7 @@ function GreenpiaLiveCamera() {
             onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
             aria-label="選擇影像時間"
           />
-          <div className="greenpia-live-camera-modes" role="group" aria-label="播放範圍">
+          <div className="live-camera-modes" role="group" aria-label="播放範圍">
             {Object.entries(LIVE_CAM_MODES).map(([key, option]) => (
               <button type="button" key={key} aria-pressed={mode === key} onClick={() => changeMode(key)}>{option.label}</button>
             ))}
@@ -1141,6 +1150,7 @@ function ResortDetail() {
   const isPippu = resort === "比布滑雪場";
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
+  const liveCamera = liveCameras[resort];
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1255,7 +1265,11 @@ function ResortDetail() {
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className="trail-card resort-info-card">
-          {!isGreenpiaOnuma && <h2><span className="brush-title">雪道資訊</span></h2>}
+          {liveCamera ? (
+            <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
+          ) : (
+            <h2><span className="brush-title">雪道資訊</span></h2>
+          )}
           {isSapporoMoiwa ? (
             <>
               <figure className="official-trail-map sapporo-moiwa-official-map">
@@ -1331,7 +1345,6 @@ function ResortDetail() {
             </figure>
           ) : isGreenpiaOnuma ? (
             <>
-              <GreenpiaLiveCamera />
               <figure className="official-trail-map">
                 <a href={greenpiaOnumaCourseMapUrl} target="_blank" rel="noreferrer">
                   <img src={greenpiaOnumaCourseMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
