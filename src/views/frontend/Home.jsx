@@ -426,7 +426,7 @@ const usePhoneLayout = () => {
 };
 
 function Home() {
-  const [activeId, setActiveId] = useState("nanae");
+  const [activeId, setActiveId] = useState(null);
   // A clicked town stays on the card while the mouse passes over other towns;
   // until one is clicked, hovering previews each town. Clicking the pinned
   // town again lets hovering take over again.
@@ -443,13 +443,14 @@ function Home() {
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
   const phone = usePhoneLayout();
-  const activeTown = snowTowns.find((town) => town.id === activeId) ?? snowTowns[0];
-  const hoverTown = hoverId && hoverId !== activeTown.id
+  // No town is picked when the map opens; the card appears once one is.
+  const activeTown = snowTowns.find((town) => town.id === activeId) ?? null;
+  const hoverTown = hoverId && hoverId !== activeTown?.id
     ? snowTowns.find((town) => town.id === hoverId)
     : null;
   const renderedTowns = [
-    ...snowTowns.filter((town) => town.id !== activeTown.id),
-    activeTown,
+    ...snowTowns.filter((town) => town !== activeTown),
+    ...(activeTown ? [activeTown] : []),
   ];
   const markerArt = (town) => {
     const markerPosition = markerPositions.get(town.id);
@@ -540,6 +541,7 @@ function Home() {
           </svg>
         </div>
 
+        {activeTown && (
         <aside className="resort-panel" aria-live="polite">
           <div className="panel-topline"><span>{activeTown.prefecture}</span><span>{activeTown.kana}</span></div>
           <div className="town-heading">
@@ -555,6 +557,7 @@ function Home() {
             ))}
           </ul>
         </aside>
+        )}
       </section>
 
     </div>
