@@ -16,11 +16,11 @@ import parkBenchIcon from "../assets/park-icon.png?inline";
 import birchTreeIcon from "../assets/birch-tree-icon.png?inline";
 
 const motifColors = {
-  mountain: "#78aeca", yotei: "#78aeca", lantern: "#e87543", clock: "#d9a24f", tvTower: "#d95743", apple: "#9ac65c", cherry: "#c54f72",
+  mountain: "#78aeca", yotei: "#78aeca", lantern: "#e87543", clock: "#d9a24f", tvTower: "#d95743", apple: "#e0574e", cherry: "#c54f72",
   watermelon: "#71a85d", bear: "#c99867", penguin: "#76abc8", camera: "#a97852", ropeway: "#dc6b45", kamikawaRopeway: "#55aaa6", glass: "#76c5d7",
   lavender: "#8f78ba", tree: "#72a269", birch: "#85ae77", rice: "#d2a548", koshihikari: "#d9aa43", onigiri: "#f4efe1", horse: "#b7835e", hakuba: "#78aeca",
   onsen: "#f06449", monkey: "#c38a60", castle: "#d76d4d", snowpeak: "#7daac4", coal: "#46535b", star: "#f2bf4e", onumaDango: "#efbd69", ikaMeshi: "#b87654",
-  cow: "#f2d5a6", juhyo: "#a9d9e9", skier: "#e9704f", strawberry: "#e95459", sakura: "#ef8fa7", yakeishi: "#7cacc5", soba: "#d4a867", food: "#e87543", sushi: "#ef8067", tempura: "#e8a44e", curry: "#d99a47", pie: "#f3a93b", sausage: "#e05a5f", hotdog: "#f79a44", cutlery: "#f25a24", dango: "#8dbb7a", numanoyaDango: "#6f4741", parfait: "#ef8fa7", crepe: "#f3bf5b", ramen: "#1f4f7a", lamb: "#d87852", steak: "#d9684f", yakitoriBento: "#8a4a26", beer: "#f6b93b", chairlift: "#e96b3d", hotel: "#f7c95e", rental: "#f26d4f", airport: "#4f86c6", familymart: "#008b7c", seveneleven: "#e95532",
+  cow: "#f2d5a6", juhyo: "#a9d9e9", skier: "#e9704f", strawberry: "#e95459", sakura: "#ef8fa7", yakeishi: "#7cacc5", moyashi: "#f2d04f", soba: "#d4a867", food: "#e87543", sushi: "#ef8067", tempura: "#e8a44e", curry: "#d99a47", pie: "#f3a93b", sausage: "#e05a5f", hotdog: "#f79a44", cutlery: "#f25a24", dango: "#8dbb7a", numanoyaDango: "#6f4741", parfait: "#ef8fa7", crepe: "#f3bf5b", ramen: "#1f4f7a", lamb: "#d87852", steak: "#d9684f", yakitoriBento: "#8a4a26", beer: "#f6b93b", chairlift: "#e96b3d", hotel: "#f7c95e", rental: "#f26d4f", airport: "#4f86c6", familymart: "#008b7c", seveneleven: "#e95532",
 };
 
 const motifs = {
@@ -78,6 +78,7 @@ const motifs = {
   strawberry: <><path className="strawberry-fruit" d="M9 18c2-7 9-10 15-8 6-2 13 1 15 8 2 9-8 23-15 27C17 41 7 27 9 18z"/><path className="strawberry-leaves" d="M24 12c-5-7-10-6-13-3 4 1 6 3 7 6M24 12c5-7 10-6 13-3-4 1-6 3-7 6M24 12c-1-6 1-9 4-11 1 5 0 8-4 11z"/><path className="strawberry-seeds" d="M16 21h1m7-3h1m7 3h1M20 27h1m8 0h1M24 34h1M17 32h1m14 0h1"/></>,
   sakura: <><path d="M8 42c9-8 16-18 21-32M18 31c7 0 13 3 18 10M23 22c-5-1-9-4-12-8"/><path d="M29 13c-5-5 1-11 5-6 1-7 9-5 7 1 6-3 9 5 3 7 5 4-2 10-6 5-3 6-11 1-7-4-7 1-10-7-2-7zM16 15c-4-4 1-8 4-5 1-5 7-3 5 2 5-2 6 4 2 6 3 3-2 7-5 3-2 4-8 1-5-3-5 0-7-5-2-5z"/><circle cx="36" cy="13" r="1.5"/><circle cx="19" cy="16" r="1.2"/></>,
   yakeishi: <><path className="yakeishi-back" d="M1 39 9 27l6 5 8-13 6 8 6-11 12 23z"/><path className="yakeishi-front" d="M3 42 14 29l7 7 7-18 8 13 5-5 6 16z"/><path className="yakeishi-snow" d="m9 34 5-5 7 7 7-18 8 13 5-5 3 8-8 3-8-11-6 15-7-6z"/><path className="yakeishi-ridge" d="M4 42c12-2 28 2 42-1"/><path className="yakeishi-pines" d="m8 40 3-7 3 7M37 40l3-8 3 8"/></>,
+  moyashi: <><path className="moyashi-stems-edge" d="M14 41c-2-9 1-19-3-29M20 43c0-11 2-21 0-31M26 43c1-10 4-19 6-30M32 42c2-9 6-16 9-24"/><path className="moyashi-stems" d="M14 41c-2-9 1-19-3-29M20 43c0-11 2-21 0-31M26 43c1-10 4-19 6-30M32 42c2-9 6-16 9-24"/><path className="moyashi-roots" d="M12 41c-1 2-3 4-5 5M14 41l1 5M20 43l-2 4M20 43l2 4M26 43l-1 4M26 43l3 3M32 42l1 5M32 42l4 3"/><ellipse className="moyashi-bean" cx="10.5" cy="10" rx="3.6" ry="4.6" transform="rotate(-18 10.5 10)"/><ellipse className="moyashi-bean" cx="20" cy="9.5" rx="3.6" ry="4.6"/><ellipse className="moyashi-bean" cx="32.5" cy="11" rx="3.6" ry="4.6" transform="rotate(16 32.5 11)"/><ellipse className="moyashi-bean" cx="41.5" cy="16.5" rx="3.6" ry="4.6" transform="rotate(34 41.5 16.5)"/><path className="moyashi-band" d="M11 31c6 2 16 2 23-1l1 4c-7 3-17 3-24 1z"/></>,
   hakuba: <><path className="hakuba-mountain" d="M2 38 11 22l6 6L26 7l8 18 5-8 7 21z"/><path className="hakuba-snow" d="m7 30 4-8 6 6 9-21 8 18 5-8 3 9-8 6-8-12-7 13-6-6z"/><path className="hakuba-ground" d="M3 39c12-2 28 2 42-1"/></>,
 };
 

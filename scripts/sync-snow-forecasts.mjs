@@ -43,6 +43,11 @@ const resortSlugs = {
   "kamikawa/0": "DaisetsuzanKurodake",
   "kamikawa/1": "DaisetsuzanKurodake",
   "furano/0": "Furano",
+  "ajigasawa/0": "Ajigasawa",
+  "hirosaki/0": "IwakisanHyakuzawa",
+  "aomori/0": "Hakkoda",
+  "aomori/1": "Moya-Hills",
+  "owani/0": "OwaniOnsen",
   "hachimantai/0": "Appi-Kogen",
   "hachimantai/1": "HachimantaiResort",
   "hachimantai/2": "Shimokura",
@@ -104,7 +109,7 @@ const number = (value) => {
 };
 
 function extractForecast(html, slug) {
-  const dayHeads = [...html.matchAll(/<td[^>]*colspan="(\d+)"[^>]*data-column-head="" data-date="(\d{4}-\d{2}-\d{2})"/g)]
+  const dayHeads = [...html.matchAll(/<td[^>]*colspan="(\d+)"[^>]*data-column-head=""[^>]*?data-date="(\d{4}-\d{2}-\d{2})"/g)]
     .map((match) => ({ span: Number(match[1]), date: match[2] }));
   if (dayHeads.length < 6) throw new Error("預報日期不足 6 天");
   const periodCount = dayHeads.slice(0, 6).reduce((sum, day) => sum + day.span, 0);

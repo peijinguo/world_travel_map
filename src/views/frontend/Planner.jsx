@@ -377,6 +377,10 @@ const townAliases = {
     "薰衣草旅館",
     "薰衣草民宿",
   ],
+  ajigasawa: ["鰺澤", "鰺ヶ沢", "青森 spring", "青森スプリング", "aomori spring", "ajigasawa"],
+  hirosaki: ["弘前", "岩木山", "百澤", "百沢", "hirosaki", "iwaki"],
+  aomori: ["青森市", "八甲田", "moya", "モヤ", "hakkoda", "aomori"],
+  owani: ["大鰐", "owani"],
   hachimantai: [
     "八幡平",
     "安比高原",
