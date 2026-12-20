@@ -115,6 +115,12 @@ const liveCameras = {
     source: "大雪山旭岳ロープウェイ官網（姿見駅ライブカメラ）",
     sourceUrl: "https://asahidake.hokkaido.jp/ja/",
   },
+  // Official webcam on owani-ski.com/webcam: one JPEG the site refreshes every 5 s (time stamped on it).
+  "大鰐溫泉滑雪場": {
+    image: "https://camesan09.from.tv/omb1041/secure/data-live/live.jpg",
+    source: "大鰐温泉スキー場官網（ライブカメラ）",
+    sourceUrl: "https://www.owani-ski.com/webcam/",
+  },
   // The Prince Hotels camera can't be embedded (bot-protected page), so it links out.
   "富良野滑雪場": { link: "https://www.princehotels.co.jp/ski/furano/livecamera/", source: "官方即時影像" },
 };
