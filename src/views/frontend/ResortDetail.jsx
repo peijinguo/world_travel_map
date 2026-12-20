@@ -1475,7 +1475,7 @@ function ResortDetail() {
         <div>
           <Link className="back-to-map" to="/japan">← 返回地圖</Link>
           <p className="resort-location">{town.prefecture} · {town.name}</p>
-          <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}><span className="brush-title">{resort}</span></h1>
+          <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}>{resort}</h1>
         </div>
         <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
       </section>
@@ -1483,7 +1483,7 @@ function ResortDetail() {
         <section className="compact-resort-hero" aria-label={`${resort} resort heading`}>
           <div>
             <p className="resort-location">{town.prefecture} · {town.name}</p>
-            <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}><span className="brush-title">{resort}</span></h1>
+            <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}>{resort}</h1>
           </div>
           <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
         </section>
