@@ -529,3 +529,6 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 @media (max-width: 760px) {
   .marker-editor:not(.is-editing) { position: static; order: 10; align-self: flex-start; margin: 14px 16px 0; }
 }
+.panel-topline:has(.map-back) { align-items: center; gap: 10px; }
+.panel-topline .map-back { flex: none; white-space: nowrap; }
+.panel-topline:has(.map-back) span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; letter-spacing: .12em; }

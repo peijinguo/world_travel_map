@@ -392,20 +392,24 @@ const regionBounds = {
   hokkaido: [1360, 1320, 1512, 1460],
   honshu: [1137, 1455, 1418, 1731],
 };
-const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS) => {
+// Zoomed to one island on a phone, icons shrink and pull in by this much, so
+// the island itself gets most of the screen.
+const ISLAND_ICON_SCALE = 0.5;
+const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1) => {
   let [x0, y0, x1, y1] = bounds;
   if (!towns.length) return [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].join(" ");
   towns.forEach((town) => {
     const anchor = projectLocation(town.latitude, town.longitude);
     const offset = offsetFor(town.id);
-    const x = anchor.x + offset.x;
-    const y = anchor.y + offset.y;
-    x0 = Math.min(x0, x - 32);
-    x1 = Math.max(x1, x + 32);
-    y0 = Math.min(y0, y - 32);
-    y1 = Math.max(y1, y + 52);
+    const x = anchor.x + offset.x * scale;
+    const y = anchor.y + offset.y * scale;
+    x0 = Math.min(x0, x - 32 * scale);
+    x1 = Math.max(x1, x + 32 * scale);
+    y0 = Math.min(y0, y - 32 * scale);
+    y1 = Math.max(y1, y + 52 * scale);
   });
-  return [x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6].map(Math.round).join(" ");
+  const pad = 3 * scale;
+  return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map((n) => Math.round(n * 10) / 10).join(" ");
 };
 // Tapping the land lists every resort of that island under the map.
 // Prefecture ids are JIS codes: 01 is Hokkaido, 02-35 are on Honshu.
@@ -485,8 +489,9 @@ function Home() {
   const phoneBox = useMemo(
     () => phoneViewBox(
       (id) => savedOffsets[id] ?? defaultOffset(id),
-      editing ? snowTowns : snowTowns.filter((town) => regionId && regionOfTown(town) === regionId),
-      !editing && regionId ? regionBounds[regionId] : JAPAN_BOUNDS,
+      regionId ? snowTowns.filter((town) => regionOfTown(town) === regionId) : [],
+      regionId ? regionBounds[regionId] : JAPAN_BOUNDS,
+      regionId ? ISLAND_ICON_SCALE : 1,
     ),
     [savedOffsets, editing, regionId],
   );
@@ -496,10 +501,10 @@ function Home() {
     setActiveId(null);
     setPinnedId(null);
     setHoverId(null);
-    setRegionId(null);
     setEditing(true);
   };
-  const resetAll = () => setDraft(Object.fromEntries(snowTowns.map((town) => [town.id, defaultOffset(town.id)])));
+  // Arranging happens inside one island, so only that island's icons reset.
+  const resetAll = () => setDraft(Object.fromEntries(snowTowns.filter((town) => regionOfTown(town) === regionId).map((town) => [town.id, defaultOffset(town.id)])));
   const saveEditing = async () => {
     const merged = {};
     snowTowns.forEach((town) => {
@@ -528,7 +533,9 @@ function Home() {
     const box = svg.viewBox.baseVal;
     const rect = svg.getBoundingClientRect();
     // Screen pixels per map unit ("meet" fits the view box inside the svg).
-    const scale = Math.min(rect.width / box.width, rect.height / box.height);
+    // Icons are drawn smaller inside an island, so a drag moves the saved
+    // offset by more map units than the finger travels.
+    const scale = Math.min(rect.width / box.width, rect.height / box.height) * iconScale;
     dragRef.current = { id, startX: event.clientX, startY: event.clientY, origin: offsetFor(id), scale };
     svg.setPointerCapture?.(event.pointerId);
     setDraggingId(id);
@@ -567,15 +574,16 @@ function Home() {
   const regionTowns = activeRegion ? snowTowns.filter((town) => regionOfTown(town) === regionId) : [];
   // The map opens bare; an island's icons appear once it is tapped.
   // Arranging icons shows every town.
-  const visibleTowns = editing ? snowTowns : snowTowns.filter((town) => regionId && regionOfTown(town) === regionId);
+  const visibleTowns = snowTowns.filter((town) => regionId && regionOfTown(town) === regionId);
   const renderedTowns = [
     ...visibleTowns.filter((town) => town !== activeTown),
     ...(activeTown ? [activeTown] : []),
   ];
+  const iconScale = phone && regionId ? ISLAND_ICON_SCALE : 1;
   const markerArt = (town) => {
     const markerPosition = offsetFor(town.id);
-    const visualX = markerPosition.x;
-    const visualY = markerPosition.y;
+    const visualX = markerPosition.x * iconScale;
+    const visualY = markerPosition.y * iconScale;
     const location = projectLocation(town.latitude, town.longitude);
     return (
       <>
@@ -591,11 +599,13 @@ function Home() {
             transform={`translate(${visualX} ${visualY})`}
             onPointerDown={editing ? (event) => startDrag(event, town.id) : undefined}
           >
-            <g className="marker-pop">
-              <HandDrawnMotif type={town.motif} className="marker-motif" />
-              <g className="marker-label" transform="translate(0 25)">
-                <rect x="-34" y="0" width="68" height="23" rx="11.5" />
-                <text x="0" y="15" textAnchor="middle">{town.name}</text>
+            <g transform={iconScale === 1 ? undefined : `scale(${iconScale})`}>
+              <g className="marker-pop">
+                <HandDrawnMotif type={town.motif} className="marker-motif" />
+                <g className="marker-label" transform="translate(0 25)">
+                  <rect x="-34" y="0" width="68" height="23" rx="11.5" />
+                  <text x="0" y="15" textAnchor="middle">{town.name}</text>
+                </g>
               </g>
             </g>
           </g>
@@ -626,7 +636,7 @@ function Home() {
             <g className="japan-geography" aria-hidden="true">
               {japanPrefecturePaths
                 // Once an island is tapped, only that island is drawn.
-                .filter((prefecture) => editing || !regionId || regionOfPrefecture(prefecture.id) === regionId)
+                .filter((prefecture) => !regionId || regionOfPrefecture(prefecture.id) === regionId)
                 .flatMap((prefecture) =>
                 prefecture.paths.map((path, index) => (
                   <path
@@ -690,9 +700,9 @@ function Home() {
                 {saveState === "saving" ? "儲存中…" : "儲存"}
               </button>
             </>
-          ) : (
+          ) : regionId ? (
             <button type="button" onClick={startEditing}>調整圖示位置</button>
-          )}
+          ) : null}
         </div>
 
         {activeTown && !editing && (
