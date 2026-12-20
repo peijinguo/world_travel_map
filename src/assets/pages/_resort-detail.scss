@@ -1235,11 +1235,16 @@
 .trail-card.is-tight .official-trail-map { margin: 0; }
 .trail-card.is-tight .official-trail-map > a { border-radius: 18px; }
 .trail-card.is-tight .lift-route-section { margin-top: 12px; padding-top: 0; border-top: 0; }
-.trail-card.is-tight .nanae-live-status { margin-top: 0; }
+.trail-card.is-tight .nanae-live-status { margin-top: 0; border-radius: 28px; }
+.trail-card.is-tight .teine-status-tabs button:first-child { border-top-left-radius: 22px; }
+.trail-card.is-tight .teine-status-tabs button:last-child { border-top-right-radius: 22px; }
 .trail-card.is-tight .nanae-status-list { padding: 6px; }
 .trail-card.is-tight .teine-status-tabs { padding: 6px 6px 0; gap: 6px; }
 @media (max-width: 620px) {
   .resort-info-card.trail-card.is-tight { padding: 8px; border-radius: 22px; }
+  .trail-card.is-tight .nanae-live-status { border-radius: 22px; }
+  .trail-card.is-tight .teine-status-tabs button:first-child { border-top-left-radius: 18px; }
+  .trail-card.is-tight .teine-status-tabs button:last-child { border-top-right-radius: 18px; }
   .trail-card.is-tight .lift-route-section { margin-top: 8px; }
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
   .trail-card.is-tight .teine-status-tabs { padding: 4px 4px 0; gap: 4px; }
