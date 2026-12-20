@@ -784,7 +784,7 @@ function Home() {
 
         {activeTown && !editing && (
         <aside className="resort-panel" aria-live="polite">
-          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}>‹ 日本全圖</button><span>{activeTown.prefecture} · {activeTown.kana}</span></div>
+          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}><svg className="map-back-arrow" viewBox="0 0 12 20" aria-hidden="true"><path d="M9 2 2 10l7 8" /></svg>日本全圖</button><span>{activeTown.prefecture} · {activeTown.kana}</span></div>
           <div className="town-heading">
             <div className="town-illustration"><HandDrawnMotif type={activeTown.motif} /></div>
             <div><h2><span className="brush-title">{activeTown.name}</span></h2><p>{activeTown.note}</p></div>
@@ -801,7 +801,7 @@ function Home() {
         )}
         {activeRegion && !editing && (
         <aside className="resort-panel region-panel" aria-live="polite">
-          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}>‹ 日本全圖</button><span>{activeRegion.kana}</span></div>
+          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}><svg className="map-back-arrow" viewBox="0 0 12 20" aria-hidden="true"><path d="M9 2 2 10l7 8" /></svg>日本全圖</button><span>{activeRegion.kana}</span></div>
           <div className="town-heading">
             <div><h2><span className="brush-title">{activeRegion.name}</span></h2><p>{activeRegion.note} · {regionTowns.reduce((sum, town) => sum + town.resorts.length, 0)} 座雪場</p></div>
           </div>

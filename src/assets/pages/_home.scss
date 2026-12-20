@@ -548,3 +548,5 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 @media (max-width: 760px) {
   .map-hero:not(.is-bare) .map-stage { margin-top: 20px; }
 }
+.panel-topline .map-back { display: inline-flex; align-items: center; gap: 4px; }
+.panel-topline .map-back .map-back-arrow { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
