@@ -1036,6 +1036,20 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
   );
 }
 
+// 富良野官網有反爬蟲防護，無法同步狀態，改成直接開官方即時頁面的分頁。
+function FuranoStatusLinks() {
+  const base = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/";
+  return (
+    <div className="teine-live-status nanae-live-status furano-status-links">
+      <div className="teine-status-tabs">
+        <a href={`${base}?tab=lift`} target="_blank" rel="noreferrer">纜車運行狀況 ↗</a>
+        <a href={`${base}?tab=course`} target="_blank" rel="noreferrer">雪道開放狀況 ↗</a>
+      </div>
+      <p>富良野官網不開放自動讀取，點上方按鈕查看官方即時狀況。</p>
+    </div>
+  );
+}
+
 function BankeiStatusTabs() {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
@@ -1273,7 +1287,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1567,7 +1581,9 @@ function ResortDetail() {
           )}
           <div className="lift-route-section">
             {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
-            {isGreenpiaOnuma ? (
+            {isFurano ? (
+              <FuranoStatusLinks />
+            ) : isGreenpiaOnuma ? (
               <LiveStatusTabs
                 data={greenpiaStatus}
                 label="グリーンピア大沼スキー場"

@@ -274,6 +274,10 @@
 .nanae-status-list { padding: 10px; }
 .nanae-status-list li small { white-space: normal; }
 .nanae-status-list { padding-bottom: 0; }
+.furano-status-links .teine-status-tabs { padding-bottom: 6px; }
+.furano-status-links .teine-status-tabs a { padding: 16px; background: #203858; color: #fff; font-size: 18px; font-weight: 800; text-align: center; text-decoration: none; }
+.furano-status-links .teine-status-tabs a:hover { background: #2c4a72; }
+.furano-status-links p { margin: 0; padding: 8px 14px 14px; color: #4d6a7a; font-size: 13px; font-weight: 700; }
 .live-status-note { margin: 8px 4px 0; color: #4d6a7a; font-size: 12px; font-weight: 700; }
 .status-source-toggle { position: relative; height: 42px; }
 .status-source-toggle .weather-source { right: 10px; bottom: 10px; }
