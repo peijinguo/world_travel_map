@@ -1,0 +1,42 @@
+// 各雪場即時同步的時段（日本時間）。從 8:00 開始（官網多在開門前更新），
+// 到營業結束後 15 分鐘，好抓到收場時的最後狀態。
+// 用法：node scripts/resort-hours.mjs <resort>，在時段內 exit 0，否則 exit 1。
+// 營業時間來源（2026-27 季）：
+//   teine   官網 gelande-report：Highland 9:00–16:00、Olympia 含夜滑 9:00–20:00
+//   bankei  官網：9:00–21:00
+//   kokusai 官網：9:00–17:00
+//   nanae   官網 gelande：9:00–17:00；夜滑 1/2–2/28 的週五六日 17:00–21:00
+const START = "08:00";
+const GRACE_MINUTES = 15;
+
+const resorts = {
+  teine: () => "20:00",
+  bankei: () => "21:00",
+  kokusai: () => "17:00",
+  nanae: (date) => {
+    const month = date.getUTCMonth() + 1;
+    const day = date.getUTCDay(); // 0 = 日, 5 = 五, 6 = 六
+    const nightSeason = (month === 1 && date.getUTCDate() >= 2) || month === 2;
+    return nightSeason && [0, 5, 6].includes(day) ? "21:00" : "17:00";
+  },
+};
+
+const toMinutes = (time) => {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * 60 + minutes;
+};
+
+export function isSyncTime(resort, now = new Date()) {
+  const closing = resorts[resort];
+  if (!closing) throw new Error(`未知的雪場：${resort}`);
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const minutes = jst.getUTCHours() * 60 + jst.getUTCMinutes();
+  return minutes >= toMinutes(START) && minutes <= toMinutes(closing(jst)) + GRACE_MINUTES;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const resort = process.argv[2];
+  if (isSyncTime(resort)) process.exit(0);
+  console.log(`${resort} 不在營業時段，略過即時同步。`);
+  process.exit(1);
+}

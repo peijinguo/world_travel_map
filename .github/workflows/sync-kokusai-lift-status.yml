@@ -2,7 +2,9 @@ name: Sync Sapporo Kokusai lift status
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # 08:00–17:59 JST; the script below trims to 17:15 (closing 17:00).
+    - cron: "*/5 23 * * *"
+    - cron: "*/5 0-8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,7 +39,8 @@ jobs:
         run: npm ci
 
       - name: Fetch official lift status
-        run: node scripts/sync-kokusai-lift-status.mjs
+        run: |
+          if node scripts/resort-hours.mjs kokusai; then node scripts/sync-kokusai-lift-status.mjs; fi
 
       - name: Commit updated status
         run: |

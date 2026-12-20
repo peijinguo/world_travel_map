@@ -48,9 +48,11 @@ jobs:
 
       - name: Fetch official status
         run: |
-          node scripts/sync-teine-lift-status.mjs
-          node scripts/sync-bankei-status.mjs
-          node scripts/sync-nanae-lift-status.mjs || echo "::warning::Nanae status sync failed."
+          # Lift/course status only during each resort's operating hours
+          # (scripts/resort-hours.mjs); the 08:00 JST daily sync covers all.
+          if node scripts/resort-hours.mjs teine; then node scripts/sync-teine-lift-status.mjs; fi
+          if node scripts/resort-hours.mjs bankei; then node scripts/sync-bankei-status.mjs; fi
+          if node scripts/resort-hours.mjs nanae; then node scripts/sync-nanae-lift-status.mjs || echo "::warning::Nanae status sync failed."; fi
           # Snow-Forecast's mountain forecasts for the resort pages (each kept
           # for 3 hours, so most runs skip it).
           node scripts/sync-teine-snow-forecast.mjs || echo "::warning::Teine forecast sync failed."
