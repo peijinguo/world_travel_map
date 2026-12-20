@@ -15,6 +15,7 @@ import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
 import { pippuStatus } from "../../data/pippuStatus";
+import { skidayCameras } from "../../data/skidayCameras";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
@@ -100,12 +101,14 @@ const liveCameras = {
   // Official snow camera (skiday.app embed, the same player canmore-ski.jp shows).
   "Canmore Ski Village": {
     embed: "https://skiday.app/ZV1tWz1WlToGZxO8f0sW/869223047442502/embed",
+    aspect: "4 / 3",
     source: "TAISETSU HOKKAIDO ACTIVITY CENTER（キャンモア官網積雪ライブカメラ）",
     sourceUrl: "https://www.canmore-ski.jp/",
   },
   // Official snow camera (skiday.app embed, the one pippu.ski shows under 「いまの比布スキー場」).
   "比布滑雪場": {
     embed: "https://skiday.app/cOU7ccAJCWObMQD7EUHQ/qEjydhpmHkCaDq8gTRLW/embed",
+    aspect: "16 / 9",
     source: "ぴっぷスキー場官網（Skiday ライブカメラ）",
     sourceUrl: "https://pippu.ski/",
   },
@@ -234,6 +237,79 @@ function LiveCameraEmbed({ resort, url, source, sourceUrl }) {
           <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
         </details>
       </div>
+    </section>
+  );
+}
+
+// Skiday camera frames synced by scripts/sync-skiday-cameras.mjs (the embed player hides each frame's time).
+const skidayFrameLabel = (seconds) => {
+  const jst = new Date((seconds + 9 * 3600) * 1000);
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${jst.getUTCMonth() + 1}/${jst.getUTCDate()} ${pad(jst.getUTCHours())}:${pad(jst.getUTCMinutes())}`;
+};
+
+function LiveCameraSkiday({ resort, frames, aspect, source, sourceUrl }) {
+  // null follows the newest frame; a number is a frame the viewer picked or is playing.
+  const [pickedIndex, setIndex] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const index = pickedIndex === null ? frames.length - 1 : Math.min(pickedIndex, frames.length - 1);
+  const frame = frames[index];
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    frames.forEach((item) => { new Image().src = item.url; });
+    return undefined;
+  }, [playing, frames]);
+
+  // Same pace as the Weathernews player: 0.3 s per frame, then rest 3 s on the newest one.
+  useEffect(() => {
+    if (!playing || frames.length < 2) return undefined;
+    const last = frames.length - 1;
+    const timer = setTimeout(() => setIndex((index + 1) % frames.length), index === last ? 3000 : 300);
+    return () => clearTimeout(timer);
+  }, [playing, index, frames.length]);
+
+  const togglePlaying = () => {
+    if (!playing && index === frames.length - 1) setIndex(0);
+    else setIndex(index);
+    setPlaying(!playing);
+  };
+
+  return (
+    <section className="live-camera" aria-labelledby="live-camera-skiday-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-skiday-title"><span className="live-camera-dot" aria-hidden="true" />即時影像</h3>
+        <small>{frame && `日本時間 ${skidayFrameLabel(frame.time)}`}</small>
+      </div>
+      <div className="live-camera-frame" style={{ aspectRatio: aspect }}>
+        {frame ? (
+          <button type="button" onClick={togglePlaying} aria-label={playing ? "暫停播放" : "播放影像"}>
+            <img src={frame.url} alt={`${resort}即時影像 ${skidayFrameLabel(frame.time)}`} />
+            {!playing && <span className="live-camera-play" aria-hidden="true">▶</span>}
+          </button>
+        ) : (
+          <span className="live-camera-empty">攝影機目前離線，暫無最新影像</span>
+        )}
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
+        </details>
+      </div>
+      {frames.length > 1 && (
+        <div className="live-camera-controls">
+          <button type="button" className="live-camera-toggle" onClick={togglePlaying} aria-label={playing ? "暫停" : "播放"}>
+            {playing ? "❚❚" : "▶"}
+          </button>
+          <input
+            type="range"
+            min="0"
+            max={frames.length - 1}
+            value={index}
+            onChange={(event) => { setPlaying(false); setIndex(Number(event.target.value)); }}
+            aria-label="選擇影像時間"
+          />
+        </div>
+      )}
     </section>
   );
 }
@@ -1563,6 +1639,8 @@ function ResortDetail() {
               <LiveCameraImage key={resort} resort={resort} url={liveCamera.image} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : liveCamera.youtube ? (
               <LiveCameraYouTube resort={resort} streams={liveCamera.youtube} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
+            ) : skidayCameras[resort] ? (
+              <LiveCameraSkiday resort={resort} frames={skidayCameras[resort].frames} aspect={liveCamera.aspect} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : liveCamera.embed ? (
               <LiveCameraEmbed resort={resort} url={liveCamera.embed} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : (
