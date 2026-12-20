@@ -103,10 +103,8 @@
 .sapporo-moiwa-official-map > a { position: relative; display: block; }
 .sapporo-moiwa-official-map > a span { display: block; min-width: 0; background: #e8f1f4; }
 .sapporo-moiwa-official-map > a span:first-child img { width: 100%; height: auto; }
-.sapporo-moiwa-official-map > a { display: grid; grid-template-columns: 1464fr 1372fr; gap: 3px; background: #fff; }
+.sapporo-moiwa-official-map > a { display: block; background: #fff; }
 .sapporo-moiwa-official-map > a span { display: flex; align-items: center; }
-@media (max-width: 720px) { .sapporo-moiwa-official-map > a { grid-template-columns: 1fr; } }
-.sapporo-moiwa-official-map > a span + span img { width: 100%; height: auto; }
 .sapporo-moiwa-course-guide { margin: 22px 0 8px; padding: 22px; border: 1px solid #dce8ee; border-radius: 18px; background: #f8fbfc; }
 .sapporo-moiwa-course-guide-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .sapporo-moiwa-course-guide-heading h3 { margin: 0; color: #173d57; font-size: 22px; }

@@ -67,7 +67,6 @@ const sapporoKokusaiSlopesUrl = "https://www.sapporo-kokusai.jp/slopes/";
 const sapporoKokusaiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/sapporo-kokusai-course-map.png`;
 const sapporoMoiwaSkiAreaUrl = "https://sapporo-moiwa.jp/skiareainformation/#course-guide";
-const sapporoMoiwaSouthMapImage = `${import.meta.env.BASE_URL}assets/sapporo-moiwa-south-map.jpg`;
 const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.jpg`;
 const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
 const greenpiaOnumaCourseMapUrl =
@@ -1749,7 +1748,6 @@ function ResortDetail() {
                       </span>
                     ))}
                   </span>
-                  <span><img src={sapporoMoiwaSouthMapImage} alt="札幌藻岩山滑雪場官方南斜面雪道圖" /></span>
                 </a>
               </figure>
               <section className="sapporo-moiwa-course-guide" aria-label="雪道資訊">
