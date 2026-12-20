@@ -1791,7 +1791,12 @@ function ResortDetail() {
             ) : isHakodateNanae ? (
               <LiveStatusTabs data={nanaeLiftStatus} label="函館七飯滑雪場" idPrefix="nanae" updatedAt={nanaeLiftStatus.updatedAt} />
             ) : isKurodake ? (
-              <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
+              <>
+                <figure className="kurodake-route-intro">
+                  <img src={`${import.meta.env.BASE_URL}assets/kurodake-ropeway-intro.svg`} alt="黒岳ロープウェイ（約 7 分，層雲峽 670 m → 5 合目 1,300 m）與リフト（約 15 分，→ 7 合目 1,520 m）路線示意圖" />
+                </figure>
+                <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
+              </>
             ) : isKamuiSkiLinks ? (
               <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
             ) : isSapporoKokusai ? (
