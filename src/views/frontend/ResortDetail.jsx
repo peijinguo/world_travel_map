@@ -13,6 +13,7 @@ import { teineLiftStatus } from "../../data/teineLiftStatus";
 import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
+import { kamuiStatus } from "../../data/kamuiStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
 import { moiwaLiftStatus } from "../../data/moiwaLiftStatus";
@@ -32,7 +33,6 @@ const zaoSarukuraGelandeUrl = "http://www.zao-sarukura.co.jp/gelande/index.html"
 const zaoSarukuraCourseMapImage = `${import.meta.env.BASE_URL}assets/zao-sarukura-course-map.png`;
 const zaoLiftStatusUrl =
   "https://zaomountainresort.com/ropeway-lift-information/";
-const kamuiTodayUrl = "https://www.kamui-skilinks.com/today/#coursemap";
 const asariLiftStatusUrl = "https://asari-ski.com/slopes/#anchor01";
 const appiTrailMapUrl =
   "https://www.appi.co.jp/snow-mountain-resort/assets/img/course/course_2025-26_all.jpg?1785064646792";
@@ -78,6 +78,12 @@ const liveCameras = {
   "安比高原滑雪場": { id: "7CDDE907C6DE", spot: 33301 },
   "八幡平度假村 Panorama 滑雪場": { id: "7CDDE907C38E", spot: 33311 },
   "關溫泉滑雪場": { id: "7CDDE907C4E8", spot: 35437 },
+  // Official summit camera: the image endpoint the Kamui "today" page itself shows.
+  "Kamui Ski Links": {
+    image: "https://www.kamui-skilinks.com/api/live-camera/",
+    source: "カムイスキーリンクス 本日のゲレンデ（山頂ライブカメラ）",
+    sourceUrl: "https://www.kamui-skilinks.com/today/",
+  },
   // Official snow camera (skiday.app embed, the same player canmore-ski.jp shows).
   "Canmore Ski Village": {
     embed: "https://skiday.app/ZV1tWz1WlToGZxO8f0sW/869223047442502/embed",
@@ -380,14 +386,6 @@ const sapporoMoiwaCourseGuide = [
   { id: 10, name: "林間コース", level: "中級", length: 516, average: 13, maximum: 18 },
   { id: 11, name: "Fun×Fun SQUARE", level: "初學者", length: null, average: null, maximum: null },
 ];
-const kamuiLiftStatuses = [
-  { name: "Kamui Gondola", officialName: "カムイゴンドラ", status: "CLOSED" },
-  { name: "第 1 號纜車", officialName: "第1リフト", status: "CLOSED" },
-  { name: "第 2 號纜車", officialName: "第2リフト", status: "CLOSED" },
-  { name: "第 3 號纜車", officialName: "第3リフト", status: "CLOSED" },
-  { name: "第 4 號纜車", officialName: "第4リフト", status: "CLOSED" },
-  { name: "第 5 號纜車", officialName: "第5リフト", status: "CLOSED" },
-];
 const zaoSarukuraLiftStatuses = [
   {
     name: "第 1 Romance Lift",
@@ -662,47 +660,6 @@ function ResortExperienceNote({ resort, storageKey }) {
     </section>
   );
 }
-
-function KamuiLiftStatus() {
-  return (
-    <div className="kamui-lift-status">
-      <div className="kamui-lift-status-summary">
-        <div>
-          <span className="kamui-status-dot" aria-hidden="true" />
-          <div>
-            <strong>目前全數停駛</strong>
-            <small>OFFICIAL STATUS · CLOSED</small>
-          </div>
-        </div>
-        <a href={kamuiTodayUrl} target="_blank" rel="noreferrer">
-          查看官方即時資訊 ↗
-        </a>
-      </div>
-      <ul aria-label="Kamui Ski Links 官方纜車運行狀況">
-        {kamuiLiftStatuses.map((lift) => (
-          <li key={lift.officialName}>
-            <div>
-              <strong>{lift.name}</strong>
-              <small>{lift.officialName}</small>
-            </div>
-            <span className="kamui-lift-closed">{lift.status}</span>
-          </li>
-        ))}
-      </ul>
-      <p>
-        纜車可能因天候或其他因素部分或全面停駛；最新狀態請以官方頁面為準。
-      </p>
-    </div>
-  );
-}
-
-const asariLiftNames = {
-  "パープルリフト": "Purple Lift",
-  "グリーンリフト": "Green Lift",
-  "レッドリフト": "Red Lift",
-  "イエローリフト": "Yellow Lift",
-  "わくわくエスカレーター": "Wakuwaku 雪地電扶梯",
-};
 
 function AsariLiftStatus() {
   const isOpen = (status) => /open|運行|営業/u.test(status) && !/close|closed|停止|休止/u.test(status);
@@ -1404,7 +1361,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1540,7 +1497,7 @@ function ResortDetail() {
                   <span><img src={sapporoMoiwaSouthMapImage} alt="札幌藻岩山滑雪場官方南斜面雪道圖" /></span>
                 </a>
               </figure>
-              <section className="sapporo-moiwa-course-guide" aria-labelledby="sapporo-moiwa-course-guide-title">
+              <section className="sapporo-moiwa-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                 </div>
                 <div className="sapporo-moiwa-course-guide-grid">
@@ -1612,10 +1569,9 @@ function ResortDetail() {
                   <img src={greenpiaOnumaCourseMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
                 </a>
               </figure>
-              <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-labelledby="greenpia-course-guide-title">
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="greenpia-course-guide-title">雪道資訊</h3>
                   </div>
                   <small>共 {greenpiaOnumaCourses.length} 條雪道</small>
                 </div>
@@ -1647,10 +1603,9 @@ function ResortDetail() {
                   <img src={canmoreCourseMapImage} alt="キャンモアスキービレッジ官方雪道圖" />
                 </a>
               </figure>
-              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-labelledby="canmore-course-guide-title">
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="canmore-course-guide-title">雪道資訊</h3>
                   </div>
                   <small>共 {canmoreCourses.length} 條雪道</small>
                 </div>
@@ -1695,10 +1650,9 @@ function ResortDetail() {
                   <img src={zaoSarukuraCourseMapImage} alt="藏王猿倉滑雪場官方雪道圖" />
                 </a>
               </figure>
-              <section className="sapporo-moiwa-course-guide zao-sarukura-course-guide" aria-labelledby="zao-sarukura-course-guide-title">
+              <section className="sapporo-moiwa-course-guide zao-sarukura-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
-                    <h3 id="zao-sarukura-course-guide-title">雪道資訊</h3>
                   </div>
                   <small>共 6 條雪道</small>
                 </div>
@@ -1760,7 +1714,7 @@ function ResortDetail() {
             ) : isHakodateNanae ? (
               <LiveStatusTabs data={nanaeLiftStatus} label="函館七飯滑雪場" idPrefix="nanae" updatedAt={nanaeLiftStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
-              <KamuiLiftStatus />
+              <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
             ) : isSapporoKokusai ? (
               <SapporoKokusaiLiftStatus />
             ) : isTeine ? (
