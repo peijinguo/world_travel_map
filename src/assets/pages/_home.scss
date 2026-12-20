@@ -550,3 +550,23 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 }
 .panel-topline .map-back { display: inline-flex; align-items: center; gap: 4px; }
 .panel-topline .map-back .map-back-arrow { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.region-tag-leader { stroke: #16324f; stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .7; }
+
+// 「今日推薦」 under the bare map: three resorts with the most new snow ahead.
+.today-picks {
+  position: relative; z-index: 2; margin: 8px 14px 0; padding: 16px 18px 6px;
+  border-radius: 22px; background: rgba(255, 255, 255, .95); box-shadow: 0 10px 24px rgba(73, 139, 166, .14);
+  h2 { margin: 0 0 6px; color: #123653; font-size: 19px; font-weight: 900; }
+  h2 small { margin-left: 6px; color: #8ba2b2; font-size: 13px; font-weight: 700; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li + li { border-top: 1px dashed #dce7ed; }
+  a { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; color: #365a70; text-decoration: none; }
+  .today-pick-motif { width: 34px; height: 34px; display: grid; place-items: center; }
+  .today-pick-motif .hand-motif { width: 30px; height: 30px; }
+  .today-pick-name { font-size: 16px; font-weight: 800; line-height: 1.3; }
+  .today-pick-name small { display: block; margin-top: 2px; color: #8ba2b2; font-size: 12px; font-weight: 600; }
+  strong { color: #1f6f9a; font-size: 17px; font-weight: 900; white-space: nowrap; }
+}
+@media (min-width: 761px) {
+  .today-picks { position: fixed; right: clamp(20px, 4vw, 72px); top: calc(50% + var(--topbar-height, 0px) / 2); transform: translateY(-50%); width: clamp(300px, 24vw, 400px); margin: 0; }
+}

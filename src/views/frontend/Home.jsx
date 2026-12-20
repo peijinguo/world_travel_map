@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import HomeWaves from "../../component/HomeWaves";
+import { snowForecasts } from "../../data/snowForecasts";
 import { japanPrefecturePaths, municipalityPaths } from "../../municipalityPaths";
 import { saveMapMarkerOffsets, subscribeMapMarkerOffsets } from "../../services/firebase";
 
@@ -471,11 +472,34 @@ const regionOfPrefecture = (id) => {
   if (code >= 2 && code <= 35) return "honshu";
   return null;
 };
+// 「今日推薦」: the map's resorts with the most snow forecast for the next
+// 24 hours (the first three periods of snow-forecast.com's 6-day forecast).
+const todayPicks = (() => {
+  const seen = new Set();
+  const picks = [];
+  snowTowns.forEach((town) => {
+    town.resorts.forEach((resort, index) => {
+      const slug = snowForecasts.resorts?.[`${town.id}/${index}`];
+      const periods = slug && snowForecasts.forecasts?.[slug]?.periods;
+      if (!periods || seen.has(slug)) return;
+      seen.add(slug);
+      const sum = (count) => periods.slice(0, count).reduce((total, period) => total + (Number(period.snowfall) || 0), 0);
+      picks.push({ key: `${town.id}/${index}`, town, index, resort, snow: Math.round(sum(3)), later: sum(6) });
+    });
+  });
+  // One resort per town, so the three picks are three different places.
+  const towns = new Set();
+  return picks
+    .sort((a, b) => b.snow - a.snow || b.later - a.later)
+    .filter((pick) => !towns.has(pick.town.id) && towns.add(pick.town.id))
+    .slice(0, 3);
+})();
 const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
-// Tags on the bare map that show each island can be tapped, placed on the land.
+// Tags on the bare map that show each island can be tapped. They float on the
+// sea beside the island, with a dashed line to the land (to).
 const regionTags = [
-  { id: "hokkaido", x: 1442, y: 1392 },
-  { id: "honshu", x: 1352, y: 1572 },
+  { id: "hokkaido", x: 1294, y: 1372, to: [1385, 1392] },
+  { id: "honshu", x: 1462, y: 1650, to: [1395, 1620] },
 ].map((tag) => ({
   ...tag,
   count: snowTowns
@@ -776,7 +800,8 @@ function Home() {
                   }
                 }}
               >
-                <rect x="-50" y="-13" width="100" height="26" rx="13" />
+                <line className="region-tag-leader" x1="0" y1="0" x2={tag.to[0] - tag.x} y2={tag.to[1] - tag.y} />
+                <rect x="-55" y="-13" width="110" height="26" rx="13" />
                 <text x="0" y="4.5" textAnchor="middle">{mapRegions[tag.id].name} {tag.count} 座雪場</text>
               </g>
             ))}
@@ -787,6 +812,26 @@ function Home() {
             )}
           </svg>
         </div>
+
+        {!regionId && !editing && todayPicks.length > 0 && (
+          <section className="today-picks" aria-label="今日推薦">
+            <h2>今日推薦 <small>未來 24 小時新雪最多</small></h2>
+            <ol>
+              {todayPicks.map((pick) => (
+                <li key={pick.key}>
+                  <Link to={`/resorts/${pick.town.id}/${pick.index}`}>
+                    <span className="today-pick-motif"><HandDrawnMotif type={pick.town.motif} /></span>
+                    <span className="today-pick-name">
+                      {pick.resort}
+                      <small>{pick.town.prefecture} · {pick.town.name}</small>
+                    </span>
+                    <strong>{pick.snow > 0 ? `+${pick.snow} cm` : "—"}</strong>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <div className={`marker-editor ${editing ? "is-editing" : ""}`}>
           {editing ? (
