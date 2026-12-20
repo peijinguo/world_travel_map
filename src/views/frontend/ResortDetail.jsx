@@ -861,6 +861,14 @@ function ResortExperienceNote({ resort, storageKey }) {
   );
 }
 
+const asariLiftNames = {
+  "パープルリフト": "Purple Lift",
+  "グリーンリフト": "Green Lift",
+  "レッドリフト": "Red Lift",
+  "イエローリフト": "Yellow Lift",
+  "わくわくエスカレーター": "Wakuwaku 雪地電扶梯",
+};
+
 function AsariLiftStatus() {
   const isOpen = (status) => /open|運行|営業/u.test(status) && !/close|closed|停止|休止/u.test(status);
   const openCount = asariLiftStatus.lifts.filter((lift) => isOpen(lift.officialStatus)).length;
@@ -875,12 +883,8 @@ function AsariLiftStatus() {
           <span className="kamui-status-dot" aria-hidden="true" />
           <div>
             <strong>{summary}</strong>
-            <small>官方更新 · {asariLiftStatus.updatedAt}（日本時間）</small>
           </div>
         </div>
-        <a href={asariLiftStatusUrl} target="_blank" rel="noreferrer">
-          查看官方即時資訊 ↗
-        </a>
       </div>
       <ul aria-label="朝里川溫泉滑雪場官方纜車運行狀況">
         {asariLiftStatus.lifts.map((lift) => {
@@ -898,7 +902,11 @@ function AsariLiftStatus() {
           );
         })}
       </ul>
-      <p>資料於網站建置時由朝里川溫泉滑雪場官方頁面同步；實際運行可能因天候臨時調整。</p>
+      <StatusSourceToggle>
+        資料由朝里川溫泉滑雪場官方頁面同步；實際運行可能因天候臨時調整。<br />
+        官方更新 · {asariLiftStatus.updatedAt}（日本時間）<br />
+        <a href={asariLiftStatusUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -942,7 +950,6 @@ function MoiwaLiftStatus() {
           <span className={`kamui-status-dot ${openCount > 0 ? "is-open" : ""}`} aria-hidden="true" />
           <div>
             <strong>{summary}</strong>
-            <small>官方更新 · {moiwaLiftStatus.updatedAt}（日本時間）</small>
           </div>
         </div>
       </div>
@@ -958,6 +965,7 @@ function MoiwaLiftStatus() {
       </ul>
       </div>
       <StatusSourceToggle>
+        官方更新 · {moiwaLiftStatus.updatedAt}（日本時間）<br />
         <a href={moiwaLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1001,7 +1009,6 @@ function SapporoKokusaiLiftStatus() {
           <span className={`kamui-status-dot ${openCount > 0 ? "is-open" : ""}`} aria-hidden="true" />
           <div>
             <strong>{openCount > 0 ? `${openCount}／${kokusaiLiftStatus.lifts.length} 項正在運行` : "目前全數停止運行"}</strong>
-            <small>最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）</small>
           </div>
         </div>
       </div>
@@ -1028,7 +1035,6 @@ function SapporoKokusaiLiftStatus() {
               <span className="kamui-status-dot" aria-hidden="true" />
               <div>
                 <strong>{kokusaiLiftStatus.courses.filter((course) => course.status === "開放中").length}／{kokusaiLiftStatus.courses.length} 條雪道開放</strong>
-                <small>最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）</small>
               </div>
             </div>
           </div>
@@ -1047,6 +1053,7 @@ function SapporoKokusaiLiftStatus() {
         </div>
       )}
       <StatusSourceToggle>
+        最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）<br />
         <a href={kokusaiLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1386,7 +1393,6 @@ function BankeiStatusTabs() {
       >
         <div className="bankei-status-summary">
           <strong>{isLiftTab ? "纜車" : "雪道／設施"}官方狀態</strong>
-          <small>官方更新 · {bankeiStatus.updatedAt}（日本時間）</small>
         </div>
         <ul aria-label={isLiftTab ? "札幌盤溪纜車運行狀況" : "札幌盤溪雪道運行資訊"}>
           {items.map((item) => {
@@ -1404,6 +1410,7 @@ function BankeiStatusTabs() {
         </ul>
       </div>
       <StatusSourceToggle>
+        官方更新 · {bankeiStatus.updatedAt}（日本時間）<br />
         <a href={bankeiStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1421,9 +1428,6 @@ function ZaoSarukuraLiftStatus() {
             <small>OFFICIAL STATUS · SEASON CLOSED</small>
           </div>
         </div>
-        <a href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">
-          查看官方即時資訊 ↗
-        </a>
       </div>
       <ul aria-label="藏王猿倉滑雪場官方纜車運行狀況">
         {zaoSarukuraLiftStatuses.map((lift) => (
@@ -1439,6 +1443,9 @@ function ZaoSarukuraLiftStatus() {
       <p>
         官方公告雪場已於 2026 年 3 月 8 日結束本季營業；兩座纜車目前停止運行。
       </p>
+      <StatusSourceToggle>
+        <a href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -1459,10 +1466,7 @@ function ZaoOnsenLiftStatus() {
       <figure className="appi-lift-status-map zao-lift-status-map">
         <ZaoLiftStatusMap lifts={zaoLiftStatuses} />
         <figcaption>
-          藍線：正常運轉 · 灰線：停駛／雪季結束 ·{" "}
-          <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">
-            開啟官方互動圖 ↗
-          </a>
+          藍線：正常運轉 · 灰線：停駛／雪季結束
         </figcaption>
       </figure>
       <ul aria-label="藏王溫泉滑雪場官方 Ropeway 與纜車運行狀況">
@@ -1480,9 +1484,10 @@ function ZaoOnsenLiftStatus() {
           </li>
         ))}
       </ul>
-      <p>
-        運行狀態可能因天候臨時調整；最新狀態請以藏王溫泉官方頁面為準。
-      </p>
+      <StatusSourceToggle>
+        運行狀態可能因天候臨時調整；最新狀態請以藏王溫泉官方頁面為準。<br />
+        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">開啟官方互動圖 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -1533,11 +1538,6 @@ function AppiLiftStatus() {
             ))}
           </span>
         </a>
-        <figcaption>
-          <a href={appiLiftStatusUrl} target="_blank" rel="noreferrer">
-            查看官方完整 Course／Lift 狀態圖 ↗
-          </a>
-        </figcaption>
       </figure>
       <ul aria-label="安比高原滑雪場官方纜車運行狀況">
         {appiLiftStatuses.map((lift) => (
@@ -1555,6 +1555,9 @@ function AppiLiftStatus() {
       <p>
         上行纜車營運至 15:00，下行最終搭乘時間為 16:00；實際運行可能因天候調整，請以官方資訊為準。
       </p>
+      <StatusSourceToggle>
+        <a href={appiLiftStatusUrl} target="_blank" rel="noreferrer">查看官方完整 Course／Lift 狀態圖 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -2199,7 +2202,7 @@ function ResortDetail() {
           <h2><span className="brush-title">目前天氣</span></h2>
           {!isTeine && !isOfficialOnze && !isZaoSarukura && !isAppiKogen && (usesSnowSapporo ? snowSapporoState === "loading" : weatherState === "loading") && <p className="weather-message">正在取得最新預報…</p>}
           {!isTeine && !isOfficialOnze && !isZaoSarukura && !isAppiKogen && (usesSnowSapporo ? snowSapporoState === "error" : weatherState === "error") && <p className="weather-message">暫時無法取得天氣資料，請稍後再試。</p>}
-          {isOfficialMoiwa && <><div className="official-moiwa-status"><span aria-hidden="true">⏸</span><div><strong>2025–26 SEASON COMPLETE</strong><p>官方公告：本季營運已結束。</p></div></div><a className="official-weather-link" href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方即時公告 ↗</a></>}
+          {isOfficialMoiwa && <><div className="official-moiwa-status"><span aria-hidden="true">⏸</span><div><strong>2025–26 SEASON COMPLETE</strong><p>官方公告：本季營運已結束。</p></div></div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方即時公告 ↗</a></StatusSourceToggle></>}
           {isTeine ? (
             <>
               <div className="current-weather-main">
@@ -2212,10 +2215,10 @@ function ResortDetail() {
                 <div><dt>風速</dt><dd>{teineSnowForecast.current.wind} km/h</dd></div>
                 <div><dt>當期降雪</dt><dd>{teineSnowForecast.current.snowfall.toFixed(1)} cm</dd></div>
               </dl>
-              <small>Snow-Forecast 發布：{teineSnowForecast.issuedAt}（當地時間）</small>
-              <a className="official-weather-link" href={teineSnowForecast.sourceUrl} target="_blank" rel="noreferrer">
-                查看 Sapporo Teine 即時雪況 ↗
-              </a>
+              <StatusSourceToggle>
+                Snow-Forecast 發布：{teineSnowForecast.issuedAt}（當地時間）<br />
+                <a href={teineSnowForecast.sourceUrl} target="_blank" rel="noreferrer">查看 Sapporo Teine 即時雪況 ↗</a>
+              </StatusSourceToggle>
             </>
           ) : isAppiKogen ? (
             <>
@@ -2229,9 +2232,10 @@ function ResortDetail() {
                 <div><dt>目前季節</dt><dd>2026 綠季</dd></div>
                 <div><dt>官方更新</dt><dd>7/26 20:00</dd></div>
               </dl>
-              <a className="official-weather-link" href={appiWeatherUrl} target="_blank" rel="noreferrer">
-                查看安比高原官方即時天氣 ↗
-              </a>
+              <StatusSourceToggle>
+                目前天氣由安比高原官方網站提供；資料以官方更新時間為準。<br />
+                <a href={appiWeatherUrl} target="_blank" rel="noreferrer">查看安比高原官方即時天氣 ↗</a>
+              </StatusSourceToggle>
             </>
           ) : isZaoSarukura ? (
             <>
@@ -2252,9 +2256,10 @@ function ResortDetail() {
                 <div><dt>雪質／積雪</dt><dd>未提供</dd></div>
                 <div><dt>官方表格時間</dt><dd>3/10 05:11</dd></div>
               </dl>
-              <a className="official-weather-link" href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">
-                查看藏王猿倉官方雪況 ↗
-              </a>
+              <StatusSourceToggle>
+                目前天氣以藏王猿倉官方頁面為準；休季期間未提供氣象觀測值。<br />
+                <a href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">查看藏王猿倉官方雪況 ↗</a>
+              </StatusSourceToggle>
             </>
           ) : isOfficialOnze ? (
             <>
@@ -2269,8 +2274,10 @@ function ResortDetail() {
                 <div><dt>積雪</dt><dd>{(onzeStatus.weather?.snowDepth ?? "").replace(/cm$/, " cm")}</dd></div>
                 {onzeStatus.weather?.snowQuality && <div><dt>雪質</dt><dd>{onzeStatus.weather.snowQuality}</dd></div>}
               </dl>
-              <small>官方更新：{onzeStatus.updatedAt}</small>
-              <a className="official-weather-link" href="https://onze.jp/" target="_blank" rel="noreferrer">查看 Snow Cruise Onze 官方雪況公告 ↗</a>
+              <StatusSourceToggle>
+                官方更新 · {onzeStatus.updatedAt}（日本時間）<br />
+                <a href={onzeStatus.sourceUrl} target="_blank" rel="noreferrer">查看 Snow Cruise Onze 官方雪況公告 ↗</a>
+              </StatusSourceToggle>
             </>
           ) : usesSnowSapporo && snowSapporoState === "ready" && snowSapporoWeather ? (
             <>
@@ -2284,9 +2291,11 @@ function ResortDetail() {
                 <div><dt>積雪量</dt><dd>{snowSapporoWeather.snow}</dd></div>
                 <div><dt>更新時間</dt><dd>{snowSapporoWeather.updatedAt || "最新"}</dd></div>
               </dl>
-              <a className="official-weather-link" href={snowSapporoConfig.detailUrl} target="_blank" rel="noreferrer">
+              <StatusSourceToggle>
+                <a href={snowSapporoConfig.detailUrl} target="_blank" rel="noreferrer">
                 查看 {resort} Snow Sapporo 天氣 ↗
               </a>
+              </StatusSourceToggle>
             </>
           ) : weatherState === "ready" && forecast?.current && (
             <>
@@ -2301,15 +2310,6 @@ function ResortDetail() {
                 <div><dt>當前降雪</dt><dd>{forecast.current.snowfall.toFixed(1)} cm</dd></div>
               </dl>
             </>
-          )}
-          {isTeine ? (
-            null
-          ) : isAppiKogen ? (
-            <small>目前天氣由安比高原官方網站提供；資料以官方更新時間為準。</small>
-          ) : isZaoSarukura ? (
-            <small>目前天氣以藏王猿倉官方頁面為準；休季期間未提供氣象觀測值。</small>
-          ) : (
-            <small></small>
           )}
           </article>
 
@@ -2336,7 +2336,7 @@ function ResortDetail() {
                 })}
               </div>
             )}
-            {isOfficialMoiwa && weatherState === "ready" && <div className="official-forecast"><div className="moiwa-forecast-grid">{daily.slice(0, 5).map((day) => <div className="moiwa-forecast-day" key={day.date}><strong>{forecastDayLabel(day.date, "en")}</strong><span className="moiwa-weather-icon"><WeatherIcon kind={weatherKind(day.code)} /></span><p><b>{Math.round(day.max)}°</b> <i>{Math.round(day.min)}°</i></p><small>風速 {Math.round(day.wind)} km/h</small><em>{day.snowfall.toFixed(1)} cm</em></div>)}</div><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方 Snow Forecast ↗</a></div>}
+            {isOfficialMoiwa && weatherState === "ready" && <div className="official-forecast"><div className="moiwa-forecast-grid">{daily.slice(0, 5).map((day) => <div className="moiwa-forecast-day" key={day.date}><strong>{forecastDayLabel(day.date, "en")}</strong><span className="moiwa-weather-icon"><WeatherIcon kind={weatherKind(day.code)} /></span><p><b>{Math.round(day.max)}°</b> <i>{Math.round(day.min)}°</i></p><small>風速 {Math.round(day.wind)} km/h</small><em>{day.snowfall.toFixed(1)} cm</em></div>)}</div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方 Snow Forecast ↗</a></StatusSourceToggle></div>}
             {!isTeine && !isOfficialMoiwa && weatherState === "ready" && (
               <div className="snowfall-chart">
                 {daily.map((day) => {
