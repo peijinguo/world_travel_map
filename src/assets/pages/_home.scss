@@ -119,13 +119,16 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   vector-effect: non-scaling-stroke;
 }
 
+.prefecture-shape.is-region { cursor: pointer; transition: fill .2s ease; }
+.prefecture-shape.is-region:hover, .prefecture-shape.is-selected { fill: #23614f; }
 .town-marker { cursor: pointer; outline: 0; }
 .municipality-shape {
   fill: #215f4d;
   stroke: #e2eee8;
   stroke-width: .75;
   vector-effect: non-scaling-stroke;
-  pointer-events: visiblePainted;
+  // Taps on the land pick the whole island (Hokkaido / Honshu); towns are picked by their icons.
+  pointer-events: none;
   transition: fill .18s ease, stroke-width .18s ease, stroke .18s ease, filter .18s ease;
 }
 .town-marker:focus-visible .municipality-shape,
@@ -469,3 +472,10 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+// Island list shown after tapping Hokkaido or Honshu on the Japan map.
+.region-panel .resort-list.region-resort-list { max-height: 420px; }
+.region-resort-list li { grid-template-columns: 40px 1fr; }
+.region-resort-list .region-resort-motif { width: 36px; height: 36px; display: grid; place-items: center; }
+.region-resort-list .region-resort-motif .hand-motif { width: 32px; height: 32px; }
+.region-resort-list li a small { display: block; margin-top: 2px; color: #8ba2b2; font-size: 14px; font-weight: 600; }

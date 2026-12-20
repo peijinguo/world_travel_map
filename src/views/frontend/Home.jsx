@@ -412,6 +412,20 @@ const PHONE_VIEWBOX = (() => {
   });
   return [x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6].map(Math.round).join(" ");
 })();
+// Tapping the land lists every resort of that island under the map.
+// Prefecture ids are JIS codes: 01 is Hokkaido, 02-35 are on Honshu.
+const mapRegions = {
+  hokkaido: { name: "北海道", kana: "HOKKAIDO", note: "粉雪與北國小鎮" },
+  honshu: { name: "本州", kana: "HONSHU", note: "東北到信越的雪國" },
+};
+const regionOfPrefecture = (id) => {
+  const code = Number(id);
+  if (code === 1) return "hokkaido";
+  if (code >= 2 && code <= 35) return "honshu";
+  return null;
+};
+const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
+
 const PHONE_QUERY = "(max-width: 760px)";
 
 const usePhoneLayout = () => {
@@ -435,10 +449,18 @@ function Home() {
   // on top of every marker. Moving the hovered marker itself in the DOM would
   // drop its :hover and pointer state, so it stays put and the copy shows.
   const [hoverId, setHoverId] = useState(null);
+  const [regionId, setRegionId] = useState(null);
+  const pickRegion = (id) => {
+    if (!id) return;
+    setActiveId(null);
+    setPinnedId(null);
+    setRegionId(id);
+  };
   const preview = (id) => {
     if (!pinnedId) setActiveId(id);
   };
   const pick = (id) => {
+    setRegionId(null);
     setActiveId(id);
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
@@ -448,6 +470,8 @@ function Home() {
   const hoverTown = hoverId && hoverId !== activeTown?.id
     ? snowTowns.find((town) => town.id === hoverId)
     : null;
+  const activeRegion = !activeTown && regionId ? mapRegions[regionId] : null;
+  const regionTowns = activeRegion ? snowTowns.filter((town) => regionOfTown(town) === regionId) : [];
   const renderedTowns = [
     ...snowTowns.filter((town) => town !== activeTown),
     ...(activeTown ? [activeTown] : []),
@@ -494,7 +518,8 @@ function Home() {
               {japanPrefecturePaths.flatMap((prefecture) =>
                 prefecture.paths.map((path, index) => (
                   <path
-                    className="prefecture-shape"
+                    className={`prefecture-shape ${regionOfPrefecture(prefecture.id) ? "is-region" : ""} ${activeRegion && regionOfPrefecture(prefecture.id) === regionId ? "is-selected" : ""}`}
+                    onClick={() => pickRegion(regionOfPrefecture(prefecture.id))}
                     d={path}
                     fillRule="evenodd"
                     key={`${prefecture.id}-${index}`}
@@ -555,6 +580,25 @@ function Home() {
                 <Link to={`/resorts/${activeTown.id}/${index}`}>{resort}</Link>
               </li>
             ))}
+          </ul>
+        </aside>
+        )}
+        {activeRegion && (
+        <aside className="resort-panel region-panel" aria-live="polite">
+          <div className="panel-topline"><span>全區雪場</span><span>{activeRegion.kana}</span></div>
+          <div className="town-heading">
+            <div><h2><span className="brush-title">{activeRegion.name}</span></h2><p>{activeRegion.note} · {regionTowns.reduce((sum, town) => sum + town.resorts.length, 0)} 座雪場</p></div>
+          </div>
+          <ul className="resort-list region-resort-list">
+            {regionTowns.flatMap((town) => town.resorts.map((resort, index) => (
+              <li key={`${town.id}-${resort}`}>
+                <span className="region-resort-motif"><HandDrawnMotif type={town.motif} /></span>
+                <Link to={`/resorts/${town.id}/${index}`}>
+                  {resort}
+                  <small>{town.prefecture} · {town.name}</small>
+                </Link>
+              </li>
+            )))}
           </ul>
         </aside>
         )}
