@@ -1760,11 +1760,6 @@ function ResortDetail() {
                   alt="Snow Cruise Onze 官方 Course Map 與 Course Spec"
                 />
               </a>
-              <figcaption>
-                <a href="https://onze.jp/course/" target="_blank" rel="noreferrer">
-                  查看 Snow Cruise Onze 官方課程資訊 ↗
-                </a>
-              </figcaption>
             </figure>
           ) : isAppiKogen ? (
             <figure className="official-trail-map">
