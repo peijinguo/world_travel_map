@@ -474,6 +474,7 @@ const regionOfPrefecture = (id) => {
 };
 // 「今日推薦」: the map's resorts with the most snow forecast for the next
 // 24 hours (the first three periods of snow-forecast.com's 6-day forecast).
+const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
 const todayPicks = (() => {
   const seen = new Set();
   const picks = [];
@@ -487,14 +488,17 @@ const todayPicks = (() => {
       picks.push({ key: `${town.id}/${index}`, town, index, resort, snow: Math.round(sum(3)), later: sum(6) });
     });
   });
-  // One resort per town, so the three picks are three different places.
+  // Ranked per island (user's choice), one resort per town, so each island's
+  // three picks are three different places.
   const towns = new Set();
-  return picks
+  const ranked = picks
     .sort((a, b) => b.snow - a.snow || b.later - a.later)
-    .filter((pick) => !towns.has(pick.town.id) && towns.add(pick.town.id))
-    .slice(0, 3);
+    .filter((pick) => !towns.has(pick.town.id) && towns.add(pick.town.id));
+  return ["hokkaido", "honshu"].map((id) => ({
+    id,
+    picks: ranked.filter((pick) => regionOfTown(pick.town) === id).slice(0, 3),
+  })).filter((group) => group.picks.length);
 })();
-const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
 // Tags on the bare map that show each island can be tapped. They float on the
 // sea beside the island, with a dashed line to the land (to).
 const regionTags = [
@@ -816,8 +820,11 @@ function Home() {
         {!regionId && !editing && todayPicks.length > 0 && (
           <section className="today-picks" aria-label="今日推薦">
             <h2>今日推薦 <small>未來 24 小時新雪最多</small></h2>
+            {todayPicks.map((group) => (
+            <div className="today-picks-group" key={group.id}>
+            <h3>{group.id === "hokkaido" ? "北海道" : "本州"}</h3>
             <ol>
-              {todayPicks.map((pick) => (
+              {group.picks.map((pick) => (
                 <li key={pick.key}>
                   <Link to={`/resorts/${pick.town.id}/${pick.index}`}>
                     <span className="today-pick-motif"><HandDrawnMotif type={pick.town.motif} /></span>
@@ -830,6 +837,8 @@ function Home() {
                 </li>
               ))}
             </ol>
+            </div>
+            ))}
           </section>
         )}
 

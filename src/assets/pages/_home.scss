@@ -570,3 +570,5 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 @media (min-width: 761px) {
   .today-picks { position: fixed; right: clamp(20px, 4vw, 72px); top: calc(50% + var(--topbar-height, 0px) / 2); transform: translateY(-50%); width: clamp(300px, 24vw, 400px); margin: 0; }
 }
+.today-picks h3 { margin: 8px 0 0; color: #829bad; font-size: 13px; font-weight: 800; letter-spacing: .12em; }
+.today-picks-group + .today-picks-group { margin-top: 4px; border-top: 1px solid #deeaef; }
