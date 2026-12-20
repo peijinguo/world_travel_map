@@ -81,6 +81,7 @@
 .resort-detail-hero.is-compact .resort-hero-motif .hand-motif { width: 46px; height: 46px; }
 
 .resort-info-grid { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-inline: auto; align-items: stretch; }
+.trail-card > :first-child { margin-top: 0; }
 .trail-card { min-width: 0; grid-column: 1 / -1; margin-bottom: 16px; }
 .resort-weather-column { min-width: 0; display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 24px; }
 .resort-info-card, .snow-forecast-card { border: 1px solid #dce8ee; border-radius: 28px; background: #fff; box-shadow: 0 18px 50px rgba(45, 91, 117, .08); }

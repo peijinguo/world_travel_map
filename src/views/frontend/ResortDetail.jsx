@@ -1488,9 +1488,7 @@ function ResortDetail() {
             ) : (
               <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
             )
-          ) : !hasStatusTabs && (
-            <h2><span className="brush-title">雪道資訊</span></h2>
-          )}
+          ) : null}
           {isSapporoMoiwa ? (
             <>
               <figure className="official-trail-map sapporo-moiwa-official-map">
