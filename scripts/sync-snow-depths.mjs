@@ -142,6 +142,40 @@ const sources = [
       return found;
     },
   },
+  {
+    name: "Zao Onsen",
+    url: "https://zaomountainresort.com/ski/",
+    read: (text) => {
+      const match = text.match(/積雪：\s*(\d+)\s*cm[\s\S]{0,40}?最終更新日時／\s*\d{4}-(\d{2})-(\d{2}) (\d{1,2}:\d{2})/);
+      return match
+        ? { "zao/0": { top: num(match[1]), updatedAt: `${Number(match[2])}/${Number(match[3])} ${match[4]}` } }
+        : {};
+    },
+  },
+  ...[
+    ["Naeba", "https://www.princehotels.co.jp/ski/naeba/winter/", "yuzawa/0"],
+    ["Kagura", "https://www.princehotels.co.jp/ski/kagura/winter/", "yuzawa/1"],
+  ].map(([name, url, key]) => ({
+    name,
+    url,
+    read: (text) => {
+      const match = text.match(/\d{4}年(\d{1,2})月(\d{1,2})日\([^)]\) ([\d:]+)(?:A\.M\.|P\.M\.)? 現在[\s\S]{0,120}?積雪量 山頂\s*(\d+)\s*cm 山麓\s*(\d+)\s*cm/);
+      return match
+        ? { [key]: { top: num(match[4]), bottom: num(match[5]), updatedAt: `${match[1]}/${match[2]} ${match[3]}` } }
+        : {};
+    },
+  })),
+  {
+    // Shiga Kogen publishes one morning reading (at 蓮池) for the whole area.
+    name: "志賀高原（蓮池觀測）",
+    url: "https://www.shigakogen.gr.jp/",
+    read: (text) => {
+      const match = text.match(/今朝の志賀高原 \d{4}\.(\d{2})\.(\d{2})[\s\S]{0,60}?積雪[:：]\s*(\d+)\s*cm/);
+      if (!match) return {};
+      const reading = { top: num(match[3]), updatedAt: `${Number(match[1])}/${Number(match[2])}` };
+      return Object.fromEntries(Array.from({ length: 9 }, (_, index) => [`yamanouchi/${index}`, { ...reading }]));
+    },
+  },
 ];
 
 const readPrevious = async () => {
