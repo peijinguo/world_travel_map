@@ -461,6 +461,16 @@ const regionOfPrefecture = (id) => {
   return null;
 };
 const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
+// Tags on the bare map that show each island can be tapped, placed on the land.
+const regionTags = [
+  { id: "hokkaido", x: 1442, y: 1392 },
+  { id: "honshu", x: 1352, y: 1572 },
+].map((tag) => ({
+  ...tag,
+  count: snowTowns
+    .filter((town) => regionOfTown(town) === tag.id)
+    .reduce((sum, town) => sum + town.resorts.length, 0),
+}));
 
 
 // Icon positions the owner dragged in 「調整位置」 mode, kept on this device too
@@ -719,6 +729,26 @@ function Home() {
                 </g>
               );
             })}
+            {!regionId && !editing && regionTags.map((tag) => (
+              <g
+                className="region-tag"
+                key={tag.id}
+                transform={`translate(${tag.x} ${tag.y})`}
+                role="button"
+                tabIndex="0"
+                aria-label={`${mapRegions[tag.id].name}，${tag.count} 座雪場`}
+                onClick={() => pickRegion(tag.id)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    pickRegion(tag.id);
+                  }
+                }}
+              >
+                <rect x="-50" y="-13" width="100" height="26" rx="13" />
+                <text x="0" y="4.5" textAnchor="middle">{mapRegions[tag.id].name} {tag.count} 座雪場</text>
+              </g>
+            ))}
             {hoverTown && (
               <g className={`town-marker town-marker-${hoverTown.id} is-active is-hover-copy`} aria-hidden="true" key={`copy-${hoverTown.id}`}>
                 {markerArt(hoverTown)}

@@ -539,3 +539,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   -webkit-touch-callout: none; -webkit-user-drag: none;
   -webkit-tap-highlight-color: transparent;
 }
+// Bare map: 「北海道 29 座雪場」 style tags telling the islands can be tapped.
+.region-tag { cursor: pointer; outline: 0; }
+.region-tag rect { fill: rgba(255, 255, 255, .94); stroke: #16324f; stroke-width: 1; filter: drop-shadow(0 2px 3px rgba(22, 50, 79, .25)); }
+.region-tag text { fill: #16324f; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+.region-tag:hover rect, .region-tag:focus-visible rect { fill: #fff6cf; }
