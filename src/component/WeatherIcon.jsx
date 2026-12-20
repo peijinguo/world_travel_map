@@ -71,6 +71,11 @@ export function WeatherIcon({ kind }) {
 export const forecastDayLabel = (date, locale = "zh-TW") => {
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  if (date === today) return locale === "en" ? "Today" : "今天";
-  return new Intl.DateTimeFormat(locale, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const day = new Date(`${date}T12:00:00`);
+  if (locale === "en") {
+    return date === today ? "Today" : new Intl.DateTimeFormat("en", { weekday: "short" }).format(day);
+  }
+  // 12/25(五), with 今天 in place of the weekday for the viewer's own date.
+  const weekday = date === today ? "今天" : "日一二三四五六"[day.getDay()];
+  return `${day.getMonth() + 1}/${day.getDate()}(${weekday})`;
 };

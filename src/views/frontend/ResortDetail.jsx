@@ -2331,7 +2331,7 @@ function ResortDetail() {
                   const snowfall = day.snowfall;
                   return (
                     <div className="snowfall-day" key={day.date}>
-                      <span>{label}</span>
+                      <span>{label.replace("(", "\n(")}</span>
                       <div className="snowfall-track"><i style={{ height: snowfall === null ? "2%" : `${Math.max((snowfall / Math.max(...teineSnowForecast.days.map((item) => item.snowfall ?? 0), 1)) * 100, snowfall > 0 ? 8 : 2)}%` }} /></div>
                       <strong>{snowfall === null ? "—" : snowfall.toFixed(1)}</strong>
                       <small>{day.min === null ? "未公開" : `${Math.round(day.min)}° / ${Math.round(day.max)}°`}</small>
@@ -2340,14 +2340,14 @@ function ResortDetail() {
                 })}
               </div>
             )}
-            {isOfficialMoiwa && weatherState === "ready" && <div className="official-forecast"><div className="moiwa-forecast-grid">{daily.slice(0, 5).map((day) => <div className="moiwa-forecast-day" key={day.date}><strong>{forecastDayLabel(day.date, "en")}</strong><span className="moiwa-weather-icon"><WeatherIcon kind={weatherKind(day.code)} /></span><p><b>{Math.round(day.max)}°</b> <i>{Math.round(day.min)}°</i></p><small>風速 {Math.round(day.wind)} km/h</small><em>{day.snowfall.toFixed(1)} cm</em></div>)}</div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方 Snow Forecast ↗</a></StatusSourceToggle></div>}
+            {isOfficialMoiwa && weatherState === "ready" && <div className="official-forecast"><div className="moiwa-forecast-grid">{daily.slice(0, 5).map((day) => <div className="moiwa-forecast-day" key={day.date}><strong>{forecastDayLabel(day.date)}</strong><span className="moiwa-weather-icon"><WeatherIcon kind={weatherKind(day.code)} /></span><p><b>{Math.round(day.max)}°</b> <i>{Math.round(day.min)}°</i></p><small>風速 {Math.round(day.wind)} km/h</small><em>{day.snowfall.toFixed(1)} cm</em></div>)}</div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方 Snow Forecast ↗</a></StatusSourceToggle></div>}
             {!isTeine && !isOfficialMoiwa && weatherState === "ready" && (
               <div className="snowfall-chart">
                 {daily.map((day) => {
                   const label = forecastDayLabel(day.date);
                   return (
                     <div className="snowfall-day" key={day.date}>
-                      <span>{label}</span>
+                      <span>{label.replace("(", "\n(")}</span>
                       <div className="snowfall-track"><i style={{ height: `${Math.max((day.snowfall / maxSnow) * 100, day.snowfall > 0 ? 8 : 2)}%` }} /></div>
                       <strong>{day.snowfall.toFixed(1)}</strong>
                       <small>{Math.round(day.min)}° / {Math.round(day.max)}°</small>
