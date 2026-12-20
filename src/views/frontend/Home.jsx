@@ -426,7 +426,7 @@ const usePhoneLayout = () => {
 };
 
 function Home() {
-  const [activeId, setActiveId] = useState("hakuba");
+  const [activeId, setActiveId] = useState("nanae");
   // A clicked town stays on the card while the mouse passes over other towns;
   // until one is clicked, hovering previews each town. Clicking the pinned
   // town again lets hovering take over again.
