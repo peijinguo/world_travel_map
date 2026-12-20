@@ -44,6 +44,7 @@ const appiLiftStatusMapUrl =
 const kamuiCourseMapUrl =
   "https://www.kamui-skilinks.com/pdf_data/coursemap2024.pdf";
 const furanoCourseMapImage = `${import.meta.env.BASE_URL}assets/furano-course-map.jpg`;
+const santaPresentCourseMapImage = `${import.meta.env.BASE_URL}assets/santa-present-park-course-map.jpg`;
 const kamuiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/kamui-ski-links-course-map.png`;
 const pippuTrailMapUrl =
@@ -1349,6 +1350,7 @@ function ResortDetail() {
   const isZaoOnsen = resort === "藏王溫泉滑雪場";
   const isZaoSarukura = resort === "藏王猿倉滑雪場";
   const isKamuiSkiLinks = resort === "Kamui Ski Links";
+  const isSantaPresent = resort === "Santa Present Park";
   const isFurano = resort === "富良野滑雪場";
   const isCanmore = resort === "Canmore Ski Village";
   const isAppiKogen = resort === "安比高原滑雪場";
@@ -1672,6 +1674,12 @@ function ResortDetail() {
                 <p className="zao-sarukura-course-note">另有「新連結コース（計画中）」規劃路線，尚非現行開放雪道。</p>
               </section>
             </>
+          ) : isSantaPresent ? (
+            <figure className="official-trail-map">
+              <a href={santaPresentCourseMapImage} target="_blank" rel="noreferrer">
+                <img src={santaPresentCourseMapImage} alt="旭川 Santa Present Park 官方雪道圖" />
+              </a>
+            </figure>
           ) : isFurano ? (
             <figure className="official-trail-map">
               <a href={furanoCourseMapImage} target="_blank" rel="noreferrer">
