@@ -1157,15 +1157,15 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
 }
 
 // 富良野官網有反爬蟲防護，無法同步狀態，改成直接開官方即時頁面的分頁。
-// 旭川 Santa Present Park 官網沒有即時的纜車／雪道狀態（運行公告以圖片貼在最新消息和 X），改放連結。
+// 旭川 Santa Present Park 官網沒有即時的纜車／雪道狀態（運行公告以圖片貼在最新消息和 Facebook），改放連結。
 function SantaPresentStatusLinks() {
   return (
     <div className="teine-live-status nanae-live-status furano-status-links">
       <div className="teine-status-tabs">
         <a href="https://www.asahikawasantapresentpark.com/" target="_blank" rel="noreferrer">官網最新消息 ↗</a>
-        <a href="https://x.com/asahikawa_santa" target="_blank" rel="noreferrer">官方 X 即時公告 ↗</a>
+        <a href="https://www.facebook.com/profile.php?id=100063480522814" target="_blank" rel="noreferrer">官方 Facebook ↗</a>
       </div>
-      <p>官網沒有逐條纜車與雪道的即時狀態，纜車運行和開放公告都貼在官網最新消息與官方 X。</p>
+      <p>官網沒有逐條纜車與雪道的即時狀態，纜車運行和開放公告都貼在官網最新消息與官方 Facebook。</p>
     </div>
   );
 }
