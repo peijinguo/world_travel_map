@@ -71,7 +71,7 @@ function extractStatus(html) {
   const syncedAt = new Intl.DateTimeFormat("zh-TW", {
     timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hour12: false,
-  }).format(new Date());
+  }).format(new Date()).replace(/\s+/gu, " "); // Intl 會在日期和時間之間放窄空白（U+2009），iPhone 上看起來黏在一起。
   return { syncedAt, sourceUrl: officialUrl, courses, lifts };
 }
 
