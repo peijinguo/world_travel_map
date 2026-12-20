@@ -6,6 +6,7 @@
 //   bankei  官網：9:00–21:00
 //   kokusai 官網：9:00–17:00
 //   nanae   官網 gelande：9:00–17:00；夜滑 1/2–2/28 的週五六日 17:00–21:00
+//   greenpia 官網 ski：9:00–17:00；夜滑每週五、六 17:00–21:00
 const START = "08:00";
 const GRACE_MINUTES = 15;
 
@@ -13,6 +14,7 @@ const resorts = {
   teine: () => "20:00",
   bankei: () => "21:00",
   kokusai: () => "17:00",
+  greenpia: (date) => ([5, 6].includes(date.getUTCDay()) ? "21:00" : "17:00"),
   nanae: (date) => {
     const month = date.getUTCMonth() + 1;
     const day = date.getUTCDay(); // 0 = 日, 5 = 五, 6 = 六

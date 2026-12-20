@@ -11,6 +11,7 @@ import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { teineLiftStatus } from "../../data/teineLiftStatus";
 import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
+import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
 import { moiwaLiftStatus } from "../../data/moiwaLiftStatus";
@@ -947,22 +948,23 @@ function StatusSourceToggle({ children }) {
   );
 }
 
-function NanaeStatusTabs() {
+function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote }) {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
-    運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial", 觀光運行: "is-scheduled",
+    運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
+    觀光運行: "is-scheduled", 營業前: "is-scheduled",
   })[status] ?? "";
 
   return (
     <div className="teine-live-status nanae-live-status">
-      <div className="teine-status-tabs" role="tablist" aria-label="函館七飯營運狀況">
+      <div className="teine-status-tabs" role="tablist" aria-label={`${label}營運狀況`}>
         <button
           className={isLiftTab ? "is-active" : ""}
           type="button"
           role="tab"
           aria-selected={isLiftTab}
-          aria-controls="nanae-lift-panel"
+          aria-controls={`${idPrefix}-lift-panel`}
           onClick={() => setActiveTab("lifts")}
         >
           纜車運行狀況
@@ -972,36 +974,37 @@ function NanaeStatusTabs() {
           type="button"
           role="tab"
           aria-selected={!isLiftTab}
-          aria-controls="nanae-course-panel"
+          aria-controls={`${idPrefix}-course-panel`}
           onClick={() => setActiveTab("courses")}
         >
           雪道開放狀況
         </button>
       </div>
       {isLiftTab ? (
-        <div className="teine-lift-zones nanae-status-list" id="nanae-lift-panel" role="tabpanel">
-          <ul aria-label="函館七飯滑雪場官方纜車運行狀況">
-            {nanaeLiftStatus.lifts.map((lift, index) => (
+        <div className="teine-lift-zones nanae-status-list" id={`${idPrefix}-lift-panel`} role="tabpanel">
+          <ul aria-label={`${label}官方纜車運行狀況`}>
+            {data.lifts.map((lift, index) => (
               <li key={lift.officialName}>
                 <b>{index + 1}</b>
                 <div>
                   <strong>{lift.name}</strong>
-                  <small>{lift.officialName} · 運行 {lift.hours}{lift.note && ` · ${lift.note}`}</small>
+                  <small>{lift.officialName}{lift.hours && ` · 運行 ${lift.hours}`}{lift.note && ` · ${lift.note}`}</small>
                 </div>
                 <span className={statusClass(lift.status)}>{lift.status}</span>
               </li>
             ))}
           </ul>
+          {liftNote && <p className="live-status-note">{liftNote}</p>}
         </div>
       ) : (
-        <div className="teine-lift-zones teine-course-zones nanae-status-list" id="nanae-course-panel" role="tabpanel">
-          <ul aria-label="函館七飯滑雪場官方雪道開放狀況">
-            {nanaeLiftStatus.courses.map((course) => (
+        <div className="teine-lift-zones teine-course-zones nanae-status-list" id={`${idPrefix}-course-panel`} role="tabpanel">
+          <ul aria-label={`${label}官方雪道開放狀況`}>
+            {data.courses.map((course) => (
               <li className="is-course" key={course.officialName}>
                 <b>{course.id}</b>
                 <div>
                   <strong>{course.officialName}</strong>
-                  <small>{course.level}{course.note && ` · ${course.note}`}</small>
+                  {(course.level || course.note) && <small>{[course.level, course.note].filter(Boolean).join(" · ")}</small>}
                 </div>
                 <span className={statusClass(course.status)}>{course.status}</span>
               </li>
@@ -1010,8 +1013,8 @@ function NanaeStatusTabs() {
         </div>
       )}
       <StatusSourceToggle>
-        官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）<br />
-        <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+        {updatedLabel} · {updatedAt}（日本時間）<br />
+        <a href={data.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
   );
@@ -1253,7 +1256,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isHakodateNanae || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1537,8 +1540,17 @@ function ResortDetail() {
           )}
           <div className="lift-route-section">
             {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
-            {isHakodateNanae ? (
-              <NanaeStatusTabs />
+            {isGreenpiaOnuma ? (
+              <LiveStatusTabs
+                data={greenpiaStatus}
+                label="グリーンピア大沼スキー場"
+                idPrefix="greenpia"
+                updatedLabel="最後檢查"
+                updatedAt={greenpiaStatus.syncedAt}
+                liftNote={greenpiaStatus.night && `夜滑：${greenpiaStatus.night}`}
+              />
+            ) : isHakodateNanae ? (
+              <LiveStatusTabs data={nanaeLiftStatus} label="函館七飯滑雪場" idPrefix="nanae" updatedAt={nanaeLiftStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
               <KamuiLiftStatus />
             ) : isSapporoKokusai ? (
