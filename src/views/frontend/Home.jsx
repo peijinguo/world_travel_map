@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import HomeWaves from "../../component/HomeWaves";
@@ -395,7 +395,33 @@ const regionBounds = {
 // Zoomed to one island on a phone, icons shrink and pull in by this much, so
 // the island itself gets most of the screen.
 const ISLAND_ICON_SCALE = 0.5;
-const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1) => {
+// Icons themselves shrink less than their offsets, so they stay easy to see.
+const ISLAND_ICON_SIZE = 0.68;
+// Every map icon is drawn so its longer side is this many map units, whatever
+// the motif's own drawing size, so all icons look equally big.
+const MARKER_ICON_SIZE = 40;
+function FittedMotif({ type }) {
+  const ref = useRef(null);
+  const [fit, setFit] = useState(null);
+  useLayoutEffect(() => {
+    const art = ref.current?.querySelector(".hand-motif > g");
+    if (!art?.getBBox) return;
+    const box = art.getBBox();
+    if (!box.width || !box.height) return;
+    // The motif's 48-unit drawing is centred on 0,0 (x = y = -24).
+    setFit({
+      k: MARKER_ICON_SIZE / Math.max(box.width, box.height),
+      cx: box.x + box.width / 2 - 24,
+      cy: box.y + box.height / 2 - 24,
+    });
+  }, [type]);
+  return (
+    <g transform={fit ? `scale(${fit.k}) translate(${-fit.cx} ${-fit.cy})` : undefined} ref={ref}>
+      <HandDrawnMotif type={type} className="marker-motif" />
+    </g>
+  );
+}
+const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size = 1) => {
   let [x0, y0, x1, y1] = bounds;
   if (!towns.length) return [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].join(" ");
   towns.forEach((town) => {
@@ -403,17 +429,21 @@ const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1) => {
     const offset = offsetFor(town.id);
     const x = anchor.x + offset.x * scale;
     const y = anchor.y + offset.y * scale;
-    x0 = Math.min(x0, x - 32 * scale);
-    x1 = Math.max(x1, x + 32 * scale);
-    y0 = Math.min(y0, y - 32 * scale);
-    y1 = Math.max(y1, y + 52 * scale);
+    x0 = Math.min(x0, x - 32 * size);
+    x1 = Math.max(x1, x + 32 * size);
+    y0 = Math.min(y0, y - 32 * size);
+    y1 = Math.max(y1, y + 52 * size);
   });
-  // Zoomed to one island, widen the box so the island sits in the middle.
+  // Zoomed to one island, grow the box so the island sits in its middle.
   if (bounds !== JAPAN_BOUNDS) {
     const cx = (bounds[0] + bounds[2]) / 2;
     const half = Math.max(cx - x0, x1 - cx);
     x0 = cx - half;
     x1 = cx + half;
+    const cy = (bounds[1] + bounds[3]) / 2;
+    const halfY = Math.max(cy - y0, y1 - cy);
+    y0 = cy - halfY;
+    y1 = cy + halfY;
   }
   const pad = 3 * scale;
   return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map((n) => Math.round(n * 10) / 10).join(" ");
@@ -499,6 +529,7 @@ function Home() {
       regionId ? snowTowns.filter((town) => regionOfTown(town) === regionId) : [],
       regionId ? regionBounds[regionId] : JAPAN_BOUNDS,
       regionId ? ISLAND_ICON_SCALE : 1,
+      regionId ? ISLAND_ICON_SIZE : 1,
     ),
     [savedOffsets, editing, regionId],
   );
@@ -606,9 +637,9 @@ function Home() {
             transform={`translate(${visualX} ${visualY})`}
             onPointerDown={editing ? (event) => startDrag(event, town.id) : undefined}
           >
-            <g transform={iconScale === 1 ? undefined : `scale(${iconScale})`}>
+            <g transform={iconScale === 1 ? undefined : `scale(${ISLAND_ICON_SIZE})`}>
               <g className="marker-pop">
-                <HandDrawnMotif type={town.motif} className="marker-motif" />
+                <FittedMotif type={town.motif} />
                 <g className="marker-label" transform="translate(0 25)">
                   <rect x="-34" y="0" width="68" height="23" rx="11.5" />
                   <text x="0" y="15" textAnchor="middle">{town.name}</text>
