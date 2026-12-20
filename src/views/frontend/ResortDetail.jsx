@@ -1592,6 +1592,15 @@ function ResortDetail() {
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
   // every resort that has one (user's choice); the older per-resort sources
   // (Teine's own sync, Snow Sapporo, Onze's site, …) only fill in otherwise.
+  // 積雪量 from the resort's own site where it publishes one (user's choice
+  // for Onze); everything else on the weather card stays Snow-Forecast.
+  const officialSnowDepth = isOfficialOnze && onzeStatus.weather?.snowDepth
+    ? {
+        value: onzeStatus.weather.snowDepth.replace(/\s*cm$/, " cm"),
+        note: `Snow Cruise Onze 官網 ${onzeStatus.updatedAt}（日本時間）`,
+        url: onzeStatus.sourceUrl,
+      }
+    : null;
   const hasSnowForecast = Boolean(snowForecasts.resorts?.[`${townId}/${resortIndex}`]);
   const wxTeine = isTeine && !hasSnowForecast;
   const wxOnze = isOfficialOnze && !hasSnowForecast;
@@ -2301,12 +2310,13 @@ function ResortDetail() {
               <dl className="weather-metrics">
                 <div><dt>體感</dt><dd>{Math.round(forecast.current.apparent_temperature)}°C</dd></div>
                 <div><dt>風速</dt><dd>{Math.round(forecast.current.wind_speed_10m)} km/h</dd></div>
-                <div><dt>積雪量</dt><dd><SnowDepth depth={forecast.snowDepth} /></dd></div>
+                <div><dt>積雪量</dt><dd>{officialSnowDepth ? officialSnowDepth.value : <SnowDepth depth={forecast.snowDepth} />}</dd></div>
               </dl>
               {forecast.source === "snow-forecast" && (
                 <StatusSourceToggle>
                   Snow-Forecast 山腰{forecast.elevation ? ` ${forecast.elevation} m ` : ""}預報 · 發布：{forecast.issuedAt}（當地時間）<br />
                   <a href={forecast.sourceUrl} target="_blank" rel="noreferrer">查看 Snow-Forecast 預報 ↗</a>
+                  {officialSnowDepth && <><br />積雪量：{officialSnowDepth.note} <a href={officialSnowDepth.url} target="_blank" rel="noreferrer">官網 ↗</a></>}
                 </StatusSourceToggle>
               )}
             </>
