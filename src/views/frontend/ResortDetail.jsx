@@ -1645,7 +1645,11 @@ function ResortDetail() {
     <div className="resort-detail-page">
       <section className="resort-detail-hero" ref={heroRef}>
         <div>
-          <Link className="back-to-map" to="/japan">← 返回地圖</Link>
+          {town?.prefecture === "北海道"
+            ? <Link className="back-to-map" to="/japan?region=hokkaido">← 返回北海道</Link>
+            : town
+              ? <Link className="back-to-map" to="/japan?region=honshu">← 返回本州</Link>
+              : <Link className="back-to-map" to="/japan">← 返回地圖</Link>}
           <p className="resort-location">{town.prefecture} · {town.name}</p>
           <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}>{resort}</h1>
         </div>

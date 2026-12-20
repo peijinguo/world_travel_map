@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import HomeWaves from "../../component/HomeWaves";
 import { japanPrefecturePaths, municipalityPaths } from "../../municipalityPaths";
@@ -511,7 +511,12 @@ function Home() {
   // on top of every marker. Moving the hovered marker itself in the DOM would
   // drop its :hover and pointer state, so it stays put and the copy shows.
   const [hoverId, setHoverId] = useState(null);
-  const [regionId, setRegionId] = useState(null);
+  // A resort page's 「返回北海道／本州」 opens the map on that island.
+  const [searchParams] = useSearchParams();
+  const [regionId, setRegionId] = useState(() => {
+    const region = searchParams.get("region");
+    return mapRegions[region] ? region : null;
+  });
   const pickRegion = (id) => {
     if (!id || editing) return;
     setActiveId(null);
