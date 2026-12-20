@@ -434,17 +434,8 @@ const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size =
     y0 = Math.min(y0, y - 32 * size);
     y1 = Math.max(y1, y + 52 * size);
   });
-  // Zoomed to one island, grow the box so the island sits in its middle.
-  if (bounds !== JAPAN_BOUNDS) {
-    const cx = (bounds[0] + bounds[2]) / 2;
-    const half = Math.max(cx - x0, x1 - cx);
-    x0 = cx - half;
-    x1 = cx + half;
-    const cy = (bounds[1] + bounds[3]) / 2;
-    const halfY = Math.max(cy - y0, y1 - cy);
-    y0 = cy - halfY;
-    y1 = cy + halfY;
-  }
+  // The box hugs the island and its icons together, so on an island the whole
+  // group (not the land alone) sits in the middle of the screen.
   const pad = 3 * scale;
   return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map((n) => Math.round(n * 10) / 10).join(" ");
 };
