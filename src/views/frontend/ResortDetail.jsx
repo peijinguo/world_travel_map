@@ -1570,6 +1570,7 @@ function ResortDetail() {
   const [forecast, setForecast] = useState(null);
   const [weatherState, setWeatherState] = useState("loading");
   const [snowSapporoResult, setSnowSapporoResult] = useState(null);
+  const [isHeroCompact, setIsHeroCompact] = useState(false);
   const heroRef = useRef(null);
 
   // Notes are keyed by a resort's position in its town; when resorts were
@@ -1613,6 +1614,16 @@ function ResortDetail() {
       : "loading";
   const snowSapporoWeather =
     snowSapporoState === "ready" ? snowSapporoResult.weather : null;
+
+  useEffect(() => {
+    const updateCompactHero = () => {
+      const heroBottom = heroRef.current?.getBoundingClientRect().bottom ?? Infinity;
+      setIsHeroCompact(heroBottom <= 88);
+    };
+    updateCompactHero();
+    window.addEventListener("scroll", updateCompactHero, { passive: true });
+    return () => window.removeEventListener("scroll", updateCompactHero);
+  }, []);
 
   useEffect(() => {
     if (!town || !resort) return undefined;
@@ -1700,6 +1711,15 @@ function ResortDetail() {
         </div>
         <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
       </section>
+      {isHeroCompact && (
+        <section className="compact-resort-hero" aria-label={`${resort} resort heading`}>
+          <div>
+            <p className="resort-location">{town.prefecture} · {town.name}</p>
+            <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}>{resort}</h1>
+          </div>
+          <div className="resort-hero-motif" aria-hidden="true"><HandDrawnMotif type={town.motif} /></div>
+        </section>
+      )}
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className={`trail-card resort-info-card${hasStatusTabs ? " is-tight" : ""}`}>
