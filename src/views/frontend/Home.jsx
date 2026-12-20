@@ -630,6 +630,7 @@ function Home() {
             role="img"
             aria-label="日本雪場互動地圖"
             onPointerMove={editing ? moveDrag : undefined}
+            onContextMenu={(event) => event.preventDefault()}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
           >

@@ -532,3 +532,10 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 .panel-topline:has(.map-back) { align-items: center; gap: 10px; }
 .panel-topline .map-back { flex: none; white-space: nowrap; }
 .panel-topline:has(.map-back) span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; letter-spacing: .12em; }
+// A long press on the map (icons, names) must not start iOS text selection,
+// the callout menu or an image drag, especially while arranging icons.
+.map-stage, .map-stage * {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
