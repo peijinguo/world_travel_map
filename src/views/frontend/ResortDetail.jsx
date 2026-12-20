@@ -417,6 +417,21 @@ const canmoreCourses = [
   { id: 7, name: "キャニオンコース", level: "上級・未壓雪", length: 240, average: 16, maximum: 29 },
   { id: 8, name: "デスバレーコース", level: "超上級・未壓雪", length: 103, average: 27.5, maximum: 31 },
 ];
+// 取自大鰐温泉スキー場官網ゲレンデ情報（https://www.owani-ski.com/slope/），雪道圖為官網 2026–27 ゲレンデマップ PDF。
+const owaniGuideUrl = "https://www.owani-ski.com/slope/";
+const owaniMapPdfUrl = "https://www.owani-ski.com/wp-content/uploads/2026/12/map2027.pdf";
+const owaniCourseMapImage = `${import.meta.env.BASE_URL}assets/owani-course-map.jpg`;
+const owaniCourses = [
+  { id: 1, name: "ラビットコース", level: "初中級", length: 700, average: 14, maximum: 20 },
+  { id: 2, name: "雨池国際コース", level: "中高級", length: 2100, average: 17, maximum: 28 },
+  { id: 3, name: "滝の沢ゲレンデ", level: "高級・深雪", length: 350, average: 25, maximum: 28 },
+  { id: 4, name: "神沢バーン", level: "超高級", length: 700, average: 20, maximum: 34 },
+  { id: 5, name: "前平バーン", level: "超高級", length: 900, average: 15, maximum: 30 },
+  { id: 6, name: "大谷バーン", level: "初級", length: 200, average: 13, maximum: 20 },
+  { id: 7, name: "ファミリーゲレンデ", level: "初級", length: 400, average: 10, maximum: 15 },
+  { id: 8, name: "パラダイスゲレンデ", level: "初級", length: 530, average: 12, maximum: 20 },
+  { id: 9, name: "雨池パノラマコース", level: "初級", length: 4200, average: 8, maximum: 12 },
+];
 // 取自幌加内・ほろたちスキー場官網ゲレンデ案内（https://www.horotachi-horokanai.com/slopesandcourses）。
 const horotachiGuideUrl = "https://www.horotachi-horokanai.com/slopesandcourses";
 const horotachiCourseMapImage = `${import.meta.env.BASE_URL}assets/horotachi-course-map.jpg`;
@@ -1431,6 +1446,7 @@ function ResortDetail() {
   const isFurano = resort === "富良野滑雪場";
   const isCanmore = resort === "Canmore Ski Village";
   const isHorotachi = resort === "幌立滑雪場";
+  const isOwani = resort === "大鰐溫泉滑雪場";
   const isAppiKogen = resort === "安比高原滑雪場";
   const isAsari = resort === "朝里川溫泉滑雪場";
   const isTeine = resort === "札幌手稻滑雪場";
@@ -1707,6 +1723,43 @@ function ResortDetail() {
                   <summary aria-label="資料來源">i</summary>
                   <p>
                     資料來源：<a href={canmoreGuideUrl} target="_blank" rel="noreferrer">キャンモア ゲレンデガイド ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
+          ) : isOwani ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={owaniMapPdfUrl} target="_blank" rel="noreferrer">
+                  <img src={owaniCourseMapImage} alt="大鰐温泉スキー場 2026–27 官方雪道圖" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {owaniCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {owaniCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length.toLocaleString()} m</dd></div>
+                        <div><dt>平均坡度</dt><dd>{course.average}°</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}°</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">另有オフピステコース（山頂到中間降り場）與越野滑雪道。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={owaniGuideUrl} target="_blank" rel="noreferrer">大鰐温泉スキー場 ゲレンデ情報 ↗</a>
+                    {" · "}
+                    <a href={owaniMapPdfUrl} target="_blank" rel="noreferrer">ゲレンデマップ PDF ↗</a>
                   </p>
                 </details>
               </section>

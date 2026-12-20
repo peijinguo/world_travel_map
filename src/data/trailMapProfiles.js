@@ -35,7 +35,7 @@ export const trailMapProfiles = {
   "岩木山百澤滑雪場": p(7, 4, "steep-left", { zones: 2, summit: 0.47 }),
   "八甲田滑雪場": p(5, 2, "alpine", { zones: 2, summit: 0.5 }),
   "Moya Hills": p(8, 6, "fan", { zones: 2, summit: 0.5 }),
-  "大鰐溫泉滑雪場": p(12, 9, "wide", { zones: 3, summit: 0.49 }),
+  "大鰐溫泉滑雪場": p(9, 3, "wide", { zones: 3, summit: 0.49 }),
   "安比高原滑雪場": p(21, 11, "wide", { zones: 4, summit: 0.47 }),
   "八幡平度假村 Panorama 滑雪場": p(7, 4, "fan", { zones: 2, summit: 0.5 }),
   "八幡平度假村下倉滑雪場": p(12, 3, "ridge-left", { zones: 2, summit: 0.46 }),
