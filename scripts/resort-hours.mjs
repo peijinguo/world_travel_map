@@ -6,6 +6,7 @@
 //   bankei  官網：9:00–21:00
 //   kokusai 官網：9:00–17:00
 //   nanae   官網 gelande：9:00–17:00；夜滑 1/2–2/28 的週五六日 17:00–21:00
+//   kurodake 官網：ロープウェイ 8:00–16:00
 //   kamui   官網 today：9:00–16:00（第 4 吊椅最晚）
 //   canmore 官網：9:00–20:30（夜滑 16:30–20:30）
 //   greenpia 官網 ski：9:00–17:00；夜滑每週五、六 17:00–21:00
@@ -16,6 +17,7 @@ const resorts = {
   teine: () => "20:00",
   bankei: () => "21:00",
   kokusai: () => "17:00",
+  kurodake: () => "16:00",
   kamui: () => "16:00",
   canmore: () => "20:30",
   greenpia: (date) => ([5, 6].includes(date.getUTCDay()) ? "21:00" : "17:00"),

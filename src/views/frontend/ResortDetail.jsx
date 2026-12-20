@@ -14,6 +14,7 @@ import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
+import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
 import { moiwaLiftStatus } from "../../data/moiwaLiftStatus";
@@ -79,6 +80,15 @@ const liveCameras = {
   "安比高原滑雪場": { id: "7CDDE907C6DE", spot: 33301 },
   "八幡平度假村 Panorama 滑雪場": { id: "7CDDE907C38E", spot: 33311 },
   "關溫泉滑雪場": { id: "7CDDE907C4E8", spot: 35437 },
+  // Official YouTube live streams shown on the Kurodake Ropeway site.
+  "大雪山層雲峽黑岳滑雪場": {
+    youtube: [
+      { id: "AZtMZlAMnKY", label: "黑岳山頂方向" },
+      { id: "4CudTiikBCQ", label: "層雲峽溫泉街方向" },
+    ],
+    source: "黒岳ロープウェイ官網 黒岳ライブカメラ",
+    sourceUrl: "https://www.rinyu.co.jp/kurodake/",
+  },
   // Official summit camera: the image endpoint the Kamui "today" page itself shows.
   "Kamui Ski Links": {
     image: "https://www.kamui-skilinks.com/api/live-camera/",
@@ -148,6 +158,40 @@ function LiveCameraLink({ url, source }) {
 // skiday.app 的嵌入播放器：在 540px 寬時，影像固定在 (15, 39.8) 、510×367.2。
 // 用固定寬度載入再等比例縮放，只露出影像本身（不顯示上方資訊列和下方播放拉條）。
 const EMBED_IMAGE = { viewport: 540, left: 15, top: 39.8, width: 510, height: 367.2 };
+
+function LiveCameraYouTube({ resort, streams, source, sourceUrl }) {
+  const [active, setActive] = useState(0);
+  const stream = streams[active];
+  return (
+    <section className="live-camera" aria-labelledby="live-camera-youtube-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-youtube-title"><span className="live-camera-dot" aria-hidden="true" />即時影像</h3>
+      </div>
+      <div className="live-camera-frame live-camera-youtube">
+        <iframe
+          key={stream.id}
+          src={`https://www.youtube.com/embed/${stream.id}?autoplay=1&mute=1&controls=0&playsinline=1`}
+          title={`${resort}即時影像 ${stream.label}`}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
+        </details>
+      </div>
+      {streams.length > 1 && (
+        <div className="live-camera-controls">
+          <div className="live-camera-modes" role="group" aria-label="攝影機">
+            {streams.map((item, index) => (
+              <button type="button" key={item.id} aria-pressed={index === active} onClick={() => setActive(index)}>{item.label}</button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
 function LiveCameraEmbed({ resort, url, source, sourceUrl }) {
   const frameRef = useRef(null);
@@ -1031,7 +1075,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
 
   return (
     <div className="teine-live-status nanae-live-status">
-      <div className="teine-status-tabs" role="tablist" aria-label={`${label}營運狀況`}>
+      <div className={`teine-status-tabs${data.courses ? "" : " is-single"}`} role="tablist" aria-label={`${label}營運狀況`}>
         <button
           className={isLiftTab ? "is-active" : ""}
           type="button"
@@ -1042,6 +1086,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         >
           {liftTabLabel}
         </button>
+{data.courses && (
         <button
           className={!isLiftTab ? "is-active" : ""}
           type="button"
@@ -1052,6 +1097,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         >
           雪道開放狀況
         </button>
+        )}
       </div>
       {isLiftTab && !data.lifts && data.notices ? (
         <div className="teine-lift-zones nanae-status-list live-status-notices" id={`${idPrefix}-lift-panel`} role="tabpanel">
@@ -1363,6 +1409,7 @@ function ResortDetail() {
   const isZaoOnsen = resort === "藏王溫泉滑雪場";
   const isZaoSarukura = resort === "藏王猿倉滑雪場";
   const isKamuiSkiLinks = resort === "Kamui Ski Links";
+  const isKurodake = resort === "大雪山層雲峽黑岳滑雪場";
   const isSantaPresent = resort === "Santa Present Park";
   const isFurano = resort === "富良野滑雪場";
   const isCanmore = resort === "Canmore Ski Village";
@@ -1376,7 +1423,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1496,6 +1543,8 @@ function ResortDetail() {
               <LiveCameraLink url={liveCamera.link} source={liveCamera.source} />
             ) : liveCamera.image ? (
               <LiveCameraImage key={resort} resort={resort} url={liveCamera.image} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
+            ) : liveCamera.youtube ? (
+              <LiveCameraYouTube resort={resort} streams={liveCamera.youtube} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : liveCamera.embed ? (
               <LiveCameraEmbed resort={resort} url={liveCamera.embed} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : (
@@ -1734,6 +1783,8 @@ function ResortDetail() {
               />
             ) : isHakodateNanae ? (
               <LiveStatusTabs data={nanaeLiftStatus} label="函館七飯滑雪場" idPrefix="nanae" updatedAt={nanaeLiftStatus.updatedAt} />
+            ) : isKurodake ? (
+              <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
             ) : isKamuiSkiLinks ? (
               <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
             ) : isSapporoKokusai ? (

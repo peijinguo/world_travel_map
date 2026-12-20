@@ -283,6 +283,9 @@
 .furano-status-links .teine-status-tabs a:first-child:hover { background: #2c4a72; }
 .furano-status-links p { margin: 0; padding: 8px 14px 14px; color: #4d6a7a; font-size: 13px; font-weight: 700; }
 .live-camera-embed { display: block; }
+.live-camera-youtube iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.teine-status-tabs.is-single { grid-template-columns: 1fr; }
+.trail-card.is-tight .teine-status-tabs.is-single > :first-child { border-top-right-radius: 22px; }
 .live-camera-embed iframe { position: absolute; top: 0; left: 0; max-width: none; border: 0; transform-origin: 0 0; }
 .live-camera-still { aspect-ratio: 4 / 3; }
 .live-camera-still > a { position: absolute; inset: 0; }
