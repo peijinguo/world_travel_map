@@ -46,6 +46,7 @@ const kamuiCourseMapUrl =
   "https://www.kamui-skilinks.com/pdf_data/coursemap2024.pdf";
 const furanoCourseMapImage = `${import.meta.env.BASE_URL}assets/furano-course-map.jpg`;
 const santaPresentCourseMapImage = `${import.meta.env.BASE_URL}assets/santa-present-park-course-map.jpg`;
+const kurodakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kurodake-course-map.jpg`;
 const kamuiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/kamui-ski-links-course-map.png`;
 const pippuTrailMapUrl =
@@ -1734,6 +1735,12 @@ function ResortDetail() {
                 <p className="zao-sarukura-course-note">另有「新連結コース（計画中）」規劃路線，尚非現行開放雪道。</p>
               </section>
             </>
+          ) : isKurodake ? (
+            <figure className="official-trail-map">
+              <a href={kurodakeCourseMapImage} target="_blank" rel="noreferrer">
+                <img src={kurodakeCourseMapImage} alt="大雪山黒岳スキー場官方雪道圖" />
+              </a>
+            </figure>
           ) : isSantaPresent ? (
             <figure className="official-trail-map">
               <a href={santaPresentCourseMapImage} target="_blank" rel="noreferrer">
