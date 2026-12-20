@@ -435,7 +435,7 @@ const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size =
     x0 = Math.min(x0, x - 32 * size);
     x1 = Math.max(x1, x + 32 * size);
     y0 = Math.min(y0, y - 32 * size);
-    y1 = Math.max(y1, y + 52 * size);
+    y1 = Math.max(y1, y + 32 * size);
   });
   // The box hugs the island and its icons together, so on an island the whole
   // group (not the land alone) sits in the middle of the screen.
