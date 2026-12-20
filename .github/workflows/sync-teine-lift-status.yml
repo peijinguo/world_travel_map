@@ -52,6 +52,7 @@ jobs:
           # (scripts/resort-hours.mjs); the 08:00 JST daily sync covers all.
           if node scripts/resort-hours.mjs teine; then node scripts/sync-teine-lift-status.mjs; fi
           if node scripts/resort-hours.mjs bankei; then node scripts/sync-bankei-status.mjs; fi
+          if node scripts/resort-hours.mjs moiwa; then node scripts/sync-moiwa-lift-status.mjs || echo "::warning::Moiwa status sync failed."; fi
           if node scripts/resort-hours.mjs nanae; then node scripts/sync-nanae-lift-status.mjs || echo "::warning::Nanae status sync failed."; fi
           if node scripts/resort-hours.mjs kurodake; then node scripts/sync-kurodake-status.mjs || echo "::warning::Kurodake status sync failed."; fi
           if node scripts/resort-hours.mjs kamui; then node scripts/sync-kamui-status.mjs || echo "::warning::Kamui status sync failed."; fi
@@ -74,7 +75,7 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js; then
+          if git diff --quiet -- src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Official status has not changed."
           else
@@ -86,7 +87,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js
+          git add src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js
           git commit -m "chore: sync ski resort live status"
           git pull --rebase origin main
           git push

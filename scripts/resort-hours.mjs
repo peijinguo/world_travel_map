@@ -5,6 +5,7 @@
 //   teine   官網 gelande-report：Highland 9:00–16:00、Olympia 含夜滑 9:00–20:00
 //   bankei  官網：9:00–21:00
 //   kokusai 官網：9:00–17:00
+//   moiwa   官網 skiareainformation：9:00–21:00
 //   nanae   官網 gelande：9:00–17:00；夜滑 1/2–2/28 的週五六日 17:00–21:00
 //   kurodake 官網：ロープウェイ 8:00–16:00
 //   kamui   官網 today：9:00–16:00（第 4 吊椅最晚）
@@ -21,6 +22,7 @@ const resorts = {
   teine: () => "20:00",
   bankei: () => "21:00",
   kokusai: () => "17:00",
+  moiwa: () => "21:00",
   kurodake: () => "16:00",
   onze: () => "23:00",
   owani: () => "16:30",

@@ -392,6 +392,13 @@ const regionBounds = {
   hokkaido: [1360, 1320, 1512, 1460],
   honshu: [1137, 1455, 1418, 1731],
 };
+// How each island's view is placed, tuned on the user's phone:
+// landPull 0 centres land + icons as one group, 1 centres the land alone;
+// topRoom adds map units above the group, moving it down.
+const regionView = {
+  hokkaido: { landPull: 0.5, topRoom: 0 },
+  honshu: { landPull: 0, topRoom: 14 },
+};
 // Zoomed to one island on a phone, icons shrink and pull in by this much, so
 // the island itself gets most of the screen.
 const ISLAND_ICON_SCALE = 0.5;
@@ -424,7 +431,7 @@ function FittedMotif({ type }) {
     </g>
   );
 }
-const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size = 1) => {
+const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size = 1, view = null) => {
   let [x0, y0, x1, y1] = bounds;
   if (!towns.length) return [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].join(" ");
   towns.forEach((town) => {
@@ -437,17 +444,17 @@ const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1, size =
     y0 = Math.min(y0, y - 32 * size);
     y1 = Math.max(y1, y + 32 * size);
   });
-  // On an island, the screen's middle sits halfway between the middle of the
-  // whole group (land and icons) and the middle of the land, so neither the
-  // icons nor the island look pushed to one side.
-  if (bounds !== JAPAN_BOUNDS) {
+  // On an island, the screen's middle sits between the middle of the whole
+  // group (land and icons) and the middle of the land, by view.landPull.
+  if (view) {
     const recentre = (lo, hi, landLo, landHi) => {
-      const centre = ((lo + hi) / 2 + (landLo + landHi) / 2) / 2;
+      const centre = (lo + hi) / 2 + ((landLo + landHi) / 2 - (lo + hi) / 2) * view.landPull;
       const half = Math.max(centre - lo, hi - centre);
       return [centre - half, centre + half];
     };
     [x0, x1] = recentre(x0, x1, bounds[0], bounds[2]);
     [y0, y1] = recentre(y0, y1, bounds[1], bounds[3]);
+    y0 -= view.topRoom;
   }
   const pad = 3 * scale;
   return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map((n) => Math.round(n * 10) / 10).join(" ");
@@ -549,6 +556,7 @@ function Home() {
       regionId ? regionBounds[regionId] : JAPAN_BOUNDS,
       regionId ? ISLAND_ICON_SCALE : 1,
       regionId ? ISLAND_ICON_SIZE : 1,
+      regionId ? regionView[regionId] : null,
     ),
     [savedOffsets, editing, regionId],
   );
