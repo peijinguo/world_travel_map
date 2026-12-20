@@ -45,6 +45,18 @@ function extractStatus(rawHtml) {
     ...toStatus(field(item, "right"), "開放", "關閉"),
   }));
 
+  // 官網 course-guide 的動態地圖：底圖 + 每條雪道（open/close PNG）與纜車（運行中為 GIF 動畫）的同尺寸圖層。
+  const layers = (device) => {
+    const block = html.match(new RegExp(`<div class="course-status-item ${device}-only">([\\s\\S]*?)</div>`))?.[1] ?? "";
+    return [...block.matchAll(/<img[^>]*src="(https:\/\/sapporo-moiwa\.jp\/[^"]+)"/g)].map(([, src]) => src);
+  };
+  const background = (device) => html.match(new RegExp(`<span class="${device}-only"><img[^>]*src="(https://sapporo-moiwa\\.jp/[^"]+)"`))?.[1] ?? "";
+  const map = {
+    pc: { background: background("pc"), layers: layers("pc") },
+    sp: { background: background("sp"), layers: layers("sp") },
+  };
+  if (!map.pc.background || !map.sp.background || map.pc.layers.length < 1) throw new Error("找不到官網動態地圖圖層");
+
   if (lifts.length < 1) throw new Error("官網纜車資料為空");
   if (courses.length < 1) throw new Error("官網雪道資料為空");
   return {
@@ -52,6 +64,7 @@ function extractStatus(rawHtml) {
     sourceUrl: officialUrl,
     lifts,
     courses,
+    map,
   };
 }
 

@@ -103,7 +103,7 @@
 .sapporo-moiwa-official-map > a { position: relative; display: block; }
 .sapporo-moiwa-official-map > a span { display: block; min-width: 0; background: #e8f1f4; }
 .sapporo-moiwa-official-map > a span:first-child img { width: 100%; height: auto; }
-.sapporo-moiwa-official-map > a { display: grid; grid-template-columns: 2240fr 1450fr; gap: 3px; background: #fff; }
+.sapporo-moiwa-official-map > a { display: grid; grid-template-columns: 1464fr 1372fr; gap: 3px; background: #fff; }
 .sapporo-moiwa-official-map > a span { display: flex; align-items: center; }
 @media (max-width: 720px) { .sapporo-moiwa-official-map > a { grid-template-columns: 1fr; } }
 .sapporo-moiwa-official-map > a span + span img { width: 100%; height: auto; }
@@ -1289,4 +1289,14 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
   .trail-card.is-tight .live-camera { margin-bottom: 16px; }
   .trail-card.is-tight .live-camera-heading { padding: 12px 8px 0; }
+}
+// 藻岩山北斜面：官網 course-guide 的動態地圖（底圖 + 同尺寸的雪道／纜車圖層，運行中的纜車是 GIF 動畫）。
+.sapporo-moiwa-official-map > a .moiwa-live-map { display: block; }
+.moiwa-live-map > span { position: relative; display: block; }
+.moiwa-live-map > span > img { display: block; width: 100%; height: auto; }
+.moiwa-live-map > span > img + img { position: absolute; inset: 0; height: 100%; }
+.moiwa-live-map-sp { display: none !important; }
+@media (max-width: 720px) {
+  .moiwa-live-map-pc { display: none !important; }
+  .moiwa-live-map-sp { display: block !important; }
 }
