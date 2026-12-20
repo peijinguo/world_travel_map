@@ -917,7 +917,7 @@ function AsariLiftStatus() {
 }
 
 function MoiwaLiftStatus() {
-  const [activeTab, setActiveTab] = useState("courses");
+  const [activeTab, setActiveTab] = useState("lifts");
   const isCourseTab = activeTab === "courses";
   const items = isCourseTab ? moiwaLiftStatus.courses : moiwaLiftStatus.lifts;
   const openCount = items.filter((item) => item.status === (isCourseTab ? "開放" : "運行中")).length;
@@ -931,22 +931,22 @@ function MoiwaLiftStatus() {
         <button
           type="button"
           role="tab"
-          aria-selected={isCourseTab}
-          aria-controls="moiwa-course-panel"
-          className={isCourseTab ? "is-active" : ""}
-          onClick={() => setActiveTab("courses")}
-        >
-          雪道開放資訊
-        </button>
-        <button
-          type="button"
-          role="tab"
           aria-selected={!isCourseTab}
           aria-controls="moiwa-lift-panel"
           className={!isCourseTab ? "is-active" : ""}
           onClick={() => setActiveTab("lifts")}
         >
           纜車運行狀況
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isCourseTab}
+          aria-controls="moiwa-course-panel"
+          className={isCourseTab ? "is-active" : ""}
+          onClick={() => setActiveTab("courses")}
+        >
+          雪道開放狀況
         </button>
       </div>
       <div id={isCourseTab ? "moiwa-course-panel" : "moiwa-lift-panel"} role="tabpanel">
@@ -958,7 +958,7 @@ function MoiwaLiftStatus() {
           </div>
         </div>
       </div>
-      <ul aria-label={isCourseTab ? "札幌藻岩山滑雪場官方雪道開放資訊" : "札幌藻岩山滑雪場官方纜車運行狀況"}>
+      <ul aria-label={isCourseTab ? "札幌藻岩山滑雪場官方雪道開放狀況" : "札幌藻岩山滑雪場官方纜車運行狀況"}>
         {items.map((item) => (
           <li key={item.officialName}>
             <div><strong>{item.officialName}</strong></div>
@@ -977,8 +977,18 @@ function MoiwaLiftStatus() {
   );
 }
 
+// 官網的「予定」字樣改成中文顯示。
+const kokusaiLiftNames = {
+  スカイキャビン８: "Sky Cabin 8 纜車",
+  メルヘンクワッドリフト: "Meruhen 4 人座吊椅",
+  エコークワッドリフト: "Echo 4 人座吊椅",
+  ウッディーペアリフト: "Woody 雙人吊椅",
+  スノーエスカレーター: "雪地電扶梯",
+};
+const kokusaiStatusLabel = (status) => ({ 運行予定: "預定運行", 開放予定: "預定開放", 開放中: "開放" })[status] ?? status;
+
 function SapporoKokusaiLiftStatus() {
-  const [activeTab, setActiveTab] = useState("courses");
+  const [activeTab, setActiveTab] = useState("lifts");
   const openCount = kokusaiLiftStatus.lifts.filter((lift) => lift.status === "運行中").length;
   const statusClass = (status) => status === "運行中" ? "is-open" : status === "運行予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : status === "暫停運行" ? "is-paused" : "";
   const courseStatusClass = (status) => status === "開放中" ? "is-open" : status === "開放予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : "";
@@ -989,22 +999,22 @@ function SapporoKokusaiLiftStatus() {
         <button
           type="button"
           role="tab"
-          aria-selected={activeTab === "courses"}
-          aria-controls="kokusai-course-panel"
-          className={activeTab === "courses" ? "is-active" : ""}
-          onClick={() => setActiveTab("courses")}
-        >
-          コース情報
-        </button>
-        <button
-          type="button"
-          role="tab"
           aria-selected={activeTab === "lifts"}
           aria-controls="kokusai-lift-panel"
           className={activeTab === "lifts" ? "is-active" : ""}
           onClick={() => setActiveTab("lifts")}
         >
-          リフト運行情報
+          纜車運行狀況
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "courses"}
+          aria-controls="kokusai-course-panel"
+          className={activeTab === "courses" ? "is-active" : ""}
+          onClick={() => setActiveTab("courses")}
+        >
+          雪道開放狀況
         </button>
       </div>
       {activeTab === "lifts" ? (
@@ -1018,17 +1028,17 @@ function SapporoKokusaiLiftStatus() {
         </div>
       </div>
       <div className="kokusai-lift-status-legend" aria-label="纜車狀態圖例">
-        {[["運行中", "is-open"], ["運行予定", "is-scheduled"], ["天候調查／暫停", "is-checking"], ["停止運行", ""]].map(([label, className]) => <span className={className} key={label}>{label}</span>)}
+        {[["運行中", "is-open"], ["預定運行", "is-scheduled"], ["天候調查／暫停", "is-checking"], ["停止運行", ""]].map(([label, className]) => <span className={className} key={label}>{label}</span>)}
       </div>
       <ul aria-label="札幌國際滑雪場官方纜車運行狀況">
         {kokusaiLiftStatus.lifts.map((lift) => (
           <li key={lift.id}>
             <b className="kokusai-lift-number">{lift.id}</b>
             <div>
-              <strong>{lift.officialName}</strong>
-              <small>{lift.name} · {lift.type} · {lift.distance}</small>
+              <strong>{kokusaiLiftNames[lift.officialName] ?? lift.name}</strong>
+              <small>{lift.officialName}{lift.distance !== "—" && ` · ${lift.distance}`}</small>
             </div>
-            <span className={`kamui-lift-closed ${statusClass(lift.status)}`}>{lift.status}</span>
+            <span className={`kamui-lift-closed ${statusClass(lift.status)}`}>{kokusaiStatusLabel(lift.status)}</span>
           </li>
         ))}
       </ul>
@@ -1046,12 +1056,12 @@ function SapporoKokusaiLiftStatus() {
           <ul className="kokusai-course-status-list" aria-label="札幌國際滑雪場官方雪道開放狀況">
             {kokusaiLiftStatus.courses.map((course) => (
               <li key={course.id}>
-                <b className={`kokusai-course-level is-${course.level}`}>{course.level}</b>
+                <b className={`kokusai-course-level is-${course.level}`}>{course.level === "上級" ? "高級" : course.level}</b>
                 <div>
                   <strong>{course.officialName}</strong>
                   <small>最大 {course.maxSlope} · 平均 {course.averageSlope} · {course.distance}</small>
                 </div>
-                <span className={`kamui-lift-closed ${courseStatusClass(course.status)}`}>{course.status}</span>
+                <span className={`kamui-lift-closed ${courseStatusClass(course.status)}`}>{kokusaiStatusLabel(course.status)}</span>
               </li>
             ))}
           </ul>
@@ -1388,7 +1398,7 @@ function BankeiStatusTabs() {
           aria-controls="bankei-course-panel"
           onClick={() => setActiveTab("courses")}
         >
-          雪道運行資訊
+          雪道開放狀況
         </button>
       </div>
       <div
@@ -1399,7 +1409,7 @@ function BankeiStatusTabs() {
         <div className="bankei-status-summary">
           <strong>{isLiftTab ? "纜車" : "雪道／設施"}官方狀態</strong>
         </div>
-        <ul aria-label={isLiftTab ? "札幌盤溪纜車運行狀況" : "札幌盤溪雪道運行資訊"}>
+        <ul aria-label={isLiftTab ? "札幌盤溪纜車運行狀況" : "札幌盤溪雪道開放狀況"}>
           {items.map((item) => {
             const open = item.status === "運行中" || item.status === "開放";
             return (
