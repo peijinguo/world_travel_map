@@ -17,6 +17,7 @@ import { kamuiStatus } from "../../data/kamuiStatus";
 import { pippuStatus } from "../../data/pippuStatus";
 import { skidayCameras } from "../../data/skidayCameras";
 import { owaniStatus } from "../../data/owaniStatus";
+import { onzeStatus } from "../../data/onzeStatus";
 import { mashikeStatus } from "../../data/mashikeStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
@@ -1600,7 +1601,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isKamoidake || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isOfficialOnze || isKamoidake || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -2118,6 +2119,14 @@ function ResortDetail() {
                 liftNote="官網沒有逐條纜車的即時狀態，以上依官方開放雪道推算，並以當天的纜車公告修正。"
                 updatedAt={canmoreStatus.updatedAt}
               />
+            ) : isOfficialOnze ? (
+              <LiveStatusTabs
+                data={{ ...onzeStatus, notes: [onzeStatus.summary].filter(Boolean) }}
+                label="スノークルーズオーンズ"
+                idPrefix="onze"
+                updatedAt={onzeStatus.updatedAt}
+                liftNote={onzeStatus.comment}
+              />
             ) : isKamoidake ? (
               <KamoidakeStatusLinks />
             ) : isFurano ? (
@@ -2249,21 +2258,18 @@ function ResortDetail() {
             </>
           ) : isOfficialOnze ? (
             <>
-              <div className="official-moiwa-status">
-                <span aria-hidden="true">⏸</span>
-                <div><strong>SEASON CLOSED</strong><p>官方公告：2026 年 3 月 29 日已結束本季營運。</p></div>
-              </div>
               <div className="current-weather-main">
-                <span><WeatherIcon kind="sleet" /></span>
-                <strong>4°</strong>
-                <p>濕雪</p>
+                <span><WeatherIcon kind={onzeStatus.weather?.kind ?? "cloud"} /></span>
+                <strong>{(onzeStatus.weather?.temperature ?? "").replace(/℃|°C/, "")}°</strong>
+                <p>{onzeStatus.weather?.label}</p>
               </div>
               <dl className="weather-metrics">
-                <div><dt>營運狀態</dt><dd>休業</dd></div>
-                <div><dt>風速</dt><dd>2 m/s</dd></div>
-                <div><dt>積雪</dt><dd>30 cm</dd></div>
+                <div><dt>營運狀態</dt><dd>{onzeStatus.open ? "營業中" : "休業"}</dd></div>
+                <div><dt>風速</dt><dd>{(onzeStatus.weather?.wind ?? "").replace(/m$/, " m/s")}</dd></div>
+                <div><dt>積雪</dt><dd>{(onzeStatus.weather?.snowDepth ?? "").replace(/cm$/, " cm")}</dd></div>
+                {onzeStatus.weather?.snowQuality && <div><dt>雪質</dt><dd>{onzeStatus.weather.snowQuality}</dd></div>}
               </dl>
-              <small>官方更新：3 月 29 日 23:00</small>
+              <small>官方更新：{onzeStatus.updatedAt}</small>
               <a className="official-weather-link" href="https://onze.jp/" target="_blank" rel="noreferrer">查看 Snow Cruise Onze 官方雪況公告 ↗</a>
             </>
           ) : usesSnowSapporo && snowSapporoState === "ready" && snowSapporoWeather ? (
