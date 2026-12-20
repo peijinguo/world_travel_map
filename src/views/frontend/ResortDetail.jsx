@@ -609,6 +609,9 @@ function parseSnowSapporoWeather(html, sourceName) {
   };
 }
 
+// 湯澤町 dropped GALA 湯澤 (0) and 岩原 (3) on 2026-12-20.
+const legacyNoteIndex = { yuzawa: [1, 2, 4, 5, 6] };
+
 function ResortExperienceNote({ resort, storageKey }) {
   const {
     user,
@@ -1442,7 +1445,10 @@ function ResortDetail() {
   const [isHeroCompact, setIsHeroCompact] = useState(false);
   const heroRef = useRef(null);
 
-  const noteStorageKey = `resort-experience:${townId}:${resortIndex}`;
+  // Notes are keyed by a resort's position in its town; when resorts were
+  // removed from a town, the ones left keep their old position here.
+  const noteIndex = legacyNoteIndex[townId]?.[Number(resortIndex)] ?? resortIndex;
+  const noteStorageKey = `resort-experience:${townId}:${noteIndex}`;
   const isOfficialMoiwa = resort === "Niseko Moiwa";
   const isOfficialOnze = resort === "Snow Cruise Onze";
   const isZaoOnsen = resort === "藏王溫泉滑雪場";

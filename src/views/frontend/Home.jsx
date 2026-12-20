@@ -295,7 +295,7 @@ export const snowTowns = [
     visualY: -30,
     pinVisual: true,
     note: "溫泉雪鄉",
-    resorts: ["GALA 湯澤", "苗場滑雪場", "神樂滑雪場", "岩原滑雪場", "湯澤高原", "神立 Snow Resort", "中里 Snow Wood"],
+    resorts: ["苗場滑雪場", "神樂滑雪場", "湯澤高原", "神立 Snow Resort", "中里 Snow Wood"],
   },
   {
     id: "hakuba",
