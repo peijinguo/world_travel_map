@@ -1624,6 +1624,15 @@ function ResortDetail() {
   const hasStatusTabs = isOfficialOnze || isKamoidake || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
+  // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
+  // every resort that has one (user's choice); the older per-resort sources
+  // (Teine's own sync, Snow Sapporo, Onze's site, …) only fill in otherwise.
+  const hasSnowForecast = Boolean(snowForecasts.resorts?.[`${townId}/${resortIndex}`]);
+  const wxTeine = isTeine && !hasSnowForecast;
+  const wxOnze = isOfficialOnze && !hasSnowForecast;
+  const wxZaoSarukura = isZaoSarukura && !hasSnowForecast;
+  const wxAppi = isAppiKogen && !hasSnowForecast;
+  const wxSnowSapporo = usesSnowSapporo && !hasSnowForecast;
   const snowSapporoState = !usesSnowSapporo
     ? "idle"
     : snowSapporoResult?.sourceName === snowSapporoConfig.sourceName
@@ -2223,10 +2232,10 @@ function ResortDetail() {
         <div className="resort-weather-column">
           <article className="current-weather-card resort-info-card">
           <h2><span className="brush-title">目前天氣</span></h2>
-          {!isTeine && !isOfficialOnze && !isZaoSarukura && !isAppiKogen && (usesSnowSapporo ? snowSapporoState === "loading" : weatherState === "loading") && <p className="weather-message">正在取得最新預報…</p>}
-          {!isTeine && !isOfficialOnze && !isZaoSarukura && !isAppiKogen && (usesSnowSapporo ? snowSapporoState === "error" : weatherState === "error") && <p className="weather-message">暫時無法取得天氣資料，請稍後再試。</p>}
+          {!wxTeine && !wxOnze && !wxZaoSarukura && !wxAppi && (wxSnowSapporo ? snowSapporoState === "loading" : weatherState === "loading") && <p className="weather-message">正在取得最新預報…</p>}
+          {!wxTeine && !wxOnze && !wxZaoSarukura && !wxAppi && (wxSnowSapporo ? snowSapporoState === "error" : weatherState === "error") && <p className="weather-message">暫時無法取得天氣資料，請稍後再試。</p>}
           {isOfficialMoiwa && <><div className="official-moiwa-status"><span aria-hidden="true">⏸</span><div><strong>2025–26 SEASON COMPLETE</strong><p>官方公告：本季營運已結束。</p></div></div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方即時公告 ↗</a></StatusSourceToggle></>}
-          {isTeine ? (
+          {wxTeine ? (
             <>
               <div className="current-weather-main">
                 <span><WeatherIcon kind={snowSapporoWeatherKind(teineSnowForecast.current.weather)} /></span>
@@ -2243,7 +2252,7 @@ function ResortDetail() {
                 <a href={teineSnowForecast.sourceUrl} target="_blank" rel="noreferrer">查看 Sapporo Teine 即時雪況 ↗</a>
               </StatusSourceToggle>
             </>
-          ) : isAppiKogen ? (
+          ) : wxAppi ? (
             <>
               <div className="current-weather-main">
                 <span aria-hidden="true">雲</span>
@@ -2260,7 +2269,7 @@ function ResortDetail() {
                 <a href={appiWeatherUrl} target="_blank" rel="noreferrer">查看安比高原官方即時天氣 ↗</a>
               </StatusSourceToggle>
             </>
-          ) : isZaoSarukura ? (
+          ) : wxZaoSarukura ? (
             <>
               <div className="official-moiwa-status">
                 <span aria-hidden="true">⏸</span>
@@ -2284,7 +2293,7 @@ function ResortDetail() {
                 <a href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">查看藏王猿倉官方雪況 ↗</a>
               </StatusSourceToggle>
             </>
-          ) : isOfficialOnze ? (
+          ) : wxOnze ? (
             <>
               <div className="current-weather-main">
                 <span><WeatherIcon kind={onzeStatus.weather?.kind ?? "cloud"} /></span>
@@ -2302,7 +2311,7 @@ function ResortDetail() {
                 <a href={onzeStatus.sourceUrl} target="_blank" rel="noreferrer">查看 Snow Cruise Onze 官方雪況公告 ↗</a>
               </StatusSourceToggle>
             </>
-          ) : usesSnowSapporo && snowSapporoState === "ready" && snowSapporoWeather ? (
+          ) : wxSnowSapporo && snowSapporoState === "ready" && snowSapporoWeather ? (
             <>
               <div className="current-weather-main">
                 <span><WeatherIcon kind={snowSapporoWeatherKind(snowSapporoWeather.weather)} /></span>
@@ -2338,12 +2347,12 @@ function ResortDetail() {
 
           <section className="snow-forecast-card">
             <div className="forecast-heading">
-              <div><h2><span className="brush-title">未來 {isTeine ? 7 : daily?.length || 7} 天降雪量</span></h2></div>
+              <div><h2><span className="brush-title">未來 {wxTeine ? 7 : daily?.length || 7} 天降雪量</span></h2></div>
               <small>單位：cm</small>
             </div>
-            {!isTeine && weatherState === "loading" && <p className="weather-message">正在載入 7 天降雪預報…</p>}
-            {!isTeine && weatherState === "error" && <p className="weather-message">降雪預報暫時無法顯示。</p>}
-            {isTeine && (
+            {!wxTeine && weatherState === "loading" && <p className="weather-message">正在載入 7 天降雪預報…</p>}
+            {!wxTeine && weatherState === "error" && <p className="weather-message">降雪預報暫時無法顯示。</p>}
+            {wxTeine && (
               <div className="snowfall-chart">
                 {teineSnowForecast.days.map((day) => {
                   const label = forecastDayLabel(day.date);
@@ -2360,7 +2369,7 @@ function ResortDetail() {
               </div>
             )}
             {isOfficialMoiwa && weatherState === "ready" && <div className="official-forecast"><div className="moiwa-forecast-grid">{daily.slice(0, 5).map((day) => <div className="moiwa-forecast-day" key={day.date}><strong>{forecastDayLabel(day.date)}</strong><span className="moiwa-weather-icon"><WeatherIcon kind={weatherKind(day.code)} /></span><p><b>{Math.round(day.max)}°</b> <i>{Math.round(day.min)}°</i></p><small>風速 {Math.round(day.wind)} km/h</small><em>{day.snowfall.toFixed(1)} cm</em></div>)}</div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方 Snow Forecast ↗</a></StatusSourceToggle></div>}
-            {!isTeine && !isOfficialMoiwa && weatherState === "ready" && (
+            {!wxTeine && !isOfficialMoiwa && weatherState === "ready" && (
               <div className="snowfall-chart">
                 {daily.map((day) => {
                   const label = forecastDayLabel(day.date);
@@ -2379,13 +2388,13 @@ function ResortDetail() {
             <details className="weather-source">
               <summary aria-label="資料來源">i</summary>
               <p>
-                {isTeine
+                {wxTeine
                   ? "降雪資料由 Snow-Forecast 的 Sapporo Teine 682 m 預報提供。"
-                  : isAppiKogen
+                  : wxAppi
                   ? `目前天氣由安比高原官方網站提供；${forecastSourceNote}`
-                  : isZaoSarukura
+                  : wxZaoSarukura
                   ? `目前天氣與雪場狀態由藏王猿倉官方網站提供；${forecastSourceNote}`
-                  : usesSnowSapporo
+                  : wxSnowSapporo
                   ? `目前天氣由 Snow Sapporo 提供；${forecastSourceNote}`
                   : forecastSourceNote}
               </p>
