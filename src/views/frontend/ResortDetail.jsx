@@ -10,6 +10,7 @@ import { zaoLiftStatuses } from "../../data/zaoLiftStatus";
 import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { teineLiftStatus } from "../../data/teineLiftStatus";
+import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
 import { moiwaLiftStatus } from "../../data/moiwaLiftStatus";
@@ -932,6 +933,76 @@ function TeineLiftStatus() {
   );
 }
 
+function NanaeStatusTabs() {
+  const [activeTab, setActiveTab] = useState("lifts");
+  const isLiftTab = activeTab === "lifts";
+  const statusClass = (status) => ({
+    運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
+  })[status] ?? "";
+
+  return (
+    <div className="teine-live-status nanae-live-status">
+      <div className="teine-status-tabs" role="tablist" aria-label="函館七飯營運狀況">
+        <button
+          className={isLiftTab ? "is-active" : ""}
+          type="button"
+          role="tab"
+          aria-selected={isLiftTab}
+          aria-controls="nanae-lift-panel"
+          onClick={() => setActiveTab("lifts")}
+        >
+          纜車運行狀況
+        </button>
+        <button
+          className={!isLiftTab ? "is-active" : ""}
+          type="button"
+          role="tab"
+          aria-selected={!isLiftTab}
+          aria-controls="nanae-course-panel"
+          onClick={() => setActiveTab("courses")}
+        >
+          雪道開放狀況
+        </button>
+      </div>
+      {isLiftTab ? (
+        <div className="teine-lift-zones nanae-status-list" id="nanae-lift-panel" role="tabpanel">
+          <ul aria-label="函館七飯滑雪場官方纜車運行狀況">
+            {nanaeLiftStatus.lifts.map((lift, index) => (
+              <li key={lift.officialName}>
+                <b>{index + 1}</b>
+                <div>
+                  <strong>{lift.name}</strong>
+                  <small>{lift.officialName} · 運行 {lift.hours}{lift.note && ` · ${lift.note}`}</small>
+                </div>
+                <span className={statusClass(lift.status)}>{lift.status}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className="teine-lift-zones teine-course-zones nanae-status-list" id="nanae-course-panel" role="tabpanel">
+          <ul aria-label="函館七飯滑雪場官方雪道開放狀況">
+            {nanaeLiftStatus.courses.map((course) => (
+              <li className="is-course" key={course.officialName}>
+                <b>{course.id}</b>
+                <div>
+                  <strong>{course.officialName}</strong>
+                  <small>{course.level}{course.note && ` · ${course.note}`}</small>
+                </div>
+                <span className={statusClass(course.status)}>{course.status}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="teine-status-source">
+        <small>官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）</small>
+        <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </div>
+    </div>
+  );
+}
+
 function BankeiStatusTabs() {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
@@ -1284,7 +1355,7 @@ function ResortDetail() {
         <article className="trail-card resort-info-card">
           {liveCamera ? (
             <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
-          ) : (
+          ) : !isHakodateNanae && (
             <h2><span className="brush-title">雪道資訊</span></h2>
           )}
           {isSapporoMoiwa ? (
@@ -1450,8 +1521,10 @@ function ResortDetail() {
             <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
           )}
           <div className="lift-route-section">
-            <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>
-            {isKamuiSkiLinks ? (
+            {!isHakodateNanae && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
+            {isHakodateNanae ? (
+              <NanaeStatusTabs />
+            ) : isKamuiSkiLinks ? (
               <KamuiLiftStatus />
             ) : isSapporoKokusai ? (
               <SapporoKokusaiLiftStatus />
