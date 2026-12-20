@@ -283,6 +283,19 @@ function LiveCamera({ resort, camId, spot }) {
   );
 }
 
+// 取自キャンモア官網ゲレンデガイド（https://www.canmore-ski.jp/guide/）。
+const canmoreGuideUrl = "https://www.canmore-ski.jp/guide/";
+const canmoreCourseMapImage = `${import.meta.env.BASE_URL}assets/canmore-course-map.jpg`;
+const canmoreCourses = [
+  { id: 1, name: "ラビットコース", level: "初級", length: 700, average: 8, maximum: 12 },
+  { id: 2, name: "メイプルコース", level: "中級", length: 1280, average: 10, maximum: 15 },
+  { id: 3, name: "ロッキーコース", level: "中級", length: 1570, average: 9, maximum: 18 },
+  { id: 4, name: "カリブーコース", level: "中級・未壓雪", length: 280, average: 16, maximum: 18 },
+  { id: 5, name: "マーモットコース", level: "中級", length: 1200, average: 12, maximum: 17 },
+  { id: 6, name: "バッファローコース", level: "中級・未壓雪", length: 310, average: 13, maximum: 17 },
+  { id: 7, name: "キャニオンコース", level: "上級・未壓雪", length: 240, average: 16, maximum: 29 },
+  { id: 8, name: "デスバレーコース", level: "超上級・未壓雪", length: 103, average: 27.5, maximum: 31 },
+];
 const greenpiaOnumaCourses = [
   { id: 1, name: "ファミリーロード", level: "初級〜中級", length: 1200, maximum: 14 },
   { id: 2, name: "ミルキーウェイ", level: "初級〜中級", length: 550, maximum: 17 },
@@ -1559,6 +1572,42 @@ function ResortDetail() {
                   <summary aria-label="資料來源">i</summary>
                   <p>
                     資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
+          ) : isCanmore ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={canmoreCourseMapImage} target="_blank" rel="noreferrer">
+                  <img src={canmoreCourseMapImage} alt="キャンモアスキービレッジ官方雪道圖" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-labelledby="canmore-course-guide-title">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                    <h3 id="canmore-course-guide-title">雪道資訊</h3>
+                  </div>
+                  <small>共 {canmoreCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {canmoreCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length.toLocaleString()} m</dd></div>
+                        <div><dt>平均坡度</dt><dd>{course.average}°</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}°</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">另有 FIS／SAJ 公認越野滑雪道與兒童用的ちびっこ広場。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={canmoreGuideUrl} target="_blank" rel="noreferrer">キャンモア ゲレンデガイド ↗</a>
                   </p>
                 </details>
               </section>
