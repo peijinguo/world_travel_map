@@ -1244,6 +1244,9 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 22px; }
 .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 22px; }
 .trail-card.is-tight .nanae-status-list { padding: 6px; }
+// 即時影像：標題離卡片上緣、播放列離下方雪道圖多留點空間。
+.trail-card.is-tight .live-camera { margin-bottom: 18px; }
+.trail-card.is-tight .live-camera-heading { padding: 12px 8px 0; }
 @media (max-width: 620px) {
   .resort-info-card.trail-card.is-tight { padding: 8px; border-radius: 22px; }
   .trail-card.is-tight :is(#{$tab-boxes}) { border-radius: 22px; }
@@ -1252,4 +1255,6 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
   .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 18px; }
   .trail-card.is-tight .lift-route-section { margin-top: 8px; }
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
+  .trail-card.is-tight .live-camera { margin-bottom: 16px; }
+  .trail-card.is-tight .live-camera-heading { padding: 12px 8px 0; }
 }
