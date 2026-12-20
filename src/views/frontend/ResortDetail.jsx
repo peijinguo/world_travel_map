@@ -697,8 +697,8 @@ function parseSnowSapporoWeather(html, sourceName) {
   };
 }
 
-// 湯澤町 dropped GALA 湯澤 (0) and 岩原 (3) on 2026-12-20.
-const legacyNoteIndex = { yuzawa: [1, 2, 4, 5, 6] };
+// 湯澤町 kept only 苗場 (was 1) and 神樂 (was 2) on 2026-12-20.
+const legacyNoteIndex = { yuzawa: [1, 2] };
 
 function ResortExperienceNote({ resort, storageKey }) {
   const {
