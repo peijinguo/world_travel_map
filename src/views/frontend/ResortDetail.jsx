@@ -2197,7 +2197,7 @@ function ResortDetail() {
               <dl className="weather-metrics">
                 <div><dt>預報高度</dt><dd>{teineSnowForecast.elevation} m</dd></div>
                 <div><dt>風速</dt><dd>{teineSnowForecast.current.wind} km/h</dd></div>
-                <div><dt>累積雪量</dt><dd><SnowDepth depth={snowForecasts.forecasts?.TeineHighland?.snowDepth} /></dd></div>
+                <div><dt>積雪量</dt><dd><SnowDepth depth={snowForecasts.forecasts?.TeineHighland?.snowDepth} /></dd></div>
               </dl>
               <StatusSourceToggle>
                 Snow-Forecast 發布：{teineSnowForecast.issuedAt}（當地時間）<br />
@@ -2291,8 +2291,14 @@ function ResortDetail() {
               <dl className="weather-metrics">
                 <div><dt>體感</dt><dd>{Math.round(forecast.current.apparent_temperature)}°C</dd></div>
                 <div><dt>風速</dt><dd>{Math.round(forecast.current.wind_speed_10m)} km/h</dd></div>
-                <div><dt>累積雪量</dt><dd><SnowDepth depth={forecast.snowDepth} /></dd></div>
+                <div><dt>積雪量</dt><dd><SnowDepth depth={forecast.snowDepth} /></dd></div>
               </dl>
+              {forecast.source === "snow-forecast" && (
+                <StatusSourceToggle>
+                  Snow-Forecast 山腰{forecast.elevation ? ` ${forecast.elevation} m ` : ""}預報 · 發布：{forecast.issuedAt}（當地時間）<br />
+                  <a href={forecast.sourceUrl} target="_blank" rel="noreferrer">查看 Snow-Forecast 預報 ↗</a>
+                </StatusSourceToggle>
+              )}
             </>
           )}
           </article>
