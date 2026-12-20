@@ -67,6 +67,8 @@ jobs:
           # for 3 hours, so most runs skip it).
           node scripts/sync-teine-snow-forecast.mjs || echo "::warning::Teine forecast sync failed."
           node scripts/sync-snow-forecasts.mjs || echo "::warning::Snow-Forecast sync failed."
+          # Each resort's own published snow depth (積雪量), all day.
+          node scripts/sync-snow-depths.mjs || echo "::warning::Snow depth sync failed."
           # Taoyuan Airport's flight board for 機票住宿; a failure there must
           # not hold up the ski status.
           node scripts/sync-flight-status.mjs || echo "::warning::Flight status sync failed."
@@ -75,7 +77,7 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js; then
+          if git diff --quiet -- src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Official status has not changed."
           else
@@ -87,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js
+          git add src/data/teineLiftStatus.js src/data/bankeiStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/mashikeStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js
           git commit -m "chore: sync ski resort live status"
           git pull --rebase origin main
           git push

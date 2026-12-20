@@ -1,0 +1,69 @@
+// 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
+export const snowDepths = {
+  "fetchedAt": "2026-12-20T17:13:13.627Z",
+  "depths": {
+    "sapporo/0": {
+      "top": 180,
+      "bottom": 130,
+      "updatedAt": null,
+      "source": "Sapporo Teine",
+      "url": "https://www.sapporo-teine.com/snow/"
+    },
+    "sapporo/1": {
+      "top": 180,
+      "bottom": null,
+      "updatedAt": null,
+      "source": "Sapporo Kokusai",
+      "url": "https://www.sapporo-kokusai.jp/"
+    },
+    "sapporo/2": {
+      "top": 60,
+      "bottom": null,
+      "updatedAt": null,
+      "source": "Sapporo Bankei",
+      "url": "https://bankei.co.jp/"
+    },
+    "mori/0": {
+      "top": 5,
+      "bottom": null,
+      "updatedAt": null,
+      "source": "Greenpia Onuma",
+      "url": "https://www.gp-onuma.com/ski/"
+    },
+    "niseko/0": {
+      "top": 190,
+      "bottom": 65,
+      "updatedAt": "12/20 7:33",
+      "source": "Niseko Grand Hirafu",
+      "url": "https://www.grand-hirafu.jp/winter/"
+    },
+    "hakuba/0": {
+      "top": 60,
+      "bottom": null,
+      "updatedAt": "12/20 11:12",
+      "source": "Hakuba Valley",
+      "url": "https://www.hakubavalley.com/"
+    },
+    "hakuba/1": {
+      "top": 50,
+      "bottom": null,
+      "updatedAt": "12/20 17:25",
+      "source": "Hakuba Valley",
+      "url": "https://www.hakubavalley.com/"
+    },
+    "hakuba/2": {
+      "top": 55,
+      "bottom": null,
+      "updatedAt": "12/20 07:36",
+      "source": "Hakuba Valley",
+      "url": "https://www.hakubavalley.com/"
+    },
+    "hakuba/4": {
+      "top": 0,
+      "bottom": null,
+      "updatedAt": "12/21 01:08",
+      "source": "Hakuba Valley",
+      "url": "https://www.hakubavalley.com/"
+    }
+  }
+};

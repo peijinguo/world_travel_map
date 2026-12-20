@@ -10,6 +10,7 @@ import { zaoLiftStatuses } from "../../data/zaoLiftStatus";
 import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { snowForecasts } from "../../data/snowForecasts";
+import { snowDepths } from "../../data/snowDepths";
 import { teineLiftStatus } from "../../data/teineLiftStatus";
 import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
@@ -1592,15 +1593,29 @@ function ResortDetail() {
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
   // every resort that has one (user's choice); the older per-resort sources
   // (Teine's own sync, Snow Sapporo, Onze's site, …) only fill in otherwise.
-  // 積雪量 from the resort's own site where it publishes one (user's choice
-  // for Onze); everything else on the weather card stays Snow-Forecast.
-  const officialSnowDepth = isOfficialOnze && onzeStatus.weather?.snowDepth
-    ? {
-        value: onzeStatus.weather.snowDepth.replace(/\s*cm$/, " cm"),
-        note: `Snow Cruise Onze 官網 ${onzeStatus.updatedAt}（日本時間）`,
-        url: onzeStatus.sourceUrl,
-      }
-    : null;
+  // 積雪量 from the resort's own site wherever it publishes one (user's
+  // choice): scripts/sync-snow-depths.mjs plus the status syncs that already
+  // read it. Other resorts fall back to Snow-Forecast's reported depth.
+  const officialSnowDepth = (() => {
+    const synced = snowDepths.depths?.[`${townId}/${resortIndex}`];
+    if (synced && (synced.top != null || synced.bottom != null)) {
+      const value = synced.top != null && synced.bottom != null && synced.top !== synced.bottom
+        ? `山頂 ${synced.top} / 山腳 ${synced.bottom} cm`
+        : `${synced.top ?? synced.bottom} cm`;
+      return { value, note: `${synced.source} 官網${synced.updatedAt ? ` ${synced.updatedAt}（日本時間）` : ""}`, url: synced.url };
+    }
+    const fromText = (text) => text?.match(/積雪[：:\s]*(\d+)\s*(?:cm|ｃｍ)/)?.[1];
+    if (isOfficialOnze && onzeStatus.weather?.snowDepth) {
+      return { value: onzeStatus.weather.snowDepth.replace(/\s*cm$/, " cm"), note: `Snow Cruise Onze 官網 ${onzeStatus.updatedAt}（日本時間）`, url: onzeStatus.sourceUrl };
+    }
+    if (isKurodake && fromText(kurodakeStatus.snow)) {
+      return { value: `${fromText(kurodakeStatus.snow)} cm`, note: `黑岳官網 ${kurodakeStatus.updatedAt}`, url: kurodakeStatus.sourceUrl };
+    }
+    if (isOwani && fromText(owaniStatus.summary ?? owaniStatus.report)) {
+      return { value: `${fromText(owaniStatus.summary ?? owaniStatus.report)} cm`, note: `大鰐溫泉滑雪場官網 ${owaniStatus.updatedAt}`, url: owaniStatus.sourceUrl };
+    }
+    return null;
+  })();
   const hasSnowForecast = Boolean(snowForecasts.resorts?.[`${townId}/${resortIndex}`]);
   const wxTeine = isTeine && !hasSnowForecast;
   const wxOnze = isOfficialOnze && !hasSnowForecast;
