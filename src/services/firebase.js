@@ -449,3 +449,39 @@ export async function saveLodgingPriceCloud(syncSpaceId, key, total) {
     ),
   );
 }
+
+// Where each town's icon sits on the Japan map (its offset from the town's
+// own spot, in map units), as the owner dragged them in the map's
+// 「調整位置」 mode. One shared document, so every device shows the same map.
+const mapMarkersDoc = async () =>
+  doc(db, "syncSpaces", await sha256Hex("travel-map:__trip-directory__"), "appData", "mapMarkers");
+
+export function subscribeMapMarkerOffsets(onData, onError) {
+  if (!db || !auth) return () => {};
+  let unsubscribe = () => {};
+  let stopped = false;
+  // The rules only let a signed-in (anonymous is enough) visitor read.
+  const stopAuth = onAuthStateChanged(auth, async (user) => {
+    if (!user || stopped) return;
+    unsubscribe();
+    const ref = await mapMarkersDoc();
+    if (stopped) return;
+    unsubscribe = onSnapshot(
+      ref,
+      (snapshot) => onData(snapshot.exists() ? snapshot.data().offsets ?? {} : {}),
+      onError,
+    );
+  });
+  return () => {
+    stopped = true;
+    stopAuth();
+    unsubscribe();
+  };
+}
+
+export async function saveMapMarkerOffsets(offsets) {
+  if (!db || !auth?.currentUser) throw new Error("cloud-not-ready");
+  await withSyncTimeout(
+    setDoc(await mapMarkersDoc(), { offsets, updatedAt: serverTimestamp() }),
+  );
+}

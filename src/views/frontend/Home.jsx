@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import HomeWaves from "../../component/HomeWaves";
 import { japanPrefecturePaths, municipalityPaths } from "../../municipalityPaths";
+import { saveMapMarkerOffsets, subscribeMapMarkerOffsets } from "../../services/firebase";
 
 // Calibrated to the geographic extent of the source SVG. Town anchors are
 // derived from real latitude/longitude instead of hand-positioned pixels.
@@ -269,20 +270,6 @@ export const snowTowns = [
     resorts: ["大鰐溫泉滑雪場"],
   },
   {
-    id: "hachimantai",
-    name: "八幡平市",
-    prefecture: "岩手縣",
-    kana: "HACHIMANTAI",
-    motif: "birch",
-    latitude: 39.9565,
-    longitude: 141.071,
-    visualX: -230,
-    visualY: 73,
-    pinVisual: true,
-    note: "安比高原白樺林",
-    resorts: ["安比高原滑雪場", "八幡平度假村 Panorama 滑雪場", "八幡平度假村下倉滑雪場"],
-  },
-  {
     id: "zao",
     name: "山形市",
     prefecture: "山形縣",
@@ -398,11 +385,11 @@ const markerPositions = separateMarkerPositions(snowTowns);
 const DESKTOP_VIEWBOX = "1005.5 1288 570 755";
 // Japan's outline, grown to take in every icon (half an icon around it) and
 // the name tag under it.
-const PHONE_VIEWBOX = (() => {
+const phoneViewBox = (offsetFor) => {
   let [x0, y0, x1, y1] = [1104, 1320, 1512, 1814];
   snowTowns.forEach((town) => {
     const anchor = projectLocation(town.latitude, town.longitude);
-    const offset = markerPositions.get(town.id);
+    const offset = offsetFor(town.id);
     const x = anchor.x + offset.x;
     const y = anchor.y + offset.y;
     x0 = Math.min(x0, x - 32);
@@ -411,7 +398,7 @@ const PHONE_VIEWBOX = (() => {
     y1 = Math.max(y1, y + 52);
   });
   return [x0 - 3, y0 - 3, x1 - x0 + 6, y1 - y0 + 6].map(Math.round).join(" ");
-})();
+};
 // Tapping the land lists every resort of that island under the map.
 // Prefecture ids are JIS codes: 01 is Hokkaido, 02-35 are on Honshu.
 const mapRegions = {
@@ -426,6 +413,18 @@ const regionOfPrefecture = (id) => {
 };
 const regionOfTown = (town) => (town.prefecture === "北海道" ? "hokkaido" : "honshu");
 
+
+// Icon positions the owner dragged in 「調整位置」 mode, kept on this device too
+// so the map opens with them before the cloud answers.
+const MARKER_OFFSETS_KEY = "japan-map-marker-offsets";
+const readCachedOffsets = () => {
+  try {
+    return JSON.parse(window.localStorage.getItem(MARKER_OFFSETS_KEY)) ?? {};
+  } catch {
+    return {};
+  }
+};
+const defaultOffset = (id) => markerPositions.get(id) ?? { x: 0, y: 0 };
 const PHONE_QUERY = "(max-width: 760px)";
 
 const usePhoneLayout = () => {
@@ -451,23 +450,99 @@ function Home() {
   const [hoverId, setHoverId] = useState(null);
   const [regionId, setRegionId] = useState(null);
   const pickRegion = (id) => {
-    if (!id) return;
+    if (!id || editing) return;
     setActiveId(null);
     setPinnedId(null);
     setRegionId(id);
   };
   const preview = (id) => {
-    if (!pinnedId) setActiveId(id);
+    if (!pinnedId && !editing) setActiveId(id);
+  };
+  // 「調整位置」 mode: drag icons, then save them for every device.
+  const [savedOffsets, setSavedOffsets] = useState(readCachedOffsets);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState({});
+  const [saveState, setSaveState] = useState("");
+  const dragRef = useRef(null);
+  const [draggingId, setDraggingId] = useState(null);
+  const svgRef = useRef(null);
+  useEffect(() => subscribeMapMarkerOffsets((offsets) => {
+    setSavedOffsets(offsets);
+    window.localStorage.setItem(MARKER_OFFSETS_KEY, JSON.stringify(offsets));
+  }), []);
+  const savedOffsetFor = (id) => savedOffsets[id] ?? defaultOffset(id);
+  const offsetFor = (id) => (editing ? draft[id] : undefined) ?? savedOffsetFor(id);
+  // The phone's view box follows the saved icons, not the ones being dragged,
+  // so the map does not shift under the finger.
+  const phoneBox = useMemo(
+    () => phoneViewBox((id) => savedOffsets[id] ?? defaultOffset(id)),
+    [savedOffsets],
+  );
+  const startEditing = () => {
+    setDraft({});
+    setSaveState("");
+    setActiveId(null);
+    setPinnedId(null);
+    setHoverId(null);
+    setRegionId(null);
+    setEditing(true);
+  };
+  const resetAll = () => setDraft(Object.fromEntries(snowTowns.map((town) => [town.id, defaultOffset(town.id)])));
+  const saveEditing = async () => {
+    const merged = {};
+    snowTowns.forEach((town) => {
+      const offset = offsetFor(town.id);
+      const fallback = defaultOffset(town.id);
+      if (Math.round(offset.x) !== Math.round(fallback.x) || Math.round(offset.y) !== Math.round(fallback.y)) {
+        merged[town.id] = { x: Math.round(offset.x), y: Math.round(offset.y) };
+      }
+    });
+    setSaveState("saving");
+    try {
+      await saveMapMarkerOffsets(merged);
+      setSavedOffsets(merged);
+      window.localStorage.setItem(MARKER_OFFSETS_KEY, JSON.stringify(merged));
+      setEditing(false);
+      setSaveState("");
+    } catch {
+      setSaveState("failed");
+    }
+  };
+  const startDrag = (event, id) => {
+    if (!editing || !svgRef.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const svg = svgRef.current;
+    const box = svg.viewBox.baseVal;
+    const rect = svg.getBoundingClientRect();
+    // Screen pixels per map unit ("meet" fits the view box inside the svg).
+    const scale = Math.min(rect.width / box.width, rect.height / box.height);
+    dragRef.current = { id, startX: event.clientX, startY: event.clientY, origin: offsetFor(id), scale };
+    svg.setPointerCapture?.(event.pointerId);
+    setDraggingId(id);
+  };
+  const moveDrag = (event) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    event.preventDefault();
+    const x = drag.origin.x + (event.clientX - drag.startX) / drag.scale;
+    const y = drag.origin.y + (event.clientY - drag.startY) / drag.scale;
+    setDraft((current) => ({ ...current, [drag.id]: { x, y } }));
+  };
+  const endDrag = () => {
+    dragRef.current = null;
+    setDraggingId(null);
   };
   const pick = (id) => {
     setRegionId(null);
+    if (editing) return;
     setActiveId(id);
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
   const phone = usePhoneLayout();
   // No town is picked when the map opens; the card appears once one is.
   const activeTown = snowTowns.find((town) => town.id === activeId) ?? null;
-  const hoverTown = hoverId && hoverId !== activeTown?.id
+  const hoverTown = hoverId && !editing && hoverId !== activeTown?.id
     ? snowTowns.find((town) => town.id === hoverId)
     : null;
   const activeRegion = !activeTown && regionId ? mapRegions[regionId] : null;
@@ -477,9 +552,9 @@ function Home() {
     ...(activeTown ? [activeTown] : []),
   ];
   const markerArt = (town) => {
-    const markerPosition = markerPositions.get(town.id);
-    const visualX = markerPosition?.x ?? town.visualX ?? 0;
-    const visualY = markerPosition?.y ?? town.visualY ?? 0;
+    const markerPosition = offsetFor(town.id);
+    const visualX = markerPosition.x;
+    const visualY = markerPosition.y;
     const location = projectLocation(town.latitude, town.longitude);
     return (
       <>
@@ -490,7 +565,11 @@ function Home() {
           {(visualX !== 0 || visualY !== 0) && (
             <line className="marker-leader" x1="0" y1="0" x2={visualX} y2={visualY} />
           )}
-          <g className="marker-visual" transform={`translate(${visualX} ${visualY})`}>
+          <g
+            className="marker-visual"
+            transform={`translate(${visualX} ${visualY})`}
+            onPointerDown={editing ? (event) => startDrag(event, town.id) : undefined}
+          >
             <g className="marker-pop">
               <HandDrawnMotif type={town.motif} className="marker-motif" />
               <g className="marker-label" transform="translate(0 25)">
@@ -512,8 +591,17 @@ function Home() {
           <h1 id="map-title" className="visually-hidden">日本雪場地圖</h1>
         </div>
 
-        <div className="map-stage">
-          <svg className="japan-map" viewBox={phone ? PHONE_VIEWBOX : DESKTOP_VIEWBOX} role="img" aria-label="日本雪場互動地圖">
+        <div className={`map-stage ${editing ? "is-editing" : ""}`}>
+          <svg
+            className="japan-map"
+            ref={svgRef}
+            viewBox={phone ? phoneBox : DESKTOP_VIEWBOX}
+            role="img"
+            aria-label="日本雪場互動地圖"
+            onPointerMove={editing ? moveDrag : undefined}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+          >
             <g className="japan-geography" aria-hidden="true">
               {japanPrefecturePaths.flatMap((prefecture) =>
                 prefecture.paths.map((path, index) => (
@@ -528,7 +616,7 @@ function Home() {
               )}
             </g>
             {renderedTowns.map((town) => {
-              const selected = town.id === activeId;
+              const selected = town.id === activeId || town.id === draggingId;
               return (
                 <g
                   className={`town-marker town-marker-${town.id} ${selected ? "is-active" : ""} ${town === hoverTown ? "has-hover-copy" : ""}`}
@@ -566,7 +654,24 @@ function Home() {
           </svg>
         </div>
 
-        {activeTown && (
+        <div className={`marker-editor ${editing ? "is-editing" : ""}`}>
+          {editing ? (
+            <>
+              <span className="marker-editor-hint">
+                {saveState === "failed" ? "儲存失敗，請再試一次" : "拖曳圖示調整位置"}
+              </span>
+              <button type="button" onClick={resetAll}>全部還原</button>
+              <button type="button" onClick={() => { setEditing(false); setSaveState(""); }}>取消</button>
+              <button type="button" className="is-primary" onClick={saveEditing} disabled={saveState === "saving"}>
+                {saveState === "saving" ? "儲存中…" : "儲存"}
+              </button>
+            </>
+          ) : (
+            <button type="button" onClick={startEditing}>調整圖示位置</button>
+          )}
+        </div>
+
+        {activeTown && !editing && (
         <aside className="resort-panel" aria-live="polite">
           <div className="panel-topline"><span>{activeTown.prefecture}</span><span>{activeTown.kana}</span></div>
           <div className="town-heading">
@@ -583,7 +688,7 @@ function Home() {
           </ul>
         </aside>
         )}
-        {activeRegion && (
+        {activeRegion && !editing && (
         <aside className="resort-panel region-panel" aria-live="polite">
           <div className="panel-topline"><span>全區雪場</span><span>{activeRegion.kana}</span></div>
           <div className="town-heading">

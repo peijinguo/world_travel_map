@@ -25,7 +25,6 @@ const towns = {
   hirosaki: ["02202"],
   aomori: ["02201"],
   owani: ["02362"],
-  hachimantai: ["03214"],
   zao: ["06201"],
   yuzawa: ["15461"],
   hakuba: ["20485"],

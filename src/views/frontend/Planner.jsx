@@ -381,15 +381,6 @@ const townAliases = {
   hirosaki: ["弘前", "岩木山", "百澤", "百沢", "hirosaki", "iwaki"],
   aomori: ["青森市", "八甲田", "moya", "モヤ", "hakkoda", "aomori"],
   owani: ["大鰐", "owani"],
-  hachimantai: [
-    "八幡平",
-    "安比高原",
-    "八幡平全景",
-    "八幡平下倉",
-    "hachimantai",
-    "appi",
-    "panorama",
-  ],
   zao: ["藏王", "蔵王", "藏王溫泉", "藏王猿倉", "山形", "zao"],
   yuzawa: [
     "湯澤",
