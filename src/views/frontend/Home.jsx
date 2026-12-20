@@ -534,8 +534,9 @@ function Home() {
     setDraggingId(null);
   };
   const pick = (id) => {
-    setRegionId(null);
     if (editing) return;
+    const town = snowTowns.find((candidate) => candidate.id === id);
+    if (town) setRegionId(regionOfTown(town));
     setActiveId(id);
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
@@ -547,8 +548,11 @@ function Home() {
     : null;
   const activeRegion = !activeTown && regionId ? mapRegions[regionId] : null;
   const regionTowns = activeRegion ? snowTowns.filter((town) => regionOfTown(town) === regionId) : [];
+  // The map opens bare; an island's icons appear once it is tapped.
+  // Arranging icons shows every town.
+  const visibleTowns = editing ? snowTowns : snowTowns.filter((town) => regionId && regionOfTown(town) === regionId);
   const renderedTowns = [
-    ...snowTowns.filter((town) => town !== activeTown),
+    ...visibleTowns.filter((town) => town !== activeTown),
     ...(activeTown ? [activeTown] : []),
   ];
   const markerArt = (town) => {
