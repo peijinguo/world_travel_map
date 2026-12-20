@@ -1246,6 +1246,11 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 22px; }
 .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 22px; }
 .trail-card.is-tight .nanae-status-list { padding: 6px; }
+// 雪道資訊（雪道清單）排在纜車／雪道分頁下面。
+.resort-info-card.trail-card.is-tight { display: flex; flex-direction: column; }
+.trail-card.is-tight > .lift-route-section { order: 1; }
+.trail-card.is-tight > .sapporo-moiwa-course-guide { order: 2; margin: 12px 0 0; }
+.greenpia-course-guide .zao-sarukura-course-note { padding-right: 34px; }
 // 即時影像：標題離卡片上緣、播放列離下方雪道圖多留點空間。
 .trail-card.is-tight .live-camera { margin-bottom: 18px; }
 .trail-card.is-tight .live-camera-heading { padding: 12px 8px 0; }
@@ -1256,6 +1261,7 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
   .trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 18px; }
   .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 18px; }
   .trail-card.is-tight .lift-route-section { margin-top: 8px; }
+  .trail-card.is-tight > .sapporo-moiwa-course-guide { margin-top: 8px; }
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
   .trail-card.is-tight .live-camera { margin-bottom: 16px; }
   .trail-card.is-tight .live-camera-heading { padding: 12px 8px 0; }
