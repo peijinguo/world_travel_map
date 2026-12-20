@@ -81,6 +81,28 @@ async function fetchNotices() {
   }));
 }
 
+// 官網沒有逐條纜車的運行狀態，改由開放雪道推算（依官方雪道圖：ラビットコース沿 2 人乗りリフト，
+// 其他雪道都從 4 人乗りリフト山頂出發），再以今天的纜車公告（運行中止／停止）覆蓋。
+const lifts = [
+  { officialName: "4人乗りリフト（クワッド）", name: "4 人座吊椅", keyword: /クワッド|4人乗り|４人乗り/, courses: ["メイプルコース", "ロッキーコース", "カリブーコース", "マーモットコース", "バッファローコース", "キャニオンコース", "デスバレーコース"] },
+  { officialName: "2人乗りリフト（ペア）", name: "2 人座吊椅", keyword: /ペア|2人乗り|２人乗り/, courses: ["ラビットコース"] },
+];
+
+function inferLifts(courses, notices) {
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date()).replace(/-/g, ".");
+  return lifts.map((lift) => {
+    const openCourses = courses.filter((course) => lift.courses.includes(course.officialName) && course.status === "開放");
+    const stopNotice = notices.find((notice) => notice.date === today && lift.keyword.test(notice.title) && /中止|停止|運休/.test(notice.title));
+    const status = stopNotice ? "停止運行" : openCourses.length > 0 ? "運行中" : "停止運行";
+    const note = stopNotice
+      ? `官方公告：${stopNotice.title}`
+      : openCourses.length > 0
+        ? `依開放雪道推算（${openCourses.map((course) => course.officialName).join("、")}）`
+        : "依開放雪道推算（相關雪道未開放）";
+    return { officialName: lift.officialName, name: lift.name, hours: "", officialStatus: "", status, note };
+  });
+}
+
 async function hasCachedData() {
   try {
     await access(outputPath);
@@ -93,7 +115,7 @@ async function hasCachedData() {
 try {
   const { updatedAt, notes, courses } = extractCourses(await fetchText(officialUrl));
   const notices = await fetchNotices();
-  const status = { sourceUrl: officialUrl, updatedAt, notes, courses, notices };
+  const status = { sourceUrl: officialUrl, updatedAt, notes, lifts: inferLifts(courses, notices), courses, notices };
   const source = `// 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。\nexport const canmoreStatus = ${JSON.stringify(status, null, 2)};\n`;
   const previous = await readFile(outputPath, "utf8").catch(() => "");
   if (previous !== source) {

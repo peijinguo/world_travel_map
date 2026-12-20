@@ -1096,7 +1096,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           雪道開放狀況
         </button>
       </div>
-      {isLiftTab && data.notices ? (
+      {isLiftTab && !data.lifts && data.notices ? (
         <div className="teine-lift-zones nanae-status-list live-status-notices" id={`${idPrefix}-lift-panel`} role="tabpanel">
           <p className="live-status-note">官網沒有逐條纜車的即時狀態，以下是最近的纜車與營業公告。</p>
           {data.notices.length === 0 && <p className="live-status-note">最近 60 天沒有纜車相關公告。</p>}
@@ -1744,7 +1744,7 @@ function ResortDetail() {
                 data={canmoreStatus}
                 label="キャンモアスキービレッジ"
                 idPrefix="canmore"
-                liftTabLabel="纜車資訊"
+                liftNote="官網沒有逐條纜車的即時狀態，以上依官方開放雪道推算，並以當天的纜車公告修正。"
                 updatedAt={canmoreStatus.updatedAt}
               />
             ) : isFurano ? (

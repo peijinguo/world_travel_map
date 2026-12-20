@@ -5,6 +5,24 @@ export const canmoreStatus = {
   "notes": [
     "12/19 OPEN! 当面の間、ナイター営業はありません"
   ],
+  "lifts": [
+    {
+      "officialName": "4人乗りリフト（クワッド）",
+      "name": "4 人座吊椅",
+      "hours": "",
+      "officialStatus": "",
+      "status": "運行中",
+      "note": "依開放雪道推算（ロッキーコース）"
+    },
+    {
+      "officialName": "2人乗りリフト（ペア）",
+      "name": "2 人座吊椅",
+      "hours": "",
+      "officialStatus": "",
+      "status": "停止運行",
+      "note": "依開放雪道推算（相關雪道未開放）"
+    }
+  ],
   "courses": [
     {
       "id": 1,
