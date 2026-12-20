@@ -133,6 +133,8 @@
 .live-camera-frame { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #20303a; color: #d6e4ea; font-size: 15px; font-weight: 800; }
 .live-camera-frame > button { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; }
 .live-camera-empty { padding: 0 20px; text-align: center; }
+.live-camera-link { aspect-ratio: auto; min-height: 120px; text-decoration: none; }
+.live-camera-link:hover { background: #2a3f4c; color: #fff; }
 .live-camera-frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .live-camera-play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; display: grid; place-items: center; padding-left: 4px; border-radius: 50%; background: rgba(18, 54, 83, .72); color: #fff; font-size: 22px; transform: translate(-50%, -50%); }
 .live-camera .weather-source { right: 10px; bottom: 10px; }

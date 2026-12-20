@@ -76,6 +76,8 @@ const liveCameras = {
   "安比高原滑雪場": { id: "7CDDE907C6DE", spot: 33301 },
   "八幡平度假村 Panorama 滑雪場": { id: "7CDDE907C38E", spot: 33311 },
   "關溫泉滑雪場": { id: "7CDDE907C4E8", spot: 35437 },
+  // The Prince Hotels camera can't be embedded (bot-protected page), so it links out.
+  "富良野滑雪場": { link: "https://www.princehotels.co.jp/ski/furano/livecamera/", source: "官方即時影像" },
 };
 const LIVE_CAM_MAX_LOOKBACK_MIN = 30;
 
@@ -107,6 +109,19 @@ function titleEm(text) {
     else width += 0.4;
   }
   return Math.max(width * 1.04, 1).toFixed(2);
+}
+
+function LiveCameraLink({ url, source }) {
+  return (
+    <section className="live-camera" aria-labelledby="live-camera-link-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-link-title"><span className="live-camera-dot" aria-hidden="true" />即時影像</h3>
+      </div>
+      <a className="live-camera-frame live-camera-link" href={url} target="_blank" rel="noreferrer">
+        <span className="live-camera-empty">開啟{source} ↗</span>
+      </a>
+    </section>
+  );
 }
 
 function LiveCamera({ resort, camId, spot }) {
@@ -1372,7 +1387,11 @@ function ResortDetail() {
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className={`trail-card resort-info-card${hasStatusTabs ? " is-tight" : ""}`}>
           {liveCamera ? (
-            <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
+            liveCamera.link ? (
+              <LiveCameraLink url={liveCamera.link} source={liveCamera.source} />
+            ) : (
+              <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
+            )
           ) : !hasStatusTabs && (
             <h2><span className="brush-title">雪道資訊</span></h2>
           )}
