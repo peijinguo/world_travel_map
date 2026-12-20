@@ -79,6 +79,47 @@ const sources = [
     },
   },
   {
+    name: "Sapporo Moiwayama",
+    url: "https://sapporo-moiwa.jp/",
+    read: (text) => {
+      const match = text.match(/(\d{4})\.(\d{2})\.(\d{2})\.(\d{2}:\d{2}) 更新[\s\S]{0,200}?積雪\s*(\d+)\s*cm/);
+      return match ? { "sapporo/3": { top: num(match[5]), updatedAt: `${Number(match[2])}/${Number(match[3])} ${match[4]}` } } : {};
+    },
+  },
+  {
+    name: "Takino Snow World",
+    url: "https://www.takinopark.com/",
+    read: (text) => {
+      const match = text.match(/積雪量\s*(\d+)\s*cm/);
+      return match ? { "sapporo/5": { top: num(match[1]) } } : {};
+    },
+  },
+  {
+    name: "Kamui Ski Links",
+    url: "https://www.kamui-skilinks.com/today/",
+    read: (text) => {
+      const match = text.match(/(\d{4})\.(\d{2})\.(\d{2}) (\d{1,2}:\d{2}) 更新[\s\S]{0,120}?積雪\s*(\d+)\s*cm/);
+      return match ? { "asahikawa/0": { top: num(match[5]), updatedAt: `${Number(match[2])}/${Number(match[3])} ${match[4]}` } } : {};
+    },
+  },
+  {
+    // Measured at the ropeway's Sugatami station (1,600 m).
+    name: "Asahidake Ropeway",
+    url: "https://www.asahidake.hokkaido.jp/en/",
+    read: (text) => {
+      const match = text.match(/Snow Depth\s*(\d+)\s*cm/);
+      return match ? { "higashikawa/1": { top: num(match[1]) } } : {};
+    },
+  },
+  {
+    name: "Moya Hills",
+    url: "https://www.moyahills.jp/",
+    read: (text) => {
+      const match = text.match(/(\d{1,2})月(\d{1,2})日\([^)]\) (\d{1,2}:\d{2}) 天候[\s\S]{0,40}?積雪\s*(\d+)\s*(?:㎝|cm)/);
+      return match ? { "aomori/1": { top: num(match[4]), updatedAt: `${match[1]}/${match[2]} ${match[3]}` } } : {};
+    },
+  },
+  {
     // The Hakuba Valley association's site lists every Hakuba resort's report.
     name: "Hakuba Valley",
     url: "https://www.hakubavalley.com/",
