@@ -1,0 +1,65 @@
+name: Daily ski resort status (08:00 JST)
+
+# Every morning at 08:00 Japan time, refresh the lift and course status of
+# every resort that has a sync script, then publish the site. The faster
+# Teine/Bankei/Nanae (15 min) and Kokusai (5 min) syncs keep running too.
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-ski-resort-status
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Each script keeps the last data and only warns when a site is down,
+      # so one resort failing never blocks the others.
+      - name: Fetch official status for all resorts
+        run: |
+          for script in asari-lift-status bankei-status kokusai-lift-status moiwa-lift-status nanae-lift-status teine-lift-status zao-lift-status; do
+            node "scripts/sync-${script}.mjs" || echo "::warning::sync-${script} failed."
+          done
+
+      - name: Detect changes
+        id: changes
+        shell: bash
+        run: |
+          if git diff --quiet -- src/data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Official status has not changed."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated status
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data
+          git commit -m "chore: daily ski resort status sync (08:00 JST)"
+          git pull --rebase origin main
+          git push
+
+  publish:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

@@ -39,14 +39,18 @@ function rowsBetween(html, startTitle, endTitle) {
 }
 
 function extractStatus(html) {
-  const lifts = rowsBetween(html, "リフト運行状況", "コースオープン状況").map(([name, hours, mark, note]) => ({
-    officialName: name,
-    name: liftNames[name] ?? name,
-    hours,
-    officialStatus: mark,
-    status: statusNames.lift[mark] ?? mark,
-    note,
-  }));
+  const lifts = rowsBetween(html, "リフト運行状況", "コースオープン状況").map(([name, hours, mark, note]) => {
+    // 「観光ゴンドラ運行中」= 只開放觀光搭乘，不能帶雪具上山滑雪。
+    const sightseeingOnly = mark === "○" && /観光/.test(note);
+    return {
+      officialName: name,
+      name: liftNames[name] ?? name,
+      hours,
+      officialStatus: mark,
+      status: sightseeingOnly ? "觀光運行" : statusNames.lift[mark] ?? mark,
+      note: sightseeingOnly ? "僅限觀光搭乘，不可攜帶雪具" : note,
+    };
+  });
   const courses = rowsBetween(html, "コースオープン状況").map(([title, level, mark, note]) => {
     const [, id = "", name = title] = title.match(/^([A-Z])\s*(.+)$/) ?? [];
     return {

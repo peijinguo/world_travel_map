@@ -8,8 +8,8 @@ export const nanaeLiftStatus = {
       "name": "纜車 Gondola",
       "hours": "9:00〜14:30",
       "officialStatus": "○",
-      "status": "運行中",
-      "note": "観光ゴンドラ運行中！"
+      "status": "觀光運行",
+      "note": "僅限觀光搭乘，不可攜帶雪具"
     },
     {
       "officialName": "第１ペアリフト",

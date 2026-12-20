@@ -937,7 +937,7 @@ function NanaeStatusTabs() {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
-    運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
+    運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial", 觀光運行: "is-scheduled",
   })[status] ?? "";
 
   return (
