@@ -84,6 +84,12 @@ const liveCameras = {
     source: "TAISETSU HOKKAIDO ACTIVITY CENTER（キャンモア官網積雪ライブカメラ）",
     sourceUrl: "https://www.canmore-ski.jp/",
   },
+  // Webcam at the ropeway's Sugatami station; one current JPEG (time stamped on it), as asahidake.hokkaido.jp shows.
+  "旭岳 Ropeway 滑雪路線": {
+    image: "https://webcam.wakasagroup.com/asahidake_webcam_now.jpg",
+    source: "大雪山旭岳ロープウェイ官網（姿見駅ライブカメラ）",
+    sourceUrl: "https://asahidake.hokkaido.jp/ja/",
+  },
   // The Prince Hotels camera can't be embedded (bot-protected page), so it links out.
   "富良野滑雪場": { link: "https://www.princehotels.co.jp/ski/furano/livecamera/", source: "官方即時影像" },
 };
@@ -140,6 +146,39 @@ function LiveCameraEmbed({ resort, url, source, sourceUrl }) {
       </div>
       <div className="live-camera-frame live-camera-embed">
         <iframe src={url} title={`${resort}即時影像`} allowFullScreen loading="lazy" />
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+// A camera that only publishes its newest picture: reload it every minute.
+function LiveCameraImage({ resort, url, source, sourceUrl }) {
+  const [minute, setMinute] = useState(() => Math.floor(Date.now() / 60000));
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => setMinute(Math.floor(Date.now() / 60000)), 60000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <section className="live-camera" aria-labelledby="live-camera-image-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-image-title">{!failed && <span className="live-camera-dot" aria-hidden="true" />}即時影像</h3>
+        <small>畫面時間見影像右下角</small>
+      </div>
+      <div className="live-camera-frame live-camera-still">
+        {failed ? (
+          <span className="live-camera-empty">攝影機目前離線，暫無最新影像</span>
+        ) : (
+          <a href={url} target="_blank" rel="noreferrer">
+            <img src={`${url}?t=${minute}`} alt={`${resort}即時影像`} onError={() => setFailed(true)} />
+          </a>
+        )}
         <details className="weather-source">
           <summary aria-label="影像來源">i</summary>
           <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
@@ -1460,6 +1499,8 @@ function ResortDetail() {
           {liveCamera ? (
             liveCamera.link ? (
               <LiveCameraLink url={liveCamera.link} source={liveCamera.source} />
+            ) : liveCamera.image ? (
+              <LiveCameraImage key={resort} resort={resort} url={liveCamera.image} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : liveCamera.embed ? (
               <LiveCameraEmbed resort={resort} url={liveCamera.embed} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : (

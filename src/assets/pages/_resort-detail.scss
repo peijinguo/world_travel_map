@@ -282,6 +282,9 @@
 .furano-status-links .teine-status-tabs a:first-child:hover { background: #2c4a72; }
 .furano-status-links p { margin: 0; padding: 8px 14px 14px; color: #4d6a7a; font-size: 13px; font-weight: 700; }
 .live-camera-embed iframe { width: 100%; height: 100%; border: 0; }
+.live-camera-still { aspect-ratio: 4 / 3; }
+.live-camera-still > a { position: absolute; inset: 0; }
+.live-camera .live-camera-still .weather-source { top: 10px; bottom: auto; }
 .live-status-notices li { grid-template-columns: 52px minmax(0, 1fr); }
 .live-status-notices li > b { font-size: 13px; }
 .live-status-notices li strong { white-space: normal; }
