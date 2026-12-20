@@ -408,6 +408,13 @@ const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS, scale = 1) => {
     y0 = Math.min(y0, y - 32 * scale);
     y1 = Math.max(y1, y + 52 * scale);
   });
+  // Zoomed to one island, widen the box so the island sits in the middle.
+  if (bounds !== JAPAN_BOUNDS) {
+    const cx = (bounds[0] + bounds[2]) / 2;
+    const half = Math.max(cx - x0, x1 - cx);
+    x0 = cx - half;
+    x1 = cx + half;
+  }
   const pad = 3 * scale;
   return [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad].map((n) => Math.round(n * 10) / 10).join(" ");
 };
