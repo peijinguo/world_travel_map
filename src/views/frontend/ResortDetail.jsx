@@ -138,14 +138,38 @@ function LiveCameraLink({ url, source }) {
   );
 }
 
+// skiday.app 的嵌入播放器：在 540px 寬時，影像固定在 (15, 39.8) 、510×367.2。
+// 用固定寬度載入再等比例縮放，只露出影像本身（不顯示上方資訊列和下方播放拉條）。
+const EMBED_IMAGE = { viewport: 540, left: 15, top: 39.8, width: 510, height: 367.2 };
+
 function LiveCameraEmbed({ resort, url, source, sourceUrl }) {
+  const frameRef = useRef(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return undefined;
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / EMBED_IMAGE.width));
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="live-camera" aria-labelledby="live-camera-embed-title">
       <div className="live-camera-heading">
         <h3 id="live-camera-embed-title"><span className="live-camera-dot" aria-hidden="true" />即時影像</h3>
       </div>
-      <div className="live-camera-frame live-camera-embed">
-        <iframe src={url} title={`${resort}即時影像`} allowFullScreen loading="lazy" />
+      <div className="live-camera-frame live-camera-embed" ref={frameRef} style={{ aspectRatio: `${EMBED_IMAGE.width} / ${EMBED_IMAGE.height}` }}>
+        <iframe
+          src={url}
+          title={`${resort}即時影像`}
+          scrolling="no"
+          loading="lazy"
+          style={{
+            width: EMBED_IMAGE.viewport,
+            height: EMBED_IMAGE.top + EMBED_IMAGE.height,
+            transform: `translate(${-EMBED_IMAGE.left * scale}px, ${-EMBED_IMAGE.top * scale}px) scale(${scale})`,
+          }}
+        />
         <details className="weather-source">
           <summary aria-label="影像來源">i</summary>
           <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
