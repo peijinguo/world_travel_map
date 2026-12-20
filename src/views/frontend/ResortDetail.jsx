@@ -15,6 +15,7 @@ import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
 import { pippuStatus } from "../../data/pippuStatus";
+import { owaniStatus } from "../../data/owaniStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
@@ -1108,7 +1109,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
     運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
-    觀光運行: "is-scheduled", 營業前: "is-scheduled",
+    觀光運行: "is-scheduled", 營業前: "is-scheduled", 全場營業: "is-open",
   })[status] ?? "";
 
   return (
@@ -1453,6 +1454,8 @@ function ResortDetail() {
   const isCanmore = resort === "Canmore Ski Village";
   const isHorotachi = resort === "幌立滑雪場";
   const isOwani = resort === "大鰐溫泉滑雪場";
+  // The official site only says whether the whole area is open today.
+  const owaniStatusNote = `官方 ${owaniStatus.updatedAt.slice(5).replace(".", "/")} 報告：${[owaniStatus.reason, owaniStatus.summary].filter(Boolean).join(" · ")}。官網只公布全場是否營業，沒有逐條纜車與雪道的狀態。`;
   const isAppiKogen = resort === "安比高原滑雪場";
   const isAsari = resort === "朝里川溫泉滑雪場";
   const isTeine = resort === "札幌手稻滑雪場";
@@ -1463,7 +1466,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1908,6 +1911,14 @@ function ResortDetail() {
                 </figure>
                 <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
               </>
+            ) : isOwani ? (
+              <LiveStatusTabs
+                data={{ ...owaniStatus, notes: [owaniStatusNote] }}
+                label="大鰐温泉スキー場"
+                idPrefix="owani"
+                updatedAt={owaniStatus.updatedAt}
+                liftNote={owaniStatusNote}
+              />
             ) : isPippu ? (
               <LiveStatusTabs data={pippuStatus} label="ぴっぷスキー場" idPrefix="pippu" updatedAt={pippuStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
