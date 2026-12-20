@@ -14,6 +14,7 @@ import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
+import { pippuStatus } from "../../data/pippuStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
@@ -101,6 +102,12 @@ const liveCameras = {
     embed: "https://skiday.app/ZV1tWz1WlToGZxO8f0sW/869223047442502/embed",
     source: "TAISETSU HOKKAIDO ACTIVITY CENTER（キャンモア官網積雪ライブカメラ）",
     sourceUrl: "https://www.canmore-ski.jp/",
+  },
+  // Official snow camera (skiday.app embed, the one pippu.ski shows under 「いまの比布スキー場」).
+  "比布滑雪場": {
+    embed: "https://skiday.app/cOU7ccAJCWObMQD7EUHQ/qEjydhpmHkCaDq8gTRLW/embed",
+    source: "ぴっぷスキー場官網（Skiday ライブカメラ）",
+    sourceUrl: "https://pippu.ski/",
   },
   // Webcam at the ropeway's Sugatami station; one current JPEG (time stamped on it), as asahidake.hokkaido.jp shows.
   "旭岳 Ropeway 滑雪路線": {
@@ -1121,7 +1128,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           <ul aria-label={`${label}官方纜車運行狀況`}>
             {data.lifts.map((lift, index) => (
               <li key={lift.officialName}>
-                <b>{index + 1}</b>
+                <b>{lift.id ?? index + 1}</b>
                 <div>
                   <strong>{lift.name}</strong>
                   <small>{lift.officialName}{lift.hours && ` · 運行 ${lift.hours}`}{lift.note && ` · ${lift.note}`}</small>
@@ -1424,7 +1431,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1797,6 +1804,8 @@ function ResortDetail() {
                 </figure>
                 <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
               </>
+            ) : isPippu ? (
+              <LiveStatusTabs data={pippuStatus} label="ぴっぷスキー場" idPrefix="pippu" updatedAt={pippuStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
               <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
             ) : isSapporoKokusai ? (
