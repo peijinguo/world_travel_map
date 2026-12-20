@@ -501,6 +501,16 @@ const canmoreCourses = [
   { id: 7, name: "キャニオンコース", level: "上級・未壓雪", length: 240, average: 16, maximum: 29 },
   { id: 8, name: "デスバレーコース", level: "超上級・未壓雪", length: 103, average: 27.5, maximum: 31 },
 ];
+// 取自かもい岳国際スキー場官網（https://www.kamoidake.co.jp）的東ゲレンデ MAP 與コース說明。
+const kamoidakeUrl = "https://www.kamoidake.co.jp";
+const kamoidakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kamoidake-east-course-map.jpg`;
+const kamoidakeCourses = [
+  { id: "①", name: "バンビコース", level: "初級", length: "600 m", slope: "12–18°" },
+  { id: "②", name: "第1ゲレンデ", level: "中級", length: "1,400 m", slope: "最大 27°" },
+  { id: "③", name: "大会コース", level: "中級", length: "1,200 m", slope: "17–29°" },
+  { id: "④", name: "トレーニングバーン", level: "中級", length: "—", slope: "—" },
+  { id: "⑤", name: "第２ゲレンデ", level: "初級・中級", length: "—", slope: "—" },
+];
 // 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
 const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
 const shokanbetsuCourseMapImage = `${import.meta.env.BASE_URL}assets/mashike-shokanbetsu-course-map.gif`;
@@ -1549,6 +1559,7 @@ function ResortDetail() {
   const isHorotachi = resort === "幌立滑雪場";
   const isOwani = resort === "大鰐溫泉滑雪場";
   const isShokanbetsu = resort === "暑寒別岳滑雪場";
+  const isKamoidake = resort === "かもい岳国際スキー場";
   // Mashike posts only openings, delays and closures as town notices.
   const mashikeStatusNote = `${mashikeStatus.notice ? `增毛町 ${mashikeStatus.notice.date.slice(5).replace("-", "/")} 公告「${mashikeStatus.notice.title}」` : "增毛町官網"}${mashikeStatus.reason ? `：${mashikeStatus.reason}` : ""}。官網只公布開幕、延期、停止營業等消息，沒有逐條纜車與雪道的狀態。`;
   // The official site only says whether the whole area is open today.
@@ -1800,6 +1811,40 @@ function ResortDetail() {
                   <summary aria-label="資料來源">i</summary>
                   <p>
                     資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
+          ) : isKamoidake ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={kamoidakeCourseMapImage} target="_blank" rel="noreferrer">
+                  <img src={kamoidakeCourseMapImage} alt="かもい岳国際スキー場 東ゲレンデ官方雪道圖" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {kamoidakeCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {kamoidakeCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length}</dd></div>
+                        <div><dt>坡度</dt><dd>{course.slope}</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">纜車：a 第 1 吊椅（全長 1,002 m）、b 第 2 吊椅（全長 584 m）。營業時間 9:00–15:30。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={kamoidakeUrl} target="_blank" rel="noreferrer">かもい岳国際スキー場官網 ↗</a>
                   </p>
                 </details>
               </section>
