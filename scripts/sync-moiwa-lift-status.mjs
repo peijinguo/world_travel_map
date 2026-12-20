@@ -5,18 +5,7 @@ import { fileURLToPath } from "node:url";
 const officialUrl = "https://sapporo-moiwa.jp/skiareainformation/#course-guide";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = resolve(projectRoot, "src/data/moiwaLiftStatus.js");
-const liftNames = ["第1リフトA線", "第1ペアリフトB線", "第2トリプルリフト", "第3ペアリフト", "第4トリプルリフト"];
-const courseNames = [
-  "1うさぎ平コース", "2ダイナミックコース 上部", "2ダイナミックコース 下部",
-  "3クリスタルコース", "4パノラマコース 上部", "4パノラマコース 下部",
-  "5ファミリーゲレンデ", "6フレンドリーゲレンデ", "7連絡路コース",
-  "8観光道路コース", "9からまつコース A", "9からまつコース B",
-  "10林間コース", "11 Fun×Fun SQUARE",
-];
-
 const decodeHtml = (value) => value
-  .replace(/<script[\s\S]*?<\/script>/gi, " ")
-  .replace(/<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, " ")
   .replace(/&times;|&#215;|&#xd7;/gi, "×")
   .replace(/&cir;|&#9675;|&#x25cb;/gi, "○")
@@ -25,23 +14,39 @@ const decodeHtml = (value) => value
   .replace(/\s+/g, " ")
   .trim();
 
-function extractStatus(html) {
-  const text = decodeHtml(html);
-  const updated = text.match(/(20\d{2})[./年](\d{1,2})[./月](\d{1,2})[.日\s]+(\d{1,2}):(\d{2})\s*更新/);
+const field = (item, className) => decodeHtml(item.match(new RegExp(`<p class="${className}">([\\s\\S]*?)</p>`))?.[1] ?? "");
+const toStatus = (value, openLabel, closedLabel) => {
+  const mark = value.match(/[○△×]/)?.[0] ?? "";
+  const status = mark === "○" ? openLabel : mark === "△" ? "部分開放" : mark === "×" ? closedLabel : value;
+  return { mark, status, officialStatus: value.replace(/^[○△×]\s*/, "") };
+};
+
+// 官網「運行状況/運行時間」與コース「status-table」兩個清單（2026-27 季改版後的結構）。
+function extractStatus(rawHtml) {
+  const html = rawHtml.replace(/<!--[\s\S]*?-->/g, "");
+  const updated = html.match(/update-date">\s*(20\d{2})\.(\d{1,2})\.(\d{1,2})\.?\s*<\/span>[\s\S]*?update-time">\s*(\d{1,2}):(\d{2})/);
   if (!updated) throw new Error("找不到札幌藻岩山官網更新時間");
 
-  const readStatus = (officialName, openLabel, closedLabel) => {
-    const escapedName = officialName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const namePattern = escapedName.replace(/^(\d+)\s*/, "$1\\s*");
-    const match = text.match(new RegExp(`${namePattern}\\s*([○△×])(?:\\s*(OPEN|CLOSE|運行中|一時運休中|運休中))?`, "i"));
-    if (!match) throw new Error(`找不到 ${officialName} 的官網狀態`);
-    const status = match[1] === "○" ? openLabel : match[1] === "△" ? "部分開放" : closedLabel;
-    return { officialName, mark: match[1], status };
-  };
+  const liftList = html.match(/運行状況\/運行時間<\/h3>\s*<ul>([\s\S]*?)<\/ul>/)?.[1] ?? "";
+  const lifts = [...liftList.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => {
+    const hours = field(item, "time");
+    const note = field(item, "text-area");
+    return {
+      officialName: field(item, "left"),
+      ...toStatus(field(item, "right"), "運行中", "停止運行"),
+      hours: hours === "-" ? "" : hours,
+      note: note === "-" ? "" : note,
+    };
+  });
 
-  const lifts = liftNames.map((name) => readStatus(name, "運行中", "停止運行"));
-  const courses = courseNames.map((name) => readStatus(name, "開放", "關閉"));
+  const courseList = html.match(/<div class="status-table">\s*<ul>([\s\S]*?)<\/ul>/)?.[1] ?? "";
+  const courses = [...courseList.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => ({
+    officialName: field(item, "left").replace(/^(\d+)\s+/, "$1"),
+    ...toStatus(field(item, "right"), "開放", "關閉"),
+  }));
 
+  if (lifts.length < 1) throw new Error("官網纜車資料為空");
+  if (courses.length < 1) throw new Error("官網雪道資料為空");
   return {
     updatedAt: `${updated[1]}/${updated[2].padStart(2, "0")}/${updated[3].padStart(2, "0")} ${updated[4].padStart(2, "0")}:${updated[5]}`,
     sourceUrl: officialUrl,
