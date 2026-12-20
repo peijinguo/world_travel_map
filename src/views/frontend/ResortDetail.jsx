@@ -9,6 +9,7 @@ import ZaoLiftStatusMap from "../../component/ZaoLiftStatusMap";
 import { zaoLiftStatuses } from "../../data/zaoLiftStatus";
 import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
+import { snowForecasts } from "../../data/snowForecasts";
 import { teineLiftStatus } from "../../data/teineLiftStatus";
 import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
@@ -655,6 +656,24 @@ const appiCourseStatusLayers = [
 }));
 // The column for the viewer's own date (by their device clock) reads 今天
 // (Today) instead of its weekday.
+
+// 累積雪量: the resort's reported snow depth (Snow-Forecast's 「雪の状態」),
+// top and base when both are given. Most resorts report none: that reads 未提供,
+// with the recent new snow when known.
+function SnowDepth({ depth }) {
+  if (depth?.top != null || depth?.bottom != null) {
+    if (depth.top != null && depth.bottom != null && depth.top !== depth.bottom) {
+      return <>山頂 {depth.top} / 山腳 {depth.bottom} cm</>;
+    }
+    return <>{depth.top ?? depth.bottom} cm</>;
+  }
+  return (
+    <>
+      未提供
+      {depth?.fresh != null && <small className="snow-depth-note">近期新雪 {depth.fresh} cm</small>}
+    </>
+  );
+}
 
 const SNOW_SAPPORO_WEATHER_API =
   "https://snowsapporo.com/tw/wp-json/wp/v2/pages/11";
@@ -2217,7 +2236,7 @@ function ResortDetail() {
               <dl className="weather-metrics">
                 <div><dt>預報高度</dt><dd>{teineSnowForecast.elevation} m</dd></div>
                 <div><dt>風速</dt><dd>{teineSnowForecast.current.wind} km/h</dd></div>
-                <div><dt>當期降雪</dt><dd>{teineSnowForecast.current.snowfall.toFixed(1)} cm</dd></div>
+                <div><dt>累積雪量</dt><dd><SnowDepth depth={snowForecasts.forecasts?.TeineHighland?.snowDepth} /></dd></div>
               </dl>
               <StatusSourceToggle>
                 Snow-Forecast 發布：{teineSnowForecast.issuedAt}（當地時間）<br />
@@ -2311,7 +2330,7 @@ function ResortDetail() {
               <dl className="weather-metrics">
                 <div><dt>體感</dt><dd>{Math.round(forecast.current.apparent_temperature)}°C</dd></div>
                 <div><dt>風速</dt><dd>{Math.round(forecast.current.wind_speed_10m)} km/h</dd></div>
-                <div><dt>當前降雪</dt><dd>{forecast.current.snowfall.toFixed(1)} cm</dd></div>
+                <div><dt>累積雪量</dt><dd><SnowDepth depth={forecast.snowDepth} /></dd></div>
               </dl>
             </>
           )}

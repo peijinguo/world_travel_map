@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-forecasts.mjs 自動產生，請勿手動修改。
 export const snowForecasts = {
-  "fetchedAt": "2026-12-20T16:18:21.781Z",
+  "fetchedAt": "2026-12-20T16:30:17.193Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
     "mori/0": "Greenpia-Onuma",
@@ -60,6 +60,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/HakodateNanae/6day/mid",
       "elevation": 602,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 8,
+        "lastSnow": "18 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -252,6 +258,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Greenpia-Onuma/6day/mid",
       "elevation": 312,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 4,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -444,6 +456,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko/6day/mid",
       "elevation": 706,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 165,
+        "bottom": 50,
+        "fresh": 19,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -636,6 +654,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/NisekoHigashiyama/6day/mid",
       "elevation": 725,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 17,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -828,6 +852,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/NisekoAnnpuriKokusai/6day/mid",
       "elevation": 778,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 16,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1020,6 +1050,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Hanazono-Resort/6day/mid",
       "elevation": 674,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 18,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1212,6 +1248,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Moiwa/6day/mid",
       "elevation": 565,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 16,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1404,6 +1446,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OtaruTenguyama/6day/mid",
       "elevation": 344,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 18,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1596,6 +1644,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/AsarigawaOnsen/6day/mid",
       "elevation": 285,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 17,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1788,6 +1842,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Snow-CluesOnze/6day/mid",
       "elevation": 200,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 15,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -1980,6 +2040,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Kamoidake-Kokusai/6day/mid",
       "elevation": 342,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 20,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -2172,6 +2238,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/TeineHighland/6day/mid",
       "elevation": 682,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 17,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -2364,6 +2436,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoKokusai/6day/mid",
       "elevation": 785,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 25,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -2556,6 +2634,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoBankei/6day/mid",
       "elevation": 383,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 14,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -2748,6 +2832,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoMoiwayama/6day/mid",
       "elevation": 351,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 14,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -2940,6 +3030,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Mashike-Choei-Syokanbetsudake/6day/mid",
       "elevation": 218,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 15,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -3132,6 +3228,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Horotachi/6day/mid",
       "elevation": 258,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 17,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -3324,6 +3426,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/KamuiSkiLinks/6day/mid",
       "elevation": 450,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 180,
+        "bottom": 60,
+        "fresh": 16,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -3516,6 +3624,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Pippu/6day/mid",
       "elevation": 415,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 22,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -3708,6 +3822,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Canmoa-Ski-Village/6day/mid",
       "elevation": 333,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 17,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -3900,6 +4020,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Asahidake/6day/mid",
       "elevation": 1350,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 46,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -4092,6 +4218,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/DaisetsuzanKurodake/6day/mid",
       "elevation": 1110,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 260,
+        "bottom": 230,
+        "fresh": 41,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -4284,6 +4416,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Furano/6day/mid",
       "elevation": 727,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 100,
+        "bottom": 55,
+        "fresh": 47,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -5724,6 +5862,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Yamagata-Zao-Onsen/6day/mid",
       "elevation": 1220,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 20,
+        "bottom": 10,
+        "fresh": 7,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -5916,6 +6060,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Zao-Sarukura/6day/mid",
       "elevation": 795,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 6,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -6316,6 +6466,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Naeba/6day/mid",
       "elevation": 1344,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 0,
+        "bottom": 0,
+        "fresh": 14,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -6508,6 +6664,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/TashiroKaguraMitsumata/6day/mid",
       "elevation": 1416,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 18,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -8756,6 +8918,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Happo-One/6day/mid",
       "elevation": 1296,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": 65,
+        "bottom": 2,
+        "fresh": 19,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -8948,6 +9116,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaGoryu/6day/mid",
       "elevation": 1313,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 19,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -9140,6 +9314,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Hakuba47/6day/mid",
       "elevation": 1276,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 19,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -9332,6 +9512,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaIwatake/6day/mid",
       "elevation": 1020,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 14,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -9524,6 +9710,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/SunAlpinaHakubaSanosaka/6day/mid",
       "elevation": 970,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 13,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -9924,6 +10116,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OkushigaKogen/6day/mid",
       "elevation": 1750,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 14,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -10116,6 +10314,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Shiga-Kogen-Yakebitaiyama/6day/mid",
       "elevation": 1778,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 13,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -10308,6 +10512,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogen-IchinoseDiamond/6day/mid",
       "elevation": 1656,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 12,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -10500,6 +10710,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/TakamagaharaMammoth/6day/mid",
       "elevation": 1862,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 12,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -10692,6 +10908,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Terakoya/6day/mid",
       "elevation": 1862,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 13,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -10884,6 +11106,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Higashitateyama/6day/mid",
       "elevation": 1678,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 13,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -11076,6 +11304,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Yokoteyama/6day/mid",
       "elevation": 2028,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 11,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -11268,6 +11502,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogenKumanoyu/6day/mid",
       "elevation": 1820,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 11,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -11460,6 +11700,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogenSunValley/6day/mid",
       "elevation": 1475,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 12,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -11652,6 +11898,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Ajigasawa/6day/mid",
       "elevation": 658,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 5,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -11844,6 +12096,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/IwakisanHyakuzawa/6day/mid",
       "elevation": 565,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 6,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -12036,6 +12294,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Hakkoda/6day/mid",
       "elevation": 997,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 8,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -12228,6 +12492,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Moya-Hills/6day/mid",
       "elevation": 380,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 5,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",
@@ -12420,6 +12690,12 @@ export const snowForecasts = {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OwaniOnsen/6day/mid",
       "elevation": 404,
       "issuedAt": "8 pm 20 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 7,
+        "lastSnow": "19 Dec 2026"
+      },
       "periods": [
         {
           "date": "2026-12-20",

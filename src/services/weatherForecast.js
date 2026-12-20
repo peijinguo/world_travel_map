@@ -174,6 +174,7 @@ export function snowForecastFor(resortKey) {
     sourceUrl: data.sourceUrl,
     elevation: data.elevation,
     issuedAt: data.issuedAt,
+    snowDepth: data.snowDepth ?? null,
     current: {
       temperature_2m: current.temperature,
       apparent_temperature: feelsLike(current.temperature, windKmh),

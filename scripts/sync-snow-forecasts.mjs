@@ -141,10 +141,25 @@ function extractForecast(html, slug) {
     return day;
   });
 
+  // The resort's reported snow depths (cm) from the 「雪の状態」 table, or null
+  // where Snow-Forecast shows — (nothing reported).
+  const depthRow = (label) => {
+    const cell = html.match(new RegExp(`<th>${label}</th><td>([\\s\\S]*?)</td>`))?.[1] ?? "";
+    const value = Number(cell.match(/class="snowht">([\d.]+)</)?.[1]);
+    return Number.isFinite(value) && cell.includes("snowht") ? value : null;
+  };
+  const snowDepth = {
+    top: depthRow("雪上部の深さ"),
+    bottom: depthRow("雪下部の深さ"),
+    fresh: depthRow("新雪の深さ"),
+    lastSnow: text(html.match(/<th>最後の降雪<\/th><td>([\s\S]*?)<\/td>/)?.[1] ?? "") || null,
+  };
+
   return {
     sourceUrl: pageUrl(slug),
     elevation,
     issuedAt,
+    snowDepth,
     periods,
     current: {
       weather: phrases[0],
