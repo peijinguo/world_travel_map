@@ -479,6 +479,9 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   .japan-map { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; transform: none; filter: drop-shadow(0 10px 14px rgba(77, 55, 43, .12)); }
   .resort-panel { position: relative; top: auto; right: auto; width: auto; margin: 0 14px; max-height: calc(100dvh - 24px); padding: 24px 20px; transform: none; }
   .resort-list { max-height: 235px; }
+  // Bare map (no island tapped yet): Japan alone, centred in the screen.
+  .map-hero.is-bare { min-height: calc(100dvh - var(--topbar-height, 72px)); justify-content: center; padding-bottom: 56px; }
+  .map-hero.is-bare .map-stage { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -385,9 +385,11 @@ const markerPositions = separateMarkerPositions(snowTowns);
 const DESKTOP_VIEWBOX = "1005.5 1288 570 755";
 // Japan's outline, grown to take in every icon (half an icon around it) and
 // the name tag under it.
-const phoneViewBox = (offsetFor) => {
+// With no icons shown (the bare map), it is just Japan, so the map fills the screen.
+const phoneViewBox = (offsetFor, towns) => {
   let [x0, y0, x1, y1] = [1104, 1320, 1512, 1814];
-  snowTowns.forEach((town) => {
+  if (!towns.length) return [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].join(" ");
+  towns.forEach((town) => {
     const anchor = projectLocation(town.latitude, town.longitude);
     const offset = offsetFor(town.id);
     const x = anchor.x + offset.x;
@@ -475,8 +477,11 @@ function Home() {
   // The phone's view box follows the saved icons, not the ones being dragged,
   // so the map does not shift under the finger.
   const phoneBox = useMemo(
-    () => phoneViewBox((id) => savedOffsets[id] ?? defaultOffset(id)),
-    [savedOffsets],
+    () => phoneViewBox(
+      (id) => savedOffsets[id] ?? defaultOffset(id),
+      editing ? snowTowns : snowTowns.filter((town) => regionId && regionOfTown(town) === regionId),
+    ),
+    [savedOffsets, editing, regionId],
   );
   const startEditing = () => {
     setDraft({});
@@ -590,7 +595,7 @@ function Home() {
   return (
     <div className="home-page">
       <HomeWaves />
-      <section className="map-hero" aria-labelledby="map-title">
+      <section className={`map-hero ${!regionId && !editing ? "is-bare" : ""}`} aria-labelledby="map-title">
         <div className="hero-copy">
           <h1 id="map-title" className="visually-hidden">日本雪場地圖</h1>
         </div>
