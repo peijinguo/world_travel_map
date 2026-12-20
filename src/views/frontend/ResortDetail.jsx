@@ -56,7 +56,8 @@ const kamuiCourseMapImage =
 const pippuTrailMapUrl =
   "https://pippu.ski/wp/wp-content/uploads/2026/05/pippu_panfu2024-scaled.jpg";
 const onzeCourseMapImage =
-  `${import.meta.env.BASE_URL}assets/onze-course-map.png`;
+  `${import.meta.env.BASE_URL}assets/onze-course-map-ja.png`;
+const onzeGuideUrl = "https://onze.jp/course/";
 const teineCourseMapUrl =
   "https://sapporo-teine.com/snow/wp-content/themes/teine-snow/files/course/course_map.pdf";
 const teineCourseMapImage =
@@ -526,6 +527,19 @@ const shokanbetsuCourses = [
 const owaniGuideUrl = "https://www.owani-ski.com/slope/";
 const owaniMapPdfUrl = "https://www.owani-ski.com/wp-content/uploads/2026/12/map2027.pdf";
 const owaniCourseMapImage = `${import.meta.env.BASE_URL}assets/owani-course-map.jpg`;
+const onzeCourses = [
+  { id: 1, name: "ディアコース", level: "初・中級", length: "200 m", average: "11°", maximum: "15°" },
+  { id: 2, name: "パノラマコース", level: "初・中級", length: "500 m", average: "15°", maximum: "24°" },
+  { id: 3, name: "フォレストコース", level: "初・中級", length: "150 m", average: "15°", maximum: "20°" },
+  { id: 4, name: "ファミリーコース", level: "初級", length: "500 m", average: "9°", maximum: "10°" },
+  { id: 5, name: "ツインズコース", level: "中級", length: "300 m", average: "18°", maximum: "20°" },
+  { id: 6, name: "サンシャインコース", level: "初・中級", length: "500 m", average: "15°", maximum: "24°" },
+  { id: 7, name: "オウルコース", level: "中級", length: "140 m", average: "9°", maximum: "10°" },
+  { id: 8, name: "ダウンヒルコース", level: "上級", length: "700 m", average: "18°", maximum: "30°" },
+  { id: 9, name: "ダイビングコース", level: "上級・未壓雪蘑菇", length: "300 m", average: "28°", maximum: "30°" },
+  { id: 10, name: "初心者エリア EZ6", level: "初級", length: "60 m", average: "6°", maximum: "6°" },
+];
+
 const owaniCourses = [
   { id: 1, name: "ラビットコース", level: "初中級", length: 700, average: 14, maximum: 20 },
   { id: 2, name: "雨池国際コース", level: "中高級", length: 2100, average: 17, maximum: 28 },
@@ -1753,14 +1767,40 @@ function ResortDetail() {
               </a>
             </figure>
           ) : isOfficialOnze ? (
-            <figure className="official-trail-map">
-              <a href="https://onze.jp/course/" target="_blank" rel="noreferrer">
-                <img
-                  src={onzeCourseMapImage}
-                  alt="Snow Cruise Onze 官方 Course Map 與 Course Spec"
-                />
-              </a>
-            </figure>
+            <>
+              <figure className="official-trail-map">
+                <a href={onzeCourseMapImage} target="_blank" rel="noreferrer">
+                  <img src={onzeCourseMapImage} alt="Snow Cruise Onze 官方ゲレンデマップ" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {onzeCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {onzeCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length}</dd></div>
+                        <div><dt>平均坡度</dt><dd>{course.average}</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">纜車：④パノラマ四人座吊椅、②サンシャイン雙人座吊椅。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={onzeGuideUrl} target="_blank" rel="noreferrer">スノークルーズオーンズ コースガイド ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
           ) : isAppiKogen ? (
             <figure className="official-trail-map">
               <a href={appiTrailMapUrl} target="_blank" rel="noreferrer">
