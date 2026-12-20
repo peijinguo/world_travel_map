@@ -399,7 +399,7 @@ const ISLAND_ICON_SCALE = 0.5;
 const ISLAND_ICON_SIZE = 0.68;
 // Inside an island on a phone, every icon is this many screen pixels on its
 // longer side, whichever island it is (their boxes differ in size).
-const ISLAND_ICON_PX = 30;
+const ISLAND_ICON_PX = 35;
 // Every map icon is drawn so its longer side is this many map units, whatever
 // the motif's own drawing size, so all icons look equally big.
 const MARKER_ICON_SIZE = 40;
