@@ -524,3 +524,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   margin: -4px 0; border: 1px solid #d6e2ea; border-radius: 999px; padding: 3px 12px;
   background: #f4f8fb; color: #16324f; font: inherit; font-size: 14px; letter-spacing: .05em; cursor: pointer;
 }
+// Phones: outside arrange mode the button sits in the page flow under the
+// card, so the card never covers it.
+@media (max-width: 760px) {
+  .marker-editor:not(.is-editing) { position: static; order: 10; align-self: flex-start; margin: 14px 16px 0; }
+}
