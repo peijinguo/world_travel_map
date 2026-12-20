@@ -582,18 +582,6 @@ const sapporoMoiwaCourseGuide = [
   { id: 10, name: "林間コース", level: "中級", length: 516, average: 13, maximum: 18 },
   { id: 11, name: "Fun×Fun SQUARE", level: "初學者", length: null, average: null, maximum: null },
 ];
-const zaoSarukuraLiftStatuses = [
-  {
-    name: "第 1 Romance Lift",
-    officialName: "ZAO猿倉第1ロマンスリフト · 300 m",
-    status: "CLOSED",
-  },
-  {
-    name: "第 2 Romance Lift",
-    officialName: "ZAO猿倉第2ロマンスリフト · 500 m",
-    status: "CLOSED",
-  },
-];
 const zaoSarukuraCourses = [
   { id: "A", name: "Aコース", level: "初級", length: 320, average: 15, maximum: null },
   { id: "C", name: "中央ゲレンデ", level: "初・中級", length: 320, average: 15, maximum: null },
@@ -1434,39 +1422,6 @@ function BankeiStatusTabs() {
   );
 }
 
-function ZaoSarukuraLiftStatus() {
-  return (
-    <div className="kamui-lift-status">
-      <div className="kamui-lift-status-summary">
-        <div>
-          <span className="kamui-status-dot" aria-hidden="true" />
-          <div>
-            <strong>2025–26 雪季已結束</strong>
-            <small>OFFICIAL STATUS · SEASON CLOSED</small>
-          </div>
-        </div>
-      </div>
-      <ul aria-label="藏王猿倉滑雪場官方纜車運行狀況">
-        {zaoSarukuraLiftStatuses.map((lift) => (
-          <li key={lift.officialName}>
-            <div>
-              <strong>{lift.name}</strong>
-              <small>{lift.officialName}</small>
-            </div>
-            <span className="kamui-lift-closed">{lift.status}</span>
-          </li>
-        ))}
-      </ul>
-      <p>
-        官方公告雪場已於 2026 年 3 月 8 日結束本季營業；兩座纜車目前停止運行。
-      </p>
-      <StatusSourceToggle>
-        <a href={zaoSarukuraWinterUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
-      </StatusSourceToggle>
-    </div>
-  );
-}
-
 function ZaoOnsenLiftStatus() {
   const statusLabel = (status) => ({
     平常運転: "正常運轉",
@@ -2219,8 +2174,6 @@ function ResortDetail() {
               <AsariLiftStatus />
             ) : isZaoOnsen ? (
               <ZaoOnsenLiftStatus />
-            ) : isZaoSarukura ? (
-              <ZaoSarukuraLiftStatus />
             ) : isAppiKogen ? (
               <AppiLiftStatus />
             ) : (
@@ -2234,7 +2187,6 @@ function ResortDetail() {
           <h2><span className="brush-title">目前天氣</span></h2>
           {!wxTeine && !wxOnze && !wxZaoSarukura && !wxAppi && (wxSnowSapporo ? snowSapporoState === "loading" : weatherState === "loading") && <p className="weather-message">正在取得最新預報…</p>}
           {!wxTeine && !wxOnze && !wxZaoSarukura && !wxAppi && (wxSnowSapporo ? snowSapporoState === "error" : weatherState === "error") && <p className="weather-message">暫時無法取得天氣資料，請稍後再試。</p>}
-          {isOfficialMoiwa && <><div className="official-moiwa-status"><span aria-hidden="true">⏸</span><div><strong>2025–26 SEASON COMPLETE</strong><p>官方公告：本季營運已結束。</p></div></div><StatusSourceToggle><a href="https://niseko-moiwa.jp/slope/" target="_blank" rel="noreferrer">查看 Niseko Moiwa 官方即時公告 ↗</a></StatusSourceToggle></>}
           {wxTeine ? (
             <>
               <div className="current-weather-main">
