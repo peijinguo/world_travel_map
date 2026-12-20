@@ -275,8 +275,10 @@
 .nanae-status-list li small { white-space: normal; }
 .nanae-status-list { padding-bottom: 0; }
 .furano-status-links .teine-status-tabs { padding-bottom: 6px; }
-.furano-status-links .teine-status-tabs a { padding: 16px; background: #203858; color: #fff; font-size: 18px; font-weight: 800; text-align: center; text-decoration: none; }
-.furano-status-links .teine-status-tabs a:hover { background: #2c4a72; }
+.furano-status-links .teine-status-tabs a { padding: 16px; background: #fff; color: #111; font-size: 20px; font-weight: 800; text-align: center; text-decoration: none; transition: background .2s, color .2s; }
+.furano-status-links .teine-status-tabs a:first-child { background: #203858; color: #fff; }
+.furano-status-links .teine-status-tabs a:hover { background: #f5f8fa; }
+.furano-status-links .teine-status-tabs a:first-child:hover { background: #2c4a72; }
 .furano-status-links p { margin: 0; padding: 8px 14px 14px; color: #4d6a7a; font-size: 13px; font-weight: 700; }
 .live-status-note { margin: 8px 4px 0; color: #4d6a7a; font-size: 12px; font-weight: 700; }
 .status-source-toggle { position: relative; height: 42px; }
@@ -1156,7 +1158,7 @@
   .kamui-lift-status li:nth-child(odd) { border-right: 0; }
   .teine-lift-zones { grid-template-columns: 1fr; }
   .teine-lift-zones section + section { border-top: 1px solid #dce8ee; border-left: 0; }
-  .teine-status-tabs button { padding: 12px 6px; font-size: 14px; }
+  .teine-status-tabs button, .furano-status-links .teine-status-tabs a { padding: 12px 6px; font-size: 14px; }
   .teine-status-legend { grid-template-columns: repeat(2, 1fr); }
   .teine-course-status-legend > span { gap: 5px; font-size: 12px; }
   .teine-course-levels { top: 8px; left: 10px; gap: 10px; font-size: 11px; }
@@ -1247,8 +1249,8 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .trail-card.is-tight .lift-route-section { margin-top: 12px; padding-top: 0; border-top: 0; }
 .trail-card.is-tight :is(#{$tab-boxes}) { margin-top: 0; border-radius: 28px; }
 .trail-card.is-tight :is(#{$tab-bars}) { padding: 6px 6px 0; gap: 6px; }
-.trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 22px; }
-.trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 22px; }
+.trail-card.is-tight :is(#{$tab-bars}) > :first-child { border-top-left-radius: 22px; }
+.trail-card.is-tight :is(#{$tab-bars}) > :last-child { border-top-right-radius: 22px; }
 .trail-card.is-tight .nanae-status-list { padding: 6px; }
 // 雪道資訊（雪道清單）排在纜車／雪道分頁下面。
 .resort-info-card.trail-card.is-tight { display: flex; flex-direction: column; }
@@ -1262,8 +1264,8 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
   .resort-info-card.trail-card.is-tight { padding: 8px; border-radius: 22px; }
   .trail-card.is-tight :is(#{$tab-boxes}) { border-radius: 22px; }
   .trail-card.is-tight :is(#{$tab-bars}) { padding: 4px 4px 0; gap: 4px; }
-  .trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 18px; }
-  .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 18px; }
+  .trail-card.is-tight :is(#{$tab-bars}) > :first-child { border-top-left-radius: 18px; }
+  .trail-card.is-tight :is(#{$tab-bars}) > :last-child { border-top-right-radius: 18px; }
   .trail-card.is-tight .lift-route-section { margin-top: 8px; }
   .trail-card.is-tight > .sapporo-moiwa-course-guide { margin-top: 8px; }
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
