@@ -14,6 +14,7 @@ import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
 import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
+import { pippuStatus } from "../../data/pippuStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
@@ -101,6 +102,12 @@ const liveCameras = {
     embed: "https://skiday.app/ZV1tWz1WlToGZxO8f0sW/869223047442502/embed",
     source: "TAISETSU HOKKAIDO ACTIVITY CENTER（キャンモア官網積雪ライブカメラ）",
     sourceUrl: "https://www.canmore-ski.jp/",
+  },
+  // Official snow camera (skiday.app embed, the one pippu.ski shows under 「いまの比布スキー場」).
+  "比布滑雪場": {
+    embed: "https://skiday.app/cOU7ccAJCWObMQD7EUHQ/qEjydhpmHkCaDq8gTRLW/embed",
+    source: "ぴっぷスキー場官網（Skiday ライブカメラ）",
+    sourceUrl: "https://pippu.ski/",
   },
   // Webcam at the ropeway's Sugatami station; one current JPEG (time stamped on it), as asahidake.hokkaido.jp shows.
   "旭岳 Ropeway 滑雪路線": {
@@ -409,6 +416,15 @@ const canmoreCourses = [
   { id: 6, name: "バッファローコース", level: "中級・未壓雪", length: 310, average: 13, maximum: 17 },
   { id: 7, name: "キャニオンコース", level: "上級・未壓雪", length: 240, average: 16, maximum: 29 },
   { id: 8, name: "デスバレーコース", level: "超上級・未壓雪", length: 103, average: 27.5, maximum: 31 },
+];
+// 取自幌加内・ほろたちスキー場官網ゲレンデ案内（https://www.horotachi-horokanai.com/slopesandcourses）。
+const horotachiGuideUrl = "https://www.horotachi-horokanai.com/slopesandcourses";
+const horotachiCourseMapImage = `${import.meta.env.BASE_URL}assets/horotachi-course-map.jpg`;
+const horotachiCourses = [
+  { id: 1, name: "しらかばコース", level: "中高級・未壓雪", length: 720, average: 17, maximum: 26 },
+  { id: 2, name: "ほろたちコース", level: "高級・未壓雪", length: 700, average: 25, maximum: 44 },
+  { id: 3, name: "からまつコース", level: "中級・壓雪", length: 800, average: 15, maximum: 26 },
+  { id: 4, name: "林間コース", level: "初級・壓雪", length: 1100, average: 10, maximum: 18 },
 ];
 const greenpiaOnumaCourses = [
   { id: 1, name: "ファミリーロード", level: "初級〜中級", length: 1200, maximum: 14 },
@@ -1121,7 +1137,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           <ul aria-label={`${label}官方纜車運行狀況`}>
             {data.lifts.map((lift, index) => (
               <li key={lift.officialName}>
-                <b>{index + 1}</b>
+                <b>{lift.id ?? index + 1}</b>
                 <div>
                   <strong>{lift.name}</strong>
                   <small>{lift.officialName}{lift.hours && ` · 運行 ${lift.hours}`}{lift.note && ` · ${lift.note}`}</small>
@@ -1414,6 +1430,7 @@ function ResortDetail() {
   const isSantaPresent = resort === "Santa Present Park";
   const isFurano = resort === "富良野滑雪場";
   const isCanmore = resort === "Canmore Ski Village";
+  const isHorotachi = resort === "幌立滑雪場";
   const isAppiKogen = resort === "安比高原滑雪場";
   const isAsari = resort === "朝里川溫泉滑雪場";
   const isTeine = resort === "札幌手稻滑雪場";
@@ -1424,7 +1441,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1694,6 +1711,41 @@ function ResortDetail() {
                 </details>
               </section>
             </>
+          ) : isHorotachi ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={horotachiCourseMapImage} target="_blank" rel="noreferrer">
+                  <img src={horotachiCourseMapImage} alt="幌加内・ほろたちスキー場官方雪道圖" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {horotachiCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {horotachiCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length.toLocaleString()} m</dd></div>
+                        <div><dt>平均坡度</dt><dd>{course.average}°</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}°</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">纜車為ロマンス雙人吊椅，全長 635 m，搭乘約 4 分 40 秒。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={horotachiGuideUrl} target="_blank" rel="noreferrer">ほろたちスキー場 ゲレンデ案内 ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
           ) : isPippu ? (
             <figure className="official-trail-map">
               <a href={pippuTrailMapUrl} target="_blank" rel="noreferrer">
@@ -1797,6 +1849,8 @@ function ResortDetail() {
                 </figure>
                 <LiveStatusTabs data={kurodakeStatus} label="黒岳ロープウェイ" idPrefix="kurodake" updatedAt={kurodakeStatus.updatedAt} liftNote={kurodakeStatus.snow} />
               </>
+            ) : isPippu ? (
+              <LiveStatusTabs data={pippuStatus} label="ぴっぷスキー場" idPrefix="pippu" updatedAt={pippuStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
               <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
             ) : isSapporoKokusai ? (
