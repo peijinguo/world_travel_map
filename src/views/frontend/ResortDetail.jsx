@@ -1324,6 +1324,18 @@ function SantaPresentStatusLinks() {
   );
 }
 
+function KamoidakeStatusLinks() {
+  return (
+    <div className="teine-live-status nanae-live-status furano-status-links">
+      <div className="teine-status-tabs">
+        <a href="https://www.instagram.com/kamoidake_ski_unkai/" target="_blank" rel="noreferrer">Instagram 公告 ↗</a>
+        <a href="https://www.facebook.com/profile.php?id=100087761655479" target="_blank" rel="noreferrer">Facebook 公告 ↗</a>
+      </div>
+      <p>かもい岳官網沒有纜車／雪道狀態頁，營業與休止只在官方 Instagram、Facebook 公告。</p>
+    </div>
+  );
+}
+
 function FuranoStatusLinks() {
   const base = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/";
   return (
@@ -1588,7 +1600,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isKamoidake || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -2106,6 +2118,8 @@ function ResortDetail() {
                 liftNote="官網沒有逐條纜車的即時狀態，以上依官方開放雪道推算，並以當天的纜車公告修正。"
                 updatedAt={canmoreStatus.updatedAt}
               />
+            ) : isKamoidake ? (
+              <KamoidakeStatusLinks />
             ) : isFurano ? (
               <FuranoStatusLinks />
             ) : isSantaPresent ? (
