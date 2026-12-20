@@ -500,6 +500,17 @@ const canmoreCourses = [
   { id: 7, name: "キャニオンコース", level: "上級・未壓雪", length: 240, average: 16, maximum: 29 },
   { id: 8, name: "デスバレーコース", level: "超上級・未壓雪", length: 103, average: 27.5, maximum: 31 },
 ];
+// 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
+const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
+const shokanbetsuCourseMapImage = `${import.meta.env.BASE_URL}assets/mashike-shokanbetsu-course-map.gif`;
+const shokanbetsuCourses = [
+  { id: 1, name: "シーガルコース", length: 1000, maximum: 24 },
+  { id: 2, name: "ジャイアントコース", length: 1400, maximum: 28 },
+  { id: 3, name: "ダイナミックコース", length: 1200, maximum: 30 },
+  { id: 4, name: "チャレンジコース", length: 1100, maximum: 30 },
+  { id: 5, name: "スノーボードコース", length: 480, maximum: 20 },
+  { id: 6, name: "連絡コース", length: 700, maximum: 25 },
+];
 // 取自大鰐温泉スキー場官網ゲレンデ情報（https://www.owani-ski.com/slope/），雪道圖為官網 2026–27 ゲレンデマップ PDF。
 const owaniGuideUrl = "https://www.owani-ski.com/slope/";
 const owaniMapPdfUrl = "https://www.owani-ski.com/wp-content/uploads/2026/12/map2027.pdf";
@@ -1536,6 +1547,7 @@ function ResortDetail() {
   const isCanmore = resort === "Canmore Ski Village";
   const isHorotachi = resort === "幌立滑雪場";
   const isOwani = resort === "大鰐溫泉滑雪場";
+  const isShokanbetsu = resort === "暑寒別岳滑雪場";
   // The official site only says whether the whole area is open today.
   const owaniStatusNote = `官方 ${owaniStatus.updatedAt.slice(5).replace(".", "/")} 報告：${[owaniStatus.reason, owaniStatus.summary].filter(Boolean).join(" · ")}。官網只公布全場是否營業，沒有逐條纜車與雪道的狀態。`;
   const isAppiKogen = resort === "安比高原滑雪場";
@@ -1785,6 +1797,40 @@ function ResortDetail() {
                   <summary aria-label="資料來源">i</summary>
                   <p>
                     資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
+          ) : isShokanbetsu ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={shokanbetsuCourseMapImage} target="_blank" rel="noreferrer">
+                  <img src={shokanbetsuCourseMapImage} alt="暑寒別岳スキー場官方コース案内図" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {shokanbetsuCourses.length} 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {shokanbetsuCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length.toLocaleString()} m</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}°</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">纜車為第 1、第 2 雙人吊椅（ペアリフト）；雪道以外為禁止進入區域。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={shokanbetsuGuideUrl} target="_blank" rel="noreferrer">増毛町 暑寒別岳スキー場 ↗</a>
                   </p>
                 </details>
               </section>
