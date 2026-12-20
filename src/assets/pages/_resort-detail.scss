@@ -280,7 +280,13 @@
 .furano-status-links .teine-status-tabs a:hover { background: #f5f8fa; }
 .furano-status-links .teine-status-tabs a:first-child:hover { background: #2c4a72; }
 .furano-status-links p { margin: 0; padding: 8px 14px 14px; color: #4d6a7a; font-size: 13px; font-weight: 700; }
-.live-status-note { margin: 8px 4px 0; color: #4d6a7a; font-size: 12px; font-weight: 700; }
+.live-camera-embed iframe { width: 100%; height: 100%; border: 0; }
+.live-status-notices li { grid-template-columns: 52px minmax(0, 1fr); }
+.live-status-notices li > b { font-size: 13px; }
+.live-status-notices li strong { white-space: normal; }
+.live-status-notices li strong a { color: #123653; text-decoration: none; }
+.live-status-notices li strong a:hover { text-decoration: underline; }
+.live-status-note { margin: 6px 4px 8px; color: #4d6a7a; font-size: 12px; font-weight: 700; }
 .status-source-toggle { position: relative; height: 42px; }
 .status-source-toggle .weather-source { right: 10px; bottom: 10px; }
 .status-source-toggle .weather-source a { color: #1a6f95; font-weight: 800; }

@@ -33,7 +33,7 @@ jobs:
       # so one resort failing never blocks the others.
       - name: Fetch official status for all resorts
         run: |
-          for script in asari-lift-status bankei-status kokusai-lift-status moiwa-lift-status nanae-lift-status greenpia-status teine-lift-status zao-lift-status; do
+          for script in asari-lift-status bankei-status kokusai-lift-status moiwa-lift-status nanae-lift-status greenpia-status canmore-status teine-lift-status zao-lift-status; do
             node "scripts/sync-${script}.mjs" || echo "::warning::sync-${script} failed."
           done
 

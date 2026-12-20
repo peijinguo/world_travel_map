@@ -12,6 +12,7 @@ import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { teineLiftStatus } from "../../data/teineLiftStatus";
 import { nanaeLiftStatus } from "../../data/nanaeLiftStatus";
 import { greenpiaStatus } from "../../data/greenpiaStatus";
+import { canmoreStatus } from "../../data/canmoreStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
 import { moiwaLiftStatus } from "../../data/moiwaLiftStatus";
@@ -77,6 +78,12 @@ const liveCameras = {
   "安比高原滑雪場": { id: "7CDDE907C6DE", spot: 33301 },
   "八幡平度假村 Panorama 滑雪場": { id: "7CDDE907C38E", spot: 33311 },
   "關溫泉滑雪場": { id: "7CDDE907C4E8", spot: 35437 },
+  // Official snow camera (skiday.app embed, the same player canmore-ski.jp shows).
+  "Canmore Ski Village": {
+    embed: "https://skiday.app/ZV1tWz1WlToGZxO8f0sW/869223047442502/embed",
+    source: "TAISETSU HOKKAIDO ACTIVITY CENTER（キャンモア官網積雪ライブカメラ）",
+    sourceUrl: "https://www.canmore-ski.jp/",
+  },
   // The Prince Hotels camera can't be embedded (bot-protected page), so it links out.
   "富良野滑雪場": { link: "https://www.princehotels.co.jp/ski/furano/livecamera/", source: "官方即時影像" },
 };
@@ -121,6 +128,23 @@ function LiveCameraLink({ url, source }) {
       <a className="live-camera-frame live-camera-link" href={url} target="_blank" rel="noreferrer">
         <span className="live-camera-empty">開啟{source} ↗</span>
       </a>
+    </section>
+  );
+}
+
+function LiveCameraEmbed({ resort, url, source, sourceUrl }) {
+  return (
+    <section className="live-camera" aria-labelledby="live-camera-embed-title">
+      <div className="live-camera-heading">
+        <h3 id="live-camera-embed-title"><span className="live-camera-dot" aria-hidden="true" />即時影像</h3>
+      </div>
+      <div className="live-camera-frame live-camera-embed">
+        <iframe src={url} title={`${resort}即時影像`} allowFullScreen loading="lazy" />
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
+        </details>
+      </div>
     </section>
   );
 }
@@ -964,7 +988,7 @@ function StatusSourceToggle({ children }) {
   );
 }
 
-function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote }) {
+function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況" }) {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
@@ -983,7 +1007,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           aria-controls={`${idPrefix}-lift-panel`}
           onClick={() => setActiveTab("lifts")}
         >
-          纜車運行狀況
+          {liftTabLabel}
         </button>
         <button
           className={!isLiftTab ? "is-active" : ""}
@@ -996,7 +1020,23 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           雪道開放狀況
         </button>
       </div>
-      {isLiftTab ? (
+      {isLiftTab && data.notices ? (
+        <div className="teine-lift-zones nanae-status-list live-status-notices" id={`${idPrefix}-lift-panel`} role="tabpanel">
+          <p className="live-status-note">官網沒有逐條纜車的即時狀態，以下是最近的纜車與營業公告。</p>
+          {data.notices.length === 0 && <p className="live-status-note">最近 60 天沒有纜車相關公告。</p>}
+          <ul aria-label={`${label}官方纜車與營業公告`}>
+            {data.notices.map((notice) => (
+              <li key={notice.url}>
+                <b>{notice.date.slice(5).replace(".", "/")}</b>
+                <div>
+                  <strong><a href={notice.url} target="_blank" rel="noreferrer">{notice.title}</a></strong>
+                  <small>{notice.date} · {notice.summary}</small>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : isLiftTab ? (
         <div className="teine-lift-zones nanae-status-list" id={`${idPrefix}-lift-panel`} role="tabpanel">
           <ul aria-label={`${label}官方纜車運行狀況`}>
             {data.lifts.map((lift, index) => (
@@ -1014,6 +1054,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         </div>
       ) : (
         <div className="teine-lift-zones teine-course-zones nanae-status-list" id={`${idPrefix}-course-panel`} role="tabpanel">
+          {data.notes?.length > 0 && <p className="live-status-note">{data.notes.join(" · ")}</p>}
           <ul aria-label={`${label}官方雪道開放狀況`}>
             {data.courses.map((course) => (
               <li className="is-course" key={course.officialName}>
@@ -1277,6 +1318,7 @@ function ResortDetail() {
   const isZaoSarukura = resort === "藏王猿倉滑雪場";
   const isKamuiSkiLinks = resort === "Kamui Ski Links";
   const isFurano = resort === "富良野滑雪場";
+  const isCanmore = resort === "Canmore Ski Village";
   const isAppiKogen = resort === "安比高原滑雪場";
   const isAsari = resort === "朝里川溫泉滑雪場";
   const isTeine = resort === "札幌手稻滑雪場";
@@ -1287,7 +1329,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1405,6 +1447,8 @@ function ResortDetail() {
           {liveCamera ? (
             liveCamera.link ? (
               <LiveCameraLink url={liveCamera.link} source={liveCamera.source} />
+            ) : liveCamera.embed ? (
+              <LiveCameraEmbed resort={resort} url={liveCamera.embed} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
             ) : (
               <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
             )
@@ -1581,7 +1625,15 @@ function ResortDetail() {
           )}
           <div className="lift-route-section">
             {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
-            {isFurano ? (
+            {isCanmore ? (
+              <LiveStatusTabs
+                data={canmoreStatus}
+                label="キャンモアスキービレッジ"
+                idPrefix="canmore"
+                liftTabLabel="纜車資訊"
+                updatedAt={canmoreStatus.updatedAt}
+              />
+            ) : isFurano ? (
               <FuranoStatusLinks />
             ) : isGreenpiaOnuma ? (
               <LiveStatusTabs
