@@ -272,9 +272,9 @@
 .nanae-status-list { padding: 10px; }
 .nanae-status-list li small { white-space: normal; }
 .nanae-status-list { padding-bottom: 0; }
-.nanae-status-source { position: relative; height: 42px; }
-.nanae-status-source .weather-source { right: 10px; bottom: 10px; }
-.nanae-status-source .weather-source a { color: #1a6f95; font-weight: 800; }
+.status-source-toggle { position: relative; height: 42px; }
+.status-source-toggle .weather-source { right: 10px; bottom: 10px; }
+.status-source-toggle .weather-source a { color: #1a6f95; font-weight: 800; }
 .teine-status-source { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; background: #fff; color: #668396; }
 .teine-status-source a { color: #2f6f91; font-size: 13px; font-weight: 800; text-decoration: none; }
 .bankei-live-status { margin-top: 16px; overflow: hidden; border: 1px solid #d7d7d7; border-radius: 18px; background: #fff; }
@@ -1230,22 +1230,25 @@
   .spot-forecast-grid .moiwa-forecast-day em { font-size: 14px; }
 }
 
-// 函館七飯：雪道圖與纜車分頁貼近卡片四邊。
+// 有纜車／雪道分頁的雪場：內容貼近卡片四邊，分頁框圓角跟卡片一樣。
+$tab-boxes: ".teine-live-status, .bankei-live-status, .kamui-lift-status";
+$tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .resort-info-card.trail-card.is-tight { min-height: 0; padding: 12px; }
+.trail-card.is-tight > :first-child { margin-top: 0; }
 .trail-card.is-tight .official-trail-map { margin: 0; }
 .trail-card.is-tight .official-trail-map > a { border-radius: 18px; }
 .trail-card.is-tight .lift-route-section { margin-top: 12px; padding-top: 0; border-top: 0; }
-.trail-card.is-tight .nanae-live-status { margin-top: 0; border-radius: 28px; }
-.trail-card.is-tight .teine-status-tabs button:first-child { border-top-left-radius: 22px; }
-.trail-card.is-tight .teine-status-tabs button:last-child { border-top-right-radius: 22px; }
+.trail-card.is-tight :is(#{$tab-boxes}) { margin-top: 0; border-radius: 28px; }
+.trail-card.is-tight :is(#{$tab-bars}) { padding: 6px 6px 0; gap: 6px; }
+.trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 22px; }
+.trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 22px; }
 .trail-card.is-tight .nanae-status-list { padding: 6px; }
-.trail-card.is-tight .teine-status-tabs { padding: 6px 6px 0; gap: 6px; }
 @media (max-width: 620px) {
   .resort-info-card.trail-card.is-tight { padding: 8px; border-radius: 22px; }
-  .trail-card.is-tight .nanae-live-status { border-radius: 22px; }
-  .trail-card.is-tight .teine-status-tabs button:first-child { border-top-left-radius: 18px; }
-  .trail-card.is-tight .teine-status-tabs button:last-child { border-top-right-radius: 18px; }
+  .trail-card.is-tight :is(#{$tab-boxes}) { border-radius: 22px; }
+  .trail-card.is-tight :is(#{$tab-bars}) { padding: 4px 4px 0; gap: 4px; }
+  .trail-card.is-tight :is(#{$tab-bars}) button:first-child { border-top-left-radius: 18px; }
+  .trail-card.is-tight :is(#{$tab-bars}) button:last-child { border-top-right-radius: 18px; }
   .trail-card.is-tight .lift-route-section { margin-top: 8px; }
   .trail-card.is-tight .nanae-status-list { padding: 4px; }
-  .trail-card.is-tight .teine-status-tabs { padding: 4px 4px 0; gap: 4px; }
 }

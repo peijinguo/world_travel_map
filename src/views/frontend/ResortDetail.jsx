@@ -672,7 +672,6 @@ function MoiwaLiftStatus() {
             <small>官方更新 · {moiwaLiftStatus.updatedAt}（日本時間）</small>
           </div>
         </div>
-        <a href={moiwaLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </div>
       <ul aria-label={isCourseTab ? "札幌藻岩山滑雪場官方雪道開放資訊" : "札幌藻岩山滑雪場官方纜車運行狀況"}>
         {items.map((item) => (
@@ -685,6 +684,9 @@ function MoiwaLiftStatus() {
         ))}
       </ul>
       </div>
+      <StatusSourceToggle>
+        <a href={moiwaLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -729,7 +731,6 @@ function SapporoKokusaiLiftStatus() {
             <small>最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）</small>
           </div>
         </div>
-        <a href={kokusaiLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </div>
       <div className="kokusai-lift-status-legend" aria-label="纜車狀態圖例">
         {[["運行中", "is-open"], ["運行予定", "is-scheduled"], ["天候調查／暫停", "is-checking"], ["停止運行", ""]].map(([label, className]) => <span className={className} key={label}>{label}</span>)}
@@ -757,7 +758,6 @@ function SapporoKokusaiLiftStatus() {
                 <small>最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）</small>
               </div>
             </div>
-            <a href={kokusaiLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
           </div>
           <ul className="kokusai-course-status-list" aria-label="札幌國際滑雪場官方雪道開放狀況">
             {kokusaiLiftStatus.courses.map((course) => (
@@ -773,6 +773,9 @@ function SapporoKokusaiLiftStatus() {
           </ul>
         </div>
       )}
+      <StatusSourceToggle>
+        <a href={kokusaiLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -925,10 +928,21 @@ function TeineLiftStatus() {
           </div>
         </div>
       )}
-      <div className="teine-status-source">
-        <small>官方更新 · {teineLiftStatus.updatedAt}（日本時間）</small>
+      <StatusSourceToggle>
+        官方更新 · {teineLiftStatus.updatedAt}（日本時間）<br />
         <a href={reportUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
-      </div>
+      </StatusSourceToggle>
+    </div>
+  );
+}
+
+function StatusSourceToggle({ children }) {
+  return (
+    <div className="status-source-toggle">
+      <details className="weather-source">
+        <summary aria-label="資料來源">i</summary>
+        <p>{children}</p>
+      </details>
     </div>
   );
 }
@@ -995,15 +1009,10 @@ function NanaeStatusTabs() {
           </ul>
         </div>
       )}
-      <div className="nanae-status-source">
-        <details className="weather-source">
-          <summary aria-label="資料來源">i</summary>
-          <p>
-            官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）<br />
-            <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
-          </p>
-        </details>
-      </div>
+      <StatusSourceToggle>
+        官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）<br />
+        <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -1061,9 +1070,9 @@ function BankeiStatusTabs() {
           })}
         </ul>
       </div>
-      <div className="bankei-status-source">
+      <StatusSourceToggle>
         <a href={bankeiStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
-      </div>
+      </StatusSourceToggle>
     </div>
   );
 }
@@ -1244,6 +1253,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
+  const hasStatusTabs = isHakodateNanae || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   const snowSapporoState = !usesSnowSapporo
@@ -1357,10 +1367,10 @@ function ResortDetail() {
       )}
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
-        <article className={`trail-card resort-info-card${isHakodateNanae ? " is-tight" : ""}`}>
+        <article className={`trail-card resort-info-card${hasStatusTabs ? " is-tight" : ""}`}>
           {liveCamera ? (
             <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
-          ) : !isHakodateNanae && (
+          ) : !hasStatusTabs && (
             <h2><span className="brush-title">雪道資訊</span></h2>
           )}
           {isSapporoMoiwa ? (
@@ -1526,7 +1536,7 @@ function ResortDetail() {
             <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
           )}
           <div className="lift-route-section">
-            {!isHakodateNanae && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
+            {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
             {isHakodateNanae ? (
               <NanaeStatusTabs />
             ) : isKamuiSkiLinks ? (
