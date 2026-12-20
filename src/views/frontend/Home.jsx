@@ -397,6 +397,9 @@ const regionBounds = {
 const ISLAND_ICON_SCALE = 0.5;
 // Icons themselves shrink less than their offsets, so they stay easy to see.
 const ISLAND_ICON_SIZE = 0.68;
+// Inside an island on a phone, every icon is this many screen pixels on its
+// longer side, whichever island it is (their boxes differ in size).
+const ISLAND_ICON_PX = 30;
 // Every map icon is drawn so its longer side is this many map units, whatever
 // the motif's own drawing size, so all icons look equally big.
 const MARKER_ICON_SIZE = 40;
@@ -604,6 +607,20 @@ function Home() {
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
   const phone = usePhoneLayout();
+  const [svgWidth, setSvgWidth] = useState(0);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => setSvgWidth(svg.clientWidth || svg.getBoundingClientRect().width));
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+  // Map units per screen pixel turn ISLAND_ICON_PX into a drawing scale
+  // (.marker-pop adds its own 1.25).
+  const boxWidth = Number(phoneBox.split(" ")[2]);
+  const islandIconSize = svgWidth && boxWidth
+    ? (ISLAND_ICON_PX * boxWidth) / svgWidth / (MARKER_ICON_SIZE * 1.25)
+    : ISLAND_ICON_SIZE;
   // No town is picked when the map opens; the card appears once one is.
   const activeTown = snowTowns.find((town) => town.id === activeId) ?? null;
   const hoverTown = hoverId && !editing && hoverId !== activeTown?.id
@@ -638,7 +655,7 @@ function Home() {
             transform={`translate(${visualX} ${visualY})`}
             onPointerDown={editing ? (event) => startDrag(event, town.id) : undefined}
           >
-            <g transform={iconScale === 1 ? undefined : `scale(${ISLAND_ICON_SIZE})`}>
+            <g transform={iconScale === 1 ? undefined : `scale(${islandIconSize})`}>
               <g className="marker-pop">
                 <FittedMotif type={town.motif} />
                 <g className="marker-label" transform="translate(0 25)">
