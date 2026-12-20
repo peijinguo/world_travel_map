@@ -10,6 +10,7 @@
 //   kamui   官網 today：9:00–16:00（第 4 吊椅最晚）
 //   canmore 官網：9:00–20:30（夜滑 16:30–20:30）
 //   pippu   官網：9:00–16:00；夜滑（至 2 月底）16:00–20:30
+//   owani   官網：8:30–16:30（官網只在早上 7:30 發一則報告）
 //   greenpia 官網 ski：9:00–17:00；夜滑每週五、六 17:00–21:00
 const START = "08:00";
 const GRACE_MINUTES = 15;
@@ -19,6 +20,7 @@ const resorts = {
   bankei: () => "21:00",
   kokusai: () => "17:00",
   kurodake: () => "16:00",
+  owani: () => "16:30",
   kamui: () => "16:00",
   canmore: () => "20:30",
   pippu: (date) => (date.getUTCMonth() + 1 <= 2 || date.getUTCMonth() + 1 === 12 ? "20:30" : "16:00"),

@@ -119,13 +119,16 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   vector-effect: non-scaling-stroke;
 }
 
+.prefecture-shape.is-region { cursor: pointer; transition: fill .2s ease; }
+.prefecture-shape.is-region:hover, .prefecture-shape.is-selected { fill: #23614f; }
 .town-marker { cursor: pointer; outline: 0; }
 .municipality-shape {
   fill: #215f4d;
   stroke: #e2eee8;
   stroke-width: .75;
   vector-effect: non-scaling-stroke;
-  pointer-events: visiblePainted;
+  // Taps on the land pick the whole island (Hokkaido / Honshu); towns are picked by their icons.
+  pointer-events: none;
   transition: fill .18s ease, stroke-width .18s ease, stroke .18s ease, filter .18s ease;
 }
 .town-marker:focus-visible .municipality-shape,
@@ -308,15 +311,42 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 .motif-kamikawaRopeway .kamikawa-cabin-snow { fill: none; stroke: #fff; stroke-width: 2.5; }
 .motif-kamikawaRopeway .kamikawa-window { fill: #dff5f5; stroke: #477782; stroke-width: 1.1; }
 .motif-kamikawaRopeway .kamikawa-lamp { fill: #f3d16c; stroke: #6e684d; stroke-width: 1; }
+.motif-hotate .hotate-ears { fill: #f2a170; stroke: #8a4527; stroke-width: 1.6; stroke-linejoin: round; }
+.motif-hotate .hotate-ear-lines { fill: none; stroke: #c06a42; stroke-width: 1; stroke-linecap: round; }
+.motif-hotate .hotate-hinge { fill: #e48a58; stroke: #8a4527; stroke-width: 1.2; stroke-linejoin: round; }
+.motif-hotate .hotate-shell { fill: #f7b182; stroke: none; }
+.motif-hotate .hotate-rib-a { fill: #fbc49b; stroke: none; }
+.motif-hotate .hotate-rib-b { fill: #f29a68; stroke: none; }
+.motif-hotate .hotate-growth { fill: none; stroke: #d97c4c; stroke-width: .8; stroke-dasharray: 1.6 1.4; opacity: .7; }
+.motif-hotate .hotate-sheen { stroke: none; }
+.motif-hotate .hotate-edge { fill: none; stroke: #8a4527; stroke-width: 1.9; stroke-linejoin: round; }
+.motif-hotate .hotate-shine { fill: none; stroke: #fff6ec; stroke-width: 2.2; stroke-linecap: round; }
+.motif-hotate .hotate-sparkle { fill: #fff6ec; stroke: none; }
+.motif-moyashi .moyashi-roots { fill: none; stroke: #b8a477; stroke-width: 1; stroke-linecap: round; }
+.motif-moyashi .moyashi-stems-edge { fill: none; stroke: #7f7350; stroke-width: 3.3; stroke-linecap: round; }
+.motif-moyashi .moyashi-stems { fill: none; stroke: #fffbf1; stroke-width: 1.8; stroke-linecap: round; }
+.motif-moyashi .moyashi-stems-shade { fill: none; stroke: #ece2c4; stroke-width: .6; stroke-linecap: round; transform: translateX(.45px); }
+.motif-moyashi .moyashi-bean { fill: #f6d75a; stroke: #8b6d1c; stroke-width: 1.2; stroke-linejoin: round; }
+.motif-moyashi .moyashi-bean-split { fill: none; stroke: #c9a12d; stroke-width: .8; stroke-linecap: round; }
+.motif-moyashi .moyashi-bean-shine { fill: none; stroke: #fff4c2; stroke-width: .9; stroke-linecap: round; }
+.motif-moyashi .moyashi-tie { fill: #e0bd73; stroke: #7a5a22; stroke-width: 1.4; stroke-linejoin: round; }
+.motif-moyashi .moyashi-tie-line { fill: none; stroke: #a88140; stroke-width: .8; stroke-linecap: round; }
+.motif-moyashi .moyashi-knot { fill: none; stroke: #7a5a22; stroke-width: 1.3; stroke-linecap: round; }
+.motif-aji .aji-tail, .motif-aji .aji-fin { fill: #b9cfdc; stroke: #456a80; stroke-width: 1.6; }
+.motif-aji .aji-body { fill: #d8e6ee; stroke: #456a80; stroke-width: 1.8; }
+.motif-aji .aji-back { fill: #7fa6bf; stroke: none; }
+.motif-aji .aji-scutes { fill: none; stroke: #e3b54a; stroke-width: 2.2; stroke-dasharray: 2 1.4; }
+.motif-aji .aji-gill { fill: none; stroke: #456a80; stroke-width: 1.4; }
+.motif-aji .aji-eye { fill: #1f3442; stroke: #fff; stroke-width: 1; }
 .motif-yakeishi .yakeishi-back { fill: #b9d7e4; stroke: #7198aa; stroke-width: 1.5; }
 .motif-yakeishi .yakeishi-front { fill: #79aeca; stroke: #486f83; stroke-width: 1.8; }
 .motif-yakeishi .yakeishi-snow { fill: #fffaf0; stroke: #7198aa; stroke-width: 1.2; }
 .motif-yakeishi .yakeishi-ridge { fill: none; stroke: #486f83; }
 .motif-yakeishi .yakeishi-pines { fill: #5d9277; stroke: #3e6f59; stroke-width: 1.5; }
-.motif-apple .apple-fruit { fill: #a8cf66; stroke: #4f743f; }
+.motif-apple .apple-fruit { fill: #e0574e; stroke: #9a3a33; }
 .motif-apple .apple-stem { fill: none; stroke: #7b5a3c; stroke-width: 2.5; }
 .motif-apple .apple-leaf { fill: #5d9a50; stroke: #3e713c; stroke-width: 1.6; }
-.motif-apple .apple-highlight { fill: none; stroke: #eef5c7; stroke-width: 2.2; }
+.motif-apple .apple-highlight { fill: none; stroke: #ffd8cc; stroke-width: 2.2; }
 .motif-cherry .cherry-stems { fill: none; stroke: #6f7443; stroke-width: 2.2; }
 .motif-cherry .cherry-leaf { fill: #62a060; stroke: #3d7144; stroke-width: 1.6; }
 .motif-cherry .cherry-fruit { fill: #c95073; stroke: #753b55; stroke-width: 1.8; }
@@ -405,8 +435,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 .town-heading { display: flex; align-items: center; gap: 16px; margin: 19px 0 17px; }
 .town-illustration { width: 68px; height: 68px; display: grid; flex: 0 0 68px; place-items: center; color: #283033; transform: rotate(-3deg); }
 .town-illustration .hand-motif { width: 52px; height: 52px; }
-.town-heading h2 { margin: 0; color: #123653; font-size: 44px; font-weight: 900; line-height: 1.15; letter-spacing: -.03em; }
-.town-heading p { margin: 6px 0 0; color: #7a94a6; font-size: 21px; line-height: 1.5; }
+.town-heading h2 { margin: 0; color: #123653; font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.03em; }
+.town-heading p { margin: 6px 0 0; color: #7a94a6; font-size: 17px; line-height: 1.5; }
 .resort-list { max-height: 300px; margin: 13px -8px 17px 0; padding: 13px 10px 0 0; overflow: auto; border-top: 1px solid #deeaef; list-style: none; scrollbar-width: thin; scrollbar-color: #bed0db transparent; }
 .resort-list li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; min-height: 54px; border-bottom: 1px dashed #dce7ed; color: #365a70; font-size: 20px; line-height: 1.4; font-weight: 600; }
 .resort-list li > span { color: #9eb0bb; font-size: 15px; font-weight: 700; }
@@ -449,8 +479,74 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   .japan-map { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; transform: none; filter: drop-shadow(0 10px 14px rgba(77, 55, 43, .12)); }
   .resort-panel { position: relative; top: auto; right: auto; width: auto; margin: 0 14px; max-height: calc(100dvh - 24px); padding: 24px 20px; transform: none; }
   .resort-list { max-height: 235px; }
+  // Bare map (no island tapped yet): Japan alone, centred in the screen.
+  .map-hero.is-bare { min-height: calc(100dvh - var(--topbar-height, 72px)); justify-content: center; padding-bottom: 56px; }
+  .map-hero.is-bare .map-stage { margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+// Island list shown after tapping Hokkaido or Honshu on the Japan map.
+.region-panel .resort-list.region-resort-list { max-height: 420px; }
+.region-resort-list li { grid-template-columns: 40px 1fr; }
+.region-resort-list .region-resort-motif { width: 36px; height: 36px; display: grid; place-items: center; }
+.region-resort-list .region-resort-motif .hand-motif { width: 32px; height: 32px; }
+.region-resort-list li a small { display: block; margin-top: 2px; color: #8ba2b2; font-size: 14px; font-weight: 600; }
+// 「調整圖示位置」: drag the map's icons and save them for every device.
+.marker-editor {
+  position: fixed; left: 16px; bottom: 16px; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  button {
+    border: 1px solid rgba(22, 50, 79, .18); border-radius: 999px; padding: 7px 14px;
+    background: rgba(255, 255, 255, .92); color: #16324f; font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(22, 50, 79, .12); cursor: pointer;
+  }
+  button.is-primary { background: #16324f; color: #fff; border-color: #16324f; }
+  button:disabled { opacity: .6; cursor: default; }
+  &:not(.is-editing) button { opacity: .7; font-size: 12px; padding: 6px 12px; }
+  &:not(.is-editing) button:hover { opacity: 1; }
+}
+.marker-editor.is-editing {
+  padding: 8px 10px; border-radius: 16px; background: rgba(255, 255, 255, .78);
+  box-shadow: 0 8px 24px rgba(22, 50, 79, .16); backdrop-filter: blur(6px);
+}
+.marker-editor-hint { color: #16324f; font-size: 13px; font-weight: 700; padding: 0 4px; }
+.map-stage.is-editing {
+  .japan-map { touch-action: none; }
+  .marker-visual { cursor: grab; }
+  .marker-visual:active { cursor: grabbing; }
+}
+
+// Back to the whole of Japan after zooming to one island (in the island card's top line).
+.panel-topline .map-back {
+  margin: -4px 0; border: 1px solid #d6e2ea; border-radius: 999px; padding: 3px 12px;
+  background: #f4f8fb; color: #16324f; font: inherit; font-size: 14px; letter-spacing: .05em; cursor: pointer;
+}
+// Phones: outside arrange mode the button sits in the page flow under the
+// card, so the card never covers it.
+@media (max-width: 760px) {
+  .marker-editor:not(.is-editing) { position: static; order: 10; align-self: flex-start; margin: 14px 16px 0; }
+}
+.panel-topline:has(.map-back) { align-items: center; gap: 10px; }
+.panel-topline .map-back { flex: none; white-space: nowrap; }
+.panel-topline:has(.map-back) span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; letter-spacing: .12em; }
+// A long press on the map (icons, names) must not start iOS text selection,
+// the callout menu or an image drag, especially while arranging icons.
+.map-stage, .map-stage * {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+// Bare map: 「北海道 29 座雪場」 style tags telling the islands can be tapped.
+.region-tag { cursor: pointer; outline: 0; }
+.region-tag rect { fill: rgba(255, 255, 255, .94); stroke: #16324f; stroke-width: 1; filter: drop-shadow(0 2px 3px rgba(22, 50, 79, .25)); }
+.region-tag text { fill: #16324f; font-size: 12px; font-weight: 800; letter-spacing: .03em; }
+.region-tag:hover rect, .region-tag:focus-visible rect { fill: #fff6cf; }
+// Phones, inside an island: equal space above the map and above the card.
+@media (max-width: 760px) {
+  .map-hero:not(.is-bare) .map-stage { margin-top: 32px; }
+}
+.panel-topline .map-back { display: inline-flex; align-items: center; gap: 4px; }
+.panel-topline .map-back .map-back-arrow { width: 10px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

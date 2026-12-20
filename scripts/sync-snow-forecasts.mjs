@@ -43,34 +43,23 @@ const resortSlugs = {
   "kamikawa/0": "DaisetsuzanKurodake",
   "kamikawa/1": "DaisetsuzanKurodake",
   "furano/0": "Furano",
-  "hachimantai/0": "Appi-Kogen",
-  "hachimantai/1": "HachimantaiResort",
-  "hachimantai/2": "Shimokura",
-  "shizukuishi/0": "Shizukuishi",
-  "shizukuishi/1": "Amihari",
-  "shizukuishi/2": "Shizukuishi",
-  "kitakami/0": "GetouKogen",
+  "ajigasawa/0": "Ajigasawa",
+  "hirosaki/0": "IwakisanHyakuzawa",
+  "aomori/0": "Hakkoda",
+  "aomori/1": "Moya-Hills",
+  "owani/0": "OwaniOnsen",
   "zao/0": "Yamagata-Zao-Onsen",
   "zao/1": "Zao-Sarukura",
-  "yuzawa/0": "Gala-Yuzawa",
-  "yuzawa/1": "Naeba",
-  "yuzawa/2": "TashiroKaguraMitsumata",
-  "yuzawa/3": "Iwappara",
-  "yuzawa/4": "YuzawaKogen-Nunoba",
-  "yuzawa/5": "PineRidgeResortsKandatsu",
-  "yuzawa/6": "YuzawaNakazato",
-  "myoko/0": "ARAIMountainandSpa",
-  "myoko/1": "Akakura-Shin-Akakura",
-  "myoko/2": "Akakura-Kumado",
-  "myoko/3": "MyokoIkenotaira",
-  "myoko/4": "MyokoSuginohara",
-  "myoko/5": "MyokokogenSekiOnsen",
+  "yuzawa/0": "Naeba",
+  "yuzawa/1": "TashiroKaguraMitsumata",
+  "yuzawa/2": "YuzawaKogen-Nunoba",
+  "yuzawa/3": "PineRidgeResortsKandatsu",
+  "yuzawa/4": "YuzawaNakazato",
   "hakuba/0": "Happo-One",
   "hakuba/1": "HakubaGoryu",
   "hakuba/2": "Hakuba47",
   "hakuba/3": "HakubaIwatake",
   "hakuba/4": "SunAlpinaHakubaSanosaka",
-  "nozawa/0": "Nozawa-Onsen",
   "yamanouchi/0": "OkushigaKogen",
   "yamanouchi/1": "Shiga-Kogen-Yakebitaiyama",
   "yamanouchi/2": "ShigaKogen-IchinoseDiamond",
@@ -104,7 +93,7 @@ const number = (value) => {
 };
 
 function extractForecast(html, slug) {
-  const dayHeads = [...html.matchAll(/<td[^>]*colspan="(\d+)"[^>]*data-column-head="" data-date="(\d{4}-\d{2}-\d{2})"/g)]
+  const dayHeads = [...html.matchAll(/<td[^>]*colspan="(\d+)"[^>]*data-column-head=""[^>]*?data-date="(\d{4}-\d{2}-\d{2})"/g)]
     .map((match) => ({ span: Number(match[1]), date: match[2] }));
   if (dayHeads.length < 6) throw new Error("預報日期不足 6 天");
   const periodCount = dayHeads.slice(0, 6).reduce((sum, day) => sum + day.span, 0);

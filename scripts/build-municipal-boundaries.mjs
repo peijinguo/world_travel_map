@@ -21,14 +21,13 @@ const towns = {
   higashikawa: ["01458"],
   kamikawa: ["01457"],
   furano: ["01229"],
-  hachimantai: ["03214"],
-  shizukuishi: ["03301"],
-  kitakami: ["03206"],
+  ajigasawa: ["02321"],
+  hirosaki: ["02202"],
+  aomori: ["02201"],
+  owani: ["02362"],
   zao: ["06201"],
   yuzawa: ["15461"],
-  myoko: ["15217"],
   hakuba: ["20485"],
-  nozawa: ["20563"],
   yamanouchi: ["20561"],
 };
 
