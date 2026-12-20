@@ -193,7 +193,6 @@ function LiveCameraImage({ resort, url, source, sourceUrl }) {
     <section className="live-camera" aria-labelledby="live-camera-image-title">
       <div className="live-camera-heading">
         <h3 id="live-camera-image-title">{!failed && <span className="live-camera-dot" aria-hidden="true" />}即時影像</h3>
-        <small>畫面時間見影像右下角</small>
       </div>
       <div className="live-camera-frame live-camera-still">
         {failed ? (
