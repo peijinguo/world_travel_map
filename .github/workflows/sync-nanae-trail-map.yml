@@ -1,0 +1,67 @@
+name: Sync Hakodate Nanae trail map
+
+# Daily at 06:00 JST. From the season's opening day (営業期間 on the official
+# gelande page), cut the TRAIL MAP out of the official pamphlet PDF whenever
+# that PDF changes, then publish the site.
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild the map even if the PDF has not changed"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-nanae-trail-map
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: pip install pymupdf pillow numpy
+
+      - name: Fetch trail map from the official pamphlet
+        run: python scripts/sync-nanae-trail-map.py ${{ inputs.force && '--force' || '' }}
+
+      - name: Detect changes
+        id: changes
+        shell: bash
+        run: |
+          if git diff --quiet -- public/assets/hakodate-nanae-course-map.jpg src/data/nanaeTrailMap.json && [ -z "$(git status --porcelain -- src/data/nanaeTrailMap.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated map
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/hakodate-nanae-course-map.jpg src/data/nanaeTrailMap.json
+          git commit -m "chore: sync Hakodate Nanae trail map"
+          git pull --rebase origin main
+          git push
+
+  publish:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

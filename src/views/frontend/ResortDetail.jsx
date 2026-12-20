@@ -995,9 +995,14 @@ function NanaeStatusTabs() {
           </ul>
         </div>
       )}
-      <div className="teine-status-source">
-        <small>官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）</small>
-        <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+      <div className="nanae-status-source">
+        <details className="weather-source">
+          <summary aria-label="資料來源">i</summary>
+          <p>
+            官方更新 · {nanaeLiftStatus.updatedAt}（日本時間）<br />
+            <a href={nanaeLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
+          </p>
+        </details>
       </div>
     </div>
   );
@@ -1352,7 +1357,7 @@ function ResortDetail() {
       )}
 
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
-        <article className="trail-card resort-info-card">
+        <article className={`trail-card resort-info-card${isHakodateNanae ? " is-tight" : ""}`}>
           {liveCamera ? (
             <LiveCamera key={resort} resort={resort} camId={liveCamera.id} spot={liveCamera.spot} />
           ) : !isHakodateNanae && (
