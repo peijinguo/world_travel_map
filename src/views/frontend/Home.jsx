@@ -386,8 +386,14 @@ const DESKTOP_VIEWBOX = "1005.5 1288 570 755";
 // Japan's outline, grown to take in every icon (half an icon around it) and
 // the name tag under it.
 // With no icons shown (the bare map), it is just Japan, so the map fills the screen.
-const phoneViewBox = (offsetFor, towns) => {
-  let [x0, y0, x1, y1] = [1104, 1320, 1512, 1814];
+// Land bounds of the whole of Japan and of each island the map can zoom to.
+const JAPAN_BOUNDS = [1104, 1320, 1512, 1814];
+const regionBounds = {
+  hokkaido: [1360, 1320, 1512, 1460],
+  honshu: [1137, 1455, 1418, 1731],
+};
+const phoneViewBox = (offsetFor, towns, bounds = JAPAN_BOUNDS) => {
+  let [x0, y0, x1, y1] = bounds;
   if (!towns.length) return [x0 - 8, y0 - 8, x1 - x0 + 16, y1 - y0 + 16].join(" ");
   towns.forEach((town) => {
     const anchor = projectLocation(town.latitude, town.longitude);
@@ -480,6 +486,7 @@ function Home() {
     () => phoneViewBox(
       (id) => savedOffsets[id] ?? defaultOffset(id),
       editing ? snowTowns : snowTowns.filter((town) => regionId && regionOfTown(town) === regionId),
+      !editing && regionId ? regionBounds[regionId] : JAPAN_BOUNDS,
     ),
     [savedOffsets, editing, regionId],
   );
@@ -537,6 +544,11 @@ function Home() {
   const endDrag = () => {
     dragRef.current = null;
     setDraggingId(null);
+  };
+  const showAllJapan = () => {
+    setRegionId(null);
+    setActiveId(null);
+    setPinnedId(null);
   };
   const pick = (id) => {
     if (editing) return;
@@ -612,7 +624,10 @@ function Home() {
             onPointerCancel={endDrag}
           >
             <g className="japan-geography" aria-hidden="true">
-              {japanPrefecturePaths.flatMap((prefecture) =>
+              {japanPrefecturePaths
+                // Once an island is tapped, only that island is drawn.
+                .filter((prefecture) => editing || !regionId || regionOfPrefecture(prefecture.id) === regionId)
+                .flatMap((prefecture) =>
                 prefecture.paths.map((path, index) => (
                   <path
                     className={`prefecture-shape ${regionOfPrefecture(prefecture.id) ? "is-region" : ""} ${activeRegion && regionOfPrefecture(prefecture.id) === regionId ? "is-selected" : ""}`}
@@ -682,7 +697,7 @@ function Home() {
 
         {activeTown && !editing && (
         <aside className="resort-panel" aria-live="polite">
-          <div className="panel-topline"><span>{activeTown.prefecture}</span><span>{activeTown.kana}</span></div>
+          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}>‹ 日本全圖</button><span>{activeTown.prefecture} · {activeTown.kana}</span></div>
           <div className="town-heading">
             <div className="town-illustration"><HandDrawnMotif type={activeTown.motif} /></div>
             <div><h2><span className="brush-title">{activeTown.name}</span></h2><p>{activeTown.note}</p></div>
@@ -699,7 +714,7 @@ function Home() {
         )}
         {activeRegion && !editing && (
         <aside className="resort-panel region-panel" aria-live="polite">
-          <div className="panel-topline"><span>全區雪場</span><span>{activeRegion.kana}</span></div>
+          <div className="panel-topline"><button type="button" className="map-back" onClick={showAllJapan}>‹ 日本全圖</button><span>{activeRegion.kana}</span></div>
           <div className="town-heading">
             <div><h2><span className="brush-title">{activeRegion.name}</span></h2><p>{activeRegion.note} · {regionTowns.reduce((sum, town) => sum + town.resorts.length, 0)} 座雪場</p></div>
           </div>
