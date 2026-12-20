@@ -435,8 +435,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 .town-heading { display: flex; align-items: center; gap: 16px; margin: 19px 0 17px; }
 .town-illustration { width: 68px; height: 68px; display: grid; flex: 0 0 68px; place-items: center; color: #283033; transform: rotate(-3deg); }
 .town-illustration .hand-motif { width: 52px; height: 52px; }
-.town-heading h2 { margin: 0; color: #123653; font-size: 44px; font-weight: 900; line-height: 1.15; letter-spacing: -.03em; }
-.town-heading p { margin: 6px 0 0; color: #7a94a6; font-size: 21px; line-height: 1.5; }
+.town-heading h2 { margin: 0; color: #123653; font-size: 32px; font-weight: 900; line-height: 1.15; letter-spacing: -.03em; }
+.town-heading p { margin: 6px 0 0; color: #7a94a6; font-size: 17px; line-height: 1.5; }
 .resort-list { max-height: 300px; margin: 13px -8px 17px 0; padding: 13px 10px 0 0; overflow: auto; border-top: 1px solid #deeaef; list-style: none; scrollbar-width: thin; scrollbar-color: #bed0db transparent; }
 .resort-list li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: center; min-height: 54px; border-bottom: 1px dashed #dce7ed; color: #365a70; font-size: 20px; line-height: 1.4; font-weight: 600; }
 .resort-list li > span { color: #9eb0bb; font-size: 15px; font-weight: 700; }
