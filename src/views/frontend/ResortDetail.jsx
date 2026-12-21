@@ -69,7 +69,6 @@ const teineCourseMapImage =
 const sapporoKokusaiSlopesUrl = "https://www.sapporo-kokusai.jp/slopes/";
 const sapporoKokusaiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/sapporo-kokusai-course-map.png`;
-const sapporoMoiwaNorthMapImage = `${import.meta.env.BASE_URL}assets/sapporo-moiwa-north-map.jpg`;
 const sapporoMoiwaSkiAreaUrl = "https://sapporo-moiwa.jp/skiareainformation/#course-guide";
 const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.jpg`;
 const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
@@ -1821,20 +1820,16 @@ function ResortDetail() {
           ) : null}
           {isSapporoMoiwa ? (
             <>
-              <figure className="official-trail-map sapporo-moiwa-official-map swap-map-frame is-moiwa">
+              <figure className="official-trail-map sapporo-moiwa-official-map">
                 <a href={sapporoMoiwaSkiAreaUrl} target="_blank" rel="noreferrer">
-                  {statusTab === "lifts" ? (
-                    <span className="moiwa-live-map">
-                      {["pc", "sp"].map((device) => (
-                        <span key={device} className={`moiwa-live-map-${device}`}>
-                          <img src={moiwaLiftStatus.map[device].background} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
-                          {moiwaLiftStatus.map[device].layers.map((layer) => <img key={layer} src={layer} alt="" aria-hidden="true" />)}
-                        </span>
-                      ))}
-                    </span>
-                  ) : (
-                    <span><img src={sapporoMoiwaNorthMapImage} alt="札幌藻岩山滑雪場官方北斜面雪道圖" /></span>
-                  )}
+                  <span className="moiwa-live-map">
+                    {["pc", "sp"].map((device) => (
+                      <span key={device} className={`moiwa-live-map-${device}`}>
+                        <img src={moiwaLiftStatus.map[device].background} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
+                        {moiwaLiftStatus.map[device].layers.map((layer) => <img key={layer} src={layer} alt="" aria-hidden="true" />)}
+                      </span>
+                    ))}
+                  </span>
                 </a>
               </figure>
               <section className="sapporo-moiwa-course-guide" aria-label="雪道資訊">
@@ -1858,12 +1853,13 @@ function ResortDetail() {
           ) : isSapporoKokusai ? (
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1861 / 1278" }}>
               <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
-                {kokusaiLiftStatus.map && statusTab === "lifts" ? <KokusaiLiveMap /> : (
-                  <img
-                    src={sapporoKokusaiCourseMapImage}
-                    alt="札幌國際滑雪場官方 Course Map"
-                  />
-                )}
+                {kokusaiLiftStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KokusaiLiveMap /></span>}
+                <img
+                  className="swap-map-layer is-cover"
+                  hidden={Boolean(kokusaiLiftStatus.map) && statusTab === "lifts"}
+                  src={sapporoKokusaiCourseMapImage}
+                  alt="札幌國際滑雪場官方 Course Map"
+                />
               </a>
             </figure>
           ) : isTeine ? (
@@ -2235,12 +2231,13 @@ function ResortDetail() {
           ) : isKamuiSkiLinks ? (
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1518.93 / 965.8" }}>
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
-                {kamuiStatus.map && statusTab === "lifts" ? <KamuiLiveMap /> : (
-                  <img
-                    src={kamuiCourseMapImage}
-                    alt="Kamui Ski Links 官方 Course Map"
-                  />
-                )}
+                {kamuiStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KamuiLiveMap /></span>}
+                <img
+                  className="swap-map-layer is-cover"
+                  hidden={Boolean(kamuiStatus.map) && statusTab === "lifts"}
+                  src={kamuiCourseMapImage}
+                  alt="Kamui Ski Links 官方 Course Map"
+                />
               </a>
             </figure>
           ) : (

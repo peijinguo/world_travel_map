@@ -1323,11 +1323,10 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .kamui-live-map .kamui-course-map-flow-running { animation: kamui-lift-run 1s linear infinite; }
 @keyframes kamui-lift-run { to { stroke-dashoffset: 11; } }
 @media (prefers-reduced-motion: reduce) { .kamui-live-map .kamui-course-map-flow-running { animation: none; } }
-// 纜車分頁（會動的官網圖）和雪道分頁（原本的雪道圖）共用同一個框，切換時大小一樣；原圖等比縮放置中。
-.swap-map-frame > a { aspect-ratio: var(--map-ratio); background: #fff; }
-.swap-map-frame.is-moiwa { --map-ratio: 1120 / 765; }
-@media (max-width: 720px) { .swap-map-frame.is-moiwa { --map-ratio: 750 / 703; } }
-.swap-map-frame > a > img,
-.swap-map-frame > a > span:not(.moiwa-live-map):not(.kokusai-live-map) { width: 100%; height: 100%; }
-.swap-map-frame > a > img,
-.swap-map-frame > a > span:not(.moiwa-live-map):not(.kokusai-live-map) > img { width: 100%; height: 100%; object-fit: contain; }
+// 纜車分頁（會動的官網圖）和雪道分頁（原本的雪道圖）疊在同一個固定比例的框裡，兩張都先載好，切換只換顯示，不會跳。
+.swap-map-frame > a { position: relative; aspect-ratio: var(--map-ratio); background: #fff; }
+.swap-map-frame .swap-map-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.swap-map-frame .swap-map-layer[hidden] { display: block; visibility: hidden; }
+.swap-map-frame .swap-map-layer > img, .swap-map-frame img.swap-map-layer { width: 100%; height: 100%; object-fit: contain; }
+.swap-map-frame img.swap-map-layer.is-cover { object-fit: cover; }
+.swap-map-frame .swap-map-layer > .moiwa-live-map, .swap-map-frame .swap-map-layer > .kokusai-live-map, .swap-map-frame .swap-map-layer > .kamui-live-map { width: 100%; height: 100%; }
