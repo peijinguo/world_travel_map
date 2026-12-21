@@ -69,6 +69,7 @@ const teineCourseMapImage =
 const sapporoKokusaiSlopesUrl = "https://www.sapporo-kokusai.jp/slopes/";
 const sapporoKokusaiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/sapporo-kokusai-course-map.png`;
+const sapporoMoiwaNorthMapImage = `${import.meta.env.BASE_URL}assets/sapporo-moiwa-north-map.jpg`;
 const sapporoMoiwaSkiAreaUrl = "https://sapporo-moiwa.jp/skiareainformation/#course-guide";
 const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.jpg`;
 const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
@@ -934,8 +935,10 @@ function AsariLiftStatus() {
   );
 }
 
-function MoiwaLiftStatus() {
-  const [activeTab, setActiveTab] = useState("lifts");
+function MoiwaLiftStatus({ tab, onTabChange }) {
+  const [ownTab, setOwnTab] = useState("lifts");
+  const activeTab = tab ?? ownTab;
+  const setActiveTab = onTabChange ?? setOwnTab;
   const isCourseTab = activeTab === "courses";
   const items = isCourseTab ? moiwaLiftStatus.courses : moiwaLiftStatus.lifts;
   const openCount = items.filter((item) => item.status === (isCourseTab ? "開放" : "運行中")).length;
@@ -1042,8 +1045,10 @@ const kokusaiLiftNames = {
 };
 const kokusaiStatusLabel = (status) => ({ 運行予定: "預定運行", 開放予定: "預定開放", 開放中: "開放" })[status] ?? status;
 
-function SapporoKokusaiLiftStatus() {
-  const [activeTab, setActiveTab] = useState("lifts");
+function SapporoKokusaiLiftStatus({ tab, onTabChange }) {
+  const [ownTab, setOwnTab] = useState("lifts");
+  const activeTab = tab ?? ownTab;
+  const setActiveTab = onTabChange ?? setOwnTab;
   const openCount = kokusaiLiftStatus.lifts.filter((lift) => lift.status === "運行中").length;
   const statusClass = (status) => status === "運行中" ? "is-open" : status === "運行予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : status === "暫停運行" ? "is-paused" : "";
   const courseStatusClass = (status) => status === "開放中" ? "is-open" : status === "開放予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : "";
@@ -1297,8 +1302,10 @@ function StatusSourceToggle({ children }) {
   );
 }
 
-function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況" }) {
-  const [activeTab, setActiveTab] = useState("lifts");
+function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況", tab, onTabChange }) {
+  const [ownTab, setOwnTab] = useState("lifts");
+  const activeTab = tab ?? ownTab;
+  const setActiveTab = onTabChange ?? setOwnTab;
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
     運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
@@ -1608,10 +1615,13 @@ function ResortDetail() {
   const [weatherState, setWeatherState] = useState("loading");
   const [snowSapporoResult, setSnowSapporoResult] = useState(null);
   const [isHeroCompact, setIsHeroCompact] = useState(false);
+  // 有動態纜車圖的雪場：纜車分頁顯示會動的官網圖，雪道分頁顯示原本的雪道圖。
+  const [statusTab, setStatusTab] = useState("lifts");
   const heroRef = useRef(null);
 
   // Notes are keyed by a resort's position in its town; when resorts were
   // removed from a town, the ones left keep their old position here.
+  useEffect(() => { setStatusTab("lifts"); }, [resort]);
   const noteIndex = legacyNoteIndex[townId]?.[Number(resortIndex)] ?? resortIndex;
   const noteStorageKey = `resort-experience:${townId}:${noteIndex}`;
   const isOfficialMoiwa = resort === "Niseko Moiwa";
@@ -1812,14 +1822,18 @@ function ResortDetail() {
             <>
               <figure className="official-trail-map sapporo-moiwa-official-map">
                 <a href={sapporoMoiwaSkiAreaUrl} target="_blank" rel="noreferrer">
-                  <span className="moiwa-live-map">
-                    {["pc", "sp"].map((device) => (
-                      <span key={device} className={`moiwa-live-map-${device}`}>
-                        <img src={moiwaLiftStatus.map[device].background} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
-                        {moiwaLiftStatus.map[device].layers.map((layer) => <img key={layer} src={layer} alt="" aria-hidden="true" />)}
-                      </span>
-                    ))}
-                  </span>
+                  {statusTab === "lifts" ? (
+                    <span className="moiwa-live-map">
+                      {["pc", "sp"].map((device) => (
+                        <span key={device} className={`moiwa-live-map-${device}`}>
+                          <img src={moiwaLiftStatus.map[device].background} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
+                          {moiwaLiftStatus.map[device].layers.map((layer) => <img key={layer} src={layer} alt="" aria-hidden="true" />)}
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    <span><img src={sapporoMoiwaNorthMapImage} alt="札幌藻岩山滑雪場官方北斜面雪道圖" /></span>
+                  )}
                 </a>
               </figure>
               <section className="sapporo-moiwa-course-guide" aria-label="雪道資訊">
@@ -1843,7 +1857,7 @@ function ResortDetail() {
           ) : isSapporoKokusai ? (
             <figure className="official-trail-map">
               <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
-                {kokusaiLiftStatus.map ? <KokusaiLiveMap /> : (
+                {kokusaiLiftStatus.map && statusTab === "lifts" ? <KokusaiLiveMap /> : (
                   <img
                     src={sapporoKokusaiCourseMapImage}
                     alt="札幌國際滑雪場官方 Course Map"
@@ -2219,7 +2233,7 @@ function ResortDetail() {
           ) : isKamuiSkiLinks ? (
             <figure className="official-trail-map">
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
-                {kamuiStatus.map ? <KamuiLiveMap /> : (
+                {kamuiStatus.map && statusTab === "lifts" ? <KamuiLiveMap /> : (
                   <img
                     src={kamuiCourseMapImage}
                     alt="Kamui Ski Links 官方 Course Map"
@@ -2310,15 +2324,15 @@ function ResortDetail() {
             ) : isPippu ? (
               <LiveStatusTabs data={pippuStatus} label="ぴっぷスキー場" idPrefix="pippu" updatedAt={pippuStatus.updatedAt} />
             ) : isKamuiSkiLinks ? (
-              <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} />
+              <LiveStatusTabs data={kamuiStatus} label="カムイスキーリンクス" idPrefix="kamui" updatedAt={kamuiStatus.updatedAt} tab={statusTab} onTabChange={setStatusTab} />
             ) : isSapporoKokusai ? (
-              <SapporoKokusaiLiftStatus />
+              <SapporoKokusaiLiftStatus tab={statusTab} onTabChange={setStatusTab} />
             ) : isTeine ? (
               <TeineLiftStatus />
             ) : isBankei ? (
               <BankeiStatusTabs />
             ) : isSapporoMoiwa ? (
-              <MoiwaLiftStatus />
+              <MoiwaLiftStatus tab={statusTab} onTabChange={setStatusTab} />
             ) : isAsari ? (
               <AsariLiftStatus />
             ) : isZaoOnsen ? (
