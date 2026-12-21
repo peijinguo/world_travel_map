@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/21 10:57",
+  "syncedAt": "2026/12/21 13:10",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -83,7 +83,8 @@ export const kokusaiLiftStatus = {
       "name": "Sky Cabin 8",
       "type": "8 人座",
       "distance": "2,000 m",
-      "status": "停止運行"
+      "hours": "9:00～15:20",
+      "status": "運行中"
     },
     {
       "id": 2,
@@ -91,7 +92,8 @@ export const kokusaiLiftStatus = {
       "name": "Meruhen Quad Lift",
       "type": "4 人座",
       "distance": "1,300 m",
-      "status": "停止運行"
+      "hours": "9:00～17:00",
+      "status": "運行中"
     },
     {
       "id": 3,
@@ -99,7 +101,8 @@ export const kokusaiLiftStatus = {
       "name": "Echo Quad Lift",
       "type": "4 人座",
       "distance": "1,005 m",
-      "status": "停止運行"
+      "hours": "9:10～15:20",
+      "status": "運行中"
     },
     {
       "id": 4,
@@ -107,6 +110,7 @@ export const kokusaiLiftStatus = {
       "name": "Woody Pair Lift",
       "type": "2 人座",
       "distance": "810 m",
+      "hours": "",
       "status": "停止運行"
     },
     {
@@ -115,7 +119,29 @@ export const kokusaiLiftStatus = {
       "name": "Snow Escalator",
       "type": "雪地電扶梯",
       "distance": "—",
-      "status": "停止運行"
+      "hours": "9:30～15:00",
+      "status": "運行中"
     }
-  ]
+  ],
+  "map": {
+    "viewBox": "0 0 1861 1278",
+    "lifts": [
+      {
+        "officialName": "スカイキャビン８",
+        "points": "1086.5,255.3 651.4,883.3 315,1168.5"
+      },
+      {
+        "officialName": "エコークワッドリフト",
+        "points": "1124,269 1153.5,665.8"
+      },
+      {
+        "officialName": "ウッディーペアリフト",
+        "points": "1151.6,255 1559.7,365.9"
+      },
+      {
+        "officialName": "メルヘンクワッドリフト",
+        "points": "1683.8,586.6 1593,638.8 1265.6,783.6 964.5,993.6 745.4,1088.6 470.2,1170"
+      }
+    ]
+  }
 };

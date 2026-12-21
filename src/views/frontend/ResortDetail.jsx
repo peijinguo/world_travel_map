@@ -978,6 +978,29 @@ function MoiwaLiftStatus() {
   );
 }
 
+// 官網コースマップ：底圖 + 纜車 SVG（運行中為流動虛線）+ 文字圖層，跟官網 slopes 頁一樣。
+const kokusaiMapState = { 運行中: "service", 運行予定: "scheduled", 暫停運行: "suspend", 天候調查中: "suspend" };
+function KokusaiLiveMap() {
+  const { map } = kokusaiLiftStatus;
+  return (
+    <span className="kokusai-live-map">
+      <img src="https://www.sapporo-kokusai.jp/slopes/images/slopemap.png" alt="札幌國際滑雪場官方 Course Map（即時纜車運行狀態）" />
+      <svg viewBox={map.viewBox} aria-hidden="true">
+        {map.lifts.map((lift) => {
+          const status = kokusaiLiftStatus.lifts.find((item) => item.officialName === lift.officialName)?.status;
+          return (
+            <g key={lift.officialName} className={`is-${kokusaiMapState[status] ?? "stop"}`}>
+              <polyline points={lift.points} />
+              <polyline points={lift.points} />
+            </g>
+          );
+        })}
+      </svg>
+      <img src="https://www.sapporo-kokusai.jp/slopes/images/slopemap_labels.png" alt="" aria-hidden="true" />
+    </span>
+  );
+}
+
 // 官網的「予定」字樣改成中文顯示。
 const kokusaiLiftNames = {
   スカイキャビン８: "Sky Cabin 8 纜車",
@@ -1037,7 +1060,7 @@ function SapporoKokusaiLiftStatus() {
             <b className="kokusai-lift-number">{lift.id}</b>
             <div>
               <strong>{kokusaiLiftNames[lift.officialName] ?? lift.name}</strong>
-              <small>{lift.officialName}{lift.distance !== "—" && ` · ${lift.distance}`}</small>
+              <small>{lift.officialName}{lift.distance !== "—" && ` · ${lift.distance}`}{lift.hours && ` · ${lift.hours}`}</small>
             </div>
             <span className={`kamui-lift-closed ${statusClass(lift.status)}`}>{kokusaiStatusLabel(lift.status)}</span>
           </li>
@@ -1788,10 +1811,12 @@ function ResortDetail() {
           ) : isSapporoKokusai ? (
             <figure className="official-trail-map">
               <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
-                <img
-                  src={sapporoKokusaiCourseMapImage}
-                  alt="札幌國際滑雪場官方 Course Map"
-                />
+                {kokusaiLiftStatus.map ? <KokusaiLiveMap /> : (
+                  <img
+                    src={sapporoKokusaiCourseMapImage}
+                    alt="札幌國際滑雪場官方 Course Map"
+                  />
+                )}
               </a>
             </figure>
           ) : isTeine ? (
