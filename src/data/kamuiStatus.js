@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2026.12.20 09:51",
+  "updatedAt": "2026.12.21 09:19",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -9,7 +9,7 @@ export const kamuiStatus = {
       "hours": "9:00～15:00",
       "officialStatus": "運行中",
       "status": "運行中",
-      "note": "上行末班 13:30"
+      "note": ""
     },
     {
       "officialName": "第1リフト",
@@ -201,9 +201,9 @@ export const kamuiStatus = {
       "id": 19,
       "officialName": "シルキー",
       "level": "高級 · Silky",
-      "officialStatus": "一部OPEN",
-      "status": "部分開放",
-      "note": "部分區段供研習使用"
+      "officialStatus": "CLOSED",
+      "status": "關閉",
+      "note": "積雪不足"
     },
     {
       "id": 20,

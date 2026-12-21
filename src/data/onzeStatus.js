@@ -1,18 +1,18 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "12月20日",
-  "updatedAt": "12/20 7:45",
+  "date": "12月21日",
+  "updatedAt": "12/21 7:45",
   "open": true,
   "weather": {
     "kind": "cloud",
     "label": "陰",
-    "temperature": "-8℃",
-    "wind": "4m",
+    "temperature": "-6℃",
+    "wind": "0m",
     "snowDepth": "30cm",
     "snowQuality": "乾燥雪"
   },
-  "summary": "氣溫 -8℃ · 風速 4m · 積雪 30cm · 雪質 乾燥雪",
+  "summary": "氣溫 -6℃ · 風速 0m · 積雪 30cm · 雪質 乾燥雪",
   "comment": "おはようございます。 本日は9:00 OPENとなります。 乾燥雪ですが、一部ブッシュなど出ていますので、 十分注意の上、滑走してください！",
   "lifts": [
     {
@@ -27,7 +27,7 @@ export const onzeStatus = {
       "officialName": "２人乗りペアリフト",
       "name": "Sunshine 雙人座吊椅",
       "hours": "10:00–15:45",
-      "status": "運行中"
+      "status": "停止"
     }
   ],
   "courses": [

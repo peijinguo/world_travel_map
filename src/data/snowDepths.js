@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-20T21:32:36.058Z",
+  "fetchedAt": "2026-12-21T00:46:06.631Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -32,22 +32,22 @@ export const snowDepths = {
     },
     "niseko/0": {
       "top": 190,
-      "bottom": 65,
-      "updatedAt": "12/20 7:33",
+      "bottom": 80,
+      "updatedAt": "12/21 7:33",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
     "hakuba/0": {
-      "top": 60,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/20 11:12",
+      "updatedAt": "12/21 08:06",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/1": {
-      "top": 50,
+      "top": 60,
       "bottom": null,
-      "updatedAt": "12/20 17:25",
+      "updatedAt": "12/21 06:49",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -61,21 +61,21 @@ export const snowDepths = {
     "hakuba/4": {
       "top": 0,
       "bottom": null,
-      "updatedAt": "12/21 06:08",
+      "updatedAt": "12/21 09:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "sapporo/3": {
       "top": 40,
       "bottom": null,
-      "updatedAt": "12/21 06:00",
+      "updatedAt": "12/21 08:39",
       "source": "Sapporo Moiwayama",
       "url": "https://sapporo-moiwa.jp/"
     },
     "asahikawa/0": {
-      "top": 100,
+      "top": 105,
       "bottom": null,
-      "updatedAt": "12/20 09:51",
+      "updatedAt": "12/21 09:19",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -87,9 +87,9 @@ export const snowDepths = {
       "url": "https://www.asahidake.hokkaido.jp/en/"
     },
     "zao/0": {
-      "top": 15,
+      "top": 20,
       "bottom": null,
-      "updatedAt": "12/20 08:37",
+      "updatedAt": "12/21 09:10",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
@@ -108,65 +108,65 @@ export const snowDepths = {
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
     "yamanouchi/0": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/1": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/2": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/3": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/4": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/5": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/6": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/7": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/8": {
-      "top": 5,
+      "top": 30,
       "bottom": null,
-      "updatedAt": "12/20",
+      "updatedAt": "12/21",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     }

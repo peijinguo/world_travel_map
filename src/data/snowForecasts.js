@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-forecasts.mjs 自動產生，請勿手動修改。
 export const snowForecasts = {
-  "fetchedAt": "2026-12-20T21:32:14.405Z",
+  "fetchedAt": "2026-12-21T00:45:43.522Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
     "mori/0": "Greenpia-Onuma",
@@ -1989,7 +1989,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 15,
+        "fresh": 13,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -3273,7 +3273,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 15,
+        "fresh": 14,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -3487,7 +3487,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 17,
+        "fresh": 16,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -6233,7 +6233,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": 20,
         "bottom": 10,
-        "fresh": 7,
+        "fresh": 3,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -6447,7 +6447,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 6,
+        "fresh": 3,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -6869,7 +6869,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": 0,
         "bottom": 0,
-        "fresh": 14,
+        "fresh": 18,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -7083,7 +7083,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 18,
+        "fresh": 22,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -9353,7 +9353,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": 65,
         "bottom": 2,
-        "fresh": 19,
+        "fresh": 25,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -9567,7 +9567,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 19,
+        "fresh": 25,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -9781,7 +9781,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 19,
+        "fresh": 25,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -9995,7 +9995,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 14,
+        "fresh": 19,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -10209,7 +10209,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 13,
+        "fresh": 18,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -10631,7 +10631,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 14,
+        "fresh": 19,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -10845,7 +10845,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 13,
+        "fresh": 18,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -11059,7 +11059,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 12,
+        "fresh": 17,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -11273,7 +11273,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 12,
+        "fresh": 17,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -11487,7 +11487,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 13,
+        "fresh": 18,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -11701,7 +11701,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 13,
+        "fresh": 18,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -11915,7 +11915,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 11,
+        "fresh": 16,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -12129,7 +12129,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 11,
+        "fresh": 16,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -12343,7 +12343,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 12,
+        "fresh": 17,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -12557,7 +12557,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 5,
+        "fresh": 3,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
@@ -12771,7 +12771,7 @@ export const snowForecasts = {
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 6,
+        "fresh": 4,
         "lastSnow": "20 Dec 2026"
       },
       "periods": [
