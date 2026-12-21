@@ -1821,7 +1821,7 @@ function ResortDetail() {
           ) : null}
           {isSapporoMoiwa ? (
             <>
-              <figure className="official-trail-map sapporo-moiwa-official-map">
+              <figure className="official-trail-map sapporo-moiwa-official-map swap-map-frame is-moiwa">
                 <a href={sapporoMoiwaSkiAreaUrl} target="_blank" rel="noreferrer">
                   {statusTab === "lifts" ? (
                     <span className="moiwa-live-map">
@@ -1856,7 +1856,7 @@ function ResortDetail() {
               </section>
             </>
           ) : isSapporoKokusai ? (
-            <figure className="official-trail-map">
+            <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1861 / 1278" }}>
               <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
                 {kokusaiLiftStatus.map && statusTab === "lifts" ? <KokusaiLiveMap /> : (
                   <img
@@ -2233,7 +2233,7 @@ function ResortDetail() {
               </a>
             </figure>
           ) : isKamuiSkiLinks ? (
-            <figure className="official-trail-map">
+            <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1518.93 / 965.8" }}>
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
                 {kamuiStatus.map && statusTab === "lifts" ? <KamuiLiveMap /> : (
                   <img
