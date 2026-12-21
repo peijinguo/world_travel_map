@@ -15,10 +15,10 @@ export const kurodakeStatus = {
     {
       "officialName": "黒岳リフト（5 合目 ⇄ 7 合目）",
       "name": "黑岳吊椅 Lift",
-      "hours": "9:00～15:20",
-      "officialStatus": "運行",
-      "status": "運行中",
-      "note": ""
+      "hours": "",
+      "officialStatus": "天候調査中",
+      "status": "天候調査中",
+      "note": "天候調査中"
     }
   ]
 };
