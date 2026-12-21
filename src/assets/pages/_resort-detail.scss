@@ -1313,3 +1313,8 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .kokusai-live-map .is-suspend polyline { stroke: #485ea2; }
 @keyframes kokusai-lift-run { to { stroke-dashoffset: 1000px; } }
 @media (prefers-reduced-motion: reduce) { .kokusai-live-map .is-service polyline + polyline { animation: none; } }
+// Kamui：官網 today 頁的コースマップ，運行中的纜車是流動的粉紅虛線。
+.kamui-live-map { display: block; width: 100%; height: auto; }
+.kamui-live-map .kamui-course-map-flow-running { animation: kamui-lift-run 1s linear infinite; }
+@keyframes kamui-lift-run { to { stroke-dashoffset: 11; } }
+@media (prefers-reduced-motion: reduce) { .kamui-live-map .kamui-course-map-flow-running { animation: none; } }

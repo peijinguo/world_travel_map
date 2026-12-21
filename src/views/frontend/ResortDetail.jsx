@@ -978,6 +978,20 @@ function MoiwaLiftStatus() {
   );
 }
 
+// Kamui 官網 today 頁的コースマップ（scripts/sync-kamui-status.mjs 抽出的圖形）：雪道依開放上色，運行中的纜車有流動虛線。
+const svgProps = (attributes) => Object.fromEntries(Object.entries(attributes).map(([name, value]) => [
+  name === "class" ? "className" : name.replace(/-(\w)/g, (_, letter) => letter.toUpperCase()),
+  value,
+]));
+function KamuiLiveMap() {
+  const { map } = kamuiStatus;
+  return (
+    <svg className="kamui-live-map" viewBox={map.viewBox} role="img" aria-label="Kamui Ski Links 官方 Course Map（即時雪道與纜車狀態）">
+      {map.shapes.map(([Tag, attributes], index) => <Tag key={index} {...svgProps(attributes)} />)}
+    </svg>
+  );
+}
+
 // 官網コースマップ：底圖 + 纜車 SVG（運行中為流動虛線）+ 文字圖層，跟官網 slopes 頁一樣。
 const kokusaiMapState = { 運行中: "service", 運行予定: "scheduled", 暫停運行: "suspend", 天候調查中: "suspend" };
 function KokusaiLiveMap() {
@@ -2149,10 +2163,12 @@ function ResortDetail() {
           ) : isKamuiSkiLinks ? (
             <figure className="official-trail-map">
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
-                <img
-                  src={kamuiCourseMapImage}
-                  alt="Kamui Ski Links 官方 Course Map"
-                />
+                {kamuiStatus.map ? <KamuiLiveMap /> : (
+                  <img
+                    src={kamuiCourseMapImage}
+                    alt="Kamui Ski Links 官方 Course Map"
+                  />
+                )}
               </a>
             </figure>
           ) : (
