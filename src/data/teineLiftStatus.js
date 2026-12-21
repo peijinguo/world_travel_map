@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.21 19:37",
+  "updatedAt": "2026.12.22 7:15",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -89,13 +89,13 @@ export const teineLiftStatus = {
       "id": "HZ-1",
       "zone": "Highland Zone",
       "officialName": "シティビュークルーズ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "HZ-2",
       "zone": "Highland Zone",
       "officialName": "シティビューパノラマ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "HZ-3",
@@ -107,13 +107,13 @@ export const teineLiftStatus = {
       "id": "HZ-4",
       "zone": "Highland Zone",
       "officialName": "北かべ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "HZ-5",
       "zone": "Highland Zone",
       "officialName": "ナチュラル",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "HZ-6",
@@ -125,55 +125,55 @@ export const teineLiftStatus = {
       "id": "HZ-7",
       "zone": "Highland Zone",
       "officialName": "パラダイス",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-1",
       "zone": "Olympia Zone",
       "officialName": "レインボー",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-2",
       "zone": "Olympia Zone",
       "officialName": "白樺サンシャイン",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-3",
       "zone": "Olympia Zone",
       "officialName": "白樺サントラップ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-4",
       "zone": "Olympia Zone",
       "officialName": "白樺サンライズ",
-      "status": "關閉"
+      "status": "部分開放"
     },
     {
       "id": "OZ-5",
       "zone": "Olympia Zone",
       "officialName": "白樺サンダンス",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-6",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンダイブ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-7",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンクルーズ",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": "OZ-8",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンストリーム",
-      "status": "關閉"
+      "status": "開放"
     }
   ]
 };

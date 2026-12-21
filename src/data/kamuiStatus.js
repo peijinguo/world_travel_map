@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2026.12.21 09:19",
+  "updatedAt": "2026.12.22 07:08",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",

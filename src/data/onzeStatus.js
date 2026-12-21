@@ -1,18 +1,18 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "12月21日",
-  "updatedAt": "12/21 7:45",
+  "date": "12月22日",
+  "updatedAt": "12/22 7:45",
   "open": true,
   "weather": {
     "kind": "cloud",
     "label": "陰",
-    "temperature": "-6℃",
-    "wind": "0m",
-    "snowDepth": "30cm",
-    "snowQuality": "乾燥雪"
+    "temperature": "0℃",
+    "wind": "3m",
+    "snowDepth": "35cm",
+    "snowQuality": "湿雪"
   },
-  "summary": "氣溫 -6℃ · 風速 0m · 積雪 30cm · 雪質 乾燥雪",
+  "summary": "氣溫 0℃ · 風速 3m · 積雪 35cm · 雪質 湿雪",
   "comment": "おはようございます。 本日は9:00 OPENとなります。 乾燥雪ですが、一部ブッシュなど出ていますので、 十分注意の上、滑走してください！",
   "lifts": [
     {
