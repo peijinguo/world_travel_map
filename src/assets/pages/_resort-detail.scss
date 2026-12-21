@@ -1183,7 +1183,9 @@
   .teine-lift-zones { grid-template-columns: 1fr; }
   .teine-lift-zones section + section { border-top: 1px solid #dce8ee; border-left: 0; }
   .teine-status-tabs button, .furano-status-links .teine-status-tabs a { padding: 12px 6px; font-size: 14px; }
-  .teine-status-legend { grid-template-columns: repeat(2, 1fr); }
+  .teine-status-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 6px 8px 8px; }
+  .teine-status-legend span { padding: 8px 1px 13px; font-size: 11px; letter-spacing: -.02em; white-space: nowrap; }
+  .teine-status-legend span::after { right: 10%; left: 10%; bottom: 6px; }
   .teine-course-status-legend > span { gap: 5px; font-size: 12px; }
   .teine-course-levels { top: 8px; left: 10px; gap: 10px; font-size: 11px; }
   .teine-course-levels span::after { width: 18px; }

@@ -1193,7 +1193,7 @@ function TeineLiftStatus() {
         <div id="teine-lift-panel" role="tabpanel">
           <div className="teine-status-legend">
             {[
-              ["運行中", "is-open"], ["運行予定", "is-scheduled"],
+              ["運行中", "is-open"], ["預定運行", "is-scheduled"],
               ["天候調查中", "is-checking"], ["暫停運行", "is-paused"], ["停止運行", ""],
             ].map(([label, className]) => <span className={className} key={label}>{label}</span>)}
           </div>
