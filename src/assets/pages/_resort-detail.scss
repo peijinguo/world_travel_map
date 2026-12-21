@@ -1306,3 +1306,20 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
   .moiwa-live-map-pc { display: none !important; }
   .moiwa-live-map-sp { display: block !important; }
 }
+// 札幌國際：官網 slopes 頁的コースマップ，纜車線依運行狀態上色，運行中為流動的橘色虛線。
+.kokusai-live-map { position: relative; display: block; }
+.kokusai-live-map > img { display: block; width: 100%; height: auto; }
+.kokusai-live-map > svg, .kokusai-live-map > img + svg + img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.kokusai-live-map polyline { fill: none; stroke: #666; stroke-width: 14px; stroke-miterlimit: 10; }
+.kokusai-live-map polyline + polyline { display: none; }
+.kokusai-live-map .is-service polyline { stroke: #fff; }
+.kokusai-live-map .is-service polyline + polyline { display: block; stroke: #f7931e; stroke-dasharray: 14px; animation: kokusai-lift-run 200s linear infinite; }
+.kokusai-live-map .is-scheduled polyline { stroke: #f7931e; }
+.kokusai-live-map .is-suspend polyline { stroke: #485ea2; }
+@keyframes kokusai-lift-run { to { stroke-dashoffset: 1000px; } }
+@media (prefers-reduced-motion: reduce) { .kokusai-live-map .is-service polyline + polyline { animation: none; } }
+// Kamui：官網 today 頁的コースマップ，運行中的纜車是流動的粉紅虛線。
+.kamui-live-map { display: block; width: 100%; height: auto; }
+.kamui-live-map .kamui-course-map-flow-running { animation: kamui-lift-run 1s linear infinite; }
+@keyframes kamui-lift-run { to { stroke-dashoffset: 11; } }
+@media (prefers-reduced-motion: reduce) { .kamui-live-map .kamui-course-map-flow-running { animation: none; } }

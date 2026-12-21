@@ -39,6 +39,41 @@ const decodeHtml = (value) => value
 
 const field = (html, className) => decodeHtml(html.match(new RegExp(`class="${className}"[^>]*>([\\s\\S]*?)</span>`))?.[1] ?? "");
 
+// 官網「コースマップ」是伺服器端畫好的 SVG（雪道依開放上色、運行中的纜車有流動虛線）。
+// 只取圖形元素和白名單屬性存成資料，由前端自己畫，不直接嵌入官網的 HTML。
+const mapOrigin = "https://www.kamui-skilinks.com";
+const mapAttributes = {
+  path: ["d", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-dasharray", "class"],
+  circle: ["cx", "cy", "r", "fill", "stroke", "stroke-width"],
+  rect: ["x", "y", "width", "height", "rx", "fill"],
+  image: ["href", "x", "y", "width", "height", "preserveAspectRatio"],
+};
+function extractMap(html) {
+  const start = html.indexOf('<svg viewBox="0 0 1518.93');
+  const viewBox = html.slice(start).match(/^<svg viewBox="([\d.\s]+)"/)?.[1];
+  if (start < 0 || !viewBox) return null;
+  let depth = 0;
+  let end = start;
+  for (const match of html.slice(start).matchAll(/<svg\b|<\/svg>/g)) {
+    depth += match[0] === "<svg" ? 1 : -1;
+    if (depth === 0) { end = start + match.index; break; }
+  }
+  const shapes = [];
+  for (const [, tag, rawAttributes] of html.slice(start, end).matchAll(/<(path|circle|rect|image)\b([^>]*)>/g)) {
+    const attributes = Object.fromEntries([...rawAttributes.matchAll(/ ([\w-]+)="([^"]*)"/g)]
+      .filter(([, name]) => mapAttributes[tag].includes(name))
+      .map(([, name, value]) => [name, value]));
+    if (attributes.stroke === "transparent") continue; // 只是加大點擊範圍的透明線
+    if (attributes.class && attributes.class !== "kamui-course-map-flow-running") delete attributes.class;
+    if (tag === "image") {
+      if (!/^\/_next\/static\/media\/[\w.-]+\.(?:jpg|png|svg)$/.test(attributes.href ?? "")) continue;
+      attributes.href = mapOrigin + attributes.href;
+    }
+    shapes.push([tag, attributes]);
+  }
+  return shapes.length > 10 ? { viewBox, shapes } : null;
+}
+
 function extractStatus(html) {
   const lifts = [...html.matchAll(/<li class="today-page__lift-item">([\s\S]*?)<\/li>/g)].map(([, item]) => {
     const officialName = field(item, "today-page__lift-name");
@@ -68,11 +103,12 @@ function extractStatus(html) {
     };
   });
 
+  const map = extractMap(html);
   if (lifts.length < 1) throw new Error("官網纜車資料為空");
   if (courses.length < 1) throw new Error("官網雪道資料為空");
   const updated = html.match(/today-page__mountain-stamp[^>]*>\s*(\d{4}\.\d{2}\.\d{2}\s+\d{1,2}:\d{2})/)?.[1];
   if (!updated) throw new Error("找不到官網更新時間");
-  return { sourceUrl: officialUrl, updatedAt: updated, lifts, courses };
+  return { sourceUrl: officialUrl, updatedAt: updated, lifts, courses, map };
 }
 
 async function hasCachedData() {
