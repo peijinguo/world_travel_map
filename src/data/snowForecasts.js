@@ -3,6 +3,7 @@ export const snowForecasts = {
   "fetchedAt": "2026-12-21T03:46:51.631Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
+    "hakodate/0": "HakodateNanae",
     "mori/0": "Greenpia-Onuma",
     "niseko/0": "Niseko",
     "niseko/1": "NisekoHigashiyama",

@@ -7,6 +7,7 @@ const source = join(here, "boundary-source");
 const output = join(here, "..", "src", "municipalityPaths.js");
 
 const towns = {
+  hakodate: ["01202"],
   nanae: ["01337"],
   mori: ["01345"],
   niseko: ["01395"],

@@ -118,6 +118,11 @@
 .sapporo-moiwa-course-guide-grid dl div { padding-left: 8px; border-left: 1px solid #e4ecef; }
 .sapporo-moiwa-course-guide-grid dt { color: #7a909b; font-size: 13px; }
 .sapporo-moiwa-course-guide-grid dd { margin: 2px 0 0; color: #173d57; font-size: 16px; font-weight: 900; }
+.usujiri-photo img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 60%; }
+.usujiri-facts { display: grid; gap: 6px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #dbe5e9; border-radius: 10px; background: #fff; }
+.usujiri-facts div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.usujiri-facts dt { color: #7a909b; font-size: 13px; font-weight: 800; }
+.usujiri-facts dd { margin: 0; color: #173d57; font-size: 15px; font-weight: 800; line-height: 1.45; }
 .zao-sarukura-course-note { margin: 14px 0 0; color: #728b98; font-size: 14px; line-height: 1.6; }
 .greenpia-course-guide .sapporo-moiwa-course-guide-grid dl { grid-template-columns: repeat(2, 1fr); }
 .canmore-course-guide .sapporo-moiwa-course-guide-grid dl { grid-template-columns: repeat(3, 1fr); }

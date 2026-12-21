@@ -21,6 +21,7 @@ import { skidayCameras } from "../../data/skidayCameras";
 import { owaniStatus } from "../../data/owaniStatus";
 import { onzeStatus } from "../../data/onzeStatus";
 import { mashikeStatus } from "../../data/mashikeStatus";
+import { usujiriStatus } from "../../data/usujiriStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
 import { bankeiStatus } from "../../data/bankeiStatus";
 import { kokusaiLiftStatus } from "../../data/kokusaiLiftStatus";
@@ -512,6 +513,22 @@ const kamoidakeCourses = [
   { id: "③", name: "大会コース", level: "中級", length: "1,200 m", slope: "17–29°" },
   { id: "④", name: "トレーニングバーン", level: "中級", length: "—", slope: "—" },
   { id: "⑤", name: "第２ゲレンデ", level: "初級・中級", length: "—", slope: "—" },
+];
+// 取自函館市臼尻スキー場官網（指定管理者 株式会社セントラル，https://minamikayabe-sks.com/usujiriskiarea）。
+// 官方沒有雪道圖，以官網ゲレンデ照片代替；免費開放，只有 2 條ロープ塔（拖繩）。
+const usujiriUrl = "https://minamikayabe-sks.com/usujiriskiarea";
+const usujiriLineUrl = "https://line.me/R/ti/p/@031guyem";
+const usujiriGelandeImage = `${import.meta.env.BASE_URL}assets/usujiri-gelande.jpg`;
+const usujiriTows = [
+  { id: "1", name: "第 1 拖繩", level: "初級 · 單板只能用這條", length: "170 m" },
+  { id: "2", name: "第 2 拖繩", level: "初中級 · 僅限雙板", length: "206 m" },
+];
+const usujiriFacts = [
+  ["費用", "免費（ロープ塔不收費）"],
+  ["開放時段", "13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00"],
+  ["雪季", "12 月第 4 個週六至 3 月；雪少，例年 1 月中旬以後才開放"],
+  ["設施", "休息小屋（沒有販賣機，請自備飲料）、夜滑照明 6 座、停車場 40 台"],
+  ["位置", "函館市臼尻町 593-1，函館站開車約 1 小時 10 分"],
 ];
 // 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
 const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
@@ -1573,6 +1590,7 @@ function ResortDetail() {
   const isOwani = resort === "大鰐溫泉滑雪場";
   const isShokanbetsu = resort === "暑寒別岳滑雪場";
   const isKamoidake = resort === "かもい岳国際スキー場";
+  const isUsujiri = resort === "臼尻滑雪場";
   // Mashike posts only openings, delays and closures as town notices.
   const mashikeStatusNote = `${mashikeStatus.notice ? `增毛町 ${mashikeStatus.notice.date.slice(5).replace("-", "/")} 公告「${mashikeStatus.notice.title}」` : "增毛町官網"}${mashikeStatus.reason ? `：${mashikeStatus.reason}` : ""}。官網只公布開幕、延期、停止營業等消息，沒有逐條纜車與雪道的狀態。`;
   // The official site only says whether the whole area is open today.
@@ -1587,7 +1605,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isOfficialOnze || isKamoidake || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isOfficialOnze || isKamoidake || isUsujiri || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
@@ -1921,6 +1939,44 @@ function ResortDetail() {
                 </details>
               </section>
             </>
+          ) : isUsujiri ? (
+            <>
+              <figure className="official-trail-map usujiri-photo">
+                <a href={usujiriGelandeImage} target="_blank" rel="noreferrer">
+                  <img src={usujiriGelandeImage} alt="函館市臼尻スキー場 官網ゲレンデ照片" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>共 {usujiriTows.length} 條拖繩</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {usujiriTows.map((tow) => (
+                    <article key={tow.id}>
+                      <b>{tow.id}</b>
+                      <div><strong>{tow.name}</strong><small>{tow.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{tow.length}</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <dl className="usujiri-facts">
+                  {usujiriFacts.map(([term, value]) => (
+                    <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
+                <p className="zao-sarukura-course-note">官方沒有雪道圖，上圖為官網ゲレンデ照片。沒有吊椅，只有拉著繩子上坡的ロープ塔，第一次搭工作人員會教。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={usujiriUrl} target="_blank" rel="noreferrer">函館市臼尻スキー場官網 ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
           ) : isShokanbetsu ? (
             <>
               <figure className="official-trail-map">
@@ -2153,6 +2209,24 @@ function ResortDetail() {
               />
             ) : isKamoidake ? (
               <KamoidakeStatusLinks />
+            ) : isUsujiri ? (
+              <>
+                <LiveStatusTabs
+                  data={usujiriStatus}
+                  label="臼尻スキー場"
+                  idPrefix="usujiri"
+                  liftTabLabel="拖繩運行狀況"
+                  updatedLabel="最後檢查"
+                  updatedAt={usujiriStatus.checkedAt}
+                  liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請用 LINE 或電話詢問。`}
+                />
+                <div className="teine-live-status nanae-live-status furano-status-links">
+                  <div className="teine-status-tabs">
+                    <a href={usujiriLineUrl} target="_blank" rel="noreferrer">LINE 官方帳號 ↗</a>
+                    <a href="tel:0138-25-5797">電話 0138-25-5797</a>
+                  </div>
+                </div>
+              </>
             ) : isFurano ? (
               <FuranoStatusLinks />
             ) : isSantaPresent ? (

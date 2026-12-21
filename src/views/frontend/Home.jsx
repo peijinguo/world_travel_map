@@ -47,6 +47,22 @@ export const snowTowns = [
     resorts: ["グリーンピア大沼スキー場"],
   },
   {
+    id: "hakodate",
+    name: "函館市",
+    prefecture: "北海道",
+    kana: "HAKODATE",
+    motif: "kombu",
+    // Anchored at Usujiri (former Minamikayabe), where the ski area is, so the
+    // icon sits on the Pacific side of the peninsula, apart from Nanae's.
+    latitude: 41.9300,
+    longitude: 140.9365,
+    visualX: -94,
+    visualY: 67,
+    pinVisual: true,
+    note: "南茅部真昆布與太平洋海岸",
+    resorts: ["臼尻滑雪場"],
+  },
+  {
     id: "niseko",
     name: "二世古町",
     prefecture: "北海道",

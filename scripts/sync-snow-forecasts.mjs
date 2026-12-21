@@ -15,6 +15,7 @@ const REFRESH_HOURS = 3;
 // small hills have no page of their own and use the nearest resort's.
 const resortSlugs = {
   "nanae/0": "HakodateNanae",
+  "hakodate/0": "HakodateNanae",
   "mori/0": "Greenpia-Onuma",
   "niseko/0": "Niseko",
   "niseko/1": "NisekoHigashiyama",

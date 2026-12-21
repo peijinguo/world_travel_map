@@ -314,6 +314,7 @@ function removeLodgingsForDay(dayId) {
 }
 
 const townAliases = {
+  hakodate: ["臼尻", "usujiri", "南茅部"],
   niseko: [
     "二世古",
     "二世谷",

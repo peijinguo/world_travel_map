@@ -14,6 +14,7 @@
 //   mashike 增毛町官網：10:00–17:00（日、假日 9:30 起）；夜滑 1–2 月週五六、3 月週一至六 至 21:00
 //   onze    官網：9:00–23:00（夜滑至 22:45 末班）
 //   owani   官網：8:30–16:30（官網只在早上 7:30 發一則報告）
+//   usujiri 官網：ロープ塔 13:00–16:00、夜滑 18:00–21:00（日、假日另有 9:00–12:00）
 //   greenpia 官網 ski：9:00–17:00；夜滑每週五、六 17:00–21:00
 const START = "08:00";
 const GRACE_MINUTES = 15;
@@ -26,6 +27,7 @@ const resorts = {
   kurodake: () => "16:00",
   onze: () => "23:00",
   owani: () => "16:30",
+  usujiri: () => "21:00",
   mashike: (date) => {
     const month = date.getUTCMonth() + 1;
     const day = date.getUTCDay();

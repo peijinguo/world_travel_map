@@ -4,6 +4,7 @@ const p = (courses, lifts, layout, options = {}) => ({ courses, lifts, layout, .
 // Detailed named maps can override this profile with a dedicated SVG renderer.
 export const trailMapProfiles = {
   "かもい岳国際スキー場": p(5, 2, "compact", { zones: 1, summit: 0.52 }),
+  "臼尻滑雪場": p(1, 2, "compact", { zones: 1, summit: 0.6 }),
   "Niseko Tokyu Grand HIRAFU": p(22, 12, "wide", { zones: 3, summit: 0.5 }),
   "Niseko Village": p(27, 9, "vertical", { zones: 3, summit: 0.48 }),
   "Niseko Annupuri": p(13, 6, "fan", { zones: 2, summit: 0.46 }),
