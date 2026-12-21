@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。
 export const canmoreStatus = {
   "sourceUrl": "https://www.canmore-ski.jp/",
-  "updatedAt": "2026.12.17 12:52",
+  "updatedAt": "2026.12.21 10:40",
   "notes": [
     "12/19 OPEN! 当面の間、ナイター営業はありません"
   ],
@@ -19,8 +19,8 @@ export const canmoreStatus = {
       "name": "2 人座吊椅",
       "hours": "",
       "officialStatus": "",
-      "status": "停止運行",
-      "note": "依開放雪道推算（相關雪道未開放）"
+      "status": "運行中",
+      "note": "依開放雪道推算（ラビットコース）"
     }
   ],
   "courses": [
@@ -28,8 +28,8 @@ export const canmoreStatus = {
       "id": 1,
       "officialName": "ラビットコース",
       "level": "初級 · 700 m",
-      "officialStatus": "✕整備中",
-      "status": "整備中",
+      "officialStatus": "◯滑走可",
+      "status": "開放",
       "note": ""
     },
     {
