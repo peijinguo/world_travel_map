@@ -21,8 +21,8 @@ function liftStatus(lines) {
   const text = lines.join(" ");
   if (/運休|CLOSED|停止|中止/.test(text)) return "停止運行";
   if (/見合わせ|一時/.test(text)) return "暫停運行";
-  if (/運行中|OPEN|営業中/.test(text)) return "運行中";
   if (/予定|準備/.test(text)) return "運行予定";
+  if (/運行|OPEN|営業中/.test(text)) return "運行中"; // 官網リフト只寫「運行」
   return lines[0] ?? "";
 }
 
@@ -45,7 +45,7 @@ function extractStatus(html) {
       hours,
       officialStatus: statusLines.join(" "),
       status: liftStatus(statusLines),
-      note: reason && !/^(運行中|運休)$/.test(reason) ? translateNote(reason) : "",
+      note: reason && !/^(運行中?|運休)$/.test(reason) ? translateNote(reason) : "",
     };
   });
   if (lifts.length < 1) throw new Error("官網運行狀況為空");
@@ -56,7 +56,8 @@ function extractStatus(html) {
   const season = decode(html.match(/<div class="seasonal_info[\s\S]*?<p class="txt">([\s\S]*?)<\/p>/)?.[1] ?? "");
   const snow = season.slice(1).join(" · ")
     .replace("積雪：", "積雪 ").replace("雪質：", "雪質 ").replace("昨日からの降雪：", "昨日起降雪 ")
-    .replace(/㎝/g, " cm").replace("パウダー", "粉雪");
+    .replace(/㎝/g, " cm").replace("パウダー", "粉雪")
+    .split(" · ").filter((part) => !/^昨日起降雪\s*(cm)?$/.test(part.trim())).join(" · "); // 官網沒填數字時整段拿掉
   return {
     sourceUrl: officialUrl,
     updatedAt: `${day[1]}.${day[2].padStart(2, "0")}.${day[3].padStart(2, "0")} ${time[1]}`,
