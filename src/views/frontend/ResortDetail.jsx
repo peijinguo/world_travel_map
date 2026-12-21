@@ -518,7 +518,6 @@ const kamoidakeCourses = [
 // 取自函館市臼尻スキー場官網（指定管理者 株式会社セントラル，https://minamikayabe-sks.com/usujiriskiarea）。
 // 官方沒有雪道圖，以官網ゲレンデ照片代替；免費開放，只有 2 條ロープ塔（拖繩）。
 const usujiriUrl = "https://minamikayabe-sks.com/usujiriskiarea";
-const usujiriLineUrl = "https://line.me/R/ti/p/@031guyem";
 const usujiriGelandeImage = `${import.meta.env.BASE_URL}assets/usujiri-gelande.jpg`;
 const usujiriTows = [
   { id: "1", name: "第 1 拖繩", level: "初級 · 單板只能用這條", length: "170 m" },
@@ -2273,14 +2272,8 @@ function ResortDetail() {
                   liftTabLabel="拖繩運行狀況"
                   updatedLabel="最後檢查"
                   updatedAt={usujiriStatus.checkedAt}
-                  liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請用 LINE 或電話詢問。`}
+                  liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請洽官方。`}
                 />
-                <div className="teine-live-status nanae-live-status furano-status-links">
-                  <div className="teine-status-tabs">
-                    <a href={usujiriLineUrl} target="_blank" rel="noreferrer">LINE 官方帳號 ↗</a>
-                    <a href="tel:0138-25-5797">電話 0138-25-5797</a>
-                  </div>
-                </div>
               </>
             ) : isFurano ? (
               <FuranoStatusLinks />

@@ -59,7 +59,7 @@ function extractStatus(html) {
   const firstDate = text.match(/(\d{1,2})月(\d{1,2})日/);
   const dated = firstDate && isThisSeason(Number(firstDate[1]), Number(firstDate[2]), now);
   let status = "請洽官方";
-  let reason = "官網公告沒有寫今天是否開放，請用 LINE 或電話詢問";
+  let reason = "官網公告沒有寫今天是否開放，請洽官方";
   if (/供用終了|営業終了|終了となりました|シーズン.{0,4}終了/.test(text)) {
     if (dated) {
       status = "全場休止";
