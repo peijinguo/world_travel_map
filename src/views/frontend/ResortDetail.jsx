@@ -515,20 +515,22 @@ const kamoidakeCourses = [
   { id: "④", name: "トレーニングバーン", level: "中級", length: "—", slope: "—" },
   { id: "⑤", name: "第２ゲレンデ", level: "初級・中級", length: "—", slope: "—" },
 ];
-// 取自函館市臼尻スキー場官網（指定管理者 株式会社セントラル，https://minamikayabe-sks.com/usujiriskiarea）。
+// 取自函館市官網（https://www.city.hakodate.hokkaido.jp/docs/2014032700560/）與指定管理者
+// 株式会社セントラルの臼尻スキー場頁（https://minamikayabe-sks.com/usujiriskiarea）。
 // 官方沒有雪道圖，以官網ゲレンデ照片代替；免費開放，只有 2 條ロープ塔（拖繩）。
 const usujiriUrl = "https://minamikayabe-sks.com/usujiriskiarea";
+const usujiriCityUrl = "https://www.city.hakodate.hokkaido.jp/docs/2014032700560/";
 const usujiriGelandeImage = `${import.meta.env.BASE_URL}assets/usujiri-gelande.jpg`;
 const usujiriTows = [
-  { id: "1", name: "第 1 拖繩", level: "初級 · 單板只能用這條", length: "170 m" },
-  { id: "2", name: "第 2 拖繩", level: "初中級 · 僅限雙板", length: "206 m" },
+  { id: "1", name: "第 1 拖繩", level: "第 1 ゲレンデ · 單板只能用這條", length: "170 m", area: "13,000 m²" },
+  { id: "2", name: "第 2 拖繩", level: "第 2 ゲレンデ · 僅限雙板", length: "206 m", area: "12,000 m²" },
 ];
 const usujiriFacts = [
   ["費用", "免費（ロープ塔不收費）"],
-  ["開放時段", "13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00"],
-  ["雪季", "12 月第 4 個週六至 3 月；雪少，例年 1 月中旬以後才開放"],
+  ["開放時段", "拖繩 13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00（其餘時段整理雪道）"],
+  ["雪季", "12 月第 4 個週六至 3 月第 3 個週日；雪少，例年 1 月中旬以後才開放"],
   ["設施", "休息小屋（沒有販賣機，請自備飲料）、夜滑照明 6 座、停車場 40 台"],
-  ["位置", "函館市臼尻町 593-1，函館站開車約 1 小時 10 分"],
+  ["交通", "函館市臼尻町 593-1；函館站開車約 1 小時 10 分，或搭函館巴士到「臼尻小学校下」再走 20 分（約 2 小時）"],
 ];
 // 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
 const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
@@ -2011,6 +2013,7 @@ function ResortDetail() {
                       <div><strong>{tow.name}</strong><small>{tow.level}</small></div>
                       <dl>
                         <div><dt>全長</dt><dd>{tow.length}</dd></div>
+                        <div><dt>雪道面積</dt><dd>{tow.area}</dd></div>
                       </dl>
                     </article>
                   ))}
@@ -2024,7 +2027,7 @@ function ResortDetail() {
                 <details className="weather-source">
                   <summary aria-label="資料來源">i</summary>
                   <p>
-                    資料來源：<a href={usujiriUrl} target="_blank" rel="noreferrer">函館市臼尻スキー場官網 ↗</a>
+                    資料來源：<a href={usujiriCityUrl} target="_blank" rel="noreferrer">函館市官網 臼尻スキー場 ↗</a>、<a href={usujiriUrl} target="_blank" rel="noreferrer">指定管理者 セントラル ↗</a>
                   </p>
                 </details>
               </section>
