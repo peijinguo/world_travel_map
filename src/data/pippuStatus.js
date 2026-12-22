@@ -7,9 +7,9 @@ export const pippuStatus = {
       "id": "A",
       "officialName": "第2リフトA",
       "name": "第 2 吊椅 A",
-      "officialStatus": "運休中",
-      "status": "停止運行",
-      "note": ""
+      "officialStatus": "運行中",
+      "status": "運行中",
+      "note": "12/23営業開始"
     },
     {
       "id": "B",
@@ -33,7 +33,7 @@ export const pippuStatus = {
       "name": "第 6 吊椅",
       "officialStatus": "運行中",
       "status": "運行中",
-      "note": "僅 12/20 運行"
+      "note": "12/23より運行開始"
     }
   ],
   "courses": [
