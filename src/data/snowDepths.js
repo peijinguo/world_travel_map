@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-22T08:16:05.490Z",
+  "fetchedAt": "2026-12-22T09:01:00.878Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -47,7 +47,7 @@ export const snowDepths = {
     "hakuba/1": {
       "top": 65,
       "bottom": null,
-      "updatedAt": "12/22 17:07",
+      "updatedAt": "12/22 17:35",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
