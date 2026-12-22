@@ -20,6 +20,7 @@ import { pippuStatus } from "../../data/pippuStatus";
 import { skidayCameras } from "../../data/skidayCameras";
 import { owaniStatus } from "../../data/owaniStatus";
 import { onzeStatus } from "../../data/onzeStatus";
+import { aomoriSpringStatus } from "../../data/aomoriSpringStatus";
 import { mashikeStatus } from "../../data/mashikeStatus";
 import { usujiriStatus } from "../../data/usujiriStatus";
 import { kurodakeStatus } from "../../data/kurodakeStatus";
@@ -557,6 +558,27 @@ const onzeCourses = [
   { id: 8, name: "ダウンヒルコース", level: "上級", length: "700 m", average: "18°", maximum: "30°" },
   { id: 9, name: "ダイビングコース", level: "上級・未壓雪蘑菇", length: "300 m", average: "28°", maximum: "30°" },
   { id: 10, name: "初心者エリア EZ6", level: "初級", length: "60 m", average: "6°", maximum: "6°" },
+];
+
+const aomoriSpringGuideUrl = "https://aomorispring.com/ja/ski/mountain";
+const aomoriSpringMapPdfUrl = "https://d3tm25asqtyj7x.cloudfront.net/ski/2612%E3%83%9E%E3%83%83%E3%83%97_%E6%97%A5%E6%9C%AC%E8%AA%9E.pdf";
+const aomoriSpringCourseMapImage = `${import.meta.env.BASE_URL}assets/aomori-spring-course-map.jpg`;
+const aomoriSpringCourses = [
+  { id: 1, name: "パノラマコース", level: "初級", length: "1,300 m", average: "11°", maximum: "15°" },
+  { id: 2, name: "メインライン－スカイライン", level: "初級", length: "3,400 m", average: "10°", maximum: "18°" },
+  { id: 3, name: "サンシャイン", level: "初級", length: "2,000 m", average: "11°", maximum: "17°" },
+  { id: 4, name: "ファミリー", level: "初級", length: "1,100 m", average: "10°", maximum: "12°" },
+  { id: 5, name: "リンク", level: "初級", length: "1,100 m", average: "10°", maximum: "14°" },
+  { id: 6, name: "スレンダーライン", level: "初級", length: "1,500 m", average: "10°", maximum: "12°" },
+  { id: 7, name: "ツイスターコネクター", level: "初級", length: "750 m", average: "5°", maximum: "10°" },
+  { id: 8, name: "ファミリーコネクター", level: "初級", length: "750 m", average: "5°", maximum: "10°" },
+  { id: 9, name: "アスペン", level: "中級", length: "1,100 m", average: "12°", maximum: "22°" },
+  { id: 10, name: "アスペン連絡コース", level: "中級", length: "1,800 m", average: "12°", maximum: "22°" },
+  { id: 11, name: "パラダイス", level: "中級", length: "1,800 m", average: "11°", maximum: "24°" },
+  { id: 12, name: "アッパーウェーブ・ロウワーウェーブ", level: "中級", length: "1,000 m", average: "11°", maximum: "20°" },
+  { id: 13, name: "ツイスター", level: "上級", length: "700 m", average: "14°", maximum: "26°" },
+  { id: 14, name: "ダイアモンド", level: "上級・未壓雪", length: "700 m", average: "18°", maximum: "29°" },
+  { id: 15, name: "コルクスクリュー", level: "上級・未壓雪", length: "700 m", average: "13°", maximum: "30°" },
 ];
 
 const owaniCourses = [
@@ -1626,6 +1648,7 @@ function ResortDetail() {
   const noteStorageKey = `resort-experience:${townId}:${noteIndex}`;
   const isOfficialMoiwa = resort === "Niseko Moiwa";
   const isOfficialOnze = resort === "Snow Cruise Onze";
+  const isAomoriSpring = resort === "青森 Spring 滑雪度假村";
   const isZaoOnsen = resort === "藏王溫泉滑雪場";
   const isZaoSarukura = resort === "藏王猿倉滑雪場";
   const isKamuiSkiLinks = resort === "Kamui Ski Links";
@@ -1652,7 +1675,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isOfficialOnze || isKamoidake || isUsujiri || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
@@ -1871,6 +1894,43 @@ function ResortDetail() {
                 />
               </a>
             </figure>
+          ) : isAomoriSpring ? (
+            <>
+              <figure className="official-trail-map">
+                <a href={aomoriSpringMapPdfUrl} target="_blank" rel="noreferrer">
+                  <img src={aomoriSpringCourseMapImage} alt="青森スプリング・スキーリゾート官方ゲレンデマップ" />
+                </a>
+              </figure>
+              <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
+                <div className="sapporo-moiwa-course-guide-heading">
+                  <div>
+                  </div>
+                  <small>全場 22 條雪道</small>
+                </div>
+                <div className="sapporo-moiwa-course-guide-grid">
+                  {aomoriSpringCourses.map((course) => (
+                    <article key={course.id}>
+                      <b>{course.id}</b>
+                      <div><strong>{course.name}</strong><small>{course.level}</small></div>
+                      <dl>
+                        <div><dt>全長</dt><dd>{course.length}</dd></div>
+                        <div><dt>平均坡度</dt><dd>{course.average}</dd></div>
+                        <div><dt>最大坡度</dt><dd>{course.maximum}</dd></div>
+                      </dl>
+                    </article>
+                  ))}
+                </div>
+                <p className="zao-sarukura-course-note">以上是官網列出長度與坡度的主要雪道。另有アスペン雙人吊椅（1,007 m），只在舉辦活動時運行。</p>
+                <details className="weather-source">
+                  <summary aria-label="資料來源">i</summary>
+                  <p>
+                    資料來源：<a href={aomoriSpringGuideUrl} target="_blank" rel="noreferrer">青森スプリング コース情報 ↗</a>
+                    {" · "}
+                    <a href={aomoriSpringMapPdfUrl} target="_blank" rel="noreferrer">ゲレンデマップ PDF ↗</a>
+                  </p>
+                </details>
+              </section>
+            </>
           ) : isOfficialOnze ? (
             <>
               <figure className="official-trail-map">
@@ -2252,6 +2312,13 @@ function ResortDetail() {
                 idPrefix="canmore"
                 liftNote="官網沒有逐條纜車的即時狀態，以上依官方開放雪道推算，並以當天的纜車公告修正。"
                 updatedAt={canmoreStatus.updatedAt}
+              />
+            ) : isAomoriSpring ? (
+              <LiveStatusTabs
+                data={aomoriSpringStatus}
+                label="青森スプリング・スキーリゾート"
+                idPrefix="aomori-spring"
+                updatedAt={aomoriSpringStatus.updatedAt}
               />
             ) : isOfficialOnze ? (
               <LiveStatusTabs
