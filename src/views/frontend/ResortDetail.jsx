@@ -2544,7 +2544,7 @@ function ResortDetail() {
                       <span>{label.replace("(", "\n(")}</span>
                       <div className="snowfall-track"><i style={{ height: snowfall === null ? "2%" : `${Math.max((snowfall / Math.max(...teineSnowForecast.days.map((item) => item.snowfall ?? 0), 1)) * 100, snowfall > 0 ? 8 : 2)}%` }} /></div>
                       <strong>{snowfall === null ? "—" : snowfall.toFixed(1)}</strong>
-                      <small>{day.min === null ? "未公開" : `${Math.round(day.min)}° / ${Math.round(day.max)}°`}</small>
+                      <small>{day.min === null ? "未公開" : `${Math.round(day.min)}°/${Math.round(day.max)}°`}</small>
                     </div>
                   );
                 })}
@@ -2560,7 +2560,7 @@ function ResortDetail() {
                       <span>{label.replace("(", "\n(")}</span>
                       <div className="snowfall-track"><i style={{ height: `${Math.max((day.snowfall / maxSnow) * 100, day.snowfall > 0 ? 8 : 2)}%` }} /></div>
                       <strong>{day.snowfall.toFixed(1)}</strong>
-                      <small>{Math.round(day.min)}° / {Math.round(day.max)}°</small>
+                      <small>{Math.round(day.min)}°/{Math.round(day.max)}°</small>
                     </div>
                   );
                 })}
