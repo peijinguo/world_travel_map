@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。
 export const pippuStatus = {
   "sourceUrl": "https://pippu.ski/",
-  "updatedAt": "2026.12.22 8:30",
+  "updatedAt": "2026.12.22 12:30",
   "lifts": [
     {
       "id": "A",
@@ -41,9 +41,9 @@ export const pippuStatus = {
       "id": 1,
       "officialName": "カッパコース",
       "level": "初級",
-      "officialStatus": "クローズ",
-      "status": "關閉",
-      "note": "12/23"
+      "officialStatus": "オープン",
+      "status": "開放",
+      "note": "12/23より開放"
     },
     {
       "id": 2,
@@ -67,15 +67,15 @@ export const pippuStatus = {
       "level": "初級",
       "officialStatus": "オープン",
       "status": "開放",
-      "note": "12/20 開放"
+      "note": "12/23より開放"
     },
     {
       "id": 5,
       "officialName": "シルバーコース",
       "level": "中級",
-      "officialStatus": "クローズ",
-      "status": "關閉",
-      "note": "積雪不足關閉"
+      "officialStatus": "オープン",
+      "status": "開放",
+      "note": "12/23より開放"
     },
     {
       "id": 6,
@@ -89,17 +89,17 @@ export const pippuStatus = {
       "id": 7,
       "officialName": "ダイヤモンドコース",
       "level": "中級",
-      "officialStatus": "クローズ",
-      "status": "關閉",
-      "note": "積雪不足關閉"
+      "officialStatus": "一部オープン",
+      "status": "部分開放",
+      "note": "12/23より開放（下部のみ）"
     },
     {
       "id": 8,
       "officialName": "ゴールデンコース",
       "level": "高級",
-      "officialStatus": "クローズ",
-      "status": "關閉",
-      "note": "積雪不足關閉"
+      "officialStatus": "一部オープン",
+      "status": "部分開放",
+      "note": "12/23より一部オープン"
     },
     {
       "id": 9,
