@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-22T17:49:55.661Z",
+  "fetchedAt": "2026-12-22T22:41:52.340Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 205,
-      "bottom": 80,
-      "updatedAt": "12/22 7:26",
+      "top": 195,
+      "bottom": 70,
+      "updatedAt": "12/23 7:37",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -45,23 +45,23 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/1": {
-      "top": 65,
+      "top": 60,
       "bottom": null,
-      "updatedAt": "12/23 02:08",
+      "updatedAt": "12/23 07:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/2": {
-      "top": 80,
+      "top": 75,
       "bottom": null,
-      "updatedAt": "12/22 06:58",
+      "updatedAt": "12/23 07:03",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/4": {
       "top": 15,
       "bottom": null,
-      "updatedAt": "12/23 02:08",
+      "updatedAt": "12/23 07:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -75,7 +75,7 @@ export const snowDepths = {
     "asahikawa/0": {
       "top": 105,
       "bottom": null,
-      "updatedAt": "12/22 07:08",
+      "updatedAt": "12/23 07:20",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/22 08:46",
+      "updatedAt": "12/23 07:16",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
