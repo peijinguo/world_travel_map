@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-22T11:30:55.230Z",
+  "fetchedAt": "2026-12-22T13:37:30.527Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -47,7 +47,7 @@ export const snowDepths = {
     "hakuba/1": {
       "top": 65,
       "bottom": null,
-      "updatedAt": "12/22 20:08",
+      "updatedAt": "12/22 22:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -59,9 +59,9 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/4": {
-      "top": 0,
+      "top": 15,
       "bottom": null,
-      "updatedAt": "12/22 20:08",
+      "updatedAt": "12/22 22:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -169,6 +169,13 @@ export const snowDepths = {
       "updatedAt": "12/22",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
+    },
+    "ajigasawa/0": {
+      "top": 20,
+      "bottom": null,
+      "updatedAt": null,
+      "source": "青森スプリング",
+      "url": "https://aomorispring.com/ja/ski/lift-course-status"
     }
   }
 };

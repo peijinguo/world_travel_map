@@ -55,6 +55,14 @@ const sources = [
     },
   },
   {
+    name: "青森スプリング",
+    url: "https://aomorispring.com/ja/ski/lift-course-status",
+    read: (text) => {
+      const match = text.match(/温度\s*-?\d+\s*°C\s*積雪\s*(\d+)\s*cm/);
+      return match ? { "ajigasawa/0": { top: num(match[1]) } } : {};
+    },
+  },
+  {
     name: "Greenpia Onuma",
     url: "https://www.gp-onuma.com/ski/",
     read: (text) => {
