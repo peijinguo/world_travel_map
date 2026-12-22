@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。
 export const pippuStatus = {
   "sourceUrl": "https://pippu.ski/",
-  "updatedAt": "2026.12.19 17:30",
+  "updatedAt": "2026.12.22 8:30",
   "lifts": [
     {
       "id": "A",
@@ -43,7 +43,7 @@ export const pippuStatus = {
       "level": "初級",
       "officialStatus": "クローズ",
       "status": "關閉",
-      "note": "積雪不足關閉"
+      "note": "12/23"
     },
     {
       "id": 2,

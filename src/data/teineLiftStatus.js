@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.22 7:15",
+  "updatedAt": "2026.12.22 10:57",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -8,8 +8,8 @@ export const teineLiftStatus = {
       "zone": "Highland Zone",
       "name": "Panorama No. 1",
       "officialName": "パノラマ1号",
-      "status": "運行予定",
-      "detail": "9:00〜15:15 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:15 運行中"
     },
     {
       "id": 2,
@@ -24,32 +24,32 @@ export const teineLiftStatus = {
       "zone": "Highland Zone",
       "name": "Summit Express",
       "officialName": "サミットエクスプレス",
-      "status": "運行予定",
-      "detail": "9:00〜15:30 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:30 運行中"
     },
     {
       "id": 4,
       "zone": "Highland Zone",
       "name": "Paradise Lift",
       "officialName": "パラダイスリフト",
-      "status": "運行予定",
-      "detail": "9:00〜16:00 運行予定 OLYMPIA ZONE"
+      "status": "運行中",
+      "detail": "9:00〜16:00 運行中 OLYMPIA ZONE"
     },
     {
       "id": 5,
       "zone": "Olympia Zone",
       "name": "Eight Gondola",
       "officialName": "エイトゴンドラ",
-      "status": "運行予定",
-      "detail": "9:00〜15:30 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:30 運行中"
     },
     {
       "id": 6,
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 1 Lift",
       "officialName": "白樺第1リフト",
-      "status": "運行予定",
-      "detail": "9:00〜19:40 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜19:40 運行中"
     },
     {
       "id": 7,
@@ -64,24 +64,24 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 3 Lift",
       "officialName": "白樺第3リフト",
-      "status": "運行予定",
-      "detail": "9:00〜16:00 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜16:00 運行中"
     },
     {
       "id": 9,
       "zone": "Olympia Zone",
       "name": "Olympic Cauldron No. 1 Lift",
       "officialName": "聖火台第1リフト",
-      "status": "運行予定",
-      "detail": "9:00〜16:00 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜16:00 運行中"
     },
     {
       "id": 10,
       "zone": "Olympia Zone",
       "name": "Snow Escalator",
       "officialName": "スノーエスカレーター",
-      "status": "運行予定",
-      "detail": "10:00〜16:00 運行予定"
+      "status": "運行中",
+      "detail": "10:00〜16:00 運行中"
     }
   ],
   "courses": [
