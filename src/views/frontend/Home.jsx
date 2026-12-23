@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import HomeWaves from "../../component/HomeWaves";
+import resortLocations from "../../data/resortLocations.json";
 import { snowForecasts } from "../../data/snowForecasts";
 import { japanPrefecturePaths, municipalityPaths } from "../../municipalityPaths";
 import { saveMapMarkerOffsets, subscribeMapMarkerOffsets } from "../../services/firebase";
@@ -528,6 +529,38 @@ const regionTags = [
 }));
 
 
+// Two fingers spread on the drawn map (or a trackpad pinch) swap in the real
+// terrain map with every resort, its runs and lifts.
+const SkiZoomMap = lazy(() => import("../../component/SkiZoomMap"));
+const zoomResorts = snowTowns.flatMap((town) => town.resorts
+  .map((name, index) => ({
+    key: `${town.id}/${index}`,
+    name,
+    place: `${town.prefecture} · ${town.name}`,
+    to: `/resorts/${town.id}/${index}`,
+  }))
+  .filter((resort) => resortLocations[resort.name]));
+const PINCH_ZOOM = 7.2;
+// Opens where the fingers were; over open sea, on the nearest resort instead.
+const zoomViewAt = (svg, clientX, clientY) => {
+  const matrix = svg?.getScreenCTM();
+  if (!matrix) return { center: [141.35, 43.06], zoom: PINCH_ZOOM };
+  const point = new DOMPoint(clientX, clientY).matrixTransform(matrix.inverse());
+  // projectLocation, backwards.
+  const lng = 129 + (point.x - 1090) / 25.1;
+  const lat = 45.52 - (point.y - 1320) / 34;
+  const distance = ([x, y]) => Math.hypot((x - lng) * 0.75, y - lat);
+  const nearest = zoomResorts
+    .map((resort) => resortLocations[resort.name])
+    .sort((a, b) => distance(a) - distance(b))[0];
+  return { center: distance(nearest) < 0.7 ? [lng, lat] : nearest, zoom: PINCH_ZOOM };
+};
+// The open view lives in the address, so 「返回」 from a resort page reopens it.
+const readZoomView = (value) => {
+  const [lng, lat, zoom] = (value ?? "").split(",").map(Number);
+  return [lng, lat, zoom].every(Number.isFinite) && value ? { center: [lng, lat], zoom } : null;
+};
+
 // Icon positions the owner dragged in 「調整位置」 mode, kept on this device too
 // so the map opens with them before the cloud answers.
 const MARKER_OFFSETS_KEY = "japan-map-marker-offsets";
@@ -563,7 +596,13 @@ function Home() {
   // drop its :hover and pointer state, so it stays put and the copy shows.
   const [hoverId, setHoverId] = useState(null);
   // A resort page's 「返回北海道／本州」 opens the map on that island.
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const zoomView = readZoomView(searchParams.get("map"));
+  const saveZoomView = (view) => setSearchParams((params) => {
+    if (view) params.set("map", [...view.center, view.zoom].map((n) => n.toFixed(4)).join(","));
+    else params.delete("map");
+    return params;
+  }, { replace: true });
   const [regionId, setRegionId] = useState(() => {
     const region = searchParams.get("region");
     return mapRegions[region] ? region : null;
@@ -674,6 +713,42 @@ function Home() {
     setPinnedId((pinned) => (pinned === id ? null : id));
   };
   const phone = usePhoneLayout();
+  const sectionRef = useRef(null);
+  const openZoomRef = useRef(saveZoomView);
+  useEffect(() => { openZoomRef.current = saveZoomView; });
+  const canPinch = !editing && !zoomView;
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !canPinch) return undefined;
+    let start = 0;
+    const span = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const open = (x, y) => openZoomRef.current(zoomViewAt(svgRef.current, x, y));
+    const onStart = (event) => {
+      start = event.touches.length === 2 ? span(event.touches) : 0;
+    };
+    const onMove = (event) => {
+      if (!start || event.touches.length !== 2) return;
+      event.preventDefault();
+      if (span(event.touches) < start * 1.2) return;
+      start = 0;
+      const [a, b] = event.touches;
+      open((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+    };
+    // A trackpad pinch arrives as ctrl + wheel.
+    const onWheel = (event) => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      if (event.deltaY < 0) open(event.clientX, event.clientY);
+    };
+    section.addEventListener("touchstart", onStart, { passive: true });
+    section.addEventListener("touchmove", onMove, { passive: false });
+    section.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      section.removeEventListener("touchstart", onStart);
+      section.removeEventListener("touchmove", onMove);
+      section.removeEventListener("wheel", onWheel);
+    };
+  }, [canPinch]);
   const [svgWidth, setSvgWidth] = useState(0);
   useEffect(() => {
     const svg = svgRef.current;
@@ -740,7 +815,7 @@ function Home() {
   return (
     <div className="home-page">
       <HomeWaves />
-      <section className={`map-hero ${!regionId && !editing ? "is-bare" : ""}`} aria-labelledby="map-title">
+      <section ref={sectionRef} className={`map-hero ${!regionId && !editing ? "is-bare" : ""}`} aria-labelledby="map-title">
         <div className="hero-copy">
           <h1 id="map-title" className="visually-hidden">日本雪場地圖</h1>
         </div>
@@ -913,6 +988,11 @@ function Home() {
         )}
       </section>
 
+      {zoomView && (
+        <Suspense fallback={<div className="ski-zoom" />}>
+          <SkiZoomMap resorts={zoomResorts} view={zoomView} onViewChange={saveZoomView} onClose={() => saveZoomView(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }
