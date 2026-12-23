@@ -540,7 +540,7 @@ const zoomResorts = snowTowns.flatMap((town) => town.resorts
     to: `/resorts/${town.id}/${index}`,
   }))
   .filter((resort) => resortLocations[resort.name]));
-const PINCH_ZOOM = 7.2;
+const PINCH_ZOOM = 5.7;
 // Opens where the fingers were; over open sea, on the nearest resort instead.
 const zoomViewAt = (svg, clientX, clientY) => {
   const matrix = svg?.getScreenCTM();
@@ -553,7 +553,7 @@ const zoomViewAt = (svg, clientX, clientY) => {
   const nearest = zoomResorts
     .map((resort) => resortLocations[resort.name])
     .sort((a, b) => distance(a) - distance(b))[0];
-  return { center: distance(nearest) < 0.7 ? [lng, lat] : nearest, zoom: PINCH_ZOOM };
+  return { center: distance(nearest) < 2.5 ? [lng, lat] : nearest, zoom: PINCH_ZOOM };
 };
 // The open view lives in the address, so 「返回」 from a resort page reopens it.
 const readZoomView = (value) => {

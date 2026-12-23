@@ -1,6 +1,6 @@
 // Builds the data behind the Japan map's zoomed view (SkiZoomMap.jsx):
 // every downhill run and lift in Japan from OpenStreetMap (ODbL), plus one
-// point per resort on our map. Run by hand: node scripts/build-ski-map-data.mjs
+// point per resort on our map and per other ski area. Run by hand: node scripts/build-ski-map-data.mjs
 // (pass a saved Overpass JSON to skip the download).
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -122,7 +122,24 @@ for (const e of elements) {
   }
 }
 
+// Every other ski area in Japan, drawn as a plain ring: named, with a run or
+// lift on it (that leaves out ski jumps and the like), and not one of ours.
+const km = ([x1, y1], [x2, y2]) => Math.hypot((x1 - x2) * 85, (y1 - y2) * 111);
+const points = features.flatMap((f) => (f.geometry.type === "Polygon" ? f.geometry.coordinates[0] : f.geometry.coordinates));
+const oursByName = new Set(Object.values(RESORTS).filter((source) => typeof source === "string"));
+const areas = [];
+for (const e of elements) {
+  const name = e.tags?.name;
+  if (e.tags?.landuse !== "winter_sports" || !name || oursByName.has(name)) continue;
+  const at = centre(e);
+  if (Object.values(resorts).some((ours) => km(ours, at) < 1.2)) continue;
+  if (areas.some((other) => km(other.geometry.coordinates, at) < 0.8)) continue;
+  if (!points.some((point) => km(point, at) < 1.5)) continue;
+  areas.push({ type: "Feature", properties: { key: `osm-${e.id}`, name }, geometry: { type: "Point", coordinates: at } });
+}
+
 await mkdir("public/ski-map", { recursive: true });
+await writeFile("public/ski-map/japan-areas.geojson", JSON.stringify({ type: "FeatureCollection", features: areas }));
 await writeFile("public/ski-map/japan-ski.geojson", JSON.stringify({ type: "FeatureCollection", features }));
 await writeFile("src/data/resortLocations.json", `${JSON.stringify(resorts, null, 1)}\n`);
-console.log(`${features.length} runs and lifts, ${Object.keys(resorts).length} resorts`);
+console.log(`${features.length} runs and lifts, ${Object.keys(resorts).length} resorts, ${areas.length} other areas`);

@@ -609,6 +609,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   button { background: #123653; color: #fff; }
   a { background: #eef4f8; color: #123653; }
 }
+// Room for the scale bar above the card.
+.ski-zoom .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { margin-bottom: calc(10px + env(safe-area-inset-bottom)); }
 .ski-zoom-error { position: absolute; top: 45%; left: 0; right: 0; text-align: center; color: #16324f; font-weight: 700; }
 // Two fingers on the drawn map open the zoomed map instead of zooming the page.
 .map-hero { touch-action: pan-x pan-y; }
