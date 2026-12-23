@@ -532,6 +532,20 @@ const usujiriFacts = [
   ["設施", "休息小屋（沒有販賣機，請自備飲料）、夜滑照明 6 座、停車場 40 台"],
   ["交通", "函館市臼尻町 593-1；函館站開車約 1 小時 10 分，或搭函館巴士到「臼尻小学校下」再走 20 分（約 2 小時）"],
 ];
+// 取自當麻町官網 当麻山スキー場（https://www.town.tohma.hokkaido.jp/all-about/03/01/1763）。
+// 官網只有固定的設施資訊，沒有當天的運行狀況，所以狀態一律請洽官方。
+const tohmaLiftInfo = {
+  sourceUrl: "https://www.town.tohma.hokkaido.jp/all-about/03/01/1763",
+  lifts: [{ id: 1, name: "繩索纜車（Rope lift）", officialName: "ロープリフト", note: "免費", status: "請洽官方" }],
+};
+const tohmaFacts = [
+  ["費用", "免費"],
+  ["營業時間", "10:00–16:00"],
+  ["雪季", "12 月下旬至 3 月上旬"],
+  ["設施", "休息小屋（免費 Wi-Fi）、AED、雪橇（bobsleigh）專用道，舉辦活動時可能無法使用"],
+  ["地址", "北海道上川郡当麻町市街6区"],
+  ["電話", <a href="tel:0166-84-2698">0166-84-2698</a>],
+];
 // 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
 const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
 const shokanbetsuCourseMapImage = `${import.meta.env.BASE_URL}assets/mashike-shokanbetsu-course-map.gif`;
@@ -1331,7 +1345,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
   const isLiftTab = activeTab === "lifts";
   const statusClass = (status) => ({
     運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
-    觀光運行: "is-scheduled", 營業前: "is-scheduled", 全場營業: "is-open",
+    觀光運行: "is-scheduled", 營業前: "is-scheduled", 全場營業: "is-open", 請洽官方: "is-scheduled",
   })[status] ?? "";
 
   return (
@@ -1661,6 +1675,7 @@ function ResortDetail() {
   const isShokanbetsu = resort === "暑寒別岳滑雪場";
   const isKamoidake = resort === "かもい岳国際スキー場";
   const isUsujiri = resort === "臼尻滑雪場";
+  const isTohma = resort === "當麻山滑雪場";
   // Mashike posts only openings, delays and closures as town notices.
   const mashikeStatusNote = `${mashikeStatus.notice ? `增毛町 ${mashikeStatus.notice.date.slice(5).replace("-", "/")} 公告「${mashikeStatus.notice.title}」` : "增毛町官網"}${mashikeStatus.reason ? `：${mashikeStatus.reason}` : ""}。官網只公布開幕、延期、停止營業等消息，沒有逐條纜車與雪道的狀態。`;
   // The official site only says whether the whole area is open today.
@@ -1675,7 +1690,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isTohma || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
@@ -2341,6 +2356,23 @@ function ResortDetail() {
                   updatedAt={usujiriStatus.checkedAt}
                   liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請洽官方。`}
                 />
+              </>
+            ) : isTohma ? (
+              <>
+                <LiveStatusTabs
+                  data={tohmaLiftInfo}
+                  label="当麻山スキー場"
+                  idPrefix="tohma"
+                  liftTabLabel="纜車資訊"
+                  updatedLabel="資料查閱"
+                  updatedAt="2026-12-24"
+                  liftNote="共 1 條繩索纜車。官網沒有公布當天是否運行，出發前請打電話確認。"
+                />
+                <dl className="usujiri-facts">
+                  {tohmaFacts.map(([term, value]) => (
+                    <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
+                  ))}
+                </dl>
               </>
             ) : isFurano ? (
               <FuranoStatusLinks />
