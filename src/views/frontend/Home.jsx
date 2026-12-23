@@ -516,19 +516,6 @@ const todayPicks = (() => {
     picks: ranked.filter((pick) => regionOfTown(pick.town) === id).slice(0, 3),
   })).filter((group) => group.picks.length);
 })();
-// Tags on the bare map that show each island can be tapped. They float on the
-// sea beside the island, with a dashed line to the land (to).
-const regionTags = [
-  { id: "hokkaido", x: 1294, y: 1372, to: [1385, 1392] },
-  { id: "honshu", x: 1462, y: 1650, to: [1395, 1620] },
-].map((tag) => ({
-  ...tag,
-  count: snowTowns
-    .filter((town) => regionOfTown(town) === tag.id)
-    .reduce((sum, town) => sum + town.resorts.length, 0),
-}));
-
-
 // Two fingers spread on the drawn map (or a trackpad pinch) swap in the real
 // terrain map with every resort, its runs and lifts.
 const SkiZoomMap = lazy(() => import("../../component/SkiZoomMap"));
@@ -555,6 +542,29 @@ const zoomViewAt = (svg, clientX, clientY) => {
     .sort((a, b) => distance(a) - distance(b))[0];
   return { center: distance(nearest) < 2.5 ? [lng, lat] : nearest, zoom: PINCH_ZOOM };
 };
+// The bare map wears the zoomed map's hearts, as at its widest: resorts too
+// close to tell apart gather into one 「♥ 4」, placed in their middle.
+const HEART_REACH = 40; // map units, about the width of a tag
+const homeHearts = (() => {
+  const groups = [];
+  zoomResorts.forEach((resort) => {
+    const [lng, lat] = resortLocations[resort.name];
+    const { x, y } = projectLocation(lat, lng);
+    const distance = (group) => Math.hypot(group.x - x, group.y - y);
+    const group = groups.filter((candidate) => distance(candidate) < HEART_REACH).sort((first, second) => distance(first) - distance(second))[0];
+    if (!group) {
+      groups.push({ key: resort.key, name: resort.name, count: 1, x, y, lng, lat });
+      return;
+    }
+    group.count += 1;
+    group.x += (x - group.x) / group.count;
+    group.y += (y - group.y) / group.count;
+    group.lng += (lng - group.lng) / group.count;
+    group.lat += (lat - group.lat) / group.count;
+  });
+  return groups;
+})();
+
 // The zoomed map's view that lies exactly over the drawn map, for a seamless
 // start: the same place at the window's middle, at the same size.
 const drawnMapView = (svg) => {
@@ -735,6 +745,13 @@ function Home() {
     const timer = window.setTimeout(() => setWarmView(drawnMapView(svgRef.current)), 800);
     return () => window.clearTimeout(timer);
   }, []);
+  // A tapped heart glides into the zoomed map over its resorts.
+  const openHeart = (heart) => {
+    const landing = { center: [heart.lng, heart.lat], zoom: heart.count > 1 ? 8.2 : 9.5 };
+    const from = drawnMapView(svgRef.current);
+    if (from) zoomControl.current?.glide(from, landing);
+    saveZoomView(landing);
+  };
   const gestureRef = useRef(null);
   useEffect(() => { gestureRef.current = { isOpen: Boolean(zoomView), save: saveZoomView }; });
   useEffect(() => {
@@ -926,25 +943,33 @@ function Home() {
                 </g>
               );
             })}
-            {!regionId && !editing && regionTags.map((tag) => (
+            {!regionId && !editing && homeHearts.map((heart) => (
               <g
-                className="region-tag"
-                key={tag.id}
-                transform={`translate(${tag.x} ${tag.y})`}
+                className="home-heart"
+                key={heart.key}
+                transform={`translate(${heart.x} ${heart.y})`}
                 role="button"
                 tabIndex="0"
-                aria-label={`${mapRegions[tag.id].name}，${tag.count} 座雪場`}
-                onClick={() => pickRegion(tag.id)}
+                aria-label={heart.count > 1 ? `${heart.count} 座雪場` : heart.name}
+                onClick={() => openHeart(heart)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
-                    pickRegion(tag.id);
+                    openHeart(heart);
                   }
                 }}
               >
-                <line className="region-tag-leader" x1="0" y1="0" x2={tag.to[0] - tag.x} y2={tag.to[1] - tag.y} />
-                <rect x="-55" y="-13" width="110" height="26" rx="13" />
-                <text x="0" y="4.5" textAnchor="middle">{mapRegions[tag.id].name} {tag.count} 座雪場</text>
+                {heart.count > 1 ? (
+                  <>
+                    <rect x="-22" y="-11" width="44" height="22" rx="11" />
+                    <text x="0" y="4.5" textAnchor="middle">♥ {heart.count}</text>
+                  </>
+                ) : (
+                  <>
+                    <circle r="10" />
+                    <path d="M0 5.5C-7 1-6.5-4.5-3-4.5C-1.3-4.5-.2-3.2 0-2.3C.2-3.2 1.3-4.5 3-4.5C6.5-4.5 7 1 0 5.5Z" />
+                  </>
+                )}
               </g>
             ))}
             {hoverTown && (

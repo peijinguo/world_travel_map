@@ -225,6 +225,12 @@ const gestureControl = (map) => {
     return [x - box.left, y - box.top];
   };
   return {
+    // From the drawn map's place straight to a tapped spot.
+    glide(view, landing) {
+      map.stop();
+      map.jumpTo(view);
+      map.easeTo({ ...landing, duration: 900 });
+    },
     // view lies over the drawn map; point is where the fingers are (client px).
     begin(view, point) {
       map.stop();
