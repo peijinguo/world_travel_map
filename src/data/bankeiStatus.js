@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/22 20:30",
+  "updatedAt": "12/23 11:55",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
@@ -112,8 +112,8 @@ export const bankeiStatus = {
     },
     {
       "officialName": "ウエスト林間コース",
-      "status": "開放",
-      "hours": "9:00-15:30"
+      "status": "關閉",
+      "hours": ""
     },
     {
       "officialName": "わくわくスノーランド",
