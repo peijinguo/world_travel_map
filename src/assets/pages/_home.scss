@@ -579,8 +579,9 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
 
 // Zoomed-in Japan map (SkiZoomMap.jsx): fills the window below the header.
 .ski-zoom {
-  position: fixed; top: var(--topbar-height, 72px); right: 0; bottom: 0; left: 0; z-index: 900; background: #eef1f0;
+  position: fixed; top: var(--topbar-height, 72px); right: 0; bottom: 0; left: 0; z-index: 900; background: #9aabbf; opacity: 0; transition: opacity .35s ease;
 }
+.ski-zoom.is-ready { opacity: 1; }
 // maplibre's own .maplibregl-map sets position: relative, so size it outright.
 .ski-zoom .ski-zoom-map { width: 100%; height: 100%; }
 .ski-zoom-back {

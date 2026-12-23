@@ -8,7 +8,13 @@ import resortLocations from "../data/resortLocations.json";
 // The Japan map zoomed in: a real terrain map with every resort, and closer
 // up its runs (green / red / black by difficulty) and lifts from
 // OpenStreetMap (scripts/build-ski-map-data.mjs).
-const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
+const TILES_URL = "https://tiles.openfreemap.org/planet";
+const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+// The drawn map's own colours, so zooming in stays on the same map.
+const SEA = "#9aabbf";
+const LAND = "#26473b";
+const COAST = "#dcefe4";
+const NAVY = "#16324f";
 const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
 const SKI_DATA_URL = `${import.meta.env.BASE_URL}ski-map/japan-ski.geojson`;
 const AREA_DATA_URL = `${import.meta.env.BASE_URL}ski-map/japan-areas.geojson`;
@@ -28,9 +34,25 @@ const difficulty = (easy, intermediate, advanced, unknown) => [
   ["advanced", "expert", "freeride"], advanced,
   unknown,
 ];
-// Each run is an edge in its difficulty's colour around a pale middle.
-const PISTE_EDGE = difficulty("#3f9e4c", "#d8413b", "#2b2b2d", "#5d86b8");
-const PISTE_FILL = difficulty("#d9efd4", "#f7d9d6", "#b9b9bd", "#d5e2f2");
+// Bright runs with a white rim, to stand out on the dark green land.
+const PISTE_COLORS = difficulty("#45d16a", "#ff554a", "#0d0f12", "#78b4ff");
+
+// The base map: dark green land, grey-blue sea, pale coast and prefecture
+// lines, like the drawn map of Japan. Terrain goes under the water layer.
+const BASE_STYLE = {
+  version: 8,
+  glyphs: GLYPHS_URL,
+  sources: { base: { type: "vector", url: TILES_URL } },
+  layers: [
+    { id: "land", type: "background", paint: { "background-color": LAND } },
+    { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": SEA } },
+    { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": COAST, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.7, 10, 1.2] } },
+    { id: "rivers", type: "line", source: "base", "source-layer": "waterway", minzoom: 10, paint: { "line-color": SEA, "line-opacity": 0.7, "line-width": 1 } },
+    { id: "roads", type: "line", source: "base", "source-layer": "transportation", minzoom: 9, filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary"], true, false], paint: { "line-color": COAST, "line-opacity": 0.22, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.6, 15, 3] } },
+    { id: "prefectures", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]], paint: { "line-color": COAST, "line-opacity": 0.75, "line-width": 1 } },
+    { id: "towns", type: "symbol", source: "base", "source-layer": "place", minzoom: 5, filter: ["match", ["get", "class"], ["city", "town"], true, false], layout: { "text-field": ["coalesce", ["get", "name:ja"], ["get", "name"]], "text-font": ["Noto Sans Regular"], "text-size": 11 }, paint: { "text-color": "#c5dbd0", "text-halo-color": LAND, "text-halo-width": 1.4 } },
+  ],
+};
 let demSource;
 const contourSource = () => {
   if (!demSource) {
@@ -47,12 +69,12 @@ const drawIcon = (size, draw) => {
   draw(context);
   return context.getImageData(0, 0, size, size);
 };
-// Blue square with a skier, like the resort sign on trail maps.
+// Navy square with a skier, like the resort sign on trail maps.
 const resortIcon = () => drawIcon(52, (c) => {
   c.fillStyle = "#fff";
-  c.beginPath(); c.roundRect(0, 0, 52, 52, 12); c.fill();
-  c.fillStyle = "#35679f";
-  c.beginPath(); c.roundRect(3, 3, 46, 46, 9); c.fill();
+  c.beginPath(); c.roundRect(0, 0, 52, 52, 14); c.fill();
+  c.fillStyle = NAVY;
+  c.beginPath(); c.roundRect(3, 3, 46, 46, 11); c.fill();
   c.fillStyle = c.strokeStyle = "#fff";
   c.beginPath(); c.arc(31, 14, 5, 0, Math.PI * 2); c.fill();
   c.lineWidth = 4.5; c.lineCap = c.lineJoin = "round";
@@ -61,54 +83,57 @@ const resortIcon = () => drawIcon(52, (c) => {
   c.lineWidth = 3.5;
   c.beginPath(); c.moveTo(11, 35); c.lineTo(40, 44); c.stroke();
 });
+// The white, navy-rimmed pill of the drawn map's 「北海道 30 座雪場」 tags,
+// stretched around each name.
+const addTagImage = (map) => map.addImage("ski-tag", drawIcon(48, (c) => {
+  c.fillStyle = "#fff";
+  c.strokeStyle = NAVY;
+  c.lineWidth = 2.5;
+  c.beginPath(); c.roundRect(2, 2, 44, 44, 22); c.fill(); c.stroke();
+}), { pixelRatio: 2, stretchX: [[23, 25]], stretchY: [[23, 25]], content: [14, 8, 34, 40] });
+// Lift icons sit in the same kind of badge.
+const badge = (c) => {
+  c.fillStyle = "#fff";
+  c.strokeStyle = NAVY;
+  c.lineWidth = 3;
+  c.beginPath(); c.arc(32, 32, 29, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.translate(8, 6);
+};
 // A person on a chair, hung from the lift line.
-const chairIcon = () => drawIcon(52, (c) => {
+const chairIcon = () => drawIcon(64, (c) => {
+  badge(c);
   c.lineCap = c.lineJoin = "round";
-  const figure = (color, extra) => {
-    c.strokeStyle = c.fillStyle = color;
-    // The hanger, the seat's back and bench.
-    c.lineWidth = 3 + extra;
-    c.beginPath(); c.moveTo(32, 4); c.lineTo(32, 33); c.lineTo(17, 34); c.stroke();
-    // The rider: body, legs, head, and the skis under them.
-    c.lineWidth = 6.5 + extra;
-    c.beginPath(); c.moveTo(24, 19); c.lineTo(24, 29); c.lineTo(14, 29); c.lineTo(12, 39); c.stroke();
-    c.beginPath(); c.arc(23, 10, 4.5 + extra / 2, 0, Math.PI * 2); c.fill();
-    c.lineWidth = 3 + extra;
-    c.beginPath(); c.moveTo(4, 46); c.lineTo(34, 37); c.stroke();
-  };
-  figure("#fff", 6);
-  figure("#1b1b1d", 0);
+  c.strokeStyle = c.fillStyle = NAVY;
+  // The hanger, the seat's bench.
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(32, 6); c.lineTo(32, 33); c.lineTo(17, 34); c.stroke();
+  // The rider: body, legs, head, and the skis under them.
+  c.lineWidth = 6.5;
+  c.beginPath(); c.moveTo(24, 20); c.lineTo(24, 29); c.lineTo(15, 29); c.lineTo(13, 39); c.stroke();
+  c.beginPath(); c.arc(23, 11, 4.5, 0, Math.PI * 2); c.fill();
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(7, 45); c.lineTo(34, 37); c.stroke();
 });
 const tickIcon = () => drawIcon(20, (c) => {
-  c.fillStyle = "#333";
+  c.fillStyle = "#f4f1e6";
   c.fillRect(8.5, 3, 3, 14);
 });
 
-// A dark pill that holds the number of resorts gathered there.
-const pillIcon = () => drawIcon(64, (c) => {
+const ringIcon = (size) => drawIcon(36, (c) => {
   c.fillStyle = "#fff";
-  c.beginPath(); c.roundRect(0, 10, 64, 44, 22); c.fill();
-  c.fillStyle = "#1e2329";
-  c.beginPath(); c.roundRect(4, 14, 56, 36, 18); c.fill();
+  c.beginPath(); c.arc(18, 18, size, 0, Math.PI * 2); c.fill();
+  c.fillStyle = NAVY;
+  c.beginPath(); c.arc(18, 18, size - 5, 0, Math.PI * 2); c.fill();
 });
-const ringIcon = (color) => drawIcon(36, (c) => {
-  c.fillStyle = "#fff";
-  c.beginPath(); c.arc(18, 18, 17, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 3.5;
-  c.beginPath(); c.arc(18, 18, 13, 0, Math.PI * 2); c.stroke();
-  c.beginPath(); c.arc(18, 18, 6, 0, Math.PI * 2); c.fill();
-});
-const gondolaIcon = () => drawIcon(44, (c) => {
-  c.lineJoin = c.lineCap = "round";
-  c.strokeStyle = "#fff"; c.lineWidth = 9;
-  c.beginPath(); c.moveTo(22, 5); c.lineTo(22, 14); c.stroke();
-  c.beginPath(); c.roundRect(8, 14, 28, 26, 8); c.stroke();
-  c.strokeStyle = "#222"; c.lineWidth = 3.5;
-  c.beginPath(); c.moveTo(22, 5); c.lineTo(22, 14); c.stroke();
-  c.fillStyle = "#fff";
-  c.beginPath(); c.roundRect(8, 14, 28, 26, 8); c.fill(); c.stroke();
-  c.fillStyle = "#222";
-  c.fillRect(14, 21, 16, 8);
+const gondolaIcon = () => drawIcon(64, (c) => {
+  badge(c);
+  c.translate(2, 2);
+  c.lineCap = "round";
+  c.strokeStyle = c.fillStyle = NAVY;
+  c.lineWidth = 3.5;
+  c.beginPath(); c.moveTo(22, 7); c.lineTo(22, 16); c.stroke();
+  c.beginPath(); c.roundRect(9, 16, 26, 24, 7); c.stroke();
+  c.fillRect(14, 22, 16, 8);
 });
 
 const resortPoints = (resorts) => ({
@@ -120,34 +145,22 @@ const resortPoints = (resorts) => ({
   })),
 });
 
-// The base map's own colours, warmed up to read like a snow map.
-const tintBaseMap = (map) => {
-  const paint = (layer, property, value) => map.getLayer(layer) && map.setPaintProperty(layer, property, value);
-  paint("background", "background-color", "#f6f5f2");
-  paint("water", "fill-color", "#b9d0e8");
-  paint("waterway", "line-color", "#a9c6e3");
-  ["highway_major_inner", "highway_major_subtle", "highway_motorway_inner", "highway_motorway_subtle"]
-    .forEach((layer) => paint(layer, "line-color", "#efd29a"));
-};
-
 const addSkiLayers = (map, resorts) => {
   const dem = contourSource();
-  tintBaseMap(map);
-  const firstLabel = map.getStyle().layers.find((layer) => layer.type === "symbol")?.id;
   map.addSource("ski-dem", { type: "raster-dem", tiles: [dem.sharedDemProtocolUrl], encoding: "terrarium", tileSize: 256, maxzoom: 13, attribution: "地形 Terrain Tiles (AWS)" });
-  map.addLayer({ id: "ski-hillshade", type: "hillshade", source: "ski-dem", paint: { "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 5, 0.55, 9, 0.4, 12.5, 0.2], "hillshade-shadow-color": "#66728a" } }, firstLabel);
+  map.addLayer({ id: "ski-hillshade", type: "hillshade", source: "ski-dem", paint: { "hillshade-exaggeration": ["interpolate", ["linear"], ["zoom"], 4, 0.12, 9, 0.3], "hillshade-shadow-color": "#06140e", "hillshade-highlight-color": "#5d8a75", "hillshade-accent-color": LAND } }, "water");
   map.addSource("ski-contours", {
     type: "vector",
     tiles: [dem.contourProtocolUrl({ thresholds: { 11: [100, 500], 12: [50, 200], 14: [20, 100] }, elevationKey: "ele", levelKey: "level", contourLayer: "contours" })],
     maxzoom: 15,
   });
-  map.addLayer({ id: "ski-contour-lines", type: "line", source: "ski-contours", "source-layer": "contours", minzoom: 11, paint: { "line-color": "#8d969e", "line-opacity": 0.55, "line-width": ["match", ["get", "level"], 1, 1.4, 0.5] } }, firstLabel);
-  map.addLayer({ id: "ski-contour-labels", type: "symbol", source: "ski-contours", "source-layer": "contours", minzoom: 12, filter: ["==", ["get", "level"], 1], layout: { "symbol-placement": "line", "text-field": ["to-string", ["get", "ele"]], "text-font": FONT, "text-size": 10 }, paint: { "text-color": "#66707a", "text-halo-color": "#fff", "text-halo-width": 1.2 } });
+  map.addLayer({ id: "ski-contour-lines", type: "line", source: "ski-contours", "source-layer": "contours", minzoom: 11, paint: { "line-color": COAST, "line-opacity": 0.2, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, "water");
+  map.addLayer({ id: "ski-contour-labels", type: "symbol", source: "ski-contours", "source-layer": "contours", minzoom: 12, filter: ["==", ["get", "level"], 1], layout: { "symbol-placement": "line", "text-field": ["to-string", ["get", "ele"]], "text-font": FONT, "text-size": 10 }, paint: { "text-color": "#a9c6b8", "text-halo-color": LAND, "text-halo-width": 1.4 } });
 
   map.addImage("ski-resort", resortIcon(), { pixelRatio: 2 });
-  map.addImage("ski-pill", pillIcon(), { pixelRatio: 2 });
-  map.addImage("ski-ring", ringIcon("#1e2329"), { pixelRatio: 2 });
-  map.addImage("ski-ring-other", ringIcon("#8b939c"), { pixelRatio: 2 });
+  addTagImage(map);
+  map.addImage("ski-ring", ringIcon(16), { pixelRatio: 2 });
+  map.addImage("ski-ring-other", ringIcon(11), { pixelRatio: 2 });
   map.addImage("ski-chair", chairIcon(), { pixelRatio: 2 });
   map.addImage("ski-gondola", gondolaIcon(), { pixelRatio: 2 });
   map.addImage("ski-tick", tickIcon(), { pixelRatio: 2 });
@@ -156,59 +169,60 @@ const addSkiLayers = (map, resorts) => {
   const isLift = ["==", ["get", "kind"], "lift"];
   const isCabin = ["match", ["get", "type"], ["gondola", "cable_car", "mixed_lift"], true, false];
   const round = { "line-cap": "round", "line-join": "round" };
-  map.addLayer({ id: "ski-run-areas", type: "fill", source: "ski", minzoom: DETAIL_ZOOM, filter: ["all", isRun, ["==", ["geometry-type"], "Polygon"]], paint: { "fill-color": PISTE_FILL, "fill-opacity": 0.55 } });
-  map.addLayer({ id: "ski-run-edges", type: "line", source: "ski", minzoom: NAMES_ZOOM, filter: isRun, layout: round, paint: { "line-color": PISTE_EDGE, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.6, 11, 3, 13, 8, 16, 17] } });
-  map.addLayer({ id: "ski-run-middles", type: "line", source: "ski", minzoom: DETAIL_ZOOM, filter: isRun, layout: round, paint: { "line-color": PISTE_FILL, "line-width": ["interpolate", ["linear"], ["zoom"], 11.5, 1.4, 13, 4.6, 16, 12] } });
-  map.addLayer({ id: "ski-lifts", type: "line", source: "ski", minzoom: DETAIL_ZOOM - 1, filter: isLift, paint: { "line-color": "#2b2b2d", "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 0.7, 14, 1.6] } });
+  map.addLayer({ id: "ski-run-areas", type: "fill", source: "ski", minzoom: DETAIL_ZOOM, filter: ["all", isRun, ["==", ["geometry-type"], "Polygon"]], paint: { "fill-color": PISTE_COLORS, "fill-opacity": 0.45 } });
+  map.addLayer({ id: "ski-run-rims", type: "line", source: "ski", minzoom: NAMES_ZOOM, filter: isRun, layout: round, paint: { "line-color": "#fff", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2.4, 11, 4, 13, 7.5, 16, 15] } });
+  map.addLayer({ id: "ski-runs", type: "line", source: "ski", minzoom: NAMES_ZOOM, filter: isRun, layout: round, paint: { "line-color": PISTE_COLORS, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.3, 11, 2.4, 13, 4.5, 16, 10] } });
+  map.addLayer({ id: "ski-lifts", type: "line", source: "ski", minzoom: DETAIL_ZOOM - 1, filter: isLift, paint: { "line-color": "#f4f1e6", "line-width": ["interpolate", ["linear"], ["zoom"], 10.5, 1, 14, 2.4] } });
   map.addLayer({ id: "ski-lift-ticks", type: "symbol", source: "ski", minzoom: 12.5, filter: isLift, layout: { "symbol-placement": "line", "symbol-spacing": 45, "icon-image": "ski-tick", "icon-allow-overlap": true } });
-  map.addLayer({ id: "ski-lift-icons", type: "symbol", source: "ski", minzoom: 12, filter: isLift, layout: { "symbol-placement": "line-center", "icon-image": ["case", isCabin, "ski-gondola", "ski-chair"], "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.85, 14, 1.25], "icon-rotation-alignment": "viewport", "icon-allow-overlap": true } });
-  map.addLayer({ id: "ski-run-names", type: "symbol", source: "ski", minzoom: 13.5, filter: ["all", isRun, ["!=", ["get", "name"], ""]], layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 11 }, paint: { "text-color": PISTE_EDGE, "text-halo-color": "#fff", "text-halo-width": 2 } });
-  map.addLayer({ id: "ski-lift-names", type: "symbol", source: "ski", minzoom: 14, filter: ["all", isLift, ["!=", ["get", "name"], ""]], layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 10, "text-offset": [0, 1] }, paint: { "text-color": "#333", "text-halo-color": "#fff", "text-halo-width": 2 } });
+  map.addLayer({ id: "ski-lift-icons", type: "symbol", source: "ski", minzoom: 12, filter: isLift, layout: { "symbol-placement": "line-center", "icon-image": ["case", isCabin, "ski-gondola", "ski-chair"], "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.65, 14, 0.9], "icon-rotation-alignment": "viewport", "icon-allow-overlap": true } });
+  map.addLayer({ id: "ski-run-names", type: "symbol", source: "ski", minzoom: 13.5, filter: ["all", isRun, ["!=", ["get", "name"], ""]], layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 11 }, paint: { "text-color": difficulty("#157a33", "#c4261c", "#0d0f12", "#2a64ad"), "text-halo-color": "#fff", "text-halo-width": 2 } });
+  map.addLayer({ id: "ski-lift-names", type: "symbol", source: "ski", minzoom: 14, filter: ["all", isLift, ["!=", ["get", "name"], ""]], layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-font": FONT, "text-size": 10, "text-offset": [0, 1] }, paint: { "text-color": "#f4f1e6", "text-halo-color": LAND, "text-halo-width": 2 } });
 
-  const names = {
-    "text-field": ["step", ["zoom"], "", NAMES_ZOOM, ["get", "name"]],
+  // Names wear the drawn map's tag; where two would collide, one waits for a
+  // closer zoom.
+  const tag = {
     "text-font": BOLD,
-    "text-size": 13,
-    "text-variable-anchor": ["left", "right", "top", "bottom"],
-    "text-radial-offset": 1.1,
-    "text-justify": "auto",
-    "text-optional": true,
+    "icon-image": "ski-tag",
+    "icon-text-fit": "both",
+    "icon-text-fit-padding": [1, 4, 1, 4],
   };
-  const halo = { "text-color": "#1e2329", "text-halo-color": "#fff", "text-halo-width": 2 };
+  const names = {
+    ...tag,
+    "text-field": ["get", "name"],
+    "text-size": 12,
+    "text-variable-anchor": ["left", "right", "top", "bottom"],
+    "text-radial-offset": 1.4,
+    "text-justify": "auto",
+  };
+  const ink = { "text-color": NAVY };
   map.addSource("ski-areas", { type: "geojson", data: AREA_DATA_URL });
-  map.addLayer({ id: "ski-areas", type: "symbol", source: "ski-areas", layout: { ...names, "icon-image": "ski-ring-other", "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.75, 9, 1], // Far out they thin themselves so the islands still show.
-      "icon-allow-overlap": ["step", ["zoom"], false, 7, true], "icon-padding": ["step", ["zoom"], 12, 7, 2], "text-size": 12 }, paint: halo });
-  // Our own resorts, gathered into a pill where they would sit on each other.
+  // Far out the other areas' dots thin themselves so the islands still show.
+  map.addLayer({ id: "ski-areas", type: "symbol", source: "ski-areas", layout: { "icon-image": "ski-ring-other", "icon-allow-overlap": ["step", ["zoom"], false, 7, true], "icon-padding": ["step", ["zoom"], 12, 7, 2] } });
+  map.addLayer({ id: "ski-area-names", type: "symbol", source: "ski-areas", minzoom: NAMES_ZOOM + 1, layout: { ...names, "text-size": 11 }, paint: ink });
+  // Our own resorts, gathered into one tag where they would sit on each other.
   map.addSource("ski-resorts", { type: "geojson", data: resortPoints(resorts), cluster: true, clusterRadius: 38, clusterMaxZoom: 7 });
-  map.addLayer({
-    id: "ski-resorts",
-    type: "symbol",
-    source: "ski-resorts",
-    filter: ["!", ["has", "point_count"]],
-    layout: {
-      ...names,
-      "icon-image": ["step", ["zoom"], "ski-ring", DETAIL_ZOOM, "ski-resort"],
-      "icon-allow-overlap": true,
-    },
-    paint: halo,
-  });
+  const single = ["!", ["has", "point_count"]];
+  map.addLayer({ id: "ski-resorts", type: "symbol", source: "ski-resorts", filter: single, layout: { "icon-image": ["step", ["zoom"], "ski-ring", DETAIL_ZOOM, "ski-resort"], "icon-allow-overlap": true } });
+  map.addLayer({ id: "ski-resort-names", type: "symbol", source: "ski-resorts", filter: single, minzoom: NAMES_ZOOM, layout: names, paint: ink });
   map.addLayer({
     id: "ski-clusters",
     type: "symbol",
     source: "ski-resorts",
     filter: ["has", "point_count"],
-    layout: { "icon-image": "ski-pill", "icon-allow-overlap": true, "text-field": ["get", "point_count_abbreviated"], "text-font": BOLD, "text-size": 14, "text-allow-overlap": true },
-    paint: { "text-color": "#fff" },
+    layout: { ...tag, "text-field": ["concat", ["to-string", ["get", "point_count"]], " 座"], "text-size": 13, "text-allow-overlap": true, "icon-allow-overlap": true },
+    paint: ink,
   });
 };
 
 // resorts: [{ key, name, place, to }]. view: { center: [lng, lat], zoom }.
-export default function SkiZoomMap({ resorts, view, onViewChange, onClose }) {
+export default function SkiZoomMap({ resorts, view, from, onViewChange, onClose }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const callbacks = useRef({});
   const [picked, setPicked] = useState(null);
   const [failed, setFailed] = useState(false);
+  // Until the first tiles are in, the drawn map shows through.
+  const [ready, setReady] = useState(false);
   const [zoomed, setZoomed] = useState(view.zoom >= NAMES_ZOOM);
   useEffect(() => {
     callbacks.current = { onViewChange, onClose };
@@ -217,9 +231,11 @@ export default function SkiZoomMap({ resorts, view, onViewChange, onClose }) {
   useEffect(() => {
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: STYLE_URL,
-      center: view.center,
-      zoom: Math.max(view.zoom - 1.2, EXIT_ZOOM + 0.2),
+      style: BASE_STYLE,
+      // Starting exactly over the drawn map, then gliding in to the pinch.
+      center: from?.center ?? view.center,
+      zoom: from?.zoom ?? view.zoom,
+      localIdeographFontFamily: '"Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif',
       minZoom: 3.8,
       maxZoom: 16.5,
       dragRotate: false,
@@ -234,10 +250,13 @@ export default function SkiZoomMap({ resorts, view, onViewChange, onClose }) {
       // Start with the credits folded behind ⓘ, so they cover nothing.
       containerRef.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
       addSkiLayers(map, resorts);
-      map.easeTo({ zoom: view.zoom, duration: 500 });
+      map.once("idle", () => {
+        setReady(true);
+        if (from) map.easeTo({ center: view.center, zoom: view.zoom, duration: 1100 });
+      });
     });
     map.on("error", () => { if (!map.isStyleLoaded() && !map.getSource("ski")) setFailed(true); });
-    const spots = ["ski-resorts", "ski-clusters", "ski-areas"];
+    const spots = ["ski-resorts", "ski-resort-names", "ski-clusters", "ski-areas", "ski-area-names"];
     map.on("click", async (event) => {
       if (!map.getLayer("ski-clusters")) return;
       // A finger is wider than a ring, so look around the tap.
@@ -278,7 +297,7 @@ export default function SkiZoomMap({ resorts, view, onViewChange, onClose }) {
   };
 
   return (
-    <div className="ski-zoom" role="dialog" aria-label="雪場地圖">
+    <div className={`ski-zoom ${ready || failed ? "is-ready" : ""}`} role="dialog" aria-label="雪場地圖">
       <div className="ski-zoom-map" ref={containerRef} />
       <button type="button" className="ski-zoom-back" onClick={onClose}>‹ 日本全圖</button>
       {zoomed && <ul className="ski-zoom-legend" aria-label="雪道難度">

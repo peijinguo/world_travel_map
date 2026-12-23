@@ -555,6 +555,19 @@ const zoomViewAt = (svg, clientX, clientY) => {
     .sort((a, b) => distance(a) - distance(b))[0];
   return { center: distance(nearest) < 2.5 ? [lng, lat] : nearest, zoom: PINCH_ZOOM };
 };
+// The zoomed map's view that lies exactly over the drawn map, for a seamless
+// start: the same place at the window's middle, at the same size.
+const drawnMapView = (svg) => {
+  const matrix = svg?.getScreenCTM();
+  if (!matrix) return null;
+  const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topbar-height")) || 72;
+  const middle = new DOMPoint(window.innerWidth / 2, (top + window.innerHeight) / 2).matrixTransform(matrix.inverse());
+  return {
+    center: [129 + (middle.x - 1090) / 25.1, 45.52 - (middle.y - 1320) / 34],
+    // The drawing is 25.1 units a degree; the web map 512 x 2^zoom px around.
+    zoom: Math.log2((Math.abs(matrix.a) * 25.1 * 360) / 512),
+  };
+};
 // The open view lives in the address, so 「返回」 from a resort page reopens it.
 const readZoomView = (value) => {
   const [lng, lat, zoom] = (value ?? "").split(",").map(Number);
@@ -714,8 +727,13 @@ function Home() {
   };
   const phone = usePhoneLayout();
   const sectionRef = useRef(null);
-  const openZoomRef = useRef(saveZoomView);
-  useEffect(() => { openZoomRef.current = saveZoomView; });
+  const [zoomFrom, setZoomFrom] = useState(null);
+  const openZoom = (view) => {
+    setZoomFrom(drawnMapView(svgRef.current));
+    saveZoomView(view);
+  };
+  const openZoomRef = useRef(openZoom);
+  useEffect(() => { openZoomRef.current = openZoom; });
   const canPinch = !editing && !zoomView;
   useEffect(() => {
     const section = sectionRef.current;
@@ -989,8 +1007,8 @@ function Home() {
       </section>
 
       {zoomView && (
-        <Suspense fallback={<div className="ski-zoom" />}>
-          <SkiZoomMap resorts={zoomResorts} view={zoomView} onViewChange={saveZoomView} onClose={() => saveZoomView(null)} />
+        <Suspense fallback={null}>
+          <SkiZoomMap resorts={zoomResorts} view={zoomView} from={zoomFrom} onViewChange={saveZoomView} onClose={() => { setZoomFrom(null); saveZoomView(null); }} />
         </Suspense>
       )}
     </div>
