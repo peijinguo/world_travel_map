@@ -127,10 +127,12 @@ for (const e of elements) {
 const km = ([x1, y1], [x2, y2]) => Math.hypot((x1 - x2) * 85, (y1 - y2) * 111);
 const points = features.flatMap((f) => (f.geometry.type === "Polygon" ? f.geometry.coordinates[0] : f.geometry.coordinates));
 const oursByName = new Set(Object.values(RESORTS).filter((source) => typeof source === "string"));
+// Parts of (or umbrella names for) resorts of ours, so no second marker.
+const PART_OF_OURS = new Set(["みつまたエリア", "田代エリア", "志賀高原 渋峠スキー場", "Hakuba Valley", "ニセコユナイテッド"]);
 const areas = [];
 for (const e of elements) {
   const name = e.tags?.name;
-  if (e.tags?.landuse !== "winter_sports" || !name || oursByName.has(name)) continue;
+  if (e.tags?.landuse !== "winter_sports" || !name || oursByName.has(name) || PART_OF_OURS.has(name)) continue;
   const at = centre(e);
   if (Object.values(resorts).some((ours) => km(ours, at) < 1.2)) continue;
   if (areas.some((other) => km(other.geometry.coordinates, at) < 0.8)) continue;

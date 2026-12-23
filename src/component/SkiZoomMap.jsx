@@ -69,19 +69,21 @@ const drawIcon = (size, draw) => {
   draw(context);
   return context.getImageData(0, 0, size, size);
 };
-// Navy square with a skier, like the resort sign on trail maps.
-const resortIcon = () => drawIcon(52, (c) => {
+// Every resort of ours (each has a drawing on the map of Japan) wears a heart,
+// in the same white, navy-rimmed badge as the tags.
+const heartIcon = () => drawIcon(52, (c) => {
   c.fillStyle = "#fff";
-  c.beginPath(); c.roundRect(0, 0, 52, 52, 14); c.fill();
+  c.strokeStyle = NAVY;
+  c.lineWidth = 3;
+  c.beginPath(); c.arc(26, 26, 23, 0, Math.PI * 2); c.fill(); c.stroke();
   c.fillStyle = NAVY;
-  c.beginPath(); c.roundRect(3, 3, 46, 46, 11); c.fill();
-  c.fillStyle = c.strokeStyle = "#fff";
-  c.beginPath(); c.arc(31, 14, 5, 0, Math.PI * 2); c.fill();
-  c.lineWidth = 4.5; c.lineCap = c.lineJoin = "round";
-  c.beginPath(); c.moveTo(27, 21); c.lineTo(20, 28); c.lineTo(29, 32); c.lineTo(25, 39); c.stroke();
-  c.beginPath(); c.moveTo(27, 21); c.lineTo(36, 27); c.stroke();
-  c.lineWidth = 3.5;
-  c.beginPath(); c.moveTo(11, 35); c.lineTo(40, 44); c.stroke();
+  c.beginPath();
+  c.moveTo(26, 39);
+  c.bezierCurveTo(10, 28, 11, 15, 19, 15);
+  c.bezierCurveTo(23, 15, 25.5, 18, 26, 20);
+  c.bezierCurveTo(26.5, 18, 29, 15, 33, 15);
+  c.bezierCurveTo(41, 15, 42, 28, 26, 39);
+  c.fill();
 });
 // The white, navy-rimmed pill of the drawn map's 「北海道 30 座雪場」 tags,
 // stretched around each name.
@@ -157,9 +159,8 @@ const addSkiLayers = (map, resorts) => {
   map.addLayer({ id: "ski-contour-lines", type: "line", source: "ski-contours", "source-layer": "contours", minzoom: 11, paint: { "line-color": COAST, "line-opacity": 0.2, "line-width": ["match", ["get", "level"], 1, 1.3, 0.6] } }, "water");
   map.addLayer({ id: "ski-contour-labels", type: "symbol", source: "ski-contours", "source-layer": "contours", minzoom: 12, filter: ["==", ["get", "level"], 1], layout: { "symbol-placement": "line", "text-field": ["to-string", ["get", "ele"]], "text-font": FONT, "text-size": 10 }, paint: { "text-color": "#a9c6b8", "text-halo-color": LAND, "text-halo-width": 1.4 } });
 
-  map.addImage("ski-resort", resortIcon(), { pixelRatio: 2 });
+  map.addImage("ski-resort", heartIcon(), { pixelRatio: 2 });
   addTagImage(map);
-  map.addImage("ski-ring", ringIcon(16), { pixelRatio: 2 });
   map.addImage("ski-ring-other", ringIcon(11), { pixelRatio: 2 });
   map.addImage("ski-chair", chairIcon(), { pixelRatio: 2 });
   map.addImage("ski-gondola", gondolaIcon(), { pixelRatio: 2 });
@@ -202,7 +203,7 @@ const addSkiLayers = (map, resorts) => {
   // Our own resorts, gathered into one tag where they would sit on each other.
   map.addSource("ski-resorts", { type: "geojson", data: resortPoints(resorts), cluster: true, clusterRadius: 38, clusterMaxZoom: 7 });
   const single = ["!", ["has", "point_count"]];
-  map.addLayer({ id: "ski-resorts", type: "symbol", source: "ski-resorts", filter: single, layout: { "icon-image": ["step", ["zoom"], "ski-ring", DETAIL_ZOOM, "ski-resort"], "icon-allow-overlap": true } });
+  map.addLayer({ id: "ski-resorts", type: "symbol", source: "ski-resorts", filter: single, layout: { "icon-image": "ski-resort", "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 9, 1], "icon-allow-overlap": true } });
   map.addLayer({ id: "ski-resort-names", type: "symbol", source: "ski-resorts", filter: single, minzoom: NAMES_ZOOM, layout: names, paint: ink });
   map.addLayer({
     id: "ski-clusters",
