@@ -5,8 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
-import ZaoLiftStatusMap from "../../component/ZaoLiftStatusMap";
-import { zaoLiftStatuses } from "../../data/zaoLiftStatus";
+import { zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
 import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { snowForecasts } from "../../data/snowForecasts";
@@ -43,6 +42,8 @@ const zaoSarukuraGelandeUrl = "http://www.zao-sarukura.co.jp/gelande/index.html"
 const zaoSarukuraCourseMapImage = `${import.meta.env.BASE_URL}assets/zao-sarukura-course-map.png`;
 const zaoLiftStatusUrl =
   "https://zaomountainresort.com/ropeway-lift-information/";
+const zaoMapBase =
+  "https://zaomountainresort.com/wp-content/themes/zao-spa-mobile/img/map/";
 const asariLiftStatusUrl = "https://asari-ski.com/slopes/#anchor01";
 const appiTrailMapUrl =
   "https://www.appi.co.jp/snow-mountain-resort/assets/img/course/course_2025-26_all.jpg?1785064646792";
@@ -1532,21 +1533,33 @@ function BankeiStatusTabs() {
 
 function ZaoOnsenLiftStatus() {
   const statusLabel = (status) => ({
-    平常運転: "正常運轉",
-    通常運転: "正常運轉",
-    運行中: "正常運轉",
-    運転見合わせ: "暫停運轉",
-    シーズン終了: "雪季結束",
+    運行中: "運行中",
+    準備中: "準備中",
+    運休中: "停駛",
+    減速中: "減速運行",
+    待機中: "待機中",
+    調査中: "調查中",
   })[status] || status;
-  const isOpen = (status) => ["平常運転", "通常運転", "運行中"].includes(status);
-  const displayTime = (time) => time?.replace(/:00$/, "");
+  const isOpen = (status) => status === "運行中";
 
   return (
     <div className="kamui-lift-status">
       <figure className="appi-lift-status-map zao-lift-status-map">
-        <ZaoLiftStatusMap lifts={zaoLiftStatuses} />
+        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">
+          <span className="zao-lift-map-canvas">
+            {zaoMapLayers.map((file, index) => (
+              <img
+                key={file}
+                src={`${zaoMapBase}${file}`}
+                alt={index ? "" : "藏王溫泉滑雪場官方纜車與雪道運行地圖"}
+                referrerPolicy="no-referrer"
+              />
+            ))}
+          </span>
+        </a>
         <figcaption>
-          藍線：正常運轉 · 灰線：停駛／雪季結束
+          纜車：綠線運行中 · 橘線減速／待機／調查中 · 灰線停駛<br />
+          雪道：實線開放 · 虛線暫停 · 沒畫線為關閉
         </figcaption>
       </figure>
       <ul aria-label="藏王溫泉滑雪場官方 Ropeway 與纜車運行狀況">
@@ -1555,7 +1568,7 @@ function ZaoOnsenLiftStatus() {
             <div>
               <strong>{lift.number}. {lift.name}</strong>
               {(lift.openTime || lift.closeTime) && (
-                <small>{displayTime(lift.openTime)}–{displayTime(lift.closeTime)}</small>
+                <small>{lift.openTime}–{lift.closeTime}</small>
               )}
             </div>
             <span className={`kamui-lift-closed ${isOpen(lift.officialStatus) ? "is-open" : ""}`}>
@@ -1566,7 +1579,7 @@ function ZaoOnsenLiftStatus() {
       </ul>
       <StatusSourceToggle>
         運行狀態可能因天候臨時調整；最新狀態請以藏王溫泉官方頁面為準。<br />
-        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">開啟官方互動圖 ↗</a>
+        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">開啟官方頁面 ↗</a>
       </StatusSourceToggle>
     </div>
   );
@@ -1690,7 +1703,7 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isTohma || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  const hasStatusTabs = isZaoOnsen || isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isTohma || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
