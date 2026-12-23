@@ -209,7 +209,7 @@ const addSkiLayers = (map, resorts) => {
     type: "symbol",
     source: "ski-resorts",
     filter: ["has", "point_count"],
-    layout: { ...tag, "text-field": ["concat", ["to-string", ["get", "point_count"]], " 座"], "text-size": 13, "text-allow-overlap": true, "icon-allow-overlap": true },
+    layout: { ...tag, "text-field": ["to-string", ["get", "point_count"]], "text-size": 13, "text-allow-overlap": true, "icon-allow-overlap": true },
     paint: ink,
   });
 };
