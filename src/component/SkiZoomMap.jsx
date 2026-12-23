@@ -209,32 +209,73 @@ const addSkiLayers = (map, resorts) => {
     type: "symbol",
     source: "ski-resorts",
     filter: ["has", "point_count"],
-    layout: { ...tag, "text-field": ["to-string", ["get", "point_count"]], "text-size": 13, "text-allow-overlap": true, "icon-allow-overlap": true },
+    layout: { ...tag, "text-field": ["concat", "♥ ", ["to-string", ["get", "point_count"]]], "text-size": 13, "text-allow-overlap": true, "icon-allow-overlap": true },
     paint: ink,
   });
 };
 
+// The pinch that opens the map started on the drawn one, so it cannot reach
+// this map by itself: Home passes the fingers on through these.
+const gestureControl = (map) => {
+  let from;
+  let anchor;
+  const local = ([x, y]) => {
+    const box = map.getContainer().getBoundingClientRect();
+    return [x - box.left, y - box.top];
+  };
+  return {
+    // view lies over the drawn map; point is where the fingers are (client px).
+    begin(view, point) {
+      map.stop();
+      map.jumpTo(view);
+      from = view;
+      anchor = map.unproject(local(point));
+    },
+    // Scale by the fingers' spread, keeping the spot they took hold of under them.
+    pinch(scale, point) {
+      map.jumpTo({ center: from.center, zoom: from.zoom + Math.log2(Math.max(scale, 1)) });
+      const at = map.project(anchor);
+      const [x, y] = local(point);
+      map.panBy([at.x - x, at.y - y], { duration: 0 });
+    },
+    // Fingers lifted: glide on to at least zoom, and report where it lands.
+    end(zoom) {
+      const target = Math.max(map.getZoom(), zoom);
+      const held = map.project(anchor);
+      const middle = map.project(map.getCenter());
+      const share = 1 - 2 ** (map.getZoom() - target);
+      const center = map.unproject([middle.x + (held.x - middle.x) * share, middle.y + (held.y - middle.y) * share]);
+      const landing = { center: [center.lng, center.lat], zoom: target };
+      map.easeTo({ ...landing, duration: 350 });
+      return landing;
+    },
+  };
+};
+
 // resorts: [{ key, name, place, to }]. view: { center: [lng, lat], zoom }.
-export default function SkiZoomMap({ resorts, view, from, onViewChange, onClose }) {
+// The map is built ahead of time and kept hidden until open, so that a pinch
+// shows it at once.
+export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChange, onClose }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const callbacks = useRef({});
   const [picked, setPicked] = useState(null);
   const [failed, setFailed] = useState(false);
+  const latest = useRef({ open, view });
   // Until the first tiles are in, the drawn map shows through.
   const [ready, setReady] = useState(false);
   const [zoomed, setZoomed] = useState(view.zoom >= NAMES_ZOOM);
   useEffect(() => {
     callbacks.current = { onViewChange, onClose };
+    latest.current = { open, view };
   });
 
   useEffect(() => {
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: BASE_STYLE,
-      // Starting exactly over the drawn map, then gliding in to the pinch.
-      center: from?.center ?? view.center,
-      zoom: from?.zoom ?? view.zoom,
+      center: view.center,
+      zoom: view.zoom,
       localIdeographFontFamily: '"Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif',
       minZoom: 3.8,
       maxZoom: 16.5,
@@ -250,10 +291,10 @@ export default function SkiZoomMap({ resorts, view, from, onViewChange, onClose 
       // Start with the credits folded behind ⓘ, so they cover nothing.
       containerRef.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
       addSkiLayers(map, resorts);
-      map.once("idle", () => {
-        setReady(true);
-        if (from) map.easeTo({ center: view.center, zoom: view.zoom, duration: 1100 });
-      });
+      // Opened before the map was ready: go where the pinch asked.
+      if (latest.current.open) map.jumpTo(latest.current.view);
+      controlRef.current = gestureControl(map);
+      setReady(true);
     });
     map.on("error", () => { if (!map.isStyleLoaded() && !map.getSource("ski")) setFailed(true); });
     const spots = ["ski-resorts", "ski-resort-names", "ski-clusters", "ski-areas", "ski-area-names"];
@@ -280,6 +321,7 @@ export default function SkiZoomMap({ resorts, view, from, onViewChange, onClose 
     map.on("moveend", (event) => {
       if (!event.originalEvent) return;
       if (map.getZoom() < EXIT_ZOOM) {
+        setPicked(null);
         callbacks.current.onClose();
         return;
       }
@@ -287,19 +329,26 @@ export default function SkiZoomMap({ resorts, view, from, onViewChange, onClose 
       callbacks.current.onViewChange({ center: [lng, lat], zoom: map.getZoom() });
     });
     // The map is built once; later view changes come from the map itself.
-    return () => map.remove();
+    return () => {
+      controlRef.current = null;
+      map.remove();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const close = () => {
+    setPicked(null);
+    onClose();
+  };
   const showRuns = () => {
     mapRef.current?.flyTo({ center: picked.center, zoom: 13.3, duration: 1400 });
     callbacks.current.onViewChange({ center: picked.center, zoom: 13.3 });
   };
 
   return (
-    <div className={`ski-zoom ${ready || failed ? "is-ready" : ""}`} role="dialog" aria-label="雪場地圖">
+    <div className={`ski-zoom ${open && (ready || failed) ? "is-open" : ""}`} role="dialog" aria-label="雪場地圖">
       <div className="ski-zoom-map" ref={containerRef} />
-      <button type="button" className="ski-zoom-back" onClick={onClose}>‹ 日本全圖</button>
+      <button type="button" className="ski-zoom-back" onClick={close}>‹ 日本全圖</button>
       {zoomed && <ul className="ski-zoom-legend" aria-label="雪道難度">
         <li className="is-easy">初級</li>
         <li className="is-intermediate">中級</li>

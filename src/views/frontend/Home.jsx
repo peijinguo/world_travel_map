@@ -727,46 +727,75 @@ function Home() {
   };
   const phone = usePhoneLayout();
   const sectionRef = useRef(null);
-  const [zoomFrom, setZoomFrom] = useState(null);
-  const openZoom = (view) => {
-    setZoomFrom(drawnMapView(svgRef.current));
-    saveZoomView(view);
-  };
-  const openZoomRef = useRef(openZoom);
-  useEffect(() => { openZoomRef.current = openZoom; });
-  const canPinch = !editing && !zoomView;
+  // The zoomed map is built hidden once the page has settled, over the same
+  // spot as the drawn map, so its tiles are already there when a pinch starts.
+  const zoomControl = useRef(null);
+  const [warmView, setWarmView] = useState(null);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWarmView(drawnMapView(svgRef.current)), 800);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const gestureRef = useRef(null);
+  useEffect(() => { gestureRef.current = { isOpen: Boolean(zoomView), save: saveZoomView }; });
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || !canPinch) return undefined;
-    let start = 0;
-    const span = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-    const open = (x, y) => openZoomRef.current(zoomViewAt(svgRef.current, x, y));
+    if (!section || editing) return undefined;
+    let start = null;
+    let following = null;
+    const spread = ([a, b]) => ({
+      span: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+      point: [(a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2],
+    });
     const onStart = (event) => {
-      start = event.touches.length === 2 ? span(event.touches) : 0;
+      start = !gestureRef.current.isOpen && event.touches.length === 2 ? spread(event.touches) : null;
     };
     const onMove = (event) => {
-      if (!start || event.touches.length !== 2) return;
+      if ((!start && !following) || event.touches.length !== 2) return;
       event.preventDefault();
-      if (span(event.touches) < start * 1.2) return;
-      start = 0;
-      const [a, b] = event.touches;
-      open((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      const now = spread(event.touches);
+      if (following) {
+        following.control.pinch(now.span / following.span, now.point);
+        return;
+      }
+      if (now.span < start.span * 1.06) return;
+      const control = zoomControl.current;
+      const from = drawnMapView(svgRef.current);
+      const target = zoomViewAt(svgRef.current, ...start.point);
+      if (control && from) {
+        control.begin(from, start.point);
+        control.pinch(now.span / start.span, now.point);
+        following = { control, span: start.span };
+        gestureRef.current.save(from);
+      } else {
+        gestureRef.current.save(target);
+      }
+      start = null;
+    };
+    const onEnd = () => {
+      start = null;
+      if (!following) return;
+      gestureRef.current.save(following.control.end(PINCH_ZOOM));
+      following = null;
     };
     // A trackpad pinch arrives as ctrl + wheel.
     const onWheel = (event) => {
       if (!event.ctrlKey) return;
       event.preventDefault();
-      if (event.deltaY < 0) open(event.clientX, event.clientY);
+      if (event.deltaY < 0 && !gestureRef.current.isOpen) gestureRef.current.save(zoomViewAt(svgRef.current, event.clientX, event.clientY));
     };
     section.addEventListener("touchstart", onStart, { passive: true });
     section.addEventListener("touchmove", onMove, { passive: false });
+    section.addEventListener("touchend", onEnd);
+    section.addEventListener("touchcancel", onEnd);
     section.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       section.removeEventListener("touchstart", onStart);
       section.removeEventListener("touchmove", onMove);
+      section.removeEventListener("touchend", onEnd);
+      section.removeEventListener("touchcancel", onEnd);
       section.removeEventListener("wheel", onWheel);
     };
-  }, [canPinch]);
+  }, [editing]);
   const [svgWidth, setSvgWidth] = useState(0);
   useEffect(() => {
     const svg = svgRef.current;
@@ -1006,9 +1035,16 @@ function Home() {
         )}
       </section>
 
-      {zoomView && (
+      {(zoomView || warmView) && (
         <Suspense fallback={null}>
-          <SkiZoomMap resorts={zoomResorts} view={zoomView} from={zoomFrom} onViewChange={saveZoomView} onClose={() => { setZoomFrom(null); saveZoomView(null); }} />
+          <SkiZoomMap
+            open={Boolean(zoomView)}
+            resorts={zoomResorts}
+            view={zoomView ?? warmView}
+            controlRef={zoomControl}
+            onViewChange={saveZoomView}
+            onClose={() => saveZoomView(null)}
+          />
         </Suspense>
       )}
     </div>
