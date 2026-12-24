@@ -220,7 +220,8 @@
   left: 12px;
   right: 12px;
   bottom: calc(12px + env(safe-area-inset-bottom));
-  z-index: 30;
+  // Above the card (.resort-panel is 800), which scrolls underneath.
+  z-index: 900;
   display: flex;
   align-items: center;
   gap: 12px;

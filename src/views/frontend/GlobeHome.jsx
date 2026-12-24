@@ -375,7 +375,9 @@ function GlobeHome() {
         )}
 
         <aside className="resort-panel globe-panel" aria-live="polite">
-          {selected ? (
+          {/* A phone has the bar above to go in with, so the card stays on
+              the trips; a wide screen has no bar and shows the country here. */}
+          {selected && !phone ? (
             <>
               <div className="panel-topline"><span>{selected.region}</span><span>{selected.en}</span></div>
               <div className="town-heading">
