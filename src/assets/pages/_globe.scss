@@ -191,6 +191,31 @@
 .passport li:nth-child(even) .is-stamped .passport-stamp { transform: rotate(7deg); }
 .passport-add { width: 100%; padding: 9px; border: 1px dashed #cdbd97; border-radius: 999px; background: none; color: #8a7656; font-size: 14px; font-weight: 700; }
 
+// One country's finished trips, under the passport's stamps.
+.passport-record {
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff;
+  h3 { margin: 0; color: #123653; font-size: 16px; font-weight: 900; }
+  ul { display: block; margin: 6px 0 0; padding: 0; }
+  li + li { border-top: 1px dashed #eadfc8; }
+  li > div, li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; padding: 9px 2px; border: 0; background: none; color: #123653; text-align: left; line-height: 1.4; }
+  li b { grid-column: 1; margin: 0; font-size: 15px; overflow-wrap: anywhere; white-space: normal; }
+  li small { grid-column: 1; color: #829bad; font-size: 12px; font-weight: 600; }
+  li button span { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #c4523f; font-size: 18px; }
+  .globe-panel & p, p { margin: 8px 0; color: #9eb0bb; font-size: 14px; }
+}
+// The stamp grid's own rules must not reach the record's rows.
+.passport .passport-record li button { display: grid; color: #123653; }
+.passport .passport-record li small { font-size: 12px; }
+.passport-record-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  button { flex: 1; padding: 8px; border: 1px solid #cdbd97; border-radius: 999px; background: #fdf8ec; color: #8a7656; font-size: 13px; font-weight: 700; }
+}
+.passport button[aria-expanded="true"] .passport-stamp { outline: 3px solid #123653; outline-offset: 2px; }
+
 .globe-enter {
   width: 100%;
   margin-top: 6px;
