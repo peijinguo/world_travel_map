@@ -329,10 +329,24 @@
 .bankei-status-panel li > span.is-open { background: #dff2e6; color: #14723d; }
 .bankei-status-source { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border-top: 1px solid #dce5ea; background: #fff; color: #718895; font-size: 12px; }
 .bankei-status-source a { color: #176b99; font-weight: 900; text-decoration: none; }
-.zao-lift-map-canvas { position: relative; display: block; aspect-ratio: 5 / 3; }
-.zao-lift-map-canvas img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-.zao-lift-status-map { padding: 6px 6px 12px; }
-.zao-lift-status-map figcaption { color: #668396; font-size: 12px; line-height: 1.55; text-align: center; }
+.zao-lift-map-canvas { position: relative; display: block; width: 100%; aspect-ratio: 5 / 3; }
+.swap-map-frame .zao-lift-map-canvas img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.swap-map-frame .zao-live-layer { display: grid; align-content: center; }
+.swap-map-frame .zao-live-layer[hidden] { display: grid; }
+.zao-status-legend { padding: 8px 6px 2px; color: #3b5260; font-size: 12px; font-weight: 700; }
+.zao-status-legend p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; margin: 0 0 6px; }
+.zao-status-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.zao-lift-line { position: relative; flex: 0 0 auto; width: 40px; height: 6px; margin: 0 2px; }
+.zao-lift-line.is-running { background: repeating-linear-gradient(90deg, #009245 0 8px, #8bc53e 8px 16px); }
+.zao-lift-line.is-waiting { background: repeating-linear-gradient(90deg, #f25a24 0 8px, #fcb03b 8px 16px); }
+.zao-lift-line.is-stopped { background: #999; }
+.zao-lift-line::before, .zao-lift-line::after { position: absolute; top: -2px; width: 10px; height: 10px; box-sizing: border-box; border: 1.5px solid #231815; border-radius: 50%; background: #fff; content: ""; }
+.zao-lift-line::before { left: -4px; }
+.zao-lift-line::after { right: -4px; }
+.zao-course-line { width: 28px; border-top: 3px solid #00a040; }
+.zao-course-line.is-hold { border-top-style: dashed; }
+.zao-lift-state { display: inline-flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 5px; color: #536a77; font-size: 11px; font-weight: 900; }
+.nanae-status-list li > .zao-lift-state::before, .nanae-status-list li > .zao-lift-state::after { content: none; }
 .kamui-lift-status ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
 .kamui-lift-status li { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; padding: 16px 20px; border-bottom: 1px solid #e3edf1; }
 .kamui-lift-status li:nth-child(odd) { border-right: 1px solid #e3edf1; }

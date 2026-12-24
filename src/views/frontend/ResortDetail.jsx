@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
-import { zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
+import { zaoCourseStatuses, zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
 import { asariLiftStatus } from "../../data/asariLiftStatus";
 import { teineSnowForecast } from "../../data/teineSnowForecast";
 import { snowForecasts } from "../../data/snowForecasts";
@@ -1339,7 +1339,7 @@ function StatusSourceToggle({ children }) {
   );
 }
 
-function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況", tab, onTabChange }) {
+function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況", liftLegend, renderLiftStatus, tab, onTabChange }) {
   const [ownTab, setOwnTab] = useState("lifts");
   const activeTab = tab ?? ownTab;
   const setActiveTab = onTabChange ?? setOwnTab;
@@ -1393,15 +1393,16 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         </div>
       ) : isLiftTab ? (
         <div className="teine-lift-zones nanae-status-list" id={`${idPrefix}-lift-panel`} role="tabpanel">
+          {liftLegend}
           <ul aria-label={`${label}官方纜車運行狀況`}>
             {data.lifts.map((lift, index) => (
               <li key={lift.officialName}>
                 <b>{lift.id ?? index + 1}</b>
                 <div>
                   <strong>{lift.name}</strong>
-                  <small>{lift.officialName}{lift.hours && ` · 運行 ${lift.hours}`}{lift.note && ` · ${lift.note}`}</small>
+                  <small>{[lift.officialName !== lift.name && lift.officialName, lift.hours && `運行 ${lift.hours}`, lift.note].filter(Boolean).join(" · ")}</small>
                 </div>
-                <span className={statusClass(lift.status)}>{lift.status}</span>
+                {renderLiftStatus ? renderLiftStatus(lift) : <span className={statusClass(lift.status)}>{lift.status}</span>}
               </li>
             ))}
           </ul>
@@ -1425,7 +1426,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         </div>
       )}
       <StatusSourceToggle>
-        {updatedLabel} · {updatedAt}（日本時間）<br />
+        {updatedAt ? <>{updatedLabel} · {updatedAt}（日本時間）<br /></> : null}
         <a href={data.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1531,57 +1532,80 @@ function BankeiStatusTabs() {
   );
 }
 
-function ZaoOnsenLiftStatus() {
-  const statusLabel = (status) => ({
-    運行中: "運行中",
-    準備中: "準備中",
-    運休中: "停駛",
-    減速中: "減速運行",
-    待機中: "待機中",
-    調査中: "調查中",
-  })[status] || status;
-  const isOpen = (status) => status === "運行中";
+// 與官網圖例相同的纜車線：兩端白圓點，運行中綠色虛線、減速／待機／調查中橘色虛線、停駛灰線。
+function ZaoLiftLine({ status }) {
+  const kind = status === "運行中" ? "is-running" : status === "運休中" ? "is-stopped" : "is-waiting";
+  return <i className={`zao-lift-line ${kind}`} aria-hidden="true" />;
+}
 
+function ZaoLiveMap() {
   return (
-    <div className="kamui-lift-status">
-      <figure className="appi-lift-status-map zao-lift-status-map">
-        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">
-          <span className="zao-lift-map-canvas">
-            {zaoMapLayers.map((file, index) => (
-              <img
-                key={file}
-                src={`${zaoMapBase}${file}`}
-                alt={index ? "" : "藏王溫泉滑雪場官方纜車與雪道運行地圖"}
-                referrerPolicy="no-referrer"
-              />
-            ))}
-          </span>
-        </a>
-        <figcaption>
-          纜車：綠線運行中 · 橘線減速／待機／調查中 · 灰線停駛<br />
-          雪道：實線開放 · 虛線暫停 · 沒畫線為關閉
-        </figcaption>
-      </figure>
-      <ul aria-label="藏王溫泉滑雪場官方 Ropeway 與纜車運行狀況">
-        {zaoLiftStatuses.map((lift) => (
-          <li key={lift.number}>
-            <div>
-              <strong>{lift.number}. {lift.name}</strong>
-              {(lift.openTime || lift.closeTime) && (
-                <small>{lift.openTime}–{lift.closeTime}</small>
-              )}
-            </div>
-            <span className={`kamui-lift-closed ${isOpen(lift.officialStatus) ? "is-open" : ""}`}>
-              {statusLabel(lift.officialStatus)}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <StatusSourceToggle>
-        運行狀態可能因天候臨時調整；最新狀態請以藏王溫泉官方頁面為準。<br />
-        <a href={zaoLiftStatusUrl} target="_blank" rel="noreferrer">開啟官方頁面 ↗</a>
-      </StatusSourceToggle>
-    </div>
+    <span className="zao-lift-map-canvas">
+      {zaoMapLayers.map((file, index) => (
+        <img
+          key={file}
+          src={`${zaoMapBase}${file}`}
+          alt={index ? "" : "藏王溫泉滑雪場官方纜車與雪道運行地圖"}
+          referrerPolicy="no-referrer"
+        />
+      ))}
+    </span>
+  );
+}
+
+const zaoLiftLabels = { 運休中: "停駛", 減速中: "減速運行", 調査中: "調查中" };
+const zaoCourseLabels = { 営業中: "開放", 閉鎖中: "關閉", 見合わせ中: "暫停" };
+const zaoStatusData = {
+  lifts: zaoLiftStatuses.map((lift) => ({
+    id: lift.number,
+    name: lift.name,
+    officialName: lift.name,
+    status: zaoLiftLabels[lift.officialStatus] ?? lift.officialStatus,
+    officialStatus: lift.officialStatus,
+    hours: lift.openTime && `${lift.openTime}–${lift.closeTime}`,
+  })),
+  courses: zaoCourseStatuses.map((course, index) => ({
+    id: index + 1,
+    officialName: course.name,
+    status: zaoCourseLabels[course.officialStatus] ?? course.officialStatus,
+    note: course.comment === "一部滑走不可" ? "部分區域不可滑行" : course.comment,
+  })),
+  sourceUrl: zaoLiftStatusUrl,
+};
+
+const zaoLegend = (
+  <div className="zao-status-legend">
+    <p>
+      <b>纜車</b>
+      <span><ZaoLiftLine status="運行中" />運行中</span>
+      <span><ZaoLiftLine status="待機中" />減速／待機／調查中</span>
+      <span><ZaoLiftLine status="運休中" />停駛</span>
+    </p>
+    <p>
+      <b>地圖雪道</b>
+      <span><i className="zao-course-line" aria-hidden="true" />開放</span>
+      <span><i className="zao-course-line is-hold" aria-hidden="true" />暫停</span>
+      <span>沒畫線為關閉</span>
+    </p>
+  </div>
+);
+
+function ZaoOnsenLiftStatus({ tab, onTabChange }) {
+  return (
+    <LiveStatusTabs
+      data={zaoStatusData}
+      label="藏王溫泉滑雪場"
+      idPrefix="zao"
+      liftLegend={zaoLegend}
+      renderLiftStatus={(lift) => (
+        <span className="zao-lift-state">
+          <ZaoLiftLine status={lift.officialStatus} />
+          {lift.status}
+        </span>
+      )}
+      tab={tab}
+      onTabChange={onTabChange}
+    />
   );
 }
 
@@ -2264,9 +2288,10 @@ function ResortDetail() {
               </a>
             </figure>
           ) : isZaoOnsen ? (
-            <figure className="official-trail-map">
-              <a href={zaoTrailMapUrl} target="_blank" rel="noreferrer">
-                <img src={zaoTrailMapUrl} alt="藏王溫泉滑雪場雪道圖" />
+            <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "2560 / 1810" }}>
+              <a href={statusTab === "lifts" ? zaoLiftStatusUrl : zaoTrailMapUrl} target="_blank" rel="noreferrer">
+                <span className="swap-map-layer zao-live-layer" hidden={statusTab !== "lifts"}><ZaoLiveMap /></span>
+                <img className="swap-map-layer is-cover" hidden={statusTab === "lifts"} src={zaoTrailMapUrl} alt="藏王溫泉滑雪場雪道圖" />
               </a>
             </figure>
           ) : isZaoSarukura ? (
@@ -2441,7 +2466,7 @@ function ResortDetail() {
             ) : isAsari ? (
               <AsariLiftStatus />
             ) : isZaoOnsen ? (
-              <ZaoOnsenLiftStatus />
+              <ZaoOnsenLiftStatus tab={statusTab} onTabChange={setStatusTab} />
             ) : isAppiKogen ? (
               <AppiLiftStatus />
             ) : (
