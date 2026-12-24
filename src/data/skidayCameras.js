@@ -3,14 +3,6 @@ export const skidayCameras = {
   "比布滑雪場": {
     "frames": [
       {
-        "time": 1797991250,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1797991250.jpg"
-      },
-      {
-        "time": 1797993059,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1797993059.jpg"
-      },
-      {
         "time": 1797994863,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1797994863.jpg"
       },
@@ -197,31 +189,19 @@ export const skidayCameras = {
       {
         "time": 1798075854,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798075854.jpg"
+      },
+      {
+        "time": 1798077651,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798077651.jpg"
+      },
+      {
+        "time": 1798079449,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798079449.jpg"
       }
     ]
   },
   "Canmore Ski Village": {
     "frames": [
-      {
-        "time": 1797990974,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223105614.jpg"
-      },
-      {
-        "time": 1797991874,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223111114.jpg"
-      },
-      {
-        "time": 1797992774,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223112614.jpg"
-      },
-      {
-        "time": 1797993675,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223114115.jpg"
-      },
-      {
-        "time": 1797994574,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223115614.jpg"
-      },
       {
         "time": 1797995474,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223121114.jpg"
@@ -585,6 +565,26 @@ export const skidayCameras = {
       {
         "time": 1798076477,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224104117.jpg"
+      },
+      {
+        "time": 1798077377,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224105617.jpg"
+      },
+      {
+        "time": 1798078277,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224111117.jpg"
+      },
+      {
+        "time": 1798079178,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224112618.jpg"
+      },
+      {
+        "time": 1798080077,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224114117.jpg"
+      },
+      {
+        "time": 1798080977,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224115617.jpg"
       }
     ]
   }
