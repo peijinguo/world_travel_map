@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-24T05:16:12.385Z",
+  "fetchedAt": "2026-12-24T06:01:42.263Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -47,7 +47,7 @@ export const snowDepths = {
     "hakuba/1": {
       "top": 60,
       "bottom": null,
-      "updatedAt": "12/24 13:08",
+      "updatedAt": "12/24 14:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -103,7 +103,7 @@ export const snowDepths = {
     "yuzawa/1": {
       "top": 40,
       "bottom": 20,
-      "updatedAt": "12/23 7:00",
+      "updatedAt": "12/24 7:00",
       "source": "Kagura",
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
