@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import BrandLogo from "./BrandLogo";
 import CountryMapIcon from "./CountryMapIcon";
 import { countryBase, countryById, countryHomePath } from "../data/countries";
 import { countryFromHash } from "../services/syncCode";
 import TripCards from "./TripCards";
+import Passport from "./Passport";
 
 function Header() {
   const {
@@ -27,6 +28,7 @@ function Header() {
   const { pathname } = useLocation();
   const currentCountry = countryById(countryFromHash(`#${pathname}`)) ?? countryById("japan");
   const base = countryBase(currentCountry.id);
+  const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // The globe home page has no search, and its menu lists the trips instead
   // of the page links.
@@ -184,7 +186,20 @@ function Header() {
         aria-label={isHome ? "我的行程" : "主要選單"}
       >
         {isHome ? (
-          <TripCards onDone={() => setIsMobileMenuOpen(false)} />
+          <TripCards
+            onDone={() => setIsMobileMenuOpen(false)}
+            top={(trips) => (
+              <Passport
+                {...trips}
+                onShowMap={(id) => {
+                  setIsMobileMenuOpen(false);
+                  // The spinning globe would keep interrupting a deferred page change.
+                  navigate(countryHomePath(id), { flushSync: true });
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}
+              />
+            )}
+          />
         ) : (
         <>
         {/* The ski guide is the home page, reached from the logo. */}

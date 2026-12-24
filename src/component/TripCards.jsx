@@ -236,6 +236,8 @@ export function usePastTrips() {
   return { trips: list, save };
 }
 
+const newTripId = () => `trip-${Date.now().toString(36)}`;
+
 function TripRow({ trip, today, kind, onPick, onRemove }) {
   const [confirming, setConfirming] = useState(false);
   let badge;
@@ -368,7 +370,7 @@ export function useOpenTrip() {
 // The home page menu: one card of finished trips and one of trips to come.
 // Finished trips come from the plans whose dates have passed plus any added
 // by hand; a planned trip opens in 行程規劃.
-function TripCards({ onDone }) {
+function TripCards({ onDone, top }) {
   const trips = useTripSummaries();
   const past = usePastTrips();
   const [adding, setAdding] = useState(false);
@@ -388,6 +390,8 @@ function TripCards({ onDone }) {
     openTrip(code, country);
   };
 
+  const addPast = (trip) => past.save(newTripId(), trip);
+
   const card = (kind, title, icon, list, empty, extra) => (
     <section className={`trip-card is-${kind}`} aria-label={title}>
       <header className="trip-card-head">
@@ -401,7 +405,7 @@ function TripCards({ onDone }) {
           today={today}
           onCancel={() => setAdding(false)}
           onSave={async (trip) => {
-            await past.save(`trip-${Date.now().toString(36)}`, trip);
+            await addPast(trip);
             setAdding(false);
           }}
         />
@@ -429,6 +433,14 @@ function TripCards({ onDone }) {
 
   return (
     <div className="trip-cards">
+      {/* The passport, drawn from the same two lists as the cards. */}
+      {top?.({
+        finished: done,
+        loaded,
+        today,
+        onOpenTrip: pick,
+        onAdd: addPast,
+      })}
       {card(
         "done",
         "已完成行程",

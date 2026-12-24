@@ -150,10 +150,10 @@
 .country-strip {
   display: flex;
   gap: 8px;
-  margin: 18px -6px 0;
-  padding: 14px 6px 8px;
+  margin: 0 -6px 16px;
+  padding: 0 6px 14px;
   overflow-x: auto;
-  border-top: 1px solid #deeaef;
+  border-bottom: 1px solid #deeaef;
   list-style: none;
   scrollbar-width: none;
   li { flex: none; }
@@ -163,11 +163,11 @@
 }
 
 .passport {
-  margin-top: 10px;
   padding: 16px 12px 12px;
   border: 2px solid #eadfc8;
-  border-radius: 20px;
+  border-radius: 28px;
   background: #fdf8ec;
+  box-shadow: 0 16px 34px rgba(5, 9, 20, .35);
   header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
   h2 { font-size: 20px; letter-spacing: .06em; }
   header span { color: #8a7656; font-size: 14px; font-weight: 800; }
