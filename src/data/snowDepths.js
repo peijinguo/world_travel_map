@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-23T21:46:41.545Z",
+  "fetchedAt": "2026-12-24T01:59:34.848Z",
   "depths": {
     "sapporo/0": {
       "top": 180,
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 195,
+      "top": 190,
       "bottom": 70,
-      "updatedAt": "12/23 7:37",
+      "updatedAt": "12/24 7:30",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -47,7 +47,7 @@ export const snowDepths = {
     "hakuba/1": {
       "top": 60,
       "bottom": null,
-      "updatedAt": "12/24 06:08",
+      "updatedAt": "12/24 10:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -61,21 +61,21 @@ export const snowDepths = {
     "hakuba/4": {
       "top": 15,
       "bottom": null,
-      "updatedAt": "12/24 06:08",
+      "updatedAt": "12/24 10:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "sapporo/3": {
-      "top": 36,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/23 18:01",
+      "updatedAt": "12/24 08:51",
       "source": "Sapporo Moiwayama",
       "url": "https://sapporo-moiwa.jp/"
     },
     "asahikawa/0": {
-      "top": 105,
+      "top": 100,
       "bottom": null,
-      "updatedAt": "12/23 07:20",
+      "updatedAt": "12/24 07:08",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23 07:48",
+      "updatedAt": "12/24 08:38",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
@@ -110,63 +110,63 @@ export const snowDepths = {
     "yamanouchi/0": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/1": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/2": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/3": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/4": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/5": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/6": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/7": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/8": {
       "top": 20,
       "bottom": null,
-      "updatedAt": "12/23",
+      "updatedAt": "12/24",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
@@ -178,7 +178,7 @@ export const snowDepths = {
       "url": "https://aomorispring.com/ja/ski/lift-course-status"
     },
     "sapporo/5": {
-      "top": 35,
+      "top": 30,
       "bottom": null,
       "updatedAt": null,
       "source": "Takino Snow World",
