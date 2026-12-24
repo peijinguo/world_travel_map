@@ -46,23 +46,21 @@ function NextTrip({ trips, today }) {
   const countryName = countryById(trip.country)?.name;
   return (
     <section className="next-trip" aria-label="下一趟旅程">
-      <p className="next-trip-kicker">{travelling ? "旅行中" : "下一趟旅程"}</p>
-      <div className="next-trip-main">
-        <span className="next-trip-emblem"><Emblem type={trip.country} /></span>
-        <h2>{tripTitle(trip)}</h2>
+      <div className="next-trip-top">
+        <p className="next-trip-kicker">{travelling ? "旅行中" : "下一趟旅程"}</p>
         <p className="next-trip-count">
           <span>{travelling ? "第" : "還有"}</span>
           <strong>{travelling ? daysBetween(trip.start, today) + 1 : daysBetween(today, trip.start)}</strong>
           <span>天</span>
         </p>
-        <p className="next-trip-dates">
+      </div>
+      <button type="button" className="next-trip-main" onClick={() => openTrip(trip.code, trip.country)}>
+        <span className="next-trip-emblem"><Emblem type={trip.country} /></span>
+        <span className="next-trip-title">{tripTitle(trip)}</span>
+        <span className="next-trip-dates">
           {countryName}・{formatRange(trip.start, trip.end)}
-        </p>
-      </div>
-      <div className="next-trip-actions">
-        <button type="button" className="is-primary" onClick={() => openTrip(trip.code, trip.country, "planner")}>行程規劃</button>
-        <button type="button" onClick={() => openTrip(trip.code, trip.country, "prep")}>行前準備</button>
-      </div>
+        </span>
+      </button>
     </section>
   );
 }

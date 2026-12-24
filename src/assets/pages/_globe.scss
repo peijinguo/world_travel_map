@@ -100,19 +100,25 @@
 .next-trip-kicker { margin: 0 !important; color: #c4523f !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .18em; }
 .next-trip h2, .passport h2 { margin: 0; color: #123653; font-weight: 900; }
 .next-trip.is-empty h2 { margin-top: 8px; font-size: 24px; }
+.next-trip-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+// The whole row opens the trip's plan.
 .next-trip-main {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 2px 12px;
   align-items: center;
+  width: 100%;
   margin-top: 10px;
-  .next-trip-emblem { grid-row: span 2; }
-  .next-trip-dates { grid-column: 2 / -1; }
-  h2 { font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
 }
-.globe-panel .next-trip-dates { margin-top: 2px; font-size: 13px; }
-.next-trip-emblem { width: 56px; height: 56px; padding: 4px; border-radius: 50%; background: #eef4f7; box-sizing: border-box; }
+.next-trip-emblem { grid-row: span 2; width: 56px; height: 56px; padding: 4px; border-radius: 50%; background: #eef4f7; box-sizing: border-box; }
 .next-trip-emblem svg { display: block; width: 100%; height: 100%; }
+// One line, however long the name is.
+.next-trip-title { grid-column: 2; align-self: end; overflow: hidden; color: #123653; font-size: clamp(18px, 5.2vw, 21px); font-weight: 900; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.next-trip-dates { grid-column: 2; align-self: start; color: #829bad; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .globe-panel .next-trip-count {
   display: flex;
   align-items: baseline;
@@ -121,7 +127,7 @@
   color: #b8612d;
   font-size: 13px;
   font-weight: 700;
-  strong { font-size: 36px; font-weight: 900; line-height: 1; }
+  strong { font-size: 32px; font-weight: 900; line-height: 1; }
 }
 .next-trip-actions {
   display: flex;
