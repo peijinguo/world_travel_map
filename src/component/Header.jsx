@@ -30,7 +30,7 @@ function Header() {
   const base = countryBase(currentCountry.id);
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // The globe home page has no search, and its menu lists the trips instead
+  // The globe home page has no search, and its menu holds the passport instead
   // of the page links.
   const isHome = pathname === "/";
   // Pages center things in the space below the header, whose height changes
@@ -183,12 +183,11 @@ function Header() {
       <nav
         className={`nav${isMobileMenuOpen ? " nav--open" : ""}`}
         id="mobile-navigation"
-        aria-label={isHome ? "我的行程" : "主要選單"}
+        aria-label={isHome ? "旅行護照" : "主要選單"}
       >
         {isHome ? (
-          <TripCards
-            onDone={() => setIsMobileMenuOpen(false)}
-            top={(trips) => (
+          <TripCards onDone={() => setIsMobileMenuOpen(false)}>
+            {(trips) => (
               <Passport
                 {...trips}
                 onShowMap={(id) => {
@@ -199,7 +198,7 @@ function Header() {
                 }}
               />
             )}
-          />
+          </TripCards>
         ) : (
         <>
         {/* The ski guide is the home page, reached from the logo. */}
@@ -251,7 +250,7 @@ function Header() {
         onClick={() => setIsMobileMenuOpen((open) => !open)}
       >
         {isHome && !isMobileMenuOpen ? (
-          // The home menu lists your trips, so it opens from a book.
+          // The home menu is the travel passport, so it opens from a book.
           <svg className="menu-toggle-book" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 6.6Q8.2 3.6 4.2 4.5Q3 4.8 3 6v11.2q0 1.3 1.3 1Q8.4 17 12 19.6Q15.6 17 19.7 18.2q1.3.3 1.3-1V6q0-1.2-1.2-1.5Q15.8 3.6 12 6.6Z" />
             <path d="M12 6.6v13M6.2 9.6h3.4M6.2 13.2h3.4M14.4 9.6h3.4M14.4 13.2h3.4" />

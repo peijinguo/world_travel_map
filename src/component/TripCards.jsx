@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { isFirebaseConfigured, loadPlannerCloud, loadTripCodes, savePastTrip, subscribePastTrips } from "../services/firebase";
 import { directoryIdFor, spaceIdFor, storageKeyFor } from "../services/syncCode";
-import { countryBase, countryById, globeCountries } from "../data/countries";
+import { countryBase, globeCountries } from "../data/countries";
 import PlannerDatePicker from "./PlannerDatePicker";
 
 // The planner keeps the current trip's days here when there is no cloud.
@@ -238,54 +238,6 @@ export function usePastTrips() {
 
 const newTripId = () => `trip-${Date.now().toString(36)}`;
 
-function TripRow({ trip, today, kind, onPick, onRemove }) {
-  const [confirming, setConfirming] = useState(false);
-  let badge;
-  if (!trip.start) badge = "尚未排定日期";
-  else if (kind === "done") badge = `${daysBetween(trip.end, today)} 天前`;
-  else if (trip.start <= today) badge = "旅行中";
-  else badge = `還有 ${daysBetween(today, trip.start)} 天`;
-
-  const body = (
-    <>
-      <span className="trip-card-name">{trip.name}</span>
-      {(trip.start || trip.country) && (
-        <span className="trip-card-dates">
-          {trip.country && <span className="trip-card-country">{countryById(trip.country)?.name}</span>}
-          {trip.start && formatRange(trip.start, trip.end)}
-        </span>
-      )}
-      <span className={`trip-card-badge is-${kind}${trip.start && trip.start <= today && kind === "upcoming" ? " is-now" : ""}`}>{badge}</span>
-    </>
-  );
-
-  // A hand-added trip has no plan to open; it can be removed instead.
-  if (trip.manual) {
-    return (
-      <li className="is-manual">
-        <div className="trip-card-row">{body}</div>
-        <button
-          type="button"
-          className={`trip-card-remove${confirming ? " is-confirming" : ""}`}
-          aria-label={confirming ? `確定刪除${trip.name}` : `刪除${trip.name}`}
-          onClick={() => (confirming ? onRemove(trip.id) : setConfirming(true))}
-          onBlur={() => setConfirming(false)}
-        >
-          {confirming ? "刪除" : "×"}
-        </button>
-      </li>
-    );
-  }
-
-  return (
-    <li>
-      <button type="button" className="trip-card-row" onClick={() => onPick(trip.code, trip.country)}>
-        {body}
-      </button>
-    </li>
-  );
-}
-
 export function PastTripForm({ today, onSave, onCancel, initialCountry = "japan" }) {
   const [name, setName] = useState("");
   const [country, setCountry] = useState(initialCountry);
@@ -367,103 +319,27 @@ export function useOpenTrip() {
   };
 }
 
-// The home page menu: one card of finished trips and one of trips to come.
-// Finished trips come from the plans whose dates have passed plus any added
-// by hand; a planned trip opens in 行程規劃.
-function TripCards({ onDone, top }) {
+// The home page menu: the travel passport (`children`), fed with the finished
+// trips, meaning the plans whose dates have passed plus any added by hand.
+function TripCards({ onDone, children }) {
   const trips = useTripSummaries();
   const past = usePastTrips();
-  const [adding, setAdding] = useState(false);
-  const today = todayKey();
-
-  const loaded = Boolean(trips && past.trips);
-  const done = [...(trips ?? []).filter((trip) => trip.end && trip.end < today), ...(past.trips ?? [])]
-    .sort((a, b) => b.end.localeCompare(a.end));
-  const upcoming = (trips ?? [])
-    .filter((trip) => !trip.end || trip.end >= today)
-    // Dated trips soonest first, then the ones without dates.
-    .sort((a, b) => (a.start ?? "9999").localeCompare(b.start ?? "9999"));
-
   const openTrip = useOpenTrip();
-  const pick = (code, country) => {
-    onDone?.();
-    openTrip(code, country);
-  };
-
-  const addPast = (trip) => past.save(newTripId(), trip);
-
-  const card = (kind, title, icon, list, empty, extra) => (
-    <section className={`trip-card is-${kind}`} aria-label={title}>
-      <header className="trip-card-head">
-        <span className="trip-card-icon" aria-hidden="true">{icon}</span>
-        <h2>{title}</h2>
-        <span className="trip-card-count">{loaded ? list.length : "…"}</span>
-        {extra}
-      </header>
-      {kind === "done" && adding && (
-        <PastTripForm
-          today={today}
-          onCancel={() => setAdding(false)}
-          onSave={async (trip) => {
-            await addPast(trip);
-            setAdding(false);
-          }}
-        />
-      )}
-      {!loaded ? (
-        <p className="trip-card-empty">讀取行程中…</p>
-      ) : list.length ? (
-        <ul>
-          {list.map((trip) => (
-            <TripRow
-              key={trip.id ?? `${trip.country}-${trip.code}`}
-              trip={trip}
-              today={today}
-              kind={kind}
-              onPick={pick}
-              onRemove={(id) => past.save(id, null)}
-            />
-          ))}
-        </ul>
-      ) : (
-        !adding && <p className="trip-card-empty">{empty}</p>
-      )}
-    </section>
-  );
+  const today = todayKey();
 
   return (
     <div className="trip-cards">
-      {/* The passport, drawn from the same two lists as the cards. */}
-      {top?.({
-        finished: done,
-        loaded,
+      {children({
+        finished: [...(trips ?? []).filter((trip) => trip.end && trip.end < today), ...(past.trips ?? [])],
+        loaded: Boolean(trips && past.trips),
         today,
-        onOpenTrip: pick,
-        onAdd: addPast,
+        onOpenTrip: (code, country) => {
+          onDone?.();
+          openTrip(code, country);
+        },
+        onAdd: (trip) => past.save(newTripId(), trip),
+        onRemove: (id) => past.save(id, null),
       })}
-      {card(
-        "done",
-        "已完成行程",
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="m8 12.3 2.7 2.7L16.2 9.5" /></svg>,
-        done,
-        "還沒有完成的行程，按「＋」把去過的旅行加進來",
-        <button
-          type="button"
-          className="trip-card-add"
-          aria-label="新增已完成行程"
-          aria-expanded={adding}
-          onClick={() => setAdding((open) => !open)}
-        >
-          {adding ? "×" : "＋"}
-        </button>,
-      )}
-      {card(
-        "upcoming",
-        "即將到來行程",
-        <svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></svg>,
-        upcoming,
-        "還沒有排定的行程",
-      )}
     </div>
   );
 }

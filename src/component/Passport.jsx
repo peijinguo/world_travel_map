@@ -18,7 +18,10 @@ export function Emblem({ type }) {
 
 // The finished trips to one country, newest first. A planned trip opens its
 // plan; a hand-added one is only a record.
-function CountryRecord({ country, trips, onOpenTrip, onAdd, onShowMap }) {
+function CountryRecord({ country, trips, onOpenTrip, onRemove, onAdd, onShowMap }) {
+  // A hand-added trip is deleted with a second tap, so one slip keeps it.
+  const [confirmingId, setConfirmingId] = useState(null);
+
   return (
     <div className="passport-record" role="region" aria-label={`${country.name}的行程紀錄`}>
       <h3>{country.name}的行程紀錄</h3>
@@ -34,7 +37,18 @@ function CountryRecord({ country, trips, onOpenTrip, onAdd, onShowMap }) {
             return (
               <li key={trip.id ?? trip.code}>
                 {trip.manual ? (
-                  <div>{body}</div>
+                  <div>
+                    {body}
+                    <button
+                      type="button"
+                      className={`passport-record-remove${confirmingId === trip.id ? " is-confirming" : ""}`}
+                      aria-label={`${confirmingId === trip.id ? "確定刪除" : "刪除"}${tripTitle(trip)}`}
+                      onClick={() => (confirmingId === trip.id ? onRemove(trip.id) : setConfirmingId(trip.id))}
+                      onBlur={() => setConfirmingId(null)}
+                    >
+                      {confirmingId === trip.id ? "刪除" : "×"}
+                    </button>
+                  </div>
                 ) : (
                   <button type="button" onClick={() => onOpenTrip(trip.code, trip.country)}>
                     {body}
@@ -58,7 +72,7 @@ function CountryRecord({ country, trips, onOpenTrip, onAdd, onShowMap }) {
 
 // One stamp per country: inked once a trip there has ended.
 // It sits in the home page's book menu, fed by the trip lists there.
-function Passport({ finished, loaded, today, onOpenTrip, onShowMap, onAdd }) {
+function Passport({ finished, loaded, today, onOpenTrip, onRemove, onShowMap, onAdd }) {
   const [adding, setAdding] = useState(false);
   const [openId, setOpenId] = useState(null);
   const open = globeCountries.find((country) => country.id === openId);
@@ -107,6 +121,7 @@ function Passport({ finished, loaded, today, onOpenTrip, onShowMap, onAdd }) {
           trips={finished.filter((trip) => trip.country === open.id).sort((a, b) => b.end.localeCompare(a.end))}
           onAdd={() => setAdding(true)}
           onOpenTrip={onOpenTrip}
+          onRemove={onRemove}
           onShowMap={() => onShowMap(open.id)}
         />
       )}
