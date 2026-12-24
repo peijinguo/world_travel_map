@@ -3,14 +3,6 @@ export const skidayCameras = {
   "比布滑雪場": {
     "frames": [
       {
-        "time": 1798018263,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798018263.jpg"
-      },
-      {
-        "time": 1798018297,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798018297.jpg"
-      },
-      {
         "time": 1798020043,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798020043.jpg"
       },
@@ -197,19 +189,15 @@ export const skidayCameras = {
       {
         "time": 1798102846,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798102846.jpg"
+      },
+      {
+        "time": 1798104645,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798104645.jpg"
       }
     ]
   },
   "Canmore Ski Village": {
     "frames": [
-      {
-        "time": 1798017985,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223182625.jpg"
-      },
-      {
-        "time": 1798018874,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223184114.jpg"
-      },
       {
         "time": 1798019775,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261223185615.jpg"
@@ -585,6 +573,14 @@ export const skidayCameras = {
       {
         "time": 1798103478,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224181118.jpg"
+      },
+      {
+        "time": 1798104378,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224182618.jpg"
+      },
+      {
+        "time": 1798105289,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224184129.jpg"
       }
     ]
   }
