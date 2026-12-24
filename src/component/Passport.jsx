@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { countryById, globeCountries } from "../data/countries";
 import CountryEmblem from "./CountryEmblem";
 import { PastTripForm, daysBetween, formatRange } from "./TripCards";
@@ -12,6 +12,34 @@ export function Emblem({ type }) {
   return (
     <svg viewBox="-27 -27 54 54" aria-hidden="true">
       <CountryEmblem type={type} />
+    </svg>
+  );
+}
+
+// A visited country's round postmark: its name and the month of the first
+// trip that ended there, around the emblem, with cancellation waves.
+function Postmark({ country, date }) {
+  const id = useId();
+  return (
+    <svg className="passport-postmark" viewBox="-66 -66 132 132" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="3.5">
+        <circle r="62" />
+        <circle r="40" strokeWidth="2" />
+        {[-13, 0, 13].map((y) => (
+          <path key={y} d={`M32 ${y}q8 -7 16 0t16 0`} />
+        ))}
+      </g>
+      <path id={`${id}-top`} d="M-46 0A46 46 0 0 1 46 0" fill="none" />
+      <path id={`${id}-bottom`} d="M-56 0A56 56 0 0 0 56 0" fill="none" />
+      <text fill="currentColor" fontSize={country.en.length > 8 ? 13 : 16} fontWeight="800" letterSpacing="1">
+        <textPath href={`#${id}-top`} startOffset="50%" textAnchor="middle">{country.en}</textPath>
+      </text>
+      <text fill="currentColor" fontSize="16" fontWeight="800">
+        <textPath href={`#${id}-bottom`} startOffset="50%" textAnchor="middle">{date}</textPath>
+      </text>
+      <g transform="scale(1.15)">
+        <CountryEmblem type={country.id} />
+      </g>
     </svg>
   );
 }
@@ -105,10 +133,10 @@ function Passport({ finished, loaded, today, onOpenTrip, onRemove, onShowMap, on
                 }}
               >
                 <span className="passport-stamp">
-                  <Emblem type={country.id} />
+                  {date ? <Postmark country={country} date={date.slice(0, 7).replace("-", ".")} /> : <Emblem type={country.id} />}
                 </span>
                 <b>{country.name}</b>
-                <small>{date ? date.slice(0, 7).replace("-", ".") : "未蓋章"}</small>
+                {!date && <small>未蓋章</small>}
               </button>
             </li>
           );
