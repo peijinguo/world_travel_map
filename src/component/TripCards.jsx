@@ -9,21 +9,24 @@ import PlannerDatePicker from "./PlannerDatePicker";
 // The planner keeps the current trip's days here when there is no cloud.
 const LOCAL_DAYS_KEY = "yuki-tabi-planner-days-v2";
 
-const todayKey = () => {
+// eslint-disable-next-line react-refresh/only-export-components
+export const todayKey = () => {
   const now = new Date();
   const pad = (value) => String(value).padStart(2, "0");
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const daysBetween = (from, to) => Math.round((new Date(to) - new Date(from)) / DAY_MS);
+// eslint-disable-next-line react-refresh/only-export-components
+export const daysBetween = (from, to) => Math.round((new Date(to) - new Date(from)) / DAY_MS);
 const formatDate = (key) => {
   const [year, month, day] = key.split("-").map(Number);
   return `${year}/${month}/${day}`;
 };
 
 // 「2026/2/24 – 3/2」: the end drops its year when it is the same as the start's.
-const formatRange = (start, end) => {
+// eslint-disable-next-line react-refresh/only-export-components
+export const formatRange = (start, end) => {
   if (!end || end === start) return formatDate(start);
   const sameYear = start.slice(0, 4) === end.slice(0, 4);
   return `${formatDate(start)} – ${sameYear ? formatDate(end).slice(5) : formatDate(end)}`;
@@ -92,8 +95,12 @@ const writeSummaryCache = (cache) => {
 const RETRY_LIMIT = 3;
 const RETRY_MS = 4000;
 
-function useTripSummaries() {
+// Also read by the home page's trip card and passport (HomePanel.jsx).
+// eslint-disable-next-line react-refresh/only-export-components
+export function useTripSummaries() {
   const { user, syncCode, tripNames, syncVersion } = useAuth();
+  // Kept with where it was read from, so this device's stand-in list is not
+  // shown as the answer while the cloud is still being read.
   const [summaries, setSummaries] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const cloud = Boolean(user && isFirebaseConfigured);
@@ -142,13 +149,14 @@ function useTripSummaries() {
       if (!live) return;
       if (cloud) writeSummaryCache(cache);
       // Keep what an earlier read found for a trip that failed this time.
-      setSummaries((previous) =>
-        result.map((trip) => {
+      setSummaries((previous) => ({
+        cloud,
+        list: result.map((trip) => {
           if (!trip.failed) return trip;
-          const earlier = previous?.find((other) => other.code === trip.code && other.country === trip.country && !other.failed);
+          const earlier = previous?.list.find((other) => other.code === trip.code && other.country === trip.country && !other.failed);
           return earlier ?? trip;
         }),
-      );
+      }));
       if (result.some((trip) => trip.failed) && attempt < RETRY_LIMIT) {
         timer = window.setTimeout(() => setAttempt((count) => count + 1), RETRY_MS);
       }
@@ -161,7 +169,7 @@ function useTripSummaries() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cloud, syncVersion, attempt]);
 
-  return summaries;
+  return summaries?.cloud === cloud ? summaries.list : null;
 }
 
 const PAST_TRIPS_KEY = "travel-map-past-trips";
@@ -177,11 +185,22 @@ const readLocalPastTrips = () => {
 
 // Trips added by hand to 已完成行程: shared through the cloud when connected,
 // otherwise kept on this device.
-function usePastTrips() {
+// Sent when a trip is added or removed on this device without the cloud, so
+// the menu and the home page's passport stay in step.
+const PAST_TRIPS_EVENT = "travel-map-past-trips-changed";
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function usePastTrips() {
   const { user, tripDirectoryId } = useAuth();
   const cloud = Boolean(user && tripDirectoryId);
   const [cloudTrips, setCloudTrips] = useState(null);
   const [localTrips, setLocalTrips] = useState(readLocalPastTrips);
+
+  useEffect(() => {
+    const reload = () => setLocalTrips(readLocalPastTrips());
+    window.addEventListener(PAST_TRIPS_EVENT, reload);
+    return () => window.removeEventListener(PAST_TRIPS_EVENT, reload);
+  }, []);
 
   useEffect(() => {
     if (!cloud) return undefined;
@@ -198,7 +217,7 @@ function usePastTrips() {
     if (trip) next[id] = trip;
     else delete next[id];
     localStorage.setItem(PAST_TRIPS_KEY, JSON.stringify(next));
-    setLocalTrips(next);
+    window.dispatchEvent(new Event(PAST_TRIPS_EVENT));
     return Promise.resolve();
   };
 
@@ -265,9 +284,9 @@ function TripRow({ trip, today, kind, onPick, onRemove }) {
   );
 }
 
-function PastTripForm({ today, onSave, onCancel }) {
+export function PastTripForm({ today, onSave, onCancel, initialCountry = "japan" }) {
   const [name, setName] = useState("");
-  const [country, setCountry] = useState("japan");
+  const [country, setCountry] = useState(initialCountry);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [error, setError] = useState("");
@@ -329,12 +348,27 @@ function PastTripForm({ today, onSave, onCancel }) {
   );
 }
 
+// Makes a trip its country's current one and opens one of that country's pages.
+// eslint-disable-next-line react-refresh/only-export-components
+export function useOpenTrip() {
+  const navigate = useNavigate();
+  const { setSyncCode } = useAuth();
+  return (code, country = "japan", page = "planner") => {
+    // The home page is Japan's; another country's trip becomes that country's
+    // current trip, which it opens with once its page is shown.
+    if (country === "japan") setSyncCode(code);
+    else localStorage.setItem(storageKeyFor("travel-map-sync-code", country), code);
+    // Render the page right away: the spinning globe updates every frame,
+    // and would otherwise keep interrupting the router's deferred page change.
+    navigate(`${countryBase(country)}/${page}`, { flushSync: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+}
+
 // The home page menu: one card of finished trips and one of trips to come.
 // Finished trips come from the plans whose dates have passed plus any added
 // by hand; a planned trip opens in 行程規劃.
 function TripCards({ onDone }) {
-  const navigate = useNavigate();
-  const { setSyncCode } = useAuth();
   const trips = useTripSummaries();
   const past = usePastTrips();
   const [adding, setAdding] = useState(false);
@@ -348,15 +382,10 @@ function TripCards({ onDone }) {
     // Dated trips soonest first, then the ones without dates.
     .sort((a, b) => (a.start ?? "9999").localeCompare(b.start ?? "9999"));
 
-  const pick = (code, country = "japan") => {
-    // The home page is Japan's; another country's trip becomes that country's
-    // current trip, which it opens with once its page is shown.
-    if (country === "japan") setSyncCode(code);
-    else localStorage.setItem(storageKeyFor("travel-map-sync-code", country), code);
+  const openTrip = useOpenTrip();
+  const pick = (code, country) => {
     onDone?.();
-    // Render the planner right away: the spinning globe updates every frame,
-    // and would otherwise keep interrupting the router's deferred page change.
-    navigate(`${countryBase(country)}/planner`, { flushSync: true });
+    openTrip(code, country);
   };
 
   const card = (kind, title, icon, list, empty, extra) => (

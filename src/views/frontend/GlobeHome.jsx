@@ -4,6 +4,7 @@ import { geoConicConformal, geoContains, geoDistance, geoGraticule10, geoOrthogr
 import { feature, mesh } from "topojson-client";
 import worldTopo from "world-atlas/countries-110m.json";
 import CountryEmblem from "../../component/CountryEmblem";
+import HomePanel from "../../component/HomePanel";
 import { countryHomePath, globeCountries, loadDetailed, mainland } from "../../data/countries";
 import { PlanetOrbits, StarrySky } from "../../component/SpaceBackdrop";
 
@@ -170,6 +171,12 @@ function GlobeHome() {
     const country = globeCountries.find((item) => item.id === id);
     setSelectedId(id);
     turnTo(country.focus);
+  };
+
+  // A country picked from the panel, which on a phone is below the globe.
+  const showCountry = (id) => {
+    select(id);
+    if (phone) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const enter = () => {
@@ -381,18 +388,7 @@ function GlobeHome() {
             </>
           ) : (
             <>
-              <div className="panel-topline"><span>旅行地圖</span><span>WORLD</span></div>
-              <div className="town-heading">
-                <div><h2>選一個國家</h2><p>拖曳地球旋轉，點選標示的國家。</p></div>
-              </div>
-              <ul className="resort-list globe-list">
-                {globeCountries.map((country, index) => (
-                  <li key={country.id}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <button type="button" onClick={() => select(country.id)}>{country.name}</button>
-                  </li>
-                ))}
-              </ul>
+              <HomePanel onSelectCountry={showCountry} />
             </>
           )}
         </aside>

@@ -96,18 +96,101 @@
 .globe-panel p { margin: 6px 0 0; color: #829bad; font-size: 17px; font-weight: 600; }
 .globe-panel .town-heading h2 { font-size: 34px; }
 .globe-panel .town-heading p { font-size: 15px; }
-.globe-list li button {
-  display: block;
-  width: 100%;
-  padding: 10px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-weight: 700;
-  text-align: left;
-  transition: color .2s ease, transform .2s ease;
+// ---- The card with no country chosen (HomePanel.jsx) ----
+.next-trip-kicker { margin: 0 !important; color: #c4523f !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .18em; }
+.next-trip h2, .passport h2 { margin: 0; color: #123653; font-weight: 900; }
+.next-trip.is-empty h2 { margin-top: 8px; font-size: 24px; }
+.next-trip-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: center;
+  margin-top: 10px;
+  .next-trip-emblem { grid-row: span 2; }
+  .next-trip-dates { grid-column: 2 / -1; }
+  h2 { font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
 }
-.globe-list li button:hover, .globe-list li button:focus-visible { color: #5b8db0; transform: translateX(3px); outline: none; }
+.globe-panel .next-trip-dates { margin-top: 2px; font-size: 13px; }
+.next-trip-emblem { width: 56px; height: 56px; padding: 4px; border-radius: 50%; background: #eef4f7; box-sizing: border-box; }
+.next-trip-emblem svg { display: block; width: 100%; height: 100%; }
+.globe-panel .next-trip-count {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 0;
+  color: #b8612d;
+  font-size: 13px;
+  font-weight: 700;
+  strong { font-size: 36px; font-weight: 900; line-height: 1; }
+}
+.next-trip-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  button {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #123653;
+    border-radius: 999px;
+    background: #fff;
+    color: #123653;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  button.is-primary { background: #123653; color: #fff; }
+}
+
+// Countries in one row, swiped sideways.
+.country-strip {
+  display: flex;
+  gap: 8px;
+  margin: 18px -6px 0;
+  padding: 14px 6px 8px;
+  overflow-x: auto;
+  border-top: 1px solid #deeaef;
+  list-style: none;
+  scrollbar-width: none;
+  li { flex: none; }
+  button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 58px; padding: 0; border: 0; background: none; color: #365a70; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  span { width: 50px; height: 50px; padding: 5px; border-radius: 50%; background: #eef4f7; box-sizing: border-box; }
+  svg { display: block; width: 100%; height: 100%; }
+}
+
+.passport {
+  margin-top: 10px;
+  padding: 16px 12px 12px;
+  border: 2px solid #eadfc8;
+  border-radius: 20px;
+  background: #fdf8ec;
+  header { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+  h2 { font-size: 20px; letter-spacing: .06em; }
+  header span { color: #8a7656; font-size: 14px; font-weight: 800; }
+  ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 4px; margin: 14px 0 12px; padding: 0; list-style: none; }
+  li button { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: #a3977f; line-height: 1.3; }
+  li b { margin-top: 4px; font-size: 13px; white-space: nowrap; }
+  li small { font-size: 10px; font-weight: 700; }
+  li button.is-stamped { color: #a8433a; }
+}
+.passport-stamp {
+  width: 100%;
+  max-width: 54px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 2px dashed #d5c8aa;
+  border-radius: 50%;
+  box-sizing: border-box;
+  svg { display: block; width: 100%; height: 100%; opacity: .25; filter: grayscale(1); }
+}
+.is-stamped .passport-stamp {
+  padding: 5px;
+  border: 3px double #c4523f;
+  background: #fff;
+  transform: rotate(-8deg);
+  svg { opacity: 1; filter: none; }
+}
+.passport li:nth-child(even) .is-stamped .passport-stamp { transform: rotate(7deg); }
+.passport-add { width: 100%; padding: 9px; border: 1px dashed #cdbd97; border-radius: 999px; background: none; color: #8a7656; font-size: 14px; font-weight: 700; }
+
 .globe-enter {
   width: 100%;
   margin-top: 6px;
