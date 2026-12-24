@@ -1058,7 +1058,7 @@ span.planner-walking-icon { position: relative; display: block; width: 34px; hei
   50% { transform: translateY(-6px) rotate(5deg); }
 }
 // The plan's time, under their feet.
-.planner-route-clock { padding: 1px 8px; border: 1.5px solid #1f2629; border-radius: 999px; background: #fffdf8; color: #1f2629; font: 600 13px/1.4 "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; z-index: 5; }
+.planner-route-clock { padding: 0 8px 2px; border: 1.5px solid #1f2629; border-radius: 999px; background: #fffdf8; color: #1f2629; font: 600 13px/1.4 "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; z-index: 5; }
 @media (prefers-reduced-motion: reduce) {
   .planner-route-avatar.is-walking img { animation: none; }
 }
