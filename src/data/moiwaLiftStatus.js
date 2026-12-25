@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-moiwa-lift-status.mjs 自動產生，請勿手動修改。
 export const moiwaLiftStatus = {
-  "updatedAt": "2026/12/25 09:13",
+  "updatedAt": "2026/12/25 18:07",
   "sourceUrl": "https://sapporo-moiwa.jp/skiareainformation/#course-guide",
   "lifts": [
     {
