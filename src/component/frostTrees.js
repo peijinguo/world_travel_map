@@ -74,6 +74,14 @@ const limb = (pen, next, x, y, angle, length, width, depth, bark = DARK) => {
       }
     }
   }
+  if (depth === 1) {
+    const reach = 11 + next() * 8;
+    for (const [count, shift, colors] of [[9, 4, ["#7d8da8", "#91a2bb"]], [12, 0, ["#cdd9e7", "#dde6f0"]], [9, -4, ["#ffffff", "#f2f7fc"]]]) {
+      for (let i = 0; i < count; i += 1) {
+        dot(pen, tx + shift * 0.6 + (next() - 0.5) * reach * 2, ty + shift + (next() - 0.5) * reach * 1.4, 1.2 + next() * 2.3, colors[next() > 0.5 ? 0 : 1]);
+      }
+    }
+  }
   if (!depth) return;
   const forks = depth > 3 ? 2 : 2 + Math.floor(next() * 2);
   for (let i = 0; i < forks; i += 1) {
@@ -116,16 +124,16 @@ const fir = (pen, next) => {
       const ex = 128 + across * half;
       const ey = y + 8 + (1 - Math.abs(across)) * 12 + next() * 6;
       const mx = 128 + across * half * 0.5;
-      stroke(pen, [128, y - 18, mx, y - 12, ex, ey], 7, next() > 0.5 ? "#2b3f42" : "#3b5356");
+      stroke(pen, [128, y - 18, mx, y - 12, ex, ey], 7, next() > 0.5 ? "#1b2b38" : "#29404e");
       // Needles under the bough.
       for (let k = 0; k < 7; k += 1) {
         const u = 0.25 + next() * 0.75;
         const nx = 128 + (ex - 128) * u;
         const ny = y - 18 + (ey - y + 18) * u * u;
-        stroke(pen, [nx, ny, nx, ny + 3, nx + (next() - 0.5) * 9, ny + 5 + next() * 8], 1.4, "#31484b");
+        stroke(pen, [nx, ny, nx, ny + 3, nx + (next() - 0.5) * 9, ny + 5 + next() * 8], 1.4, "#1f3240");
       }
       // Snow lying along its upper side.
-      for (let k = 0; k < 9; k += 1) {
+      for (let k = 0; k < 6; k += 1) {
         const u = 0.3 + next() * 0.7;
         const sx = 128 + (ex - 128) * u + (next() - 0.5) * 6;
         const sy = y - 20 + (ey - y + 18) * u * u + (next() - 0.5) * 4;
@@ -155,6 +163,14 @@ export function paintTrees(next) {
       pen.scale(0.86, 0.96);
       pen.translate(-DRAW_W / 2, -DRAW_H);
       draw(pen, next, cell);
+      // One side and the underside in shade, so a crown reads as round.
+      pen.globalCompositeOperation = "source-atop";
+      const round = pen.createLinearGradient(30, 40, DRAW_W - 20, DRAW_H - 40);
+      round.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+      round.addColorStop(0.42, "rgba(255, 255, 255, 0)");
+      round.addColorStop(1, "rgba(46, 66, 104, 0.55)");
+      pen.fillStyle = round;
+      pen.fillRect(-20, 0, DRAW_W + 40, DRAW_H);
       pen.restore();
     }
   }
@@ -174,12 +190,16 @@ export const treeMaterial = (texture) => new THREE.ShaderMaterial({
   vertexShader: /* glsl */ `
     attribute vec4 spot; // foot of the trunk, and height
     attribute float cell;
+    attribute float tone;
     varying vec2 vUv;
+    varying vec3 vLight;
     #include <fog_pars_vertex>
     void main() {
       float column = mod(cell, ${COLUMNS}.0);
       float row = floor(cell / ${COLUMNS}.0);
       vUv = vec2((column + uv.x) / ${COLUMNS}.0, 1.0 - (row + 1.0 - uv.y) / ${ROWS}.0);
+      // Trees in shade are darker and bluer than those in the sun.
+      vLight = mix(vec3(0.82, 0.9, 1.08), vec3(1.0, 1.0, 1.02), clamp((tone - 0.75) / 0.35, 0.0, 1.0)) * pow(tone, 1.6);
       vec4 mvPosition = modelViewMatrix * vec4(spot.xyz, 1.0);
       mvPosition.xy += position.xy * spot.w;
       gl_Position = projectionMatrix * mvPosition;
@@ -189,6 +209,7 @@ export const treeMaterial = (texture) => new THREE.ShaderMaterial({
   fragmentShader: /* glsl */ `
     uniform sampler2D atlas;
     varying vec2 vUv;
+    varying vec3 vLight;
     #include <fog_pars_fragment>
     void main() {
       vec4 texel = texture2D(atlas, vUv);
@@ -198,7 +219,7 @@ export const treeMaterial = (texture) => new THREE.ShaderMaterial({
       float far = max(0.0, log2(max(step.x, step.y)));
       float alpha = texel.a * (1.0 + far * 0.3);
       if (alpha < 0.22) discard;
-      gl_FragColor = vec4(texel.rgb / max(texel.a, 0.001), min(1.0, alpha * 1.3));
+      gl_FragColor = vec4(texel.rgb / max(texel.a, 0.001) * vLight * 0.82, min(1.0, alpha * 1.3));
       #include <colorspace_fragment>
       #include <fog_fragment>
     }
@@ -214,6 +235,7 @@ export const treePatch = (trees, material) => {
   geometry.setAttribute("uv", quad.attributes.uv);
   geometry.setAttribute("spot", new THREE.InstancedBufferAttribute(new Float32Array(trees.flatMap((t) => [t.x, t.y, t.z, t.size])), 4));
   geometry.setAttribute("cell", new THREE.InstancedBufferAttribute(new Float32Array(trees.map((t) => t.cell)), 1));
+  geometry.setAttribute("tone", new THREE.InstancedBufferAttribute(new Float32Array(trees.map((t) => t.tone)), 1));
   geometry.instanceCount = trees.length;
   const box = new THREE.Box3().setFromPoints(trees.map((t) => new THREE.Vector3(t.x, t.y, t.z))).expandByScalar(20);
   geometry.boundingSphere = box.getBoundingSphere(new THREE.Sphere());

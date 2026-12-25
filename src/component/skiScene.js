@@ -7,13 +7,20 @@ import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
 import { mapGestures } from "./mapGestures";
 import { flatShapes, snowBelt } from "./skiGround";
+import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
 const MASK_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d-mask.png`;
 // Heights are stretched a little so a small hill still reads as one.
-const RISE = 1.35;
-const HAZE = "#d6e3ef";
+const RISE = 1.9;
+// Snow under the woods, and groomed snow in the open.
+const FLOOR = "#9ba8bd";
+const PISTE = [235, 240, 248];
+// Where the sun stands: west-south-west, not high.
+const SUN = new THREE.Vector3(-0.8, 0.55, 0.35).normalize();
+// How far down the picture the view is pushed, to leave room for the sky.
+const SKY = 0.13;
 
 // The same woods every visit.
 const random = (seed) => () => {
@@ -53,8 +60,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     return top * (1 - fz + row) + low * (fz - row);
   });
 
-  // Ground height under a point given in metres from the north-west corner.
-  const ground = (x, z) => {
+  // Decimetres under a point on the hill's own grid.
+  const fine = (x, z) => {
     const fx = THREE.MathUtils.clamp((x / width) * (cols - 1), 0, cols - 1.001);
     const fz = THREE.MathUtils.clamp((z / depth) * (rows - 1), 0, rows - 1.001);
     const c = Math.floor(fx);
@@ -64,7 +71,27 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     const at = (row, col) => heights[row * cols + col];
     const top = at(r, c) * (1 - tx) + at(r, c + 1) * tx;
     const low = at(r + 1, c) * (1 - tx) + at(r + 1, c + 1) * tx;
-    return ((top * (1 - tz) + low * tz - base) / 10) * RISE;
+    return top * (1 - tz) + low * tz;
+  };
+  // Ground height under a point given in metres from the north-west corner of
+  // the hill. Outside it, the coarser country takes over within 200 m.
+  const ground = (x, z) => {
+    const cx = THREE.MathUtils.clamp(x, 0, width);
+    const cz = THREE.MathUtils.clamp(z, 0, depth);
+    const away = Math.hypot(x - cx, z - cz);
+    let h = fine(cx, cz);
+    if (away > 0) h = sample(data.around, x, z) + (h - sample(data.around, cx, cz)) * Math.max(0, 1 - away / 200);
+    return ((h - base) / 10) * RISE;
+  };
+  // How much light a spot catches: slopes turned to the sun and ridges are
+  // bright, gullies and the far side dim. It is what gives the hill its shape.
+  const relief = (x, z) => {
+    const e = 28;
+    const nx = -(ground(x + e, z) - ground(x - e, z)) / (2 * e);
+    const nz = -(ground(x, z + e) - ground(x, z - e)) / (2 * e);
+    const lit = (nx * SUN.x + SUN.y + nz * SUN.z) / Math.hypot(nx, 1, nz);
+    const ridge = ground(x, z) - (ground(x + 90, z) + ground(x - 90, z) + ground(x, z + 90) + ground(x, z - 90)) / 4;
+    return THREE.MathUtils.clamp(1 + (lit - SUN.y) * 1.15 + ridge * 0.024, 0.58, 1.14);
   };
   const place = (x, z, lift = 0) => new THREE.Vector3(x - width / 2, ground(x, z) + lift, z - depth / 2);
 
@@ -90,10 +117,12 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   holder.append(renderer.domElement, labels);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(HAZE, 2200, 5200);
-  scene.add(new THREE.HemisphereLight("#f4f8ff", "#7f93ad", 2.1));
-  const sun = new THREE.DirectionalLight("#fff1dc", 1.5);
-  sun.position.set(-1, 0.75, 0.55);
+  scene.fog = new THREE.Fog(HAZE, 2400, 14000);
+  scene.add(new THREE.HemisphereLight("#e2eaf8", "#737f97", 1.85));
+  const sun = new THREE.DirectionalLight("#fff0da", 1.6);
+  sun.position.copy(SUN);
+  const sky = skyDome();
+  scene.add(sky);
   scene.add(sun);
 
   // Trees everywhere the ground is not cleared.
@@ -104,22 +133,40 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     for (let x = SPACING; x < width - SPACING; x += SPACING) {
       const tx = x + (next() - 0.5) * SPACING;
       const tz = z + (next() - 0.5) * SPACING;
-      const size = 15 + next() * 10;
+      const size = 14 + next() ** 1.4 * 13;
       // Firs grow in stands among the broadleaves.
-      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.8;
-      if ([[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].some(([dx, dz]) => masked(tx + dx, tz + dz))) continue;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.15;
+      // The woods' edge wanders in and out, not along the ruled line of the cut.
+      const wx = tx + Math.sin(tz / 23) * 6 + Math.sin(tz / 61) * 7;
+      const wz = tz + Math.cos(tx / 19) * 6 + Math.cos(tx / 53) * 7;
+      if (masked(tx, tz) && masked(wx, wz)) continue;
+      if ([[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4]].filter(([dx, dz]) => masked(wx + dx, wz + dz)).length > 1) continue;
+      if (data.runs.some((run) => run.points.some(([px, pz]) => Math.hypot(tx - px, tz - pz) < 9))) continue;
       trees.push({ x: tx, z: tz, size, kind: fir ? "fir" : "broadleaf" });
+    }
+  }
+
+  // The woods go on past the edge of the hill, thinner and without shadows.
+  const WIDE = 21;
+  for (let z = -620; z < depth + 1600; z += WIDE) {
+    for (let x = -720; x < width + 720; x += WIDE) {
+      const tx = x + (next() - 0.5) * WIDE;
+      const tz = z + (next() - 0.5) * WIDE;
+      if (tx > SPACING && tx < width - SPACING && tz > SPACING && tz < depth - SPACING) continue;
+      if (Math.sin(tx / 210) + Math.cos(tz / 170) + next() * 1.6 < -0.5) continue;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.15;
+      trees.push({ x: tx, z: tz, size: 18 + next() * 11, kind: fir ? "fir" : "broadleaf", outer: true });
     }
   }
 
   // Low brush where the woods meet open snow.
   const around = (x, z, r) => [[r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => masked(x + dx, z + dz));
   const brush = [];
-  for (let z = 6; z < depth - 6; z += 6) {
-    for (let x = 6; x < width - 6; x += 6) {
-      const bx = x + (next() - 0.5) * 6;
-      const bz = z + (next() - 0.5) * 6;
-      const size = 5 + next() * 4;
+  for (let z = 9; z < depth - 9; z += 9) {
+    for (let x = 9; x < width - 9; x += 9) {
+      const bx = x + (next() - 0.5) * 11;
+      const bz = z + (next() - 0.5) * 11;
+      const size = 5 + next() * 6;
       if (masked(bx, bz) || around(bx, bz, 2) || !around(bx, bz, 9)) continue;
       brush.push({ x: bx, z: bz, size, kind: "bush" });
     }
@@ -131,7 +178,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   skin.height = Math.round((skin.width * depth) / width);
   const pen = skin.getContext("2d");
   const scale = skin.width / width;
-  pen.fillStyle = "#cbd8e8";
+  pen.fillStyle = FLOOR;
   pen.fillRect(0, 0, skin.width, skin.height);
   const tint = (channel, color, blur) => {
     const layer = document.createElement("canvas");
@@ -146,56 +193,102 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     pen.drawImage(layer, 0, 0, skin.width, skin.height);
     pen.filter = "none";
   };
-  tint(0, [250, 252, 255], 4);
-  pen.fillStyle = "rgba(64, 90, 126, 0.08)";
+  tint(0, PISTE, 5);
+  // Corduroy left by the grooming machines, running down each run.
+  pen.lineCap = "round";
+  pen.lineJoin = "round";
+  for (const run of data.runs) {
+    for (const [shift, color] of [[-0.3, "rgba(255,255,255,0.22)"], [0, "rgba(120,142,178,0.12)"], [0.3, "rgba(255,255,255,0.22)"]]) {
+      pen.strokeStyle = color;
+      pen.lineWidth = run.width * 0.14 * scale;
+      pen.beginPath();
+      run.points.forEach(([x, z], i) => pen[i ? "lineTo" : "moveTo"]((x + shift * run.width) * scale, z * scale));
+      pen.stroke();
+    }
+  }
+  pen.fillStyle = "rgba(54, 70, 102, 0.18)";
   for (const tree of trees) {
+    if (tree.outer) continue;
     pen.beginPath();
     pen.ellipse((tree.x + 4) * scale, (tree.z - 2) * scale, tree.size * 0.36 * scale, tree.size * 0.2 * scale, -0.5, 0, Math.PI * 2);
     pen.fill();
   }
-  const texture = new THREE.CanvasTexture(skin);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-
-  const terrain = new THREE.PlaneGeometry(width, depth, cols - 1, rows - 1);
-  terrain.rotateX(-Math.PI / 2);
-  const positions = terrain.attributes.position;
-  for (let i = 0; i < positions.count; i += 1) positions.setY(i, ((heights[i] - base) / 10) * RISE);
+  // One sheet of ground from the hill out into the country: fine over the hill,
+  // coarse around it, so there is no edge to see and no crack between the two.
+  const { around: country } = data;
+  const steps = (from, to, step) => {
+    const count = Math.max(1, Math.round((to - from) / step));
+    return Array.from({ length: count }, (_, i) => from + ((to - from) * i) / count);
+  };
+  const xs = [...steps(country.x, 0, 45), ...steps(0, width, width / (cols - 1)), ...steps(width, country.x + country.width, 45), country.x + country.width];
+  const zs = [...steps(country.z, 0, 45), ...steps(0, depth, depth / (rows - 1)), ...steps(depth, country.z + country.depth, 45), country.z + country.depth];
+  const vertices = [];
+  const uvs = [];
+  const shades = [];
+  for (const z of zs) {
+    for (const x of xs) {
+      vertices.push(x - width / 2, ground(x, z), z - depth / 2);
+      uvs.push((x - country.x) / country.width, 1 - (z - country.z) / country.depth);
+      const light = relief(x, z);
+      // Shade on snow is blue.
+      shades.push(light ** 1.3, light ** 1.16, light);
+    }
+  }
+  const inner = [];
+  const outer = [];
+  for (let j = 0; j < zs.length - 1; j += 1) {
+    for (let i = 0; i < xs.length - 1; i += 1) {
+      const a = j * xs.length + i;
+      const b = a + xs.length;
+      const list = xs[i] > -1 && xs[i + 1] < width + 1 && zs[j] > -1 && zs[j + 1] < depth + 1 ? inner : outer;
+      list.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  }
+  const terrain = new THREE.BufferGeometry();
+  terrain.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+  terrain.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  terrain.setAttribute("color", new THREE.Float32BufferAttribute(shades, 3));
+  terrain.setIndex([...inner, ...outer]);
+  terrain.addGroup(0, inner.length, 0);
+  terrain.addGroup(inner.length, outer.length, 1);
   terrain.computeVertexNormals();
-  const snow = new THREE.MeshLambertMaterial({ map: texture });
   const grain = snowGrain(random(7));
-  snowGrain.apply(snow, grain);
-  scene.add(new THREE.Mesh(terrain, snow));
+  const painted = (canvas) => {
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const material = new THREE.MeshLambertMaterial({ map, vertexColors: true });
+    snowGrain.apply(material, grain);
+    return material;
+  };
+  const snow = painted(skin);
+  // The hill's picture covers only the hill's part of the sheet.
+  snow.map.repeat.set(country.width / width, country.depth / depth);
+  snow.map.offset.set(country.x / width, 1 - (country.z + country.depth) / depth);
+  const woods = painted(woodsPicture(country, { width, depth, floor: FLOOR, next: random(11), size: Math.min(2048, renderer.capabilities.maxTextureSize) }));
+  scene.add(new THREE.Mesh(terrain, [snow, woods]));
+  scene.add(farMountains(data.far, country, { width, depth, base, rise: RISE, next: random(3) }));
 
   // Roads, parking and the play areas are shapes of their own laid on the
   // snow, not paint on the ground picture, so their edges stay sharp close up.
   flatShapes(scene, data, { width, depth, ground });
 
-  // The cut sides of the block, so its edge does not look like paper.
-  const rim = [];
-  const edge = (count, point) => {
-    for (let i = 0; i < count - 1; i += 1) {
-      const a = point(i / (count - 1));
-      const b = point((i + 1) / (count - 1));
-      const under = (v) => new THREE.Vector3(v.x, -60, v.z);
-      rim.push(a, under(a), b, b, under(a), under(b));
-    }
-  };
-  edge(cols, (t) => place(t * width, 0));
-  edge(cols, (t) => place(width * (1 - t), depth));
-  edge(rows, (t) => place(0, depth * (1 - t)));
-  edge(rows, (t) => place(width, depth * t));
-  scene.add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(rim), new THREE.MeshBasicMaterial({ color: "#8fa5bd", side: THREE.DoubleSide })));
-
   const pictures = paintTrees(next);
   pictures.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const frost = treeMaterial(pictures);
-  const PATCHES = 4;
+  const PATCHES = 7;
+  const reach = { x: -740, z: -640, w: width + 1480, d: depth + 2260 };
+  // Patches of light and shade through the woods.
+  const mottle = (x, z) => (Math.sin(x / 71 + Math.sin(z / 53) * 2) + Math.cos(z / 88 + x / 190)) * 0.06;
   const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
   for (const tree of [...trees, ...brush]) {
     const at = place(tree.x, tree.z, -0.5);
-    patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)]
-      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.kind, next) });
+    if (tree.outer) at.y -= 1.5;
+    const column = THREE.MathUtils.clamp(Math.floor(((tree.x - reach.x) / reach.w) * PATCHES), 0, PATCHES - 1);
+    const row = THREE.MathUtils.clamp(Math.floor(((tree.z - reach.z) / reach.d) * PATCHES), 0, PATCHES - 1);
+    const tone = relief(tree.x, tree.z) + mottle(tree.x, tree.z) + (next() - 0.5) * 0.14;
+    patches[row * PATCHES + column]
+      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.kind, next), tone, outer: tree.outer });
   }
   // The sun's side is west-south-west: shade falls the other way.
   const SHADE = new THREE.Vector2(0.87, -0.48).normalize();
@@ -204,19 +297,24 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   scene.add(shadows);
   for (const list of patches) {
     if (!list.length) continue;
-    for (const tree of list) {
+    const near = list.filter((tree) => !tree.outer);
+    for (const tree of near) {
       const rise = (dx, dz) => ground(tree.x + width / 2 + dx, tree.z + depth / 2 + dz) - tree.y - 0.5;
       const length = tree.size * 0.8;
       const half = tree.size * 0.67;
       tree.along = [SHADE.x * length, rise(SHADE.x * length, SHADE.y * length), SHADE.y * length];
       tree.across = [-SHADE.y * half, rise(-SHADE.y * half / 2, SHADE.x * half / 2) * 2, SHADE.x * half];
     }
-    shadows.add(shadowPatch(list, shade));
+    if (near.length) shadows.add(shadowPatch(near, shade));
     scene.add(treePatch(list, frost));
   }
 
   // Buildings from their footprints: walls, and a roof slab in their colour.
-  const block = (points, from, to, color) => {
+  // grow: the outline scaled about its middle, for trim that stands proud of the
+  // wall or snow that stops short of the eaves.
+  const block = (outline, from, to, color, grow = 1) => {
+    const [cx, cz] = [0, 1].map((k) => outline.reduce((sum, point) => sum + point[k], 0) / outline.length);
+    const points = outline.map(([x, z]) => [cx + (x - cx) * grow, cz + (z - cz) * grow]);
     const shape = new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x - width / 2, depth / 2 - z)));
     const geometry = new THREE.ExtrudeGeometry(shape, { depth: to - from, bevelEnabled: false });
     geometry.rotateX(-Math.PI / 2).translate(0, from, 0);
@@ -225,7 +323,10 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   for (const { points, height, wall, roof } of data.buildings) {
     const floor = Math.min(...points.map(([x, z]) => ground(x, z)));
     block(points, floor - 2, floor + height, wall);
-    block(points, floor + height, floor + height + 2, roof);
+    block(points, floor + height, floor + height + 1.4, roof, 1.06);
+    block(points, floor + height + 1.4, floor + height + 2.3, "#eef3fa", 0.9);
+    // A row of windows to each storey.
+    for (let storey = 2.4; storey < height - 2; storey += 4.5) block(points, floor + storey, floor + storey + 1.7, "#4d617f", 1.012);
   }
   // Cabins: timber walls, a door and lit windows, and a pitched roof under snow.
   const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });
@@ -261,17 +362,20 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   }
   // Snow escalators: rubber belts lying on the snow.
   for (const ends of data.carpets) snowBelt(scene, ends, { place });
-  const rope = new THREE.MeshLambertMaterial({ color: "#d8332c" });
+  const post = new THREE.MeshLambertMaterial({ color: "#4a5568" });
+  const cord = [];
   for (const [[ax, az], [bx, bz]] of data.ropes) {
-    const steps = 6;
-    for (let i = 0; i < steps; i += 1) {
-      const from = place(ax + ((bx - ax) * i) / steps, az + ((bz - az) * i) / steps, 2);
-      const to = place(ax + ((bx - ax) * (i + 1)) / steps, az + ((bz - az) * (i + 1)) / steps, 2);
-      const piece = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, from.distanceTo(to)), rope);
-      piece.position.copy(from).lerp(to, 0.5);
-      piece.lookAt(to);
-      scene.add(piece);
+    const count = Math.max(2, Math.round(Math.hypot(bx - ax, bz - az) / 6));
+    const points = [];
+    for (let i = 0; i <= count; i += 1) {
+      const x = ax + ((bx - ax) * i) / count;
+      const z = az + ((bz - az) * i) / count;
+      const pole = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.8, 0.3), post);
+      pole.position.copy(place(x, z, 0.9));
+      scene.add(pole);
+      points.push(place(x, z, 1.7));
     }
+    cord.push(points);
   }
 
   const lineMaterials = [];
@@ -294,11 +398,13 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       place(ax + ((x - ax) * s) / steps, az + ((z - az) * s) / steps, 2.5));
   });
 
+  for (const points of cord) line(points, "#d8463c", 1.4, 1);
+
   const tags = [];
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
     element.className = `ski3d-label${extra.course ? "" : extra.place ? " is-place" : " is-lift"}`;
-    element.textContent = text;
+    element.textContent = extra.course ? text.replace(/コース$/, "") : text;
     if (extra.course) {
       element.type = "button";
       element.style.setProperty("--dot", extra.color);
@@ -317,7 +423,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     const points = drape(run.points);
     const color = LEVEL_COLORS[run.level];
     const rimLine = line(points, "#ffffff", 7, 1, run.dashed);
-    const core = line(points, color, 4, 2, run.dashed);
+    const core = line(points, color, 3.4, 2, run.dashed);
+    rimLine.visible = false;
     if (run.label) tag(run.course, points[Math.floor((points.length - 1) * run.label)], 1, { course: run.course, color });
     return { course: run.course, rim: rimLine, core };
   });
@@ -334,7 +441,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   // Look up the hill from the base side, as the resort's own map does.
   const spots = [...data.runs.flatMap((run) => run.points), ...data.places.map((spot) => spot.at)].map(([x, z]) => place(x, z));
   const middle = new THREE.Box3().setFromPoints(spots).getCenter(new THREE.Vector3());
-  const camera = new THREE.PerspectiveCamera(36, 1, 10, 12000);
+  const camera = new THREE.PerspectiveCamera(42, 1, 10, 32000);
   let moving = false;
   let queued = 0;
   const redraw = () => { queued ||= requestAnimationFrame(draw); };
@@ -347,19 +454,35 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   const { state } = hands;
 
   const HEADING = THREE.MathUtils.degToRad(24);
-  const POLAR = THREE.MathUtils.degToRad(48);
+  const POLAR = THREE.MathUtils.degToRad(62);
   // Stand just far enough back that every run is in the picture.
   const frame = () => {
     Object.assign(state, { polar: POLAR, heading: HEADING });
-    state.target.copy(middle);
-    for (state.distance = 900; state.distance < 4000; state.distance += 60) {
-      camera.position.setFromSphericalCoords(state.distance, POLAR, HEADING).add(middle);
-      camera.lookAt(middle);
-      camera.updateMatrixWorld();
-      if (spots.every((spot) => {
-        const seen = spot.clone().project(camera);
-        return Math.abs(seen.x) < 0.94 && seen.y < 0.72 && seen.y > -0.74;
-      })) break;
+    const away = new THREE.Vector3(-Math.sin(HEADING), 0, -Math.cos(HEADING));
+    const seen = new THREE.Vector3();
+    for (state.distance = 800; state.distance < 4000; state.distance += 60) {
+      state.target.copy(middle);
+      let across = 0;
+      let top = 0;
+      let bottom = 0;
+      // Slide along the ground until the hill sits a little below the middle,
+      // then see whether all of it is in.
+      for (let pass = 0; pass < 6; pass += 1) {
+        camera.position.setFromSphericalCoords(state.distance, POLAR, HEADING).add(state.target);
+        camera.lookAt(state.target);
+        camera.updateMatrixWorld();
+        across = 0;
+        top = -9;
+        bottom = 9;
+        for (const spot of spots) {
+          seen.copy(spot).project(camera);
+          across = Math.max(across, Math.abs(seen.x));
+          top = Math.max(top, seen.y);
+          bottom = Math.min(bottom, seen.y);
+        }
+        state.target.addScaledVector(away, ((top + bottom) / 2 - 0.02) * state.distance * 0.3);
+      }
+      if (across < 1.08 && top < 0.62 && bottom > -0.76) break;
     }
     hands.apply();
   };
@@ -368,7 +491,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   function draw() {
     queued = 0;
     // Shade is too small to see from far off, and costs a phone to draw.
-    shadows.visible = !moving && state.distance < 650;
+    shadows.visible = !moving && state.distance < 1000;
+    sky.position.copy(camera.position);
     renderer.render(scene, camera);
     // The compass needle in the toolbar follows the view.
     holder.parentElement.style.setProperty("--north", `${state.heading}rad`);
@@ -385,7 +509,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       item.size ||= [element.offsetWidth, element.offsetHeight];
       const halfW = item.size[0] / 2;
       const tall = item.size[1];
-      const onScreen = x >= 0 && x <= w;
+      // Lifts and facilities are named only once the view has come close.
+      const onScreen = x >= 0 && x <= w && (item.priority < 2 || (item.priority < 4 ? state.distance < 800 : state.distance < 330));
       x = THREE.MathUtils.clamp(x, halfW + 4, Math.max(halfW + 4, w - halfW - 4));
       // Above its spot; if another tag is there, try stacking higher or below,
       // and for a run (never to be left out if it can be helped) to one side.
@@ -414,7 +539,10 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     if (!w || !h) return;
     renderer.setSize(w, h);
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    // An upright phone gets a wider lens, so the whole hill and a strip of
+    // sky fit without standing far off.
+    camera.fov = w / h < 0.8 ? 52 : 42;
+    camera.setViewOffset(w, h, 0, -Math.round(h * SKY), w, h);
     lineMaterials.forEach((material) => material.resolution.set(w, h));
     if (!framed) { framed = true; frame(); }
     redraw();
@@ -438,7 +566,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     foot() {
       const [x, z] = data.carpets[1][0];
       state.target.copy(place(x + 18, z + 8));
-      Object.assign(state, { distance: holder.clientWidth < 600 ? 430 : 300, polar: THREE.MathUtils.degToRad(46), heading: HEADING });
+      Object.assign(state, { distance: holder.clientWidth < 600 ? 430 : 300, polar: THREE.MathUtils.degToRad(57), heading: HEADING });
       hands.apply();
     },
     zoom: (factor) => hands.zoom(factor),
@@ -446,9 +574,10 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       picked = course;
       for (const run of runs) {
         const on = run.course === course;
-        run.core.material.linewidth = on ? 7 : 4;
-        run.rim.material.linewidth = on ? 12 : 7;
-        run.core.material.opacity = run.rim.material.opacity = course && !on ? 0.35 : 1;
+        run.core.material.linewidth = on ? 6 : 3.4;
+        run.rim.material.linewidth = 10;
+        run.rim.visible = on;
+        run.core.material.opacity = course && !on ? 0.35 : 1;
       }
       redraw();
     },
@@ -458,9 +587,11 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       hands.dispose();
       scene.traverse((object) => {
         object.geometry?.dispose();
-        object.material?.dispose?.();
+        for (const material of [object.material].flat()) {
+          material?.map?.dispose();
+          material?.dispose?.();
+        }
       });
-      texture.dispose();
       pictures.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

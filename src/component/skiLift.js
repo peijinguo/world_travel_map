@@ -96,7 +96,7 @@ export function buildLift(scene, points, { place, line }) {
   chair.frame.dispose();
   chair.seat.dispose();
 
-  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#c9382b"], ["pad", "#f2bd1d"]]) {
+  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"]]) {
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), solid(color)));
     parts[name].forEach((geometry) => geometry.dispose());
   }

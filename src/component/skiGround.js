@@ -4,13 +4,13 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // Things that lie flat on the snow. Each follows the ground a little above it,
 // with its own crisp outline. Points are metres from the north-west corner.
 export function flatShapes(scene, data, { width, depth, ground }) {
-  const lay = (triangles, color, lift) => {
+  const lay = (triangles, color, lift, opacity = 1) => {
     const positions = new Float32Array(triangles.flatMap(([x, z]) => [x - width / 2, ground(x, z) + lift, z - depth / 2]));
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     // Lit as level snow, whichever way each sliver was wound.
     geometry.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(positions.length).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
-    const material = new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -lift * 4, polygonOffsetUnits: -lift * 4 });
+    const material = new THREE.MeshLambertMaterial({ color, opacity, transparent: opacity < 1, depthWrite: opacity === 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -lift * 4, polygonOffsetUnits: -lift * 4 });
     material.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\nnormal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);");
     };
@@ -53,17 +53,18 @@ export function flatShapes(scene, data, { width, depth, ground }) {
   };
   const closed = (outline) => [...outline, outline[0]];
 
-  // Ploughed snow: paler than any run colour, with a kerb of banked snow.
+  // Ploughed snow: only a little greyer than the snow around it.
   for (const outline of data.parking) {
-    lay(fill(outline), "#b9c4d4", 0.6);
-    lay(band(closed(outline), 0.7), "#8694ab", 0.9);
+    lay(fill(outline), "#b3bfd2", 0.6);
+    lay(band(closed(outline), 0.5), "#8e9db6", 0.9);
   }
   // Both kerbs first, then every road surface, so junctions join cleanly.
-  for (const { points, width: across } of data.roads) lay(band(points, across / 2 + 0.9), "#8694ab", 0.8);
-  for (const { points, width: across } of data.roads) lay(band(points, across / 2), "#c3ccda", 1.1);
+  for (const { points, width: across } of data.roads) lay(band(points, across / 2 + 0.6), "#93a2ba", 0.8);
+  for (const { points, width: across } of data.roads) lay(band(points, across / 2), "#bac6d8", 1.1);
+  // Play areas: a faint wash with a fine edge, not a painted slab.
   for (const { points, color } of data.areas) {
-    lay(fill(points), color, 1.2);
-    lay(band(closed(points), 0.45), new THREE.Color(color).multiplyScalar(0.55), 1.5);
+    lay(fill(points), color, 1.2, 0.34);
+    lay(band(closed(points), 0.22), new THREE.Color(color).multiplyScalar(0.7), 1.5);
   }
 }
 
@@ -71,7 +72,7 @@ export function flatShapes(scene, data, { width, depth, ground }) {
 // snow, finely ribbed, with a low rail each side, a return roller at the foot
 // and the drive housing at the top. No roof: the official map shows none.
 export function snowBelt(scene, [[ax, az], [bx, bz]], { place }) {
-  const HALF = 1.5;
+  const HALF = 0.9;
   const length = Math.hypot(bx - ax, bz - az);
   const along = [(bx - ax) / length, (bz - az) / length];
   const side = [-along[1], along[0]];
@@ -95,16 +96,14 @@ export function snowBelt(scene, [[ax, az], [bx, bz]], { place }) {
     beam(parts.rubber, at(from, 0, 1.6), at(to, 0, 1.6), HALF * 2, 0.35);
     for (const s of [-1, 1]) {
       beam(parts.rail, at(from, s * (HALF + 0.2), 2.05), at(to, s * (HALF + 0.2), 2.05), 0.22, 0.5);
-      beam(parts.rail, at(from, s * (HALF + 0.2), 3), at(to, s * (HALF + 0.2), 3), 0.12, 0.12);
-      beam(parts.case, at(from, s * (HALF + 0.2), 1.6), at(from, s * (HALF + 0.2), 3), 0.14, 0.14);
-    }
+          }
   }
   for (let d = 0.6; d < length - 0.4; d += 0.55) beam(parts.rib, at(d, -HALF + 0.12, 1.82), at(d, HALF - 0.12, 1.82), 0.12, 0.05);
   const block = (list, d, w, h, deep, lift) => list.push(new THREE.BoxGeometry(w, h, deep).rotateY(turn).translate(...at(d, 0, lift).toArray()));
   block(parts.case, -0.5, HALF * 2 + 0.8, 0.8, 1.2, 1.5); // foot roller
-  block(parts.case, length + 1, HALF * 2 + 0.9, 1.8, 2.2, 2); // drive housing
+  block(parts.case, length + 0.6, HALF * 2 + 0.6, 1.2, 1.4, 1.8); // drive housing
 
-  for (const [name, color] of [["rubber", "#3a414c"], ["rib", "#5b6472"], ["rail", "#aab4c2"], ["case", "#3f6f9f"]]) {
+  for (const [name, color] of [["rubber", "#4a5261"], ["rib", "#5b6472"], ["rail", "#97a3b5"], ["case", "#47688c"]]) {
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), new THREE.MeshLambertMaterial({ color })));
     parts[name].forEach((geometry) => geometry.dispose());
   }

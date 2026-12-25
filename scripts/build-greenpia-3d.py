@@ -4,7 +4,7 @@ Heights: GSI elevation tiles. Runs and lifts: public/ski-map/japan-ski.geojson
 (OpenStreetMap). Cleared ground and buildings were traced by hand over GSI
 aerial photos. Run by hand: python3 scripts/build-greenpia-3d.py
 """
-import io, json, math, urllib.request
+import io, json, math, urllib.error, urllib.request
 from PIL import Image, ImageDraw
 
 # The area modelled, and the window the tracing below was made in (1 px ~ 1 m).
@@ -28,19 +28,28 @@ def traced(x, y):
 tiles = {}
 
 
-def height(lon, lat, z=14):
+def height(lon, lat, z=14, sea=None):
     n = 2 ** z
     x = (lon + 180) / 360 * n - 0.5 / 256
     y = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - 0.5 / 256
 
     def pixel(px, py):
-        key = (px // 256, py // 256)
+        key = (z, px // 256, py // 256)
         if key not in tiles:
-            url = f"https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{key[0]}/{key[1]}.png"
-            tiles[key] = Image.open(io.BytesIO(urllib.request.urlopen(url).read())).convert("RGB")
+            url = f"https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{key[1]}/{key[2]}.png"
+            try:
+                raw = urllib.request.urlopen(url).read()
+                tiles[key] = Image.open(io.BytesIO(raw)).convert("RGB")
+            except urllib.error.HTTPError as error:
+                # Open sea has no tile at all.
+                if error.code != 404 or sea is None:
+                    raise
+                tiles[key] = Image.new("RGB", (256, 256), (128, 0, 0))
         r, g, b = tiles[key].getpixel((px % 256, py % 256))
         v = r * 65536 + g * 256 + b
         if v == 2 ** 23:
+            if sea is not None:
+                return sea
             raise ValueError("no elevation data here")
         return (v if v < 2 ** 23 else v - 2 ** 24) * 0.01
 
@@ -106,6 +115,20 @@ def path(lines):
         out += [metres(p) for p in line][1 if out else 0:]
     return out
 
+
+def layer(west, east, south, north, step, z):
+    """A coarser sheet of country around the hill, placed in the same metres."""
+    x, y = metres([west, north])
+    w, d = (east - west) * M_LON, (north - south) * M_LAT
+    across, down = int(w // step) + 1, int(d // step) + 1
+    values = [round(height(west + (east - west) * c / (across - 1), north - (north - south) * r / (down - 1), z, sea=0.0) * 10)
+              for r in range(down) for c in range(across)]
+    return {"x": x, "z": y, "width": round(w, 1), "depth": round(d, 1), "cols": across, "rows": down, "heights": values}
+
+
+# The country round about, and the mountains on the horizon.
+around = layer(WEST - 0.02, EAST + 0.02, SOUTH - 0.022, NORTH + 0.022, 60, 14)
+far = layer(140.46, 140.74, 41.93, 42.17, 230, 11)
 
 # level: easy (green), hard (red), expert (black). width: metres of cleared snow.
 runs = [
@@ -223,9 +246,10 @@ def stroke(d, points, width):
 for polygon in CLEARINGS:
     draw.polygon([pix(traced(*p)) for p in polygon], fill=255)
 for run in runs:
-    stroke(draw, run["points"], run["width"])
+    # Cut wider than the run itself, so it reads as a corridor from far off.
+    stroke(draw, run["points"], run["width"] * 1.4)
 for lift in lifts:
-    stroke(draw, lift["points"], 16)
+    stroke(draw, lift["points"], 26)
 roads = ImageDraw.Draw(road)
 for line, width in ROADS:
     stroke(roads, [metres(p) for p in line], width + 3)
@@ -248,7 +272,7 @@ areas = [{"points": [traced(*p) for p in outline], "color": color} for outline, 
 places = [{"at": traced(*at), "name": name, "up": up, "priority": priority} for at, name, up, priority in PLACES]
 with open("public/ski-map/greenpia-3d.json", "w", encoding="utf-8") as f:
     json.dump({"width": round(width_m, 1), "depth": round(depth_m, 1), "cols": cols, "rows": rows,
-               "heights": heights, "runs": runs, "lifts": lifts, "buildings": buildings,
+               "heights": heights, "around": around, "far": far, "runs": runs, "lifts": lifts, "buildings": buildings,
                "carpets": carpets, "ropes": ropes, "roads": road_lines, "parking": parking, "huts": huts, "areas": areas, "places": places},
               f, ensure_ascii=False, separators=(",", ":"))
 print(cols, rows, min(heights) / 10, max(heights) / 10)
