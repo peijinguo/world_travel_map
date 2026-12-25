@@ -4,6 +4,7 @@ import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { paintTrees, treeCell, treeMaterial, treePatch } from "./frostTrees";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
@@ -24,40 +25,6 @@ const loadImage = (url) => new Promise((resolve, reject) => {
   image.onerror = () => reject(new Error(`cannot load ${url}`));
   image.src = url;
 });
-
-const paint = (geometry, color) => {
-  const tone = new THREE.Color(color);
-  const flat = geometry.index ? geometry.toNonIndexed() : geometry;
-  const count = flat.attributes.position.count;
-  const colors = new Float32Array(count * 3);
-  for (let i = 0; i < count; i += 1) tone.toArray(colors, i * 3);
-  flat.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  flat.deleteAttribute("uv");
-  return flat;
-};
-
-// A snow-laden fir and a frosted bare tree, one unit tall. Tens of thousands
-// are drawn every frame, so each is only a couple of dozen triangles.
-const firShape = () => mergeGeometries([
-  paint(new THREE.ConeGeometry(0.3, 0.5, 5, 1, true).translate(0, 0.33, 0), "#4f6663"),
-  paint(new THREE.ConeGeometry(0.23, 0.42, 5, 1, true).translate(0, 0.57, 0), "#8ea3a8"),
-  paint(new THREE.ConeGeometry(0.15, 0.36, 5, 1, true).translate(0, 0.82, 0), "#e4edf3"),
-]);
-const frostShape = (next) => {
-  const crown = new THREE.IcosahedronGeometry(0.3, 0);
-  const points = crown.attributes.position;
-  // Lumpy, not a ball: the same corner moves the same way on every face.
-  for (let i = 0; i < points.count; i += 1) {
-    const [x, y, z] = [points.getX(i), points.getY(i), points.getZ(i)];
-    const swell = 1 + 0.35 * Math.sin(x * 37 + y * 53 + z * 71);
-    points.setXYZ(i, x * swell, y * swell * 1.15 + 0.66, z * swell);
-  }
-  crown.computeVertexNormals();
-  return mergeGeometries([
-    paint(new THREE.CylinderGeometry(0.03, 0.05, 0.55, 3, 1, true).translate(0, 0.27, 0), "#6d625c"),
-    paint(crown, next() > 0.5 ? "#dfe7ee" : "#d3dde6"),
-  ]);
-};
 
 export async function createSkiScene(holder, { onPick }) {
   const [data, maskImage] = await Promise.all([
@@ -135,12 +102,11 @@ export async function createSkiScene(holder, { onPick }) {
     for (let x = SPACING; x < width - SPACING; x += SPACING) {
       const tx = x + (next() - 0.5) * SPACING;
       const tz = z + (next() - 0.5) * SPACING;
-      const size = 10 + next() * 7;
-      const turn = next() * Math.PI * 2;
+      const size = 13 + next() * 9;
       // Firs grow in stands among the broadleaves.
       const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.5;
       if ([[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].some(([dx, dz]) => masked(tx + dx, tz + dz))) continue;
-      trees.push({ x: tx, z: tz, size, turn, fir });
+      trees.push({ x: tx, z: tz, size, fir });
     }
   }
 
@@ -150,7 +116,7 @@ export async function createSkiScene(holder, { onPick }) {
   skin.height = Math.round((1024 * depth) / width);
   const pen = skin.getContext("2d");
   const scale = skin.width / width;
-  pen.fillStyle = "#cbd8e6";
+  pen.fillStyle = "#b4c4d8";
   pen.fillRect(0, 0, skin.width, skin.height);
   const tint = (channel, color, blur) => {
     const layer = document.createElement("canvas");
@@ -166,10 +132,10 @@ export async function createSkiScene(holder, { onPick }) {
     pen.filter = "none";
   };
   tint(0, [250, 252, 255], 4);
-  pen.fillStyle = "rgba(70, 96, 130, 0.2)";
+  pen.fillStyle = "rgba(52, 78, 114, 0.26)";
   for (const tree of trees) {
     pen.beginPath();
-    pen.ellipse((tree.x + 3) * scale, (tree.z - 2) * scale, tree.size * 0.34 * scale, tree.size * 0.22 * scale, -0.5, 0, Math.PI * 2);
+    pen.ellipse((tree.x + 4) * scale, (tree.z - 2) * scale, tree.size * 0.36 * scale, tree.size * 0.2 * scale, -0.5, 0, Math.PI * 2);
     pen.fill();
   }
   tint(1, [110, 119, 133], 0);
@@ -200,29 +166,17 @@ export async function createSkiScene(holder, { onPick }) {
   edge(rows, (t) => place(width, depth * t));
   scene.add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(rim), new THREE.MeshBasicMaterial({ color: "#8fa5bd", side: THREE.DoubleSide })));
 
-  const dummy = new THREE.Object3D();
-  const bark = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const pictures = paintTrees(next);
+  pictures.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const frost = treeMaterial(pictures);
   const PATCHES = 4;
-  for (const [shape, kind] of [[firShape(), true], [frostShape(next), false]]) {
-    const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
-    for (const tree of trees) {
-      if (tree.fir !== kind) continue;
-      patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)].push(tree);
-    }
-    for (const list of patches) {
-      if (!list.length) continue;
-      const mesh = new THREE.InstancedMesh(shape, bark, list.length);
-      list.forEach((tree, i) => {
-        dummy.position.copy(place(tree.x, tree.z, -0.5));
-        dummy.rotation.set(0, tree.turn, 0);
-        dummy.scale.setScalar(tree.size);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(i, dummy.matrix);
-      });
-      mesh.computeBoundingSphere();
-      scene.add(mesh);
-    }
+  const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
+  for (const tree of trees) {
+    const at = place(tree.x, tree.z, -0.5);
+    patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)]
+      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.fir, next) });
   }
+  for (const list of patches) if (list.length) scene.add(treePatch(list, frost));
 
   for (const [x, z, w, d, h, turn] of data.buildings) {
     const house = new THREE.Group();
@@ -445,6 +399,7 @@ export async function createSkiScene(holder, { onPick }) {
         object.material?.dispose?.();
       });
       texture.dispose();
+      pictures.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
