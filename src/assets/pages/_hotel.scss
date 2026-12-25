@@ -110,8 +110,10 @@ html:has(.hotel-page), html:has(.hotel-page) body { background: #fff; }
   .hotel-list-actions { justify-content: flex-start; min-width: 0; flex-wrap: wrap; }
 }
 
-.hotel-section-title { margin: 0 0 14px; color: #284d63; font-size: 22px; font-weight: 900; }
+.hotel-section-title { margin: 0 0 22px; color: #284d63; font-size: 22px; font-weight: 900; }
 .hotel-section-title + .hotel-version-nav { margin-top: -2px; }
+// 機票 and 住宿 hang their brush stroke a little lower than other titles.
+.hotel-section-title .brush-title::after { top: calc(.5lh + .5em + 13px); }
 
 // The flight cards (FlightCards.jsx), in the same card as the lodgings below.
 .flight-cards { display: grid; gap: 14px; margin-bottom: 36px; }
