@@ -164,10 +164,14 @@ BUILDINGS = [
     # restaurant
     ([(872,1266),(879,1266),(879,1259),(887,1259),(888,1266),(890,1266),(891,1287),(872,1287)], 8, "#f0e2cc", "#6d7f8d"),
     ([(893,1255),(893,1284),(907,1284),(906,1266),(913,1266),(913,1238),(903,1238),(903,1255)], 8, "#f0e2cc", "#6d7f8d"),
-    # lift hut at the foot, and the two huts up the hill
-    ([(978,1166),(992,1174),(985,1185),(971,1177)], 6, "#b98a5a", "#b5372b"),
-    ([(370,676),(384,678),(382,688),(368,686)], 4, "#b98a5a", "#9a4a3c"),
-    ([(120,224),(130,224),(130,234),(120,234)], 4, "#b98a5a", "#9a4a3c"),
+]
+# Little cabins (all seen in the aerial photos): traced spot, width, depth, roof.
+# The lift boarding hut at the foot, the one by 第2リフト's lower station and the
+# one at the summit.
+HUTS = [
+    ((981,1176), 13, 10, "#b5372b"),
+    ((376,681), 14, 10, "#f7fafd"),
+    ((125,229), 12, 10, "#f7fafd"),
 ]
 # The two free snow escalators, one above the other as the official map draws
 # them: 第1 (24 m) below, 第2 (27 m) above and a little to its left.
@@ -207,11 +211,12 @@ for low, high, length in CARPETS:
     run_m = math.dist(start, end)
     carpets.append([start, [round(start[i] + (end[i] - start[i]) / run_m * length, 1) for i in (0, 1)]])
 ropes = [[traced(*p) for p in rope] for rope in ROPES]
+huts = [{"at": traced(*at), "width": w, "depth": d, "roof": roof} for at, w, d, roof in HUTS]
 areas = [{"points": [traced(*p) for p in outline], "color": color} for outline, color in AREAS]
 places = [{"at": traced(*at), "name": name, "up": up, "priority": priority} for at, name, up, priority in PLACES]
 with open("public/ski-map/greenpia-3d.json", "w", encoding="utf-8") as f:
     json.dump({"width": round(width_m, 1), "depth": round(depth_m, 1), "cols": cols, "rows": rows,
                "heights": heights, "runs": runs, "lifts": lifts, "buildings": buildings,
-               "carpets": carpets, "ropes": ropes, "areas": areas, "places": places},
+               "carpets": carpets, "ropes": ropes, "huts": huts, "areas": areas, "places": places},
               f, ensure_ascii=False, separators=(",", ":"))
 print(cols, rows, min(heights) / 10, max(heights) / 10)

@@ -210,6 +210,38 @@ export async function createSkiScene(holder, { onPick }) {
     block(points, floor - 2, floor + height, wall);
     block(points, floor + height, floor + height + 2, roof);
   }
+  // Cabins: timber walls, a door and lit windows, and a pitched roof under snow.
+  const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });
+  const doorWood = new THREE.MeshLambertMaterial({ color: "#3f2a1d" });
+  const glass = new THREE.MeshBasicMaterial({ color: "#ffd577" });
+  for (const hut of data.huts) {
+    const { width: w, depth: d } = hut;
+    const cabin = new THREE.Group();
+    const add = (geometry, material) => cabin.add(new THREE.Mesh(geometry, material));
+    const box = (bw, bh, bd, x, y, z) => new THREE.BoxGeometry(bw, bh, bd).translate(x, y, z);
+    const gable = (span, rise, length, y) => {
+      const shape = new THREE.Shape([new THREE.Vector2(-span / 2, 0), new THREE.Vector2(span / 2, 0), new THREE.Vector2(0, rise)]);
+      return new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false }).translate(0, y, -length / 2);
+    };
+    add(box(w, 7, d, 0, 2.5, 0), timber);
+    add(gable(w, 5, d, 6), timber);
+    // Two roof slabs that overhang the walls, meeting at the ridge.
+    const slope = Math.atan2(5, w / 2);
+    const run = Math.hypot(w / 2, 5) + 1.6;
+    const roof = new THREE.MeshLambertMaterial({ color: hut.roof });
+    for (const side of [-1, 1]) {
+      const slab = new THREE.BoxGeometry(run, 1.1, d + 2.4).rotateZ(-side * slope)
+        .translate(side * ((run / 2) * Math.cos(slope) - 0.1), 11.5 - (run / 2) * Math.sin(slope), 0);
+      add(slab, roof);
+    }
+    add(box(2.6, 4.2, 0.4, 0, 2.6, d / 2), doorWood);
+    for (const x of [-w * 0.3, w * 0.3]) add(box(2.2, 2, 0.4, x, 3.6, d / 2), glass);
+    for (const x of [-w / 2, w / 2]) add(box(0.4, 2, 2.6, x, 3.6, 0), glass);
+    cabin.position.copy(place(hut.at[0], hut.at[1]));
+    // Door toward the viewer of the opening picture.
+    cabin.rotation.y = THREE.MathUtils.degToRad(24);
+    scene.add(cabin);
+  }
   // Snow escalators: a dark belt with yellow treads.
   const belt = new THREE.MeshLambertMaterial({ color: "#232b38" });
   const tread = new THREE.MeshLambertMaterial({ color: "#f2c230" });
