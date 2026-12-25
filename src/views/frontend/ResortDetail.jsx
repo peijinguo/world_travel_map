@@ -61,8 +61,6 @@ const santaPresentCourseMapImage = `${import.meta.env.BASE_URL}assets/santa-pres
 const kurodakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kurodake-course-map.jpg`;
 const kamuiCourseMapImage =
   `${import.meta.env.BASE_URL}assets/kamui-ski-links-course-map.png`;
-const pippuTrailMapUrl =
-  "https://pippu.ski/wp/wp-content/uploads/2026/05/pippu_panfu2024-scaled.jpg";
 const onzeCourseMapImage =
   `${import.meta.env.BASE_URL}assets/onze-course-map-ja.png`;
 const onzeGuideUrl = "https://onze.jp/course/";
@@ -1763,6 +1761,8 @@ function ResortDetail() {
   const isBankei = resort === "札幌盤溪滑雪場";
   const isSapporoMoiwa = resort === "札幌藻岩山滑雪場";
   const isPippu = resort === "比布滑雪場";
+  // Resorts whose 3D view and official map are both set in ski3d-resorts.json.
+  const ski3dKey = Object.keys(ski3dResorts).find((key) => ski3dResorts[key].name === resort && ski3dResorts[key].map);
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
@@ -2345,12 +2345,6 @@ function ResortDetail() {
                 </details>
               </section>
             </>
-          ) : isPippu ? (
-            <figure className="official-trail-map">
-              <a href={pippuTrailMapUrl} target="_blank" rel="noreferrer">
-                <img src={pippuTrailMapUrl} alt="比布滑雪場官方雪道圖" />
-              </a>
-            </figure>
           ) : isZaoOnsen ? (
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "2560 / 1810" }}>
               <a href={statusTab === "lifts" ? zaoLiftStatusUrl : zaoTrailMapUrl} target="_blank" rel="noreferrer">
@@ -2437,7 +2431,18 @@ function ResortDetail() {
                 officialMapImage={isAsari ? asariCourseMapImage : bankeiCourseMapImage}
               />
             ) : (
-              <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
+              ski3dKey ? (
+                <Trail3DMap
+                  key={ski3dKey}
+                  resort={ski3dKey}
+                  name={resort}
+                  courses={ski3dCourses(ski3dKey)}
+                  officialMapUrl={ski3dResorts[ski3dKey].map}
+                  officialMapImage={ski3dResorts[ski3dKey].map}
+                />
+              ) : (
+                <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
+              )
             )
           )}
           <div className="lift-route-section">

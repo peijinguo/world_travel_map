@@ -49,7 +49,17 @@ def build(key):
             continue
         c = feature["geometry"]["coordinates"]
         middle = c[len(c) // 2]
-        if km(spot, middle) < resort.get("reach", 3) and min(LOCATIONS, key=lambda n: km(LOCATIONS[n], middle)) == resort["name"]:
+        if km(spot, middle) >= resort.get("reach", 3):
+            continue
+        name = feature["properties"].get("name")
+        kind = "runs" if feature["properties"]["kind"] == "run" else "lifts"
+        if resort.get("named_only") and name:
+            # Neighbouring resorts share a mountain and some names: a name goes
+            # to the nearest of the resorts whose own map has it.
+            owners = [r["name"] for r in OFFICIAL.values() if r.get("named_only") and name in r[kind]]
+        else:
+            owners = list(LOCATIONS)
+        if owners and min(owners, key=lambda n: km(LOCATIONS[n], middle)) == resort["name"]:
             mine.append(feature)
     points = [p for f in mine for p in f["geometry"]["coordinates"]]
     lons, lats = [p[0] for p in points], [p[1] for p in points]
@@ -94,8 +104,9 @@ def build(key):
             continue
         known = resort["lifts"].get(p["name"]) or resort["lifts"].get(f"@{f['geometry']['coordinates'][0][0]:.5f},{f['geometry']['coordinates'][0][1]:.5f}")
         kind = "gondola" if p["type"] in ("gondola", "cable_car") else "four" if "クワッド" in p["name"] else "pair"
-        label, kind = known if known else (p["name"] or "吊椅", kind)
-        lifts.append({"name": label, "kind": kind, "points": line})
+        # A third item names the cabin livery in skiLift.js, where a resort has more than one.
+        label, kind, *cabin = known if known else (p["name"] or "吊椅", kind)
+        lifts.append({"name": label, "kind": kind, "points": line, **({"cabin": cabin[0]} if cabin else {})})
 
     buildings, parking, roads = [], [], []
     bottoms = [l["points"][0] for l in lifts]
