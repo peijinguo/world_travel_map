@@ -53,7 +53,8 @@ def build(key):
             continue
         name = feature["properties"].get("name")
         kind = "runs" if feature["properties"]["kind"] == "run" else "lifts"
-        if resort.get("named_only") and name:
+        ends = f"@{c[0][0]:.5f},{c[0][1]:.5f}>{c[-1][0]:.5f},{c[-1][1]:.5f}"
+        if resort.get("named_only") and name and ends not in resort["runs"]:
             # Neighbouring resorts share a mountain and some names: a name goes
             # to the nearest of the resorts whose own map has it.
             owners = [r["name"] for r in OFFICIAL.values() if r.get("named_only") and name in r[kind]]
