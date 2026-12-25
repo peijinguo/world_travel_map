@@ -49,5 +49,8 @@ lifts = [lift(hill, "雙人吊椅", "pair", BOTTOM, TOP)]
 sx, sz = hill.metres(STATION)
 station = [[sx - 14, sz - 9], [sx + 14, sz - 9], [sx + 14, sz + 9], [sx - 14, sz + 9]]
 buildings = [{"points": station, "height": 9, "wall": "#eef0ec", "roof": "#9a4a3c"}]
-places = [{"at": [sx, sz], "name": "黑岳站（纜索車）", "up": 18, "priority": 3}]
+# The two names on the official map, shown from the whole view on: the ropeway's
+# upper station (5th) and the head of the chairlift (7th).
+places = [{"at": [sx, sz], "name": "黑岳驛（5合目）", "up": 18, "priority": 0},
+          {"at": [bx, bz], "name": "7合目", "up": 22, "priority": 0}]
 finish(hill, "kurodake", runs, lifts, buildings=buildings, places=places, view=view(hill, lifts, [sx, sz], 420))
