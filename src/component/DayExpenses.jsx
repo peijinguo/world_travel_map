@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { countryCurrency } from "./LodgingPrice";
 import { payersOf } from "./expenseKeys";
+import "../assets/pages/_expenses.scss";
 
 // 記帳: money is written down on the stop where it was spent, with who paid.
 // It is saved with the day (not the stop), so every A／B version counts the
@@ -64,12 +65,12 @@ export function StopExpenseButton({ country, liveRate, expenses, open, onClick }
 
 // The list and entry form for one stop (or, with `askName`, for spending that
 // belongs to no stop). `onSave(entry)` adds or replaces; `onRemove(id)`.
-export function ExpensePanel({ country, liveRate, expenses, askName = false, onSave, onRemove }) {
+export function ExpensePanel({ country, liveRate, expenses, askName = false, defaultCurrency, onSave, onRemove }) {
   const local = countryCurrency(country);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState(local.code);
+  const [currency, setCurrency] = useState(defaultCurrency ?? local.code);
   const [payer, setPayer] = useState(DEFAULT_PAYER);
 
   const editing = expenses.find((entry) => entry.id === editingId);
@@ -213,13 +214,23 @@ function PayerTotals({ expenses, liveRate }) {
   );
 }
 
+// What a whole list adds up to, and how much each person paid.
+export function ExpenseTotals({ liveRate, expenses, label }) {
+  if (!expenses.length) return null;
+  return (
+    <div className="planner-expense-trip">
+      <p>{label} <b>{formatTwd(sumTwd(expenses, liveRate).total)}</b>（{expenses.length} 筆）</p>
+      <PayerTotals expenses={expenses} liveRate={liveRate} />
+    </div>
+  );
+}
+
 // Under the day's stops: today's and the whole trip's totals by payer, and the
 // spending that is on no stop of the version being shown.
 function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSave, onRemove }) {
   const [open, setOpen] = useState(false);
   const loose = expenses.filter((entry) => !stopKeys.has(entry.stopKey));
   const day = sumTwd(expenses, liveRate);
-  const trip = sumTwd(tripExpenses, liveRate);
 
   return (
     <section className="planner-expenses" aria-label="記帳合計">
@@ -244,12 +255,7 @@ function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSa
           onRemove={onRemove}
         />
       )}
-      {tripExpenses.length > 0 && (
-        <div className="planner-expense-trip">
-          <p>全程合計 <b>{formatTwd(trip.total)}</b>（{tripExpenses.length} 筆）</p>
-          <PayerTotals expenses={tripExpenses} liveRate={liveRate} />
-        </div>
-      )}
+      <ExpenseTotals liveRate={liveRate} expenses={tripExpenses} label="全程合計" />
     </section>
   );
 }
