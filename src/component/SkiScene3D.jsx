@@ -1,0 +1,85 @@
+import { useEffect, useRef, useState } from "react";
+import { createSkiScene, LEVEL_COLORS } from "./skiScene";
+import "./SkiScene3D.css";
+
+// A resort's hill in 3D: real terrain, snowy woods, runs coloured by level and
+// the lifts. Data from scripts/build-greenpia-3d.py.
+// courses: [{ name, level, length, maximum, status }].
+export default function SkiScene3D({ courses }) {
+  const holderRef = useRef(null);
+  const sceneRef = useRef(null);
+  const [state, setState] = useState("loading");
+  const [picked, setPicked] = useState(null);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    let gone = false;
+    const holder = holderRef.current;
+    createSkiScene(holder, { onPick: setPicked })
+      .then((scene) => {
+        if (gone) return scene.dispose();
+        sceneRef.current = scene;
+        setState("ready");
+      })
+      .catch((error) => {
+        console.error(error);
+        if (!gone) setState("failed");
+      });
+    return () => {
+      gone = true;
+      sceneRef.current?.dispose();
+      sceneRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => { sceneRef.current?.highlight(picked); }, [picked, state]);
+  useEffect(() => {
+    sceneRef.current?.setFull(full);
+    if (!full) return undefined;
+    const escape = (event) => { if (event.key === "Escape") setFull(false); };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", escape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", escape);
+    };
+  }, [full]);
+
+  const course = courses.find((item) => item.name === picked);
+  return (
+    <div className={`ski3d${full ? " is-full" : ""}`}>
+      <div className="ski3d-view" ref={holderRef} />
+      {state !== "ready" && <p className="ski3d-message">{state === "failed" ? "這台裝置無法顯示 3D，請改看官方雪道圖。" : "3D 雪道載入中…"}</p>}
+      {state === "ready" && (
+        <>
+          <div className="ski3d-tools">
+            <button type="button" onClick={() => { setPicked(null); sceneRef.current.reset(); }}>回到全景</button>
+            <button type="button" onClick={() => setFull(!full)}>{full ? "✕ 關閉" : "⛶ 全螢幕"}</button>
+          </div>
+          <div className="ski3d-zoom">
+            <button type="button" aria-label="放大" onClick={() => sceneRef.current.zoom(0.75)}>＋</button>
+            <button type="button" aria-label="縮小" onClick={() => sceneRef.current.zoom(1 / 0.75)}>−</button>
+            <button type="button" aria-label="向右轉" onClick={() => sceneRef.current.turn(Math.PI / 4)}>↻</button>
+          </div>
+          {course ? (
+            <div className="ski3d-card">
+              <div>
+                <strong>{course.name}</strong>
+                <small>{course.level} · {course.length.toLocaleString()} m · 最大 {course.maximum}°{course.status && ` · ${course.status}`}</small>
+              </div>
+              <button type="button" aria-label="關閉雪道資訊" onClick={() => setPicked(null)}>✕</button>
+            </div>
+          ) : (
+            <ul className="ski3d-legend" aria-label="雪道難度">
+              <li style={{ "--dot": LEVEL_COLORS.easy }}>初級・初中級</li>
+              <li style={{ "--dot": LEVEL_COLORS.hard }}>中上級</li>
+              <li style={{ "--dot": LEVEL_COLORS.expert }}>上級</li>
+              <li className="is-lift">纜車</li>
+            </ul>
+          )}
+        </>
+      )}
+      <p className="ski3d-credit">地形・空照 国土地理院 · 雪道 © OpenStreetMap</p>
+    </div>
+  );
+}

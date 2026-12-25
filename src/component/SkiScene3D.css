@@ -1,0 +1,35 @@
+.trail-3d-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.trail-3d-tabs button { border: 1px solid #c9dbe6; border-radius: 999px; background: #fff; color: #16324f; font-weight: 800; font-size: 14px; padding: 6px 16px; }
+.trail-3d-tabs button[aria-pressed="true"] { background: #16324f; border-color: #16324f; color: #fff; }
+.ski3d { position: relative; height: clamp(500px, 62vw, 640px); border: 1px solid #dce8ee; border-radius: 20px; overflow: hidden; background: linear-gradient(#a9c6e0, #e6eef6 55%); isolation: isolate; }
+.ski3d.is-loading { display: grid; place-items: center; color: #16324f; font-weight: 800; }
+.ski3d.is-full { position: fixed; inset: 0; height: auto; border: 0; border-radius: 0; z-index: 3000; isolation: auto; }
+.ski3d-view { position: absolute; inset: 0; }
+.ski3d-view canvas { display: block; }
+.ski3d-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ski3d-label { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; border: 0; border-radius: 999px; background: #fff; color: #16324f; font-size: 12px; font-weight: 800; line-height: 1; padding: 6px 9px; box-shadow: 0 2px 8px rgb(16 40 66 / 28%); pointer-events: auto; }
+.ski3d-label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.ski3d-label.is-lift { background: #16324f; color: #fff; font-size: 11px; }
+.ski3d-label.is-lift::before { display: none; }
+.ski3d-label.is-picked { outline: 2px solid var(--dot); }
+.ski3d-message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; color: #16324f; font-weight: 800; }
+.ski3d button:not(.ski3d-label) { border: 0; background: rgb(255 255 255 / 92%); color: #16324f; font-weight: 800; box-shadow: 0 2px 8px rgb(16 40 66 / 22%); }
+.ski3d-tools { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; }
+.ski3d-tools button { border-radius: 999px; font-size: 13px; padding: 7px 12px; }
+.ski3d-zoom { position: absolute; right: 10px; bottom: 44px; display: grid; gap: 6px; }
+.ski3d-zoom button { width: 36px; height: 36px; border-radius: 50%; font-size: 18px; line-height: 1; padding: 0; }
+.ski3d-legend, .ski3d-card { position: absolute; left: 10px; bottom: 28px; margin: 0; background: rgb(255 255 255 / 92%); color: #16324f; box-shadow: 0 2px 8px rgb(16 40 66 / 22%); }
+.ski3d-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; max-width: calc(100% - 70px); list-style: none; border-radius: 14px; padding: 7px 12px; font-size: 12px; font-weight: 800; }
+.ski3d-legend li { display: flex; align-items: center; gap: 4px; }
+.ski3d-legend li::before { content: ""; width: 14px; height: 4px; border-radius: 2px; background: var(--dot); }
+.ski3d-legend li.is-lift::before { background: repeating-linear-gradient(90deg, #2b3440 0 4px, transparent 4px 6px); }
+.ski3d-card { display: flex; align-items: center; gap: 10px; max-width: calc(100% - 70px); border-radius: 16px; padding: 8px 8px 8px 14px; }
+.ski3d-card strong { display: block; font-size: 14px; }
+.ski3d-card small { display: block; font-size: 12px; }
+.ski3d-card button { width: 28px; height: 28px; flex: none; border-radius: 50%; padding: 0; }
+.ski3d-credit { position: absolute; left: 12px; bottom: max(6px, env(safe-area-inset-bottom)); margin: 0; font-size: 10px; color: #33506c; pointer-events: none; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+@media (max-width: 480px) {
+  .ski3d-legend { font-size: 11px; gap: 3px 8px; padding: 6px 10px; }
+  .ski3d-label { font-size: 11px; padding: 5px 8px; }
+  .ski3d-zoom button { width: 34px; height: 34px; }
+}

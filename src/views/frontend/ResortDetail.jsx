@@ -3,6 +3,7 @@ import { fetchResortForecast } from "../../services/weatherForecast";
 import { WeatherIcon, forecastDayLabel, weatherKind, weatherLabels } from "../../component/WeatherIcon";
 import { Link, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
+import GreenpiaTrailMap from "../../component/GreenpiaTrailMap";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
 import { zaoCourseStatuses, zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
@@ -616,6 +617,9 @@ const horotachiCourses = [
   { id: 3, name: "からまつコース", level: "中級・壓雪", length: 800, average: 15, maximum: 26 },
   { id: 4, name: "林間コース", level: "初級・壓雪", length: 1100, average: 10, maximum: 18 },
 ];
+// The status feed spells one name differently, so match on the official name.
+const greenpiaStatusId = (name) =>
+  greenpiaStatus.courses.find((item) => name.startsWith(item.officialName.slice(0, 3)))?.id;
 const greenpiaOnumaCourses = [
   { id: 1, name: "ファミリーロード", level: "初級〜中級", length: 1200, maximum: 14 },
   { id: 2, name: "ミルキーウェイ", level: "初級〜中級", length: 550, maximum: 17 },
@@ -2035,11 +2039,14 @@ function ResortDetail() {
             </figure>
           ) : isGreenpiaOnuma ? (
             <>
-              <figure className="official-trail-map">
-                <a href={greenpiaOnumaCourseMapUrl} target="_blank" rel="noreferrer">
-                  <img src={greenpiaOnumaCourseMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
-                </a>
-              </figure>
+              <GreenpiaTrailMap
+                courses={greenpiaOnumaCourses.map((course) => ({
+                  ...course,
+                  status: greenpiaStatus.courses.find((item) => item.id === greenpiaStatusId(course.name))?.status,
+                }))}
+                officialMapUrl={greenpiaOnumaCourseMapUrl}
+                officialMapImage={greenpiaOnumaCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2058,7 +2065,7 @@ function ResortDetail() {
                     </article>
                   ))}
                 </div>
-                <p className="zao-sarukura-course-note">另有兒童專用的キッズゲレンデ與そりゲレンデ。</p>
+                <p className="zao-sarukura-course-note">另有兒童專用的キッズゲレンデ與そりゲレンデ。3D 圖未畫出超上級者コース（沒有路線資料）。</p>
                 <details className="weather-source">
                   <summary aria-label="資料來源">i</summary>
                   <p>

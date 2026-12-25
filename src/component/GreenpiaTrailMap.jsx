@@ -1,0 +1,26 @@
+import { lazy, Suspense, useState } from "react";
+
+// three.js only loads when the 3D view is shown.
+const SkiScene3D = lazy(() => import("./SkiScene3D"));
+
+// Greenpia Onuma's trail map: our 3D model, or the resort's own drawing.
+export default function GreenpiaTrailMap({ courses, officialMapUrl, officialMapImage }) {
+  const [view, setView] = useState("3d");
+  return (
+    <figure className="official-trail-map trail-3d-switch">
+      <div className="trail-3d-tabs" role="group" aria-label="雪道圖樣式">
+        <button type="button" aria-pressed={view === "3d"} onClick={() => setView("3d")}>3D 雪道</button>
+        <button type="button" aria-pressed={view === "official"} onClick={() => setView("official")}>官方雪道圖</button>
+      </div>
+      {view === "3d" ? (
+        <Suspense fallback={<div className="ski3d is-loading">3D 雪道載入中…</div>}>
+          <SkiScene3D courses={courses} />
+        </Suspense>
+      ) : (
+        <a href={officialMapUrl} target="_blank" rel="noreferrer">
+          <img src={officialMapImage} alt="グリーンピア大沼スキー場官方雪道圖" />
+        </a>
+      )}
+    </figure>
+  );
+}
