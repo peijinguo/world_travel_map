@@ -1,9 +1,11 @@
 """Builds the data behind the Hakodate Nanae 3D trail map (SkiScene3D.jsx),
 following the resort's own 2026-27 trail map (public/assets/hakodate-nanae-course-map.jpg).
-Runs and lifts are OpenStreetMap's, named by matching them to that map; buildings
+Lifts are OpenStreetMap's and runs are read off that map (nanae-trace.py); buildings
 are OpenStreetMap footprints; parking and play areas were traced over GSI aerial
 photos. Run by hand: python3 scripts/build-nanae-3d.py
 """
+import json
+
 from ski3d import Hill
 
 WEST, EAST, SOUTH, NORTH = 140.7425, 140.7705, 41.9555, 41.9895
@@ -11,46 +13,34 @@ WEST, EAST, SOUTH, NORTH = 140.7425, 140.7705, 41.9555, 41.9895
 hill = Hill(WEST, EAST, SOUTH, NORTH, trace=(140.7430, 140.7500, 41.9845, 41.9895, 1305, 1254))
 metres, traced, path = hill.metres, hill.traced, hill.path
 segment = hill.finder((140.757, 41.973), (0.02, 0.02))
-
-a = segment([140.75404, 41.9795], [140.74738, 41.98671])
-b = segment([140.7567, 41.97623], [140.7481, 41.9865])
-c_top = segment([140.7572, 41.97445], [140.75305, 41.97983])
-c_low = segment([140.75305, 41.97983], [140.747, 41.98657])
-d = segment([140.75685, 41.97439], [140.74862, 41.98505])
-e = segment([140.76509, 41.95814], [140.75685, 41.97439])
-f = segment([140.76334, 41.97265], [140.75821, 41.97781])
-f_down = segment([140.75979, 41.97406], [140.75295, 41.97938])
-g_top = segment([140.76635, 41.96074], [140.76245, 41.96097])
-g = segment([140.76526, 41.95793], [140.75762, 41.97166])
-h = segment([140.76717, 41.96809], [140.75783, 41.97181])
-links = [segment([140.75783, 41.97181], [140.75403, 41.97801]), segment([140.75685, 41.97439], [140.75667, 41.97181])]
+# Each run as the official map draws it (scripts/nanae-trace.py).
+with open("scripts/nanae-runs.json", encoding="utf-8") as f:
+    T = json.load(f)
 
 
-# The official map's purple runs on past where F meets the family course: the
-# stretch from the middle junction out to that point is F too, not B.
-meet = min(range(len(b)), key=lambda i: abs(b[i][0] - f[-1][0]) + abs(b[i][1] - f[-1][1]))
-f_link, b = b[: meet + 1], b[meet:]
-
-
-def run(course, level, width, line, label=None):
-    return {"course": course, "level": level, "width": width, "points": path([line]), **({"label": label} if label else {})}
+def run(course, level, width, name, label=None):
+    return {"course": course, "level": level, "width": width, "points": path([T[name]]), **({"label": label} if label else {})}
 
 
 # level, as the map colours them: easy (green), mid (purple), hard (red).
 runs = [
-    run("小沼コース", "easy", 40, a, 0.45),
-    run("ファミリーコース", "easy", 36, b, 0.55),
-    run("大沼コース", "easy", 34, c_low, 0.4),
-    run("大沼コース", "easy", 34, c_top),
-    run("からまつコース", "easy", 24, d, 0.55),
-    run("しらかばコース", "easy", 26, e, 0.4),
-    run("チャンピオンコース", "mid", 34, f, 0.45),
-    run("チャンピオンコース", "mid", 28, f_down),
-    run("チャンピオンコース", "mid", 28, f_link),
-    run("チャレンジコース", "mid", 30, g, 0.4),
-    run("チャレンジコース", "mid", 24, g_top),
-    run("とどまつコース", "hard", 26, h, 0.45),
-    *[run("", "easy", 22, line) for line in links],
+    run("小沼コース", "easy", 50, "a", 0.45),
+    run("ファミリーコース", "easy", 50, "b", 0.4),
+    run("大沼コース", "easy", 46, "c", 0.45),
+    run("大沼コース", "easy", 50, "c_top"),
+    run("からまつコース", "easy", 30, "d", 0.4),
+    run("からまつコース", "easy", 28, "d_join"),
+    run("からまつコース", "easy", 28, "d_top"),
+    run("しらかばコース", "easy", 40, "e_ridge", 0.75),
+    run("しらかばコース", "easy", 70, "e_down"),
+    run("チャンピオンコース", "mid", 40, "f_top", 0.45),
+    run("チャンピオンコース", "mid", 44, "f_link"),
+    run("チャンピオンコース", "mid", 36, "f_down"),
+    run("チャレンジコース", "mid", 50, "g", 0.45),
+    run("チャレンジコース", "mid", 34, "g_top"),
+    run("とどまつコース", "hard", 30, "h", 0.3),
+    run("", "easy", 28, "quad_link"),
+    run("", "easy", 28, "west"),
 ]
 
 
@@ -109,7 +99,7 @@ def beside(points, every, off):
 
 
 # Night skiing floodlights: the two lit runs, 小沼 and 大沼, as the map marks them.
-lamps = beside(path([a]), 70, -24) + beside(path([c_top, c_low])[3:], 70, 22)
+lamps = beside(path([T["a"]]), 70, -24) + beside(path([T["c"]]), 70, 22)
 
 # The Peak Bell beside the Peak Cafe.
 bells = [metres([140.76672, 41.96228])]
@@ -138,7 +128,7 @@ for i in (5, 6):
 hill.mask("nanae", clearings, strokes, [(r["points"], r["width"]) for r in roads], parking)
 
 # How the scene first looks at it: from the base side, up the hill.
-view = {"heading": -148, "foot": centre(2), "footDistance": 420, "spacing": 19, "mesh": 17}
+view = {"heading": -144, "polar": 58, "foot": centre(2), "footDistance": 420, "spacing": 19, "mesh": 17}
 hill.save("nanae", 12, around=(WEST - 0.022, EAST + 0.022, SOUTH - 0.02, NORTH + 0.02, 65, 14),
           far=(140.62, 140.90, 41.86, 42.10, 230, 11), view=view, runs=runs, lifts=lifts, buildings=buildings,
           carpets=[], roads=roads, parking=parking, huts=huts, areas=areas, places=places, lamps=lamps, bells=bells)

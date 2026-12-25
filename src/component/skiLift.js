@@ -53,10 +53,10 @@ const quadShape = (hooded = true) => {
 // The cabins of each resort's gondola, coloured from photos of them: the shell
 // below the windows, the frame round them, the glass and the car's number.
 const CABINS = {
-  nanae: { body: "#dfe3e6", frame: "#aab3bc", glass: "#1f6e94", number: "47", ink: "#3f9bd8" },
-  aomori: { body: "#b4bcc4", frame: "#1b212b", glass: "#1c3157", number: "25", ink: "#3f9bd8" },
-  kokusai: { body: "#e4651c", frame: "#c9540f", glass: "#3c4c55", number: "10", ink: "#f4f6f8" },
-  teine: { body: "#2272bd", frame: "#1a5c9c", glass: "#22344c" },
+  nanae: { body: "#dfe3e6", frame: "#aab3bc", glass: "#7fc0dc", number: "47", ink: "#3f9bd8" },
+  aomori: { body: "#b4bcc4", frame: "#1b212b", glass: "#7f9cc8", number: "25", ink: "#3f9bd8" },
+  kokusai: { body: "#e4651c", frame: "#c9540f", glass: "#a9bdc8", number: "10", ink: "#f4f6f8" },
+  teine: { body: "#2272bd", frame: "#1a5c9c", glass: "#8fb0d0" },
 };
 
 // A skin over rounded rectangles stacked from the bottom up, closed at both
@@ -210,6 +210,8 @@ export function buildLift(scene, points, { place, line, kind = "pair", resort })
     if (!parts[name].length) continue;
     const material = solid(color);
     if (name === "number") Object.assign(material, { map: numberPaint(cabin), alphaTest: 0.5 });
+    // Light and a little clear, so the far side shows through.
+    if (name === "pane") Object.assign(material, { transparent: true, opacity: 0.72 });
     if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), material));
     parts[name].forEach((geometry) => geometry.dispose());
