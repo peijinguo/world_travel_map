@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import maplibregl from "maplibre-gl";
 import mlcontour from "maplibre-contour";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -263,6 +263,7 @@ const gestureControl = (map) => {
 // The map is built ahead of time and kept hidden until open, so that a pinch
 // shows it at once.
 export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChange, onClose }) {
+  const { search } = useLocation();
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const callbacks = useRef({});
@@ -371,7 +372,7 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
             {picked.place && <small>{picked.place}</small>}
           </div>
           <button type="button" onClick={showRuns}>看雪道</button>
-          {picked.to && <Link to={picked.to}>雪場資訊</Link>}
+          {picked.to && <Link to={picked.to} state={{ mapSearch: search }}>雪場資訊</Link>}
         </div>
       )}
     </div>
