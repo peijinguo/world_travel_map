@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
 import { savePrepCloud, subscribePrepCloud } from "../../services/firebase";
 import "../../assets/pages/_prep.scss";
@@ -118,8 +119,10 @@ function Prep() {
     }
   };
 
-  // 記帳: what each item cost and who paid, kept on the item itself.
-  const [expenseId, setExpenseId] = useState(null);
+  // 記帳: what each item cost and who paid, kept on the item itself. Ticking
+  // an item asks for it in a sheet; `ticked` tells that apart from opening the
+  // sheet on an amount already written down.
+  const [sheet, setSheet] = useState(null);
   const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
   const changeExpenses = (id, change) =>
     commit((list) =>
@@ -207,7 +210,7 @@ function Prep() {
   };
   const rowPointerDown = (event, id) => {
     if (event.pointerType === "mouse" || draggingRef.current) return;
-    if (event.target.closest(".prep-grip, .prep-remove, .prep-expense-toggle, .prep-expense")) return;
+    if (event.target.closest(".prep-grip, .prep-remove, .prep-expense-toggle")) return;
     cancelPress();
     const press = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, target: event.target };
     press.timer = setTimeout(() => {
@@ -270,8 +273,17 @@ function Prep() {
       suppressClickRef.current = false;
       return;
     }
+    const item = latestRef.current.find((entry) => entry.id === id);
     toggle(id);
+    if (item && !item.done && !item.expenses?.length) setSheet({ id, ticked: true });
   };
+  const sheetItem = sheet && items.find((item) => item.id === sheet.id);
+  useEffect(() => {
+    if (!sheet) return undefined;
+    const closeOnEscape = (event) => event.key === "Escape" && setSheet(null);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [sheet]);
   const stepMove = (event, id) => {
     const delta = { ArrowUp: -1, ArrowDown: 1 }[event.key];
     if (!delta) return;
@@ -315,8 +327,7 @@ function Prep() {
         <ul
           className="prep-list"
           ref={listRef}
-          // The long-press menu stays available in the money fields (to paste).
-          onContextMenu={(event) => !event.target.closest("input") && event.preventDefault()}
+          onContextMenu={(event) => event.preventDefault()}
         >
           {items.map((item) => (
             <li
@@ -348,17 +359,21 @@ function Prep() {
                 onClick={() => tick(item.id)}
               >
                 <HandBox done={item.done} />
-                <span className="prep-text">{item.text}</span>
+                <span className="prep-text">
+                  <span>{item.text}</span>
+                </span>
               </button>
-              <span className="prep-expense-toggle">
-                <StopExpenseButton
-                  country={country}
-                  liveRate={liveRate}
-                  expenses={item.expenses ?? []}
-                  open={expenseId === item.id}
-                  onClick={() => setExpenseId(expenseId === item.id ? null : item.id)}
-                />
-              </span>
+              {item.expenses?.length > 0 && (
+                <span className="prep-expense-toggle">
+                  <StopExpenseButton
+                    country={country}
+                    liveRate={liveRate}
+                    expenses={item.expenses}
+                    open={sheet?.id === item.id}
+                    onClick={() => setSheet({ id: item.id, ticked: false })}
+                  />
+                </span>
+              )}
               <button
                 type="button"
                 className="prep-remove"
@@ -367,19 +382,6 @@ function Prep() {
               >
                 ×
               </button>
-              {expenseId === item.id && (
-                <div className="prep-expense">
-                  {/* Things for the trip are mostly bought at home, in NT$. */}
-                  <ExpensePanel
-                    country={country}
-                    liveRate={liveRate}
-                    expenses={item.expenses ?? []}
-                    defaultCurrency="TWD"
-                    onSave={(entry) => saveExpense(item.id, entry)}
-                    onRemove={(entryId) => removeExpense(item.id, entryId)}
-                  />
-                </div>
-              )}
             </li>
           ))}
         </ul>
@@ -407,6 +409,36 @@ function Prep() {
         <ExpenseTotals liveRate={liveRate} expenses={items.flatMap((item) => item.expenses ?? [])} label="行前合計" />
         </div>
       </div>
+      {sheetItem && createPortal(
+        <div className="prep-sheet-backdrop" onClick={() => setSheet(null)}>
+          <div
+            className="prep-money-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${sheetItem.text} 記帳`}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2>{sheetItem.text} 花多少？</h2>
+            {/* Things for the trip are mostly bought at home, in NT$. */}
+            <ExpensePanel
+              key={sheetItem.id}
+              country={country}
+              liveRate={liveRate}
+              expenses={sheetItem.expenses ?? []}
+              defaultCurrency="TWD"
+              onSave={(entry) => {
+                saveExpense(sheetItem.id, entry);
+                setSheet(null);
+              }}
+              onRemove={(entryId) => removeExpense(sheetItem.id, entryId)}
+            />
+            <button type="button" className="prep-money-skip" onClick={() => setSheet(null)}>
+              {sheet.ticked ? "不用記，只打勾" : "關閉"}
+            </button>
+          </div>
+        </div>,
+        document.body,
+      )}
     </section>
   );
 }
