@@ -1,0 +1,43 @@
+// 記帳: a chip on each stop, opening its list and entry form, and the totals
+// under the day's stops.
+.planner-stop-expense { grid-column: 1 / -1; display: grid; justify-items: end; gap: 6px; min-width: 0; }
+.planner-expense-chip { min-height: 34px; padding: 4px 12px; border: 1.5px dashed #9aabb4; border-radius: 999px; background: #fff; color: #526875; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.planner-expense-chip.has-money { border-style: solid; border-color: #c7cdd1; background: #e8ecee; color: #123653; }
+.planner-stop-expense .planner-expense-panel { justify-self: stretch; color: #3f5b69; }
+.planner-expenses { margin: 2px 0 10px; padding: 12px; border: 1.5px solid #d3dce1; border-radius: 12px; background: #fff; color: #3f5b69; }
+.planner-expenses header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.planner-expenses h3 { margin: 0; color: #28566f; font-size: 17px; font-weight: 900; }
+.planner-expenses header strong { font-size: 19px; font-weight: 900; color: #123653; }
+.planner-expenses header small { margin-left: 2px; color: #8ba0ac; font-size: 11px; }
+.planner-expense-payers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; margin: 4px 0 0; font-size: 13px; }
+.planner-expense-payers b { color: #123653; }
+.planner-expense-other { margin: 8px 0; padding: 4px 0; border: 0; background: none; color: #5f7f8f; font: inherit; font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.planner-expense-panel ul { margin: 0; padding: 0; list-style: none; }
+.planner-expense-panel li { display: flex; align-items: center; gap: 4px; border-bottom: 1px dashed #d3dce1; }
+.planner-expense-panel li.is-editing { background: #edf5ff; }
+.planner-expense-row { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 2px; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.planner-expense-row > span:first-child { min-width: 0; display: grid; overflow-wrap: anywhere; }
+.planner-expense-money { display: grid; flex: 0 0 auto; text-align: right; }
+.planner-expense-row small { color: #7e939e; font-size: 12px; }
+.planner-expense-remove { flex: 0 0 32px; height: 32px; padding: 0; border: 0; background: none; color: #8ba0ac; font-size: 22px; line-height: 1; cursor: pointer; }
+.planner-expense-panel form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+// 16px keeps iOS Safari from zooming the page when a field is focused.
+.planner-expense-panel input,
+.planner-expense-panel select { min-width: 0; min-height: 40px; padding: 6px 8px; border: 1.5px solid #c7cdd1; border-radius: 8px; background: #fff; color: #123653; font: inherit; font-size: 16px; }
+.planner-expense-name { flex: 1 1 100%; }
+.planner-expense-amount { flex: 1 1 100%; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.planner-expense-amount i { font-style: normal; font-weight: 800; }
+.planner-expense-amount input { flex: 1; width: 100%; }
+.planner-expense-payer { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.planner-expense-payer select { flex: 1; }
+.planner-expense-submit,
+.planner-expense-cancel { min-height: 40px; padding: 6px 14px; border: 1.5px solid #c7cdd1; border-radius: 8px; background: #fff; color: #526875; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.planner-expense-submit { flex: 1; border-color: #6c7675; background: #6c7675; color: #fff; }
+.planner-expense-submit:disabled { opacity: .4; cursor: default; }
+.planner-expense-trip { margin-top: 2px; padding-top: 8px; border-top: 1.5px solid #d3dce1; text-align: right; font-size: 13px; }
+.planner-expense-trip p:first-child { margin: 0; }
+.planner-expense-trip b { color: #123653; font-size: 15px; }
+// On a phone the stop card has a fourth column (for the move buttons).
+@media (max-width: 600px) {
+  .planner-list .planner-stop-expense { grid-column: 1 / 5; }
+}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { countryCurrency } from "./LodgingPrice";
 import { payersOf } from "./expenseKeys";
+import "../assets/pages/_expenses.scss";
 
 // 記帳: money is written down on the stop where it was spent, with who paid.
 // It is saved with the day (not the stop), so every A／B version counts the
@@ -16,6 +17,7 @@ const cleanAmount = (value) => {
 
 // The people who travel together; 誰付的 picks one of them.
 const PAYERS = ["弘哥", "小津"];
+const DEFAULT_PAYER = "小津";
 
 const formatAmount = (value) => value.toLocaleString("zh-TW", { maximumFractionDigits: 2 });
 const formatTwd = (value) => `NT$${Math.round(value).toLocaleString("zh-TW")}`;
@@ -63,13 +65,13 @@ export function StopExpenseButton({ country, liveRate, expenses, open, onClick }
 
 // The list and entry form for one stop (or, with `askName`, for spending that
 // belongs to no stop). `onSave(entry)` adds or replaces; `onRemove(id)`.
-export function ExpensePanel({ country, liveRate, expenses, payers, askName = false, onSave, onRemove }) {
+export function ExpensePanel({ country, liveRate, expenses, askName = false, defaultCurrency, onSave, onRemove }) {
   const local = countryCurrency(country);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState(local.code);
-  const [payer, setPayer] = useState(() => payers.findLast((known) => PAYERS.includes(known)) ?? PAYERS[0]);
+  const [currency, setCurrency] = useState(defaultCurrency ?? local.code);
+  const [payer, setPayer] = useState(DEFAULT_PAYER);
 
   const editing = expenses.find((entry) => entry.id === editingId);
   const value = Number(amount);
@@ -77,6 +79,7 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
   const clearForm = () => {
     setName("");
     setAmount("");
+    setPayer(DEFAULT_PAYER);
     setEditingId(null);
   };
 
@@ -104,7 +107,7 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
     setName(entry.name ?? "");
     setAmount(String(entry.amount));
     setCurrency(entry.currency);
-    setPayer(entry.payer || PAYERS[0]);
+    setPayer(entry.payer || DEFAULT_PAYER);
   };
 
   return (
@@ -211,13 +214,23 @@ function PayerTotals({ expenses, liveRate }) {
   );
 }
 
+// What a whole list adds up to, and how much each person paid.
+export function ExpenseTotals({ liveRate, expenses, label }) {
+  if (!expenses.length) return null;
+  return (
+    <div className="planner-expense-trip">
+      <p>{label} <b>{formatTwd(sumTwd(expenses, liveRate).total)}</b>（{expenses.length} 筆）</p>
+      <PayerTotals expenses={expenses} liveRate={liveRate} />
+    </div>
+  );
+}
+
 // Under the day's stops: today's and the whole trip's totals by payer, and the
 // spending that is on no stop of the version being shown.
-function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, payers, onSave, onRemove }) {
+function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSave, onRemove }) {
   const [open, setOpen] = useState(false);
   const loose = expenses.filter((entry) => !stopKeys.has(entry.stopKey));
   const day = sumTwd(expenses, liveRate);
-  const trip = sumTwd(tripExpenses, liveRate);
 
   return (
     <section className="planner-expenses" aria-label="記帳合計">
@@ -237,18 +250,12 @@ function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, paye
           country={country}
           liveRate={liveRate}
           expenses={loose}
-          payers={payers}
           askName
           onSave={onSave}
           onRemove={onRemove}
         />
       )}
-      {tripExpenses.length > 0 && (
-        <div className="planner-expense-trip">
-          <p>全程合計 <b>{formatTwd(trip.total)}</b>（{tripExpenses.length} 筆）</p>
-          <PayerTotals expenses={tripExpenses} liveRate={liveRate} />
-        </div>
-      )}
+      <ExpenseTotals liveRate={liveRate} expenses={tripExpenses} label="全程合計" />
     </section>
   );
 }

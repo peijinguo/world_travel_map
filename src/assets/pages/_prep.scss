@@ -228,3 +228,12 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
   .prep-undo { animation: none; }
   .prep-list li.is-dragging { transform: none; }
 }
+
+// 記帳 on a row: the chip sits before the ×, its form opens under the row.
+.prep-list li { flex-wrap: wrap; }
+.prep-expense-toggle { flex: 0 0 auto; margin: 0 4px; }
+.prep-expense-toggle .planner-expense-chip { min-height: 28px; padding: 1px 10px; font-size: 13px; }
+.prep-expense { flex: 1 0 100%; min-width: 0; padding: 4px 0 6px; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+// The entries in the form are a list too, without the notebook's ruled lines.
+.prep-list li .planner-expense-panel li { flex-wrap: nowrap; align-items: center; min-height: 0; padding-bottom: 0; }
+.prep-list li .planner-expense-panel li::after { content: none; }

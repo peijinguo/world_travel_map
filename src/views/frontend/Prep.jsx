@@ -3,6 +3,8 @@ import { useAuth } from "../../context/AuthContext";
 import { savePrepCloud, subscribePrepCloud } from "../../services/firebase";
 import "../../assets/pages/_prep.scss";
 import CountryScene from "../../component/CountryScene";
+import { ExpensePanel, ExpenseTotals, StopExpenseButton } from "../../component/DayExpenses";
+import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
 import { prepStarterFor } from "../../data/prepStarters";
 import usePrepSnowfall from "../../component/PrepSnowfall";
 import { storageKeyFor } from "../../services/syncCode";
@@ -43,7 +45,7 @@ const isUntouchedJapanList = (list, country) => {
   if (country === "japan" || !Array.isArray(list) || !list.length) return false;
   const japan = prepStarterFor("japan");
   return list.length === japan.length &&
-    list.every((item, index) => item.id === `starter-${index + 1}` && item.text === japan[index] && !item.done);
+    list.every((item, index) => item.id === `starter-${index + 1}` && item.text === japan[index] && !item.done && !item.expenses?.length);
 };
 
 // A slightly wobbly square, drawn like a pen box; a tick appears when done.
@@ -115,6 +117,22 @@ function Prep() {
         });
     }
   };
+
+  // 記帳: what each item cost and who paid, kept on the item itself.
+  const [expenseId, setExpenseId] = useState(null);
+  const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
+  const changeExpenses = (id, change) =>
+    commit((list) =>
+      list.map((item) => (item.id === id ? { ...item, expenses: change(item.expenses ?? []) } : item)),
+    );
+  const saveExpense = (id, entry) =>
+    changeExpenses(id, (list) =>
+      list.some((old) => old.id === entry.id)
+        ? list.map((old) => (old.id === entry.id ? entry : old))
+        : [...list, entry],
+    );
+  const removeExpense = (id, entryId) =>
+    changeExpenses(id, (list) => list.filter((entry) => entry.id !== entryId));
 
   const toggle = (id) =>
     commit((list) => list.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
@@ -189,7 +207,7 @@ function Prep() {
   };
   const rowPointerDown = (event, id) => {
     if (event.pointerType === "mouse" || draggingRef.current) return;
-    if (event.target.closest(".prep-grip, .prep-remove")) return;
+    if (event.target.closest(".prep-grip, .prep-remove, .prep-expense-toggle, .prep-expense")) return;
     cancelPress();
     const press = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, target: event.target };
     press.timer = setTimeout(() => {
@@ -297,7 +315,8 @@ function Prep() {
         <ul
           className="prep-list"
           ref={listRef}
-          onContextMenu={(event) => event.preventDefault()}
+          // The long-press menu stays available in the money fields (to paste).
+          onContextMenu={(event) => !event.target.closest("input") && event.preventDefault()}
         >
           {items.map((item) => (
             <li
@@ -331,6 +350,15 @@ function Prep() {
                 <HandBox done={item.done} />
                 <span className="prep-text">{item.text}</span>
               </button>
+              <span className="prep-expense-toggle">
+                <StopExpenseButton
+                  country={country}
+                  liveRate={liveRate}
+                  expenses={item.expenses ?? []}
+                  open={expenseId === item.id}
+                  onClick={() => setExpenseId(expenseId === item.id ? null : item.id)}
+                />
+              </span>
               <button
                 type="button"
                 className="prep-remove"
@@ -339,6 +367,19 @@ function Prep() {
               >
                 ×
               </button>
+              {expenseId === item.id && (
+                <div className="prep-expense">
+                  {/* Things for the trip are mostly bought at home, in NT$. */}
+                  <ExpensePanel
+                    country={country}
+                    liveRate={liveRate}
+                    expenses={item.expenses ?? []}
+                    defaultCurrency="TWD"
+                    onSave={(entry) => saveExpense(item.id, entry)}
+                    onRemove={(entryId) => removeExpense(item.id, entryId)}
+                  />
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -363,6 +404,7 @@ function Prep() {
             </svg>
           </button>
         </form>
+        <ExpenseTotals liveRate={liveRate} expenses={items.flatMap((item) => item.expenses ?? [])} label="行前合計" />
         </div>
       </div>
     </section>

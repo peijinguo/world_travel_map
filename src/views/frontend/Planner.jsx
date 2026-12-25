@@ -6,7 +6,7 @@ import DayExpenses, {
   ExpensePanel,
   StopExpenseButton,
 } from "../../component/DayExpenses";
-import { expenseKeyOf, payersOf } from "../../component/expenseKeys";
+import { expenseKeyOf } from "../../component/expenseKeys";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import RouteMap from "../../component/RouteMap";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
@@ -3324,7 +3324,6 @@ function Planner() {
   const [expenseItemId, setExpenseItemId] = useState(null);
   const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
   const tripExpenses = days.flatMap((day) => day.expenses ?? []);
-  const payers = payersOf(tripExpenses);
 
   const getDayVersions = (day) =>
     Array.isArray(day.versions) && day.versions.length
@@ -4306,7 +4305,6 @@ function Planner() {
                                     country={country}
                                     liveRate={liveRate}
                                     expenses={stopExpenses}
-                                    payers={payers}
                                     onSave={(entry) => saveExpense({ ...entry, stopKey, stopName })}
                                     onRemove={removeExpense}
                                   />
@@ -4352,7 +4350,6 @@ function Planner() {
                         expenses={day.expenses ?? []}
                         stopKeys={new Set(items.map(expenseKeyOf))}
                         tripExpenses={tripExpenses}
-                        payers={payers}
                         onSave={saveExpense}
                         onRemove={removeExpense}
                       />
