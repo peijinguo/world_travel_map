@@ -2,6 +2,11 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import PlannerDatePicker, { toDateInputValue } from "../../component/PlannerDatePicker";
 import { useSearchParams } from "react-router-dom";
 import { snowTowns } from "./Home";
+import DayExpenses, {
+  ExpensePanel,
+  StopExpenseButton,
+} from "../../component/DayExpenses";
+import { expenseKeyOf, payersOf } from "../../component/expenseKeys";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import RouteMap from "../../component/RouteMap";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
@@ -1627,6 +1632,7 @@ const hasPlannerContent = (plannerDays) =>
   Array.isArray(plannerDays) && plannerDays.some(
     (day) =>
       Boolean(day.date) ||
+      Boolean(day.expenses?.length) ||
       day.items?.some((item) => Boolean(item.text?.trim())),
   );
 
@@ -3296,6 +3302,30 @@ function Planner() {
     );
   };
 
+  // Spending belongs to the day, not to one of its A／B versions, and is saved
+  // as soon as it is entered.
+  const saveDayExpenses = (dayId, expenses) => {
+    updateDay(dayId, { expenses });
+    setPlannerSaveStatus(cloudKey ? "記帳已儲存，正在同步…" : "記帳已儲存在此裝置");
+    setSaveRequest((request) => request + 1);
+  };
+
+  const saveExpense = (entry) => {
+    const list = activeDay.expenses ?? [];
+    saveDayExpenses(
+      activeDayId,
+      list.some((old) => old.id === entry.id)
+        ? list.map((old) => (old.id === entry.id ? entry : old))
+        : [...list, entry],
+    );
+  };
+  const removeExpense = (id) =>
+    saveDayExpenses(activeDayId, (activeDay.expenses ?? []).filter((entry) => entry.id !== id));
+  const [expenseItemId, setExpenseItemId] = useState(null);
+  const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
+  const tripExpenses = days.flatMap((day) => day.expenses ?? []);
+  const payers = payersOf(tripExpenses);
+
   const getDayVersions = (day) =>
     Array.isArray(day.versions) && day.versions.length
       ? day.versions.map((version, index) => ({
@@ -3346,6 +3376,7 @@ function Planner() {
         );
         const nextItems = currentItems.map((item) => ({
           ...item,
+          expenseKey: expenseKeyOf(item),
           id: globalThis.crypto?.randomUUID?.() ?? makeVersionId(),
         }));
         const nextVersion = {
@@ -4114,6 +4145,11 @@ function Planner() {
                             (itemDraft !== undefined && itemDraft !== item.text) ||
                             (nextDraft !== undefined && nextDraft !== nextItem.text);
                           const itemMotif = getItineraryMotif(resolvedLocation, item.text);
+                          const stopKey = expenseKeyOf(item);
+                          const stopExpenses = (day.expenses ?? []).filter((entry) => entry.stopKey === stopKey);
+                          const expenseOpen = expenseItemId === item.id;
+                          const stopName =
+                            (itemDraft ?? item.text).split(/\r?\n/)[0].trim() || `第 ${index + 1} 站`;
                           return (
                             <Fragment key={item.id}>
                             <li
@@ -4257,6 +4293,25 @@ function Planner() {
                                   <span aria-hidden="true">×</span>
                                 </button>
                               </div>
+                              <div className="planner-stop-expense">
+                                <StopExpenseButton
+                                  country={country}
+                                  liveRate={liveRate}
+                                  expenses={stopExpenses}
+                                  open={expenseOpen}
+                                  onClick={() => setExpenseItemId(expenseOpen ? null : item.id)}
+                                />
+                                {expenseOpen && (
+                                  <ExpensePanel
+                                    country={country}
+                                    liveRate={liveRate}
+                                    expenses={stopExpenses}
+                                    payers={payers}
+                                    onSave={(entry) => saveExpense({ ...entry, stopKey, stopName })}
+                                    onRemove={removeExpense}
+                                  />
+                                )}
+                              </div>
                             </li>
                             {resolvedLocation && nextLocation && (
                               <TravelSegment
@@ -4290,6 +4345,17 @@ function Planner() {
                       <span className="planner-save-status" role="status">
                         {plannerSaveStatus}
                       </span>
+                      <DayExpenses
+                        key={day.id}
+                        country={country}
+                        liveRate={liveRate}
+                        expenses={day.expenses ?? []}
+                        stopKeys={new Set(items.map(expenseKeyOf))}
+                        tripExpenses={tripExpenses}
+                        payers={payers}
+                        onSave={saveExpense}
+                        onRemove={removeExpense}
+                      />
                       {cloudKey && (
                         <button
                           className="planner-backup-open"
@@ -4431,8 +4497,8 @@ function Planner() {
                 {day.date && <small>{formatItineraryDate(day.date)}</small>}
               </h2>
               <p id="planner-confirm-message">
-                {itemCount
-                  ? `這一天的 ${itemCount} 個行程和住宿紀錄會一起刪除，刪除後無法復原。`
+                {itemCount || day.expenses?.length
+                  ? `這一天的 ${itemCount} 個行程、住宿${day.expenses?.length ? `和 ${day.expenses.length} 筆記帳` : ""}紀錄會一起刪除，刪除後無法復原。`
                   : "這一天會被刪除，刪除後無法復原。"}
               </p>
               <div className="planner-confirm-actions">
