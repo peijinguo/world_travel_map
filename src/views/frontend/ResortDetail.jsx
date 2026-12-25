@@ -84,6 +84,14 @@ const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-
 // Weathernews ski live cameras (https://weathernews.jp/ski/camera/) for resorts on the map:
 // camera id and the Weathernews spot page.
 const liveCameras = {
+  // No live camera at Nanae (none on the official site or Weathernews): show the official morning photo.
+  ...(nanaeLiftStatus.photo && {
+    "Hakodate Nanae Snow Park": {
+      photo: nanaeLiftStatus.photo,
+      source: "函館七飯官網「本日の営業」（每天早上更新一張，非即時）",
+      sourceUrl: nanaeLiftStatus.sourceUrl,
+    },
+  }),
   "グリーンピア大沼スキー場": { id: "7CDDE907A6B7", spot: 31613 },
   "Niseko Moiwa": { id: "7CDDE907C613", spot: 31611 },
   "Niseko Hanazono": { id: "7CDDE907C37C", spot: 31618 },
@@ -352,6 +360,32 @@ function LiveCameraImage({ resort, url, source, sourceUrl }) {
         ) : (
           <a href={url} target="_blank" rel="noreferrer">
             <img src={`${url}?t=${minute}`} alt={`${resort}即時影像`} onError={() => setFailed(true)} />
+          </a>
+        )}
+        <details className="weather-source">
+          <summary aria-label="影像來源">i</summary>
+          <p>影像來源：<a href={sourceUrl} target="_blank" rel="noreferrer">{source} ↗</a></p>
+        </details>
+      </div>
+    </section>
+  );
+}
+
+// The resort has no camera; its official page posts one photo of the slopes each morning.
+function DailyPhoto({ resort, photo, source, sourceUrl }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <section className="live-camera" aria-labelledby="daily-photo-title">
+      <div className="live-camera-heading">
+        <h3 id="daily-photo-title">今日實景</h3>
+        <small>{photo.takenAt ? `日本時間 ${photo.takenAt}` : ""}</small>
+      </div>
+      <div className="live-camera-frame live-camera-still">
+        {failed ? (
+          <span className="live-camera-empty">照片暫時無法載入</span>
+        ) : (
+          <a href={photo.url} target="_blank" rel="noreferrer">
+            <img src={photo.url} alt={`${resort}今日實景照`} onError={() => setFailed(true)} />
           </a>
         )}
         <details className="weather-source">
@@ -1926,7 +1960,9 @@ function ResortDetail() {
       <section className="resort-info-grid" aria-label={`${resort}雪場資訊`}>
         <article className={`trail-card resort-info-card${hasStatusTabs ? " is-tight" : ""}`}>
           {liveCamera ? (
-            liveCamera.link ? (
+            liveCamera.photo ? (
+              <DailyPhoto key={liveCamera.photo.url} resort={resort} photo={liveCamera.photo} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />
+            ) : liveCamera.link ? (
               <LiveCameraLink url={liveCamera.link} source={liveCamera.source} />
             ) : liveCamera.image ? (
               <LiveCameraImage key={resort} resort={resort} url={liveCamera.image} source={liveCamera.source} sourceUrl={liveCamera.sourceUrl} />

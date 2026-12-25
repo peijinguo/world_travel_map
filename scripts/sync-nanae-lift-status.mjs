@@ -67,8 +67,14 @@ function extractStatus(html) {
 
   const update = html.match(/UPDATE:\s*(\d{4})\/(\d{2})\/(\d{2})\s*(\d{1,2}:\d{2})/);
   if (!update) throw new Error("找不到官網更新時間");
+  // 「本日の営業」那張當天早上拍的實景照；拍攝時間取自檔名（YYYYMMDD_HHMMSS）。
+  const photoUrl = html.match(/class="row2 photo"\s+style="background-image:url\(([^)'"]+)\)/)?.[1] ?? "";
+  const shot = photoUrl.match(/\/(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})\d{2}[^/]*$/);
   return {
     sourceUrl: officialUrl,
+    photo: photoUrl
+      ? { url: photoUrl, takenAt: shot ? `${Number(shot[2])}/${Number(shot[3])} ${shot[4]}:${shot[5]}` : "" }
+      : null,
     updatedAt: `${update[1]}.${update[2]}.${update[3]} ${update[4]}`,
     lifts,
     courses,
