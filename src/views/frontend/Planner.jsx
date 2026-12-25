@@ -4324,6 +4324,16 @@ function Planner() {
                           );
                         })}
                       </ol>
+                      <DayExpenses
+                        key={day.id}
+                        country={country}
+                        liveRate={liveRate}
+                        expenses={day.expenses ?? []}
+                        stopKeys={new Set(items.map(expenseKeyOf))}
+                        tripExpenses={tripExpenses}
+                        onSave={saveExpense}
+                        onRemove={removeExpense}
+                      />
                       <div className="planner-bottom-actions">
                         <button
                           className="planner-add"
@@ -4343,16 +4353,6 @@ function Planner() {
                       <span className="planner-save-status" role="status">
                         {plannerSaveStatus}
                       </span>
-                      <DayExpenses
-                        key={day.id}
-                        country={country}
-                        liveRate={liveRate}
-                        expenses={day.expenses ?? []}
-                        stopKeys={new Set(items.map(expenseKeyOf))}
-                        tripExpenses={tripExpenses}
-                        onSave={saveExpense}
-                        onRemove={removeExpense}
-                      />
                       {cloudKey && (
                         <button
                           className="planner-backup-open"

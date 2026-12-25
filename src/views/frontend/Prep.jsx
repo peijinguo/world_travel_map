@@ -210,7 +210,7 @@ function Prep() {
   };
   const rowPointerDown = (event, id) => {
     if (event.pointerType === "mouse" || draggingRef.current) return;
-    if (event.target.closest(".prep-grip, .prep-remove, .prep-expense-toggle")) return;
+    if (event.target.closest(".prep-grip, .prep-remove, .prep-expense-toggle, .prep-edit")) return;
     cancelPress();
     const press = { x: event.clientX, y: event.clientY, pointerId: event.pointerId, target: event.target };
     press.timer = setTimeout(() => {
@@ -277,6 +277,30 @@ function Prep() {
     toggle(id);
     if (item && !item.done && !item.expenses?.length) setSheet({ id, ticked: true });
   };
+  // Renaming: the box ticks, the words open for editing. Enter or leaving the
+  // field saves, Esc (or an empty name) keeps the old one.
+  const [editing, setEditing] = useState(null);
+  const editingRef = useRef(null);
+  const changeEdit = (next) => {
+    editingRef.current = next;
+    setEditing(next);
+  };
+  const startEdit = (item) => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
+    changeEdit({ id: item.id, text: item.text });
+  };
+  const finishEdit = () => {
+    const current = editingRef.current;
+    if (!current) return;
+    changeEdit(null);
+    const text = current.text.trim();
+    const old = latestRef.current.find((item) => item.id === current.id);
+    if (!text || !old || old.text === text) return;
+    commit((list) => list.map((item) => (item.id === current.id ? { ...item, text } : item)));
+  };
   const sheetItem = sheet && items.find((item) => item.id === sheet.id);
   useEffect(() => {
     if (!sheet) return undefined;
@@ -327,7 +351,8 @@ function Prep() {
         <ul
           className="prep-list"
           ref={listRef}
-          onContextMenu={(event) => event.preventDefault()}
+          // The long-press menu stays available while renaming (to paste).
+          onContextMenu={(event) => !event.target.closest("input") && event.preventDefault()}
         >
           {items.map((item) => (
             <li
@@ -356,13 +381,33 @@ function Prep() {
                 type="button"
                 className="prep-check"
                 aria-pressed={item.done}
+                aria-label={`打勾「${item.text}」`}
                 onClick={() => tick(item.id)}
               >
                 <HandBox done={item.done} />
-                <span className="prep-text">
-                  <span>{item.text}</span>
-                </span>
               </button>
+              {editing?.id === item.id ? (
+                <input
+                  className="prep-edit"
+                  value={editing.text}
+                  aria-label="修改項目名稱"
+                  maxLength={80}
+                  autoFocus
+                  onChange={(event) => changeEdit({ id: item.id, text: event.target.value })}
+                  onBlur={finishEdit}
+                  onKeyDown={(event) => {
+                    if (event.nativeEvent.isComposing) return;
+                    if (event.key === "Enter") finishEdit();
+                    if (event.key === "Escape") changeEdit(null);
+                  }}
+                />
+              ) : (
+                <button type="button" className="prep-name" title="修改名稱" onClick={() => startEdit(item)}>
+                  <span className="prep-text">
+                    <span>{item.text}</span>
+                  </span>
+                </button>
+              )}
               {item.expenses?.length > 0 && (
                 <span className="prep-expense-toggle">
                   <StopExpenseButton
