@@ -29,7 +29,22 @@
 .planner-expense-amount i { font-style: normal; font-weight: 800; }
 .planner-expense-amount input { flex: 1; width: 100%; }
 .planner-expense-payer { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
-.planner-expense-payer select { flex: 1; }
+.planner-expense-panel button.planner-expense-person { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 8px; border: 2px solid #d3dce1; border-radius: 10px; background: #fff; color: #7e939e; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.planner-expense-panel button.planner-expense-person:not(.is-active) img { filter: grayscale(1); opacity: .55; }
+.planner-expense-panel button.planner-expense-person.is-active { border-color: #6c7675; background: #e8ecee; color: #123653; }
+// The girl's picture is drawn smaller inside its frame (as on the route map).
+.planner-expense-face { flex: 0 0 auto; display: inline-grid; place-items: center; width: 36px; height: 36px; }
+.planner-expense-face img { width: 36px; height: 36px; max-width: none; }
+.planner-expense-face.is-girl img { width: 45px; height: 45px; }
+.planner-expense-who .planner-expense-face,
+.planner-expense-payers .planner-expense-face { width: 24px; height: 24px; }
+.planner-expense-who .planner-expense-face img,
+.planner-expense-payers .planner-expense-face img { width: 24px; height: 24px; }
+.planner-expense-who .planner-expense-face.is-girl img,
+.planner-expense-payers .planner-expense-face.is-girl img { width: 30px; height: 30px; }
+.planner-expense-panel .planner-expense-who { display: flex; align-items: center; gap: 5px; }
+.planner-expense-payers span { display: inline-flex; align-items: center; gap: 4px; }
+.planner-expense-payers .planner-expense-face { display: inline-grid; }
 .planner-expense-submit,
 .planner-expense-cancel { min-height: 40px; padding: 6px 14px; border: 1.5px solid #c7cdd1; border-radius: 8px; background: #fff; color: #526875; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .planner-expense-submit { flex: 1; border-color: #6c7675; background: #6c7675; color: #fff; }

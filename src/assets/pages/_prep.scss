@@ -149,10 +149,11 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 
 .prep-check { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; min-height: $prep-line; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 19px; font-weight: 600; text-align: left; cursor: pointer; }
 .prep-text { position: relative; min-width: 0; line-height: 1.3; transition: color .25s ease; }
-// The hand-drawn strike-through: a slightly tilted pen stroke that sweeps in.
-.prep-text::after { content: ""; position: absolute; top: 52%; left: -4px; right: -6px; height: 3px; border-radius: 3px; background: $prep-pen; opacity: .85; transform: rotate(-1.5deg) scaleX(0); transform-origin: left center; transition: transform .35s ease; }
+// The strike-through: a pen stroke that sweeps in, drawn across every line of a
+// long item.
+.prep-text > span { background: linear-gradient($prep-pen, $prep-pen) no-repeat 0 56% / 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s ease; }
 .prep-list li.is-done .prep-text { color: #9aa6ae; }
-.prep-list li.is-done .prep-text::after { transform: rotate(-1.5deg) scaleX(1); }
+.prep-list li.is-done .prep-text > span { background-size: 100% 3px; }
 
 .prep-box { flex: 0 0 auto; width: 28px; height: 28px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .prep-box-frame { stroke: $prep-red; stroke-width: 2; }
@@ -182,7 +183,7 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prep-text::after { transition: none; }
+  .prep-text > span { transition: none; }
   .prep-box-tick { animation: none; stroke-dashoffset: 0; }
   .prep-snow-clump { animation: none; }
 }
@@ -229,11 +230,13 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
   .prep-list li.is-dragging { transform: none; }
 }
 
-// 記帳 on a row: the chip sits before the ×, its form opens under the row.
-.prep-list li { flex-wrap: wrap; }
+// 記帳: the amount sits before the × ; ticking an item asks for it in a sheet
+// that slides up from the bottom.
 .prep-expense-toggle { flex: 0 0 auto; margin: 0 4px; }
 .prep-expense-toggle .planner-expense-chip { min-height: 28px; padding: 1px 10px; font-size: 13px; }
-.prep-expense { flex: 1 0 100%; min-width: 0; padding: 4px 0 6px; -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-// The entries in the form are a list too, without the notebook's ruled lines.
-.prep-list li .planner-expense-panel li { flex-wrap: nowrap; align-items: center; min-height: 0; padding-bottom: 0; }
-.prep-list li .planner-expense-panel li::after { content: none; }
+.prep-sheet-backdrop { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: flex-end; justify-content: center; background: rgba(18, 54, 83, .35); }
+.prep-money-sheet { box-sizing: border-box; width: min(100%, 460px); max-height: 85dvh; overflow-y: auto; padding: 18px 16px calc(14px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #fff; color: #3f5b69; font-family: "DM Sans", "Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif; animation: prep-sheet-up .22s ease-out; }
+.prep-money-sheet h2 { margin: 0 0 6px; color: #26383f; font-size: 19px; font-weight: 800; }
+.prep-money-skip { display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none; color: #5f7f8f; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+@keyframes prep-sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .prep-money-sheet { animation: none; } }

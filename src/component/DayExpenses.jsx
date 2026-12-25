@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { countryCurrency } from "./LodgingPrice";
 import { payersOf } from "./expenseKeys";
+import boyAvatar from "../assets/route-avatar-boy.webp";
+import girlAvatar from "../assets/route-avatar-girl.webp";
 import "../assets/pages/_expenses.scss";
 
 // 記帳: money is written down on the stop where it was spent, with who paid.
@@ -18,6 +20,18 @@ const cleanAmount = (value) => {
 // The people who travel together; 誰付的 picks one of them.
 const PAYERS = ["弘哥", "小津"];
 const DEFAULT_PAYER = "小津";
+// The two heads that walk the route map.
+const FACES = { 弘哥: boyAvatar, 小津: girlAvatar };
+
+// A name from before the list existed has no head, so it stays as text.
+function Face({ name }) {
+  if (!FACES[name]) return null;
+  return (
+    <span className={`planner-expense-face ${name === "小津" ? "is-girl" : ""}`} aria-hidden="true">
+      <img src={FACES[name]} alt="" />
+    </span>
+  );
+}
 
 const formatAmount = (value) => value.toLocaleString("zh-TW", { maximumFractionDigits: 2 });
 const formatTwd = (value) => `NT$${Math.round(value).toLocaleString("zh-TW")}`;
@@ -122,7 +136,10 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
                 <button type="button" className="planner-expense-row" onClick={() => startEdit(entry)} aria-label="修改這筆支出">
                   <span>
                     {askName && title && <span>{title}</span>}
-                    <small>{entry.payer ? `${entry.payer} 付` : "未填付款人"}</small>
+                    <small className="planner-expense-who">
+                      <Face name={entry.payer} />
+                      {entry.payer ? `${entry.payer} 付` : "未填付款人"}
+                    </small>
                   </span>
                   <span className="planner-expense-money">
                     <b>{symbolOf(entry.currency, local)}{formatAmount(entry.amount)}</b>
@@ -175,15 +192,21 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
             onCompositionEnd={(event) => setAmount(cleanAmount(event.currentTarget.value))}
           />
         </span>
-        <label className="planner-expense-payer">
+        <span className="planner-expense-payer" role="group" aria-label="誰付的">
           <span>誰付的</span>
-          <select value={payer} onChange={(event) => setPayer(event.target.value)}>
-            {/* A name typed before the list existed stays selectable while editing. */}
-            {(PAYERS.includes(payer) ? PAYERS : [...PAYERS, payer]).map((name) => (
-              <option key={name} value={name}>{name}</option>
-            ))}
-          </select>
-        </label>
+          {(PAYERS.includes(payer) ? PAYERS : [...PAYERS, payer]).map((name) => (
+            <button
+              type="button"
+              key={name}
+              className={`planner-expense-person ${payer === name ? "is-active" : ""}`}
+              aria-pressed={payer === name}
+              onClick={() => setPayer(name)}
+            >
+              <Face name={name} />
+              {name}
+            </button>
+          ))}
+        </span>
         <button type="submit" className="planner-expense-submit" disabled={!(value > 0)}>
           {editing ? "更新" : "記下"}
         </button>
@@ -207,6 +230,7 @@ function PayerTotals({ expenses, liveRate }) {
     <p className="planner-expense-payers">
       {rows.map(([payer, list]) => (
         <span key={payer}>
+          <Face name={payer} />
           {payer} 付 <b>{formatTwd(sumTwd(list, liveRate).total)}</b>
         </span>
       ))}
