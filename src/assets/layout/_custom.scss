@@ -86,12 +86,16 @@
   // Drop in after the map opens, then take turns to hop every few seconds.
   animation: brand-pin-drop .55s cubic-bezier(.3, 1.5, .5, 1) both, brand-pin-hop 6s ease-in-out 1.6s infinite;
 }
-.brand-logo-pin.is-red { animation-delay: .45s, 1.6s; }
-.brand-logo-pin.is-yellow { animation-delay: .6s, 3.6s; }
-.brand-logo-pin.is-blue { animation-delay: .75s, 5.6s; }
+.brand-logo-pin.is-yellow { animation-delay: .45s, 3.6s; }
+.brand-logo-pin.is-red { animation-delay: 1.1s, 1.6s; }
+.brand-logo-route { stroke-dasharray: 1; animation: brand-route-draw .7s ease-in-out .55s both; }
+@keyframes brand-route-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 .brand:hover .brand-logo-pin, .brand:focus-visible .brand-logo-pin { animation: brand-pin-jump .5s ease-out; }
-.brand:hover .brand-logo-pin.is-yellow, .brand:focus-visible .brand-logo-pin.is-yellow { animation-delay: .08s; }
-.brand:hover .brand-logo-pin.is-blue, .brand:focus-visible .brand-logo-pin.is-blue { animation-delay: .16s; }
+.brand:hover .brand-logo-pin.is-red, .brand:focus-visible .brand-logo-pin.is-red { animation-delay: .08s; }
+.brand:hover .brand-logo-pin.is-yellow, .brand:focus-visible .brand-logo-pin.is-yellow { animation-delay: 0s; }
 @keyframes brand-map-unfold {
   from { opacity: 0; transform: scaleX(.25); }
   to { opacity: 1; transform: none; }
@@ -111,7 +115,7 @@
   70% { transform: translateY(0) scaleY(.9); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand-logo-map, .brand-logo-pin,
+  .brand-logo-map, .brand-logo-pin, .brand-logo-route,
   .brand:hover .brand-logo-pin { animation: none; }
 }
 .brand-copy small { color: #8098a9; font-size: 13px; font-weight: 700; letter-spacing: .25em; }
