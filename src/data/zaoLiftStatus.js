@@ -59,9 +59,9 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "08:45",
+    "closeTime": "15:45"
   },
   {
     "number": 14,
@@ -74,22 +74,22 @@ export const zaoLiftStatuses = [
     "number": 16,
     "name": "片貝トリプル",
     "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "openTime": "09:00",
+    "closeTime": "15:45"
   },
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
     "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "openTime": "09:00",
+    "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
     "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "openTime": "09:00",
+    "closeTime": "15:30"
   },
   {
     "number": 22,
@@ -196,7 +196,7 @@ export const zaoMapLayers = [
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_01.gif",
-  "lift/lg_4063_01.gif",
+  "lift/lg_4063_03.gif",
   "lift/lg_4064_03.gif",
   "lift/lg_4065_01.gif",
   "lift/lg_4066_01.gif",
