@@ -3938,7 +3938,15 @@ function Planner() {
             <div>
               <h2>
                 {/* A named trip shows its name in place of the day count. */}
-                <em className="planner-title-day">{tripName || `${days.length} 天行程表`}</em>
+                {/* The brush stroke marks only the number a name starts with. */}
+                {(() => {
+                  const [, number, rest] = /^(\d*)(.*)$/s.exec(tripName || `${days.length} 天行程表`);
+                  return number ? (
+                    <><em className="planner-title-day">{number}</em>{rest}</>
+                  ) : (
+                    <em className="planner-title-day">{rest}</em>
+                  );
+                })()}
               </h2>
             </div>
           </div>
