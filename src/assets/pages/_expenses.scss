@@ -35,8 +35,10 @@
 // The girl's picture is drawn smaller inside its frame (as on the route map).
 .planner-expense-face { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
 .planner-expense-face img { flex: 0 0 auto; width: 36px; height: 36px; max-width: none; }
-// Her long hair hangs low, so she is lifted to bring the two faces level.
-.planner-expense-face.is-girl img { width: 45px; height: 45px; transform: translateY(-7%); }
+// Both heads are shifted by their pictures' uneven margins, so the whole head
+// (hair included) sits in the middle of its box.
+.planner-expense-face img { transform: translateY(-2.4%); }
+.planner-expense-face.is-girl img { width: 45px; height: 45px; transform: translateY(-2.85%); }
 .planner-expense-who .planner-expense-face,
 .planner-expense-payers .planner-expense-face { width: 24px; height: 24px; }
 .planner-expense-who .planner-expense-face img,
