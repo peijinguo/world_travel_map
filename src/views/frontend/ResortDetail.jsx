@@ -642,6 +642,8 @@ const kurodakeCourses = [
   { name: "林間", level: "初級", maximum: null },
   { name: "雪庇", level: "初級", maximum: null },
 ];
+// A map kept in public/assets, or one on the resort's own site.
+const assetUrl = (path) => (path.startsWith("http") ? path : `${import.meta.env.BASE_URL}${path}`);
 // Course names, levels and published steepest pitches for the 3D views.
 const ski3dCourses = (key) => {
   const { runs, legend, max = {} } = ski3dResorts[key];
@@ -2437,8 +2439,8 @@ function ResortDetail() {
                   resort={ski3dKey}
                   name={resort}
                   courses={ski3dCourses(ski3dKey)}
-                  officialMapUrl={ski3dResorts[ski3dKey].map}
-                  officialMapImage={ski3dResorts[ski3dKey].map}
+                  officialMapUrl={assetUrl(ski3dResorts[ski3dKey].map)}
+                  officialMapImage={assetUrl(ski3dResorts[ski3dKey].map)}
                 />
               ) : (
                 <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
