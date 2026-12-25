@@ -1,19 +1,19 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "12月24日",
-  "updatedAt": "12/24 7:45",
+  "date": "12月25日",
+  "updatedAt": "12/25 7:45",
   "open": true,
   "weather": {
-    "kind": "cloud",
-    "label": "",
-    "temperature": "2℃",
-    "wind": "1m",
+    "kind": "sun",
+    "label": "晴",
+    "temperature": "-4℃",
+    "wind": "０m",
     "snowDepth": "30cm",
-    "snowQuality": "湿雪"
+    "snowQuality": "乾燥雪"
   },
-  "summary": "氣溫 2℃ · 風速 1m · 積雪 30cm · 雪質 湿雪",
-  "comment": "おはようございます。 本日は9:00 OPENとなります。 コース内一部ブッシュ・草など出ていますので、 十分注意の上、滑走してください！",
+  "summary": "氣溫 -4℃ · 風速 ０m · 積雪 30cm · 雪質 乾燥雪",
+  "comment": "コース内一部ブッシュ・草など出ていますので、 十分注意の上、滑走してください！",
   "lifts": [
     {
       "id": 1,

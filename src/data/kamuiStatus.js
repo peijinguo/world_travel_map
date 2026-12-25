@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2026.12.24 07:08",
+  "updatedAt": "2026.12.25 07:09",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -105,9 +105,9 @@ export const kamuiStatus = {
       "id": 7,
       "officialName": "白樺1",
       "level": "初級 · Shirakaba 1",
-      "officialStatus": "OPEN",
-      "status": "開放",
-      "note": "已整備，但部分區段雪量較少"
+      "officialStatus": "CAUTION",
+      "status": "CAUTION",
+      "note": "本日合宿専用"
     },
     {
       "id": 8,
@@ -360,7 +360,7 @@ export const kamuiStatus = {
         {
           "d": "M1041.38 761.3C1041.38 761.3 1057.44 743.74 1089.18 738.9C1137.75 731.48 1136.07 720.86 1147.65 708.89C1157.9 698.31 1232.66 609.26 1247.9 583.64C1258.37 566.05 1258.67 554.64 1249.97 538.37C1241.78 523.03 1217.6 503.31 1200.54 500.68",
           "fill": "none",
-          "stroke": "#22825B",
+          "stroke": "#C9961A",
           "stroke-width": "5",
           "stroke-linecap": "round"
         }
@@ -2012,6 +2012,35 @@ export const kamuiStatus = {
           "height": "1.452",
           "rx": "0.363",
           "fill": "#FFFFFF"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M1225.13 640.6L1230.03 650.4H1220.23Z",
+          "fill": "#FFCC00",
+          "stroke": "#FFFFFF",
+          "stroke-width": "1.5"
+        }
+      ],
+      [
+        "rect",
+        {
+          "x": "1224.51",
+          "y": "644.05",
+          "width": "1.23",
+          "height": "3.45",
+          "rx": "0.615",
+          "fill": "#000000"
+        }
+      ],
+      [
+        "circle",
+        {
+          "cx": "1225.13",
+          "cy": "648.77",
+          "r": "0.69",
+          "fill": "#000000"
         }
       ]
     ]
