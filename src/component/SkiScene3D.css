@@ -29,7 +29,10 @@
 .ski3d-card strong { display: block; font-size: 14px; }
 .ski3d-card small { display: block; font-size: 12px; }
 .ski3d-card button { width: 28px; height: 28px; flex: none; border-radius: 50%; padding: 0; }
-.ski3d-credit { position: absolute; left: 12px; bottom: max(6px, env(safe-area-inset-bottom)); margin: 0; font-size: 10px; color: #33506c; pointer-events: none; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+.ski3d-credit { position: absolute; left: 10px; bottom: max(4px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; font-size: 10px; color: #33506c; }
+.ski3d-credit summary { width: 18px; height: 18px; border-radius: 50%; background: rgb(255 255 255 / 80%); font-weight: 900; font-style: italic; text-align: center; line-height: 18px; list-style: none; cursor: pointer; }
+.ski3d-credit summary::-webkit-details-marker { display: none; }
+.ski3d-credit p { position: absolute; left: 24px; margin: 0; white-space: nowrap; border-radius: 999px; background: rgb(255 255 255 / 92%); padding: 3px 9px; }
 @media (max-width: 480px) {
   .ski3d-legend { font-size: 11px; gap: 3px 8px; padding: 6px 10px; }
   .ski3d-label { font-size: 11px; padding: 5px 8px; }

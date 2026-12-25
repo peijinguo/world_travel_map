@@ -86,7 +86,10 @@ export default function SkiScene3D({ courses }) {
           )}
         </>
       )}
-      <p className="ski3d-credit">地形・空照 國土地理院 · 雪道 © OpenStreetMap</p>
+      <details className="ski3d-credit">
+        <summary aria-label="資料來源">i</summary>
+        <p>地形・空照 國土地理院 · 雪道 © OpenStreetMap</p>
+      </details>
     </div>
   );
 }
