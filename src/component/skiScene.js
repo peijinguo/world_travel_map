@@ -1,11 +1,11 @@
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
+import { mapGestures } from "./mapGestures";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
@@ -81,9 +81,9 @@ export async function createSkiScene(holder, { onPick }) {
   };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  const sharp = Math.min(window.devicePixelRatio, 2);
-  const moving = Math.min(window.devicePixelRatio, 1.25);
-  renderer.setPixelRatio(sharp);
+  // One resolution throughout: changing it as a finger lands makes a phone
+  // stall just as the gesture starts.
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
   const labels = document.createElement("div");
   labels.className = "ski3d-labels";
   holder.append(renderer.domElement, labels);
@@ -350,24 +350,25 @@ export async function createSkiScene(holder, { onPick }) {
   const spots = [...data.runs.flatMap((run) => run.points), ...data.places.map((spot) => spot.at)].map(([x, z]) => place(x, z));
   const middle = new THREE.Box3().setFromPoints(spots).getCenter(new THREE.Vector3());
   const camera = new THREE.PerspectiveCamera(36, 1, 10, 12000);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enablePan = true;
-  controls.screenSpacePanning = false;
-  controls.minDistance = 55;
-  // Pinching goes in toward the fingers, not just the middle of the view.
-  controls.zoomToCursor = true;
-  controls.maxDistance = 4200;
-  controls.maxPolarAngle = 1.42;
+  let moving = false;
+  let queued = 0;
+  const redraw = () => { queued ||= requestAnimationFrame(draw); };
+  const hands = mapGestures(holder, camera, {
+    ground: (x, z) => ground(x + width / 2, z + depth / 2),
+    bounds: { x: width / 2, z: depth / 2 },
+    onChange: redraw,
+    onActive: (active) => { moving = active; redraw(); },
+  });
+  const { state } = hands;
 
   const HEADING = THREE.MathUtils.degToRad(24);
   const POLAR = THREE.MathUtils.degToRad(48);
   // Stand just far enough back that every run is in the picture.
   const frame = () => {
-    controls.target.copy(middle);
-    const from = new THREE.Vector3().setFromSphericalCoords(1, POLAR, HEADING);
-    let distance = 900;
-    for (; distance < 4000; distance += 60) {
-      camera.position.copy(from).multiplyScalar(distance).add(middle);
+    Object.assign(state, { polar: POLAR, heading: HEADING });
+    state.target.copy(middle);
+    for (state.distance = 900; state.distance < 4000; state.distance += 60) {
+      camera.position.setFromSphericalCoords(state.distance, POLAR, HEADING).add(middle);
       camera.lookAt(middle);
       camera.updateMatrixWorld();
       if (spots.every((spot) => {
@@ -375,18 +376,17 @@ export async function createSkiScene(holder, { onPick }) {
         return Math.abs(seen.x) < 0.94 && seen.y < 0.72 && seen.y > -0.74;
       })) break;
     }
-    controls.update();
+    hands.apply();
   };
 
-  let queued = 0;
   let picked = null;
-  const draw = () => {
+  function draw() {
     queued = 0;
     // Shade is too small to see from far off, and costs a phone to draw.
-    shadows.visible = camera.position.distanceTo(controls.target) < 650;
+    shadows.visible = !moving && state.distance < 650;
     renderer.render(scene, camera);
     // The compass needle in the toolbar follows the view.
-    holder.parentElement.style.setProperty("--north", `${controls.getAzimuthalAngle()}rad`);
+    holder.parentElement.style.setProperty("--north", `${state.heading}rad`);
     const { clientWidth: w, clientHeight: h } = holder;
     const taken = [];
     const order = [...tags].sort((a, b) => (b.course === picked) - (a.course === picked) || a.priority - b.priority);
@@ -412,24 +412,7 @@ export async function createSkiScene(holder, { onPick }) {
       taken.push({ left: x - halfW, right: x + halfW, top, bottom: top + tall });
       element.style.transform = `translate(${Math.round(x - halfW)}px, ${Math.round(top)}px)`;
     }
-  };
-  const redraw = () => { queued ||= requestAnimationFrame(draw); };
-  // Close in, the point looked at rides on the snow, and the eye stays above it.
-  const settle = () => {
-    const { target } = controls;
-    const under = (v) => ground(v.x + width / 2, v.z + depth / 2);
-    if (camera.position.distanceTo(target) < 700) {
-      const off = under(target) + 4 - target.y;
-      target.y += off;
-      camera.position.y += off;
-    }
-    camera.position.y = Math.max(camera.position.y, under(camera.position) + 14);
-    camera.lookAt(target);
-    redraw();
-  };
-  controls.addEventListener("change", settle);
-  controls.addEventListener("start", () => { renderer.setPixelRatio(moving); redraw(); });
-  controls.addEventListener("end", () => { renderer.setPixelRatio(sharp); redraw(); });
+  }
 
   let framed = false;
   const resize = () => {
@@ -447,34 +430,24 @@ export async function createSkiScene(holder, { onPick }) {
   resize();
 
   // In the page, an upward swipe still scrolls; full screen takes every finger.
-  const setFull = (full) => {
-    renderer.domElement.style.touchAction = full ? "none" : "pan-y";
-  };
+  const setFull = (full) => hands.setEmbedded(!full);
   setFull(false);
 
   return {
     setFull,
-    reset: () => { frame(); redraw(); },
+    reset: () => frame(),
+    faceNorth() {
+      state.heading = 0;
+      hands.apply();
+    },
     // Close in on the foot of the hill, where the buildings and carpets are.
     foot() {
       const [x, z] = data.carpets[1][0];
-      controls.target.copy(place(x + 18, z + 8));
-      camera.position.setFromSphericalCoords(holder.clientWidth < 600 ? 430 : 300, THREE.MathUtils.degToRad(46), HEADING).add(controls.target);
-      controls.update();
-      redraw();
+      state.target.copy(place(x + 18, z + 8));
+      Object.assign(state, { distance: holder.clientWidth < 600 ? 430 : 300, polar: THREE.MathUtils.degToRad(46), heading: HEADING });
+      hands.apply();
     },
-    zoom(factor) {
-      const offset = camera.position.clone().sub(controls.target);
-      offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance));
-      camera.position.copy(controls.target).add(offset);
-      controls.update();
-      redraw();
-    },
-    faceNorth() {
-      camera.position.sub(controls.target).applyAxisAngle(camera.up, -controls.getAzimuthalAngle()).add(controls.target);
-      controls.update();
-      redraw();
-    },
+    zoom: (factor) => hands.zoom(factor),
     highlight(course) {
       picked = course;
       for (const run of runs) {
@@ -488,7 +461,7 @@ export async function createSkiScene(holder, { onPick }) {
     dispose() {
       cancelAnimationFrame(queued);
       watcher.disconnect();
-      controls.dispose();
+      hands.dispose();
       scene.traverse((object) => {
         object.geometry?.dispose();
         object.material?.dispose?.();
