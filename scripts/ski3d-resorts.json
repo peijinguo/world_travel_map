@@ -1795,5 +1795,172 @@
    ]
   ],
   "map": "assets/happo-course-map.png"
+ },
+ "iwatake": {
+  "name": "白馬岩岳 Snow Field",
+  "reach": 2.5,
+  "named_only": true,
+  "runs": {
+   "ノース": [
+    "ノース",
+    "easy"
+   ],
+   "イースト": [
+    "イースト",
+    "easy"
+   ],
+   "ViewC": [
+    "ViewC",
+    "easy"
+   ],
+   "ViewD": [
+    "ViewD",
+    "hard"
+   ],
+   "ViewA": [
+    "ViewA",
+    "expert"
+   ],
+   "ViewB": [
+    "ViewB",
+    "expert"
+   ],
+   "ホワイトリボン": [
+    "ホワイトリボン",
+    "expert"
+   ]
+  },
+  "links": {
+   "easy": "easy",
+   "intermediate": "hard",
+   "advanced": "expert",
+   "expert": "expert",
+   "novice": "easy"
+  },
+  "legend": [
+   [
+    "easy",
+    "初級"
+   ],
+   [
+    "hard",
+    "中級"
+   ],
+   [
+    "expert",
+    "上級"
+   ]
+  ],
+  "map": "assets/iwatake-course-map.jpg",
+  "lifts": {
+   "ノア": [
+    "Noah 纜車",
+    "gondola",
+    "noah"
+   ],
+   "５線サウス": [
+    "5 線 South",
+    "pair"
+   ],
+   "沢リフト": [
+    "澤吊椅",
+    "pair"
+   ],
+   "３線ノース": [
+    "3 線 North",
+    "pair"
+   ],
+   "４線イースト": [
+    "4 線 East",
+    "pair"
+   ],
+   "ビュー２": [
+    "View 2",
+    "pair"
+   ],
+   "中央高速": [
+    "中央高速吊椅",
+    "four"
+   ],
+   "かも１": [
+    "Kamo 1",
+    "pair"
+   ],
+   "らいペア": [
+    "雷鳥雙人吊椅",
+    "pair"
+   ]
+  }
+ },
+ "sanosaka": {
+  "name": "白馬 Sanosaka 滑雪場",
+  "reach": 2.5,
+  "named_only": true,
+  "runs": {
+   "パラダイスダウンヒル": [
+    "パラダイスダウンヒル",
+    "easy"
+   ],
+   "レイクビュー": [
+    "レイクビュー",
+    "easy"
+   ],
+   "カルメン": [
+    "カルメン",
+    "easy"
+   ],
+   "レイクダウン": [
+    "レイクダウン",
+    "hard"
+   ],
+   "パラダイス": [
+    "パラダイス",
+    "hard"
+   ],
+   "ニューパラダイス": [
+    "ニューパラダイス",
+    "expert"
+   ]
+  },
+  "links": {
+   "easy": "easy",
+   "intermediate": "hard",
+   "advanced": "expert",
+   "expert": "expert",
+   "novice": "easy"
+  },
+  "legend": [
+   [
+    "easy",
+    "初級"
+   ],
+   [
+    "hard",
+    "中級"
+   ],
+   [
+    "expert",
+    "上級"
+   ]
+  ],
+  "map": "assets/sanosaka-course-map.jpg",
+  "lifts": {
+   "第２クワッド": [
+    "第 2 四人吊椅",
+    "four"
+   ],
+   "第３クワッド": [
+    "第 3 四人吊椅",
+    "four"
+   ],
+   "第５ペア": [
+    "第 5 雙人吊椅",
+    "pair"
+   ],
+   "第６ペア": [
+    "第 6 雙人吊椅",
+    "pair"
+   ]
+  }
  }
 }
