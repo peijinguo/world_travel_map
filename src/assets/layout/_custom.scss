@@ -506,6 +506,8 @@ img { max-width: 100%; height: auto; }
 .brand-group { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-divider { width: 2px; height: 30px; border-radius: 2px; background: #d3dfe6; }
 .brand--country { gap: 10px; }
+// A country's name stands without the brush stroke; only 世界旅圖 has it.
+.brand--country .brand-copy strong::after { content: none; }
 .brand-mark--logo .japan-map-icon { width: 100%; height: 100%; overflow: visible; fill: initial; stroke: initial; stroke-width: initial; }
 .japan-map-icon-sun, .japan-map-icon-land { transform-box: fill-box; transform-origin: center; }
 .japan-map-icon-sun { animation: japan-sun-rise .6s cubic-bezier(.3, 1.4, .5, 1) .2s both; }
