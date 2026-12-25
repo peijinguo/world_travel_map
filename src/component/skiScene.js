@@ -36,24 +36,26 @@ const paint = (geometry, color) => {
   return flat;
 };
 
-// A snow-laden fir and a frosted bare tree, one unit tall.
+// A snow-laden fir and a frosted bare tree, one unit tall. Tens of thousands
+// are drawn every frame, so each is only a couple of dozen triangles.
 const firShape = () => mergeGeometries([
-  paint(new THREE.CylinderGeometry(0.03, 0.04, 0.2, 5).translate(0, 0.1, 0), "#4a3d35"),
-  paint(new THREE.ConeGeometry(0.29, 0.46, 7).translate(0, 0.36, 0), "#4f6663"),
-  paint(new THREE.ConeGeometry(0.23, 0.4, 7).translate(0, 0.58, 0), "#8ea3a8"),
-  paint(new THREE.ConeGeometry(0.15, 0.34, 7).translate(0, 0.83, 0), "#e4edf3"),
+  paint(new THREE.ConeGeometry(0.3, 0.5, 5, 1, true).translate(0, 0.33, 0), "#4f6663"),
+  paint(new THREE.ConeGeometry(0.23, 0.42, 5, 1, true).translate(0, 0.57, 0), "#8ea3a8"),
+  paint(new THREE.ConeGeometry(0.15, 0.36, 5, 1, true).translate(0, 0.82, 0), "#e4edf3"),
 ]);
 const frostShape = (next) => {
-  const crown = (radius, x, y, z) => {
-    const ball = new THREE.IcosahedronGeometry(radius, 0);
-    ball.scale(1, 1.15, 1).rotateY(next() * 6).translate(x, y, z);
-    return paint(ball, next() > 0.5 ? "#dfe7ee" : "#c3cfda");
-  };
+  const crown = new THREE.IcosahedronGeometry(0.3, 0);
+  const points = crown.attributes.position;
+  // Lumpy, not a ball: the same corner moves the same way on every face.
+  for (let i = 0; i < points.count; i += 1) {
+    const [x, y, z] = [points.getX(i), points.getY(i), points.getZ(i)];
+    const swell = 1 + 0.35 * Math.sin(x * 37 + y * 53 + z * 71);
+    points.setXYZ(i, x * swell, y * swell * 1.15 + 0.66, z * swell);
+  }
+  crown.computeVertexNormals();
   return mergeGeometries([
-    paint(new THREE.CylinderGeometry(0.025, 0.045, 0.55, 5).translate(0, 0.27, 0), "#6d625c"),
-    crown(0.23, 0, 0.68, 0),
-    crown(0.16, 0.17, 0.52, 0.05),
-    crown(0.15, -0.15, 0.56, -0.08),
+    paint(new THREE.CylinderGeometry(0.03, 0.05, 0.55, 3, 1, true).translate(0, 0.27, 0), "#6d625c"),
+    paint(crown, next() > 0.5 ? "#dfe7ee" : "#d3dde6"),
   ]);
 };
 
@@ -65,8 +67,22 @@ export async function createSkiScene(holder, { onPick }) {
     }),
     loadImage(MASK_URL),
   ]);
-  const { width, depth, cols, rows, heights } = data;
-  const base = Math.min(...heights);
+  const { width, depth } = data;
+  const base = Math.min(...data.heights);
+  // The hill is drawn about every 13 m: finer is more than a phone can turn
+  // smoothly. Runs and trees sit on this same surface.
+  const cols = Math.round(width / 13) + 1;
+  const rows = Math.round(depth / 13) + 1;
+  const heights = Array.from({ length: cols * rows }, (_, i) => {
+    const fx = ((i % cols) / (cols - 1)) * (data.cols - 1.001);
+    const fz = (Math.floor(i / cols) / (rows - 1)) * (data.rows - 1.001);
+    const at = (row, col) => data.heights[row * data.cols + col];
+    const c = Math.floor(fx);
+    const row = Math.floor(fz);
+    const top = at(row, c) * (1 - fx + c) + at(row, c + 1) * (fx - c);
+    const low = at(row + 1, c) * (1 - fx + c) + at(row + 1, c + 1) * (fx - c);
+    return top * (1 - fz + row) + low * (fz - row);
+  });
 
   // Ground height under a point given in metres from the north-west corner.
   const ground = (x, z) => {
@@ -97,7 +113,9 @@ export async function createSkiScene(holder, { onPick }) {
   };
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const sharp = Math.min(window.devicePixelRatio, 2);
+  const moving = Math.min(window.devicePixelRatio, 1.25);
+  renderer.setPixelRatio(sharp);
   const labels = document.createElement("div");
   labels.className = "ski3d-labels";
   holder.append(renderer.domElement, labels);
@@ -112,12 +130,12 @@ export async function createSkiScene(holder, { onPick }) {
   // Trees everywhere the ground is not cleared.
   const next = random(20261225);
   const trees = [];
-  const SPACING = 10.5;
+  const SPACING = 11.5;
   for (let z = SPACING; z < depth - SPACING; z += SPACING) {
     for (let x = SPACING; x < width - SPACING; x += SPACING) {
       const tx = x + (next() - 0.5) * SPACING;
       const tz = z + (next() - 0.5) * SPACING;
-      const size = 9 + next() * 7;
+      const size = 10 + next() * 7;
       const turn = next() * Math.PI * 2;
       // Firs grow in stands among the broadleaves.
       const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.5;
@@ -184,16 +202,26 @@ export async function createSkiScene(holder, { onPick }) {
 
   const dummy = new THREE.Object3D();
   const bark = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  for (const [shape, list] of [[firShape(), trees.filter((t) => t.fir)], [frostShape(next), trees.filter((t) => !t.fir)]]) {
-    const mesh = new THREE.InstancedMesh(shape, bark, list.length);
-    list.forEach((tree, i) => {
-      dummy.position.copy(place(tree.x, tree.z, -0.5));
-      dummy.rotation.set(0, tree.turn, 0);
-      dummy.scale.setScalar(tree.size);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(i, dummy.matrix);
-    });
-    scene.add(mesh);
+  const PATCHES = 4;
+  for (const [shape, kind] of [[firShape(), true], [frostShape(next), false]]) {
+    const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
+    for (const tree of trees) {
+      if (tree.fir !== kind) continue;
+      patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)].push(tree);
+    }
+    for (const list of patches) {
+      if (!list.length) continue;
+      const mesh = new THREE.InstancedMesh(shape, bark, list.length);
+      list.forEach((tree, i) => {
+        dummy.position.copy(place(tree.x, tree.z, -0.5));
+        dummy.rotation.set(0, tree.turn, 0);
+        dummy.scale.setScalar(tree.size);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      });
+      mesh.computeBoundingSphere();
+      scene.add(mesh);
+    }
   }
 
   for (const [x, z, w, d, h, turn] of data.buildings) {
@@ -236,7 +264,7 @@ export async function createSkiScene(holder, { onPick }) {
       element.addEventListener("click", () => onPick(extra.course));
     }
     labels.append(element);
-    tags.push({ element, anchor, priority, course: extra.course });
+    tags.push({ element, anchor, priority, course: extra.course, size: null });
   };
 
   const runs = data.runs.map((run) => {
@@ -248,8 +276,10 @@ export async function createSkiScene(holder, { onPick }) {
     return { course: run.course, rim: rimLine, core };
   });
 
-  const steel = new THREE.MeshLambertMaterial({ color: "#3b4654" });
-  const seat = new THREE.MeshLambertMaterial({ color: "#d8412f" });
+  // Every mast, arm and chair, merged so the lifts cost two draws, not 200.
+  const steelParts = [];
+  const seatParts = [];
+  const set = (geometry, position, turn) => geometry.rotateY(turn).translate(position.x, position.y, position.z);
   for (const lift of data.lifts) {
     const vertices = lift.points.map(([x, z]) => new THREE.Vector2(x, z));
     const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
@@ -264,12 +294,11 @@ export async function createSkiScene(holder, { onPick }) {
     const spans = Math.ceil(total / 75);
     const towers = Array.from({ length: spans + 1 }, (_, i) => along((total * i) / spans));
     for (const { at, turn } of towers) {
-      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.3, 15, 6).translate(0, 6.5, 0), steel);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(9, 1.2, 1.4).translate(0, 14, 0), steel);
-      mast.position.copy(place(at.x, at.y));
-      arm.position.copy(mast.position);
-      arm.rotation.y = turn;
-      scene.add(mast, arm);
+      const foot = place(at.x, at.y);
+      steelParts.push(
+        set(new THREE.CylinderGeometry(0.9, 1.3, 15, 5).translate(0, 6.5, 0), foot, 0),
+        set(new THREE.BoxGeometry(9, 1.2, 1.4).translate(0, 14, 0), foot, turn),
+      );
     }
     for (const offset of [-3.8, 3.8]) {
       const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, 14.6 * 1, side.y * offset)));
@@ -280,18 +309,19 @@ export async function createSkiScene(holder, { onPick }) {
         return cable[i].clone().lerp(cable[i + 1], distance / span - i);
       };
       for (let d = offset > 0 ? 12 : 28; d < total; d += 34) {
-        const chair = new THREE.Group();
-        chair.add(
-          new THREE.Mesh(new THREE.BoxGeometry(0.5, 4.5, 0.5).translate(0, -2.2, 0), steel),
-          new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.6, 1.6).translate(0, -4.8, 0), seat),
-        );
-        chair.position.copy(curve(d));
-        chair.rotation.y = along(d).turn;
-        scene.add(chair);
+        const hook = curve(d);
+        const { turn } = along(d);
+        steelParts.push(set(new THREE.BoxGeometry(0.5, 4.5, 0.5).translate(0, -2.2, 0), hook, turn));
+        seatParts.push(set(new THREE.BoxGeometry(3.6, 1.6, 1.6).translate(0, -4.8, 0), hook, turn));
       }
     }
     const middle = along(total / 2).at;
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
+  }
+
+  for (const [parts, color] of [[steelParts, "#3b4654"], [seatParts, "#d8412f"]]) {
+    scene.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ color })));
+    parts.forEach((part) => part.dispose());
   }
 
   // Look up the hill from the base side, as the resort's own map does.
@@ -332,14 +362,16 @@ export async function createSkiScene(holder, { onPick }) {
     const { clientWidth: w, clientHeight: h } = holder;
     const taken = [];
     const order = [...tags].sort((a, b) => (b.course === picked) - (a.course === picked) || a.priority - b.priority);
-    for (const { element, anchor, course } of order) {
+    for (const item of order) {
+      const { element, anchor, course } = item;
       const seen = anchor.clone().project(camera);
       let x = ((seen.x + 1) / 2) * w;
       const y = ((1 - seen.y) / 2) * h;
       element.classList.toggle("is-picked", Boolean(course) && course === picked);
       element.style.display = "";
-      const halfW = element.offsetWidth / 2;
-      const tall = element.offsetHeight;
+      item.size ||= [element.offsetWidth, element.offsetHeight];
+      const halfW = item.size[0] / 2;
+      const tall = item.size[1];
       const onScreen = x >= 0 && x <= w;
       x = THREE.MathUtils.clamp(x, halfW + 4, Math.max(halfW + 4, w - halfW - 4));
       // Above its spot; if another tag is there, try stacking higher or below.
@@ -355,6 +387,8 @@ export async function createSkiScene(holder, { onPick }) {
   };
   const redraw = () => { queued ||= requestAnimationFrame(draw); };
   controls.addEventListener("change", redraw);
+  controls.addEventListener("start", () => { renderer.setPixelRatio(moving); redraw(); });
+  controls.addEventListener("end", () => { renderer.setPixelRatio(sharp); redraw(); });
 
   let framed = false;
   const resize = () => {
