@@ -51,6 +51,17 @@ const isUntouchedJapanList = (list, country) => {
     list.every((item, index) => item.id === `starter-${index + 1}` && item.text === japan[index] && !item.done && !item.expenses?.length);
 };
 
+// An amount may be written down before its item is ticked. Until then it is
+// worth today's rate; ticking fixes the rate of that moment, and unticking
+// lets it float again.
+const withoutRate = (entry) => {
+  const copy = { ...entry };
+  delete copy.rate;
+  return copy;
+};
+const expensesOf = (item) =>
+  (item.done ? item.expenses : item.expenses?.map(withoutRate)) ?? [];
+
 // A slightly wobbly square, drawn like a pen box; a tick appears when done.
 function HandBox({ done }) {
   return (
@@ -137,16 +148,36 @@ function Prep() {
       list.map((item) => (item.id === id ? { ...item, expenses: change(item.expenses ?? []) } : item)),
     );
   const saveExpense = (id, entry) =>
-    changeExpenses(id, (list) =>
-      list.some((old) => old.id === entry.id)
-        ? list.map((old) => (old.id === entry.id ? entry : old))
-        : [...list, entry],
+    commit((list) =>
+      list.map((item) => {
+        if (item.id !== id) return item;
+        const saved = item.done ? entry : withoutRate(entry);
+        const old = item.expenses ?? [];
+        return {
+          ...item,
+          expenses: old.some((other) => other.id === saved.id)
+            ? old.map((other) => (other.id === saved.id ? saved : other))
+            : [...old, saved],
+        };
+      }),
     );
   const removeExpense = (id, entryId) =>
     changeExpenses(id, (list) => list.filter((entry) => entry.id !== entryId));
 
   const toggle = (id) =>
-    commit((list) => list.map((item) => (item.id === id ? { ...item, done: !item.done } : item)));
+    commit((list) =>
+      list.map((item) => {
+        if (item.id !== id) return item;
+        const done = !item.done;
+        if (!item.expenses) return { ...item, done };
+        const expenses = item.expenses.map((entry) =>
+          done && entry.currency !== "TWD" && liveRate
+            ? { ...entry, rate: liveRate }
+            : withoutRate(entry),
+        );
+        return { ...item, done, expenses };
+      }),
+    );
   // Removing shows an undo bar for a few seconds, so a stray tap on × is
   // never final.
   const [removed, setRemoved] = useState(null);
@@ -427,12 +458,14 @@ function Prep() {
                   </span>
                 </button>
               )}
-              {item.expenses?.length > 0 && (
+              {(!item.done || item.expenses?.length > 0) && (
                 <span className="prep-expense-toggle">
                   <StopExpenseButton
                     country={country}
                     liveRate={liveRate}
-                    expenses={item.expenses}
+                    expenses={expensesOf(item)}
+                    // Short, so the item's words keep their room.
+                    emptyLabel="＋$"
                     open={sheet?.id === item.id}
                     onClick={() => openSheet(item.id, false)}
                   />
@@ -470,7 +503,7 @@ function Prep() {
             </svg>
           </button>
         </form>
-        <ExpenseTotals liveRate={liveRate} expenses={items.flatMap((item) => item.expenses ?? [])} label="行前合計" />
+        <ExpenseTotals liveRate={liveRate} expenses={items.flatMap(expensesOf)} label="行前合計" />
         </div>
       </div>
       {sheetItem && createPortal(
@@ -488,7 +521,7 @@ function Prep() {
               key={sheetItem.id}
               country={country}
               liveRate={liveRate}
-              expenses={sheetItem.expenses ?? []}
+              expenses={expensesOf(sheetItem)}
               defaultCurrency="TWD"
               onSave={(entry) => {
                 saveExpense(sheetItem.id, entry);
