@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-nanae-lift-status.mjs 自動產生，請勿手動修改。
 export const nanaeLiftStatus = {
   "sourceUrl": "https://hakodate-nanae.jp/gelande/",
-  "updatedAt": "2026.12.25 07:35",
+  "updatedAt": "2026.12.25 12:00",
   "lifts": [
     {
       "officialName": "ゴンドラ",
