@@ -29,6 +29,15 @@ const FACES = { 弘哥: boyAvatar, 小津: girlAvatar };
 const hasFace = (name) => name === SPLIT || Boolean(FACES[name]);
 
 // A name from before the list existed has no head, so it stays as text.
+// The head(s) of whoever paid for a list of entries, or nothing when no
+// entry names one of the two.
+export function PaidFaces({ expenses = [] }) {
+  const paid = new Set(expenses.flatMap((entry) => (entry.payer === SPLIT ? PEOPLE : entry.payer)));
+  const people = PEOPLE.filter((person) => paid.has(person));
+  if (!people.length) return null;
+  return <Face name={people.length > 1 ? SPLIT : people[0]} />;
+}
+
 function Face({ name }) {
   if (name === SPLIT) {
     return (

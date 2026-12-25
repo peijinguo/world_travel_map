@@ -221,3 +221,11 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 @media (max-width: 600px) {
   .prep-name, .prep-edit { font-size: 17px; }
 }
+
+// Room above a two-line item, so it does not touch the rule of the row before.
+.prep-name { padding-top: 12px; }
+// The payer's head in place of the ticked box; two heads overlap to stay narrow.
+.prep-paid { display: flex; flex: 0 0 auto; justify-content: center; align-items: center; min-width: 28px; height: 28px; }
+.prep-paid .planner-expense-face { width: 28px; height: 28px; }
+.prep-paid .planner-expense-pair .planner-expense-face { width: 22px; height: 22px; }
+.prep-paid .planner-expense-pair .planner-expense-face + .planner-expense-face { margin-left: -13px; }
