@@ -3,9 +3,10 @@ import { lazy, Suspense, useState } from "react";
 // three.js only loads when the 3D view is shown.
 const SkiScene3D = lazy(() => import("./SkiScene3D"));
 
-// A resort's trail map: our 3D model, or the resort's own drawing.
-export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage }) {
-  const [view, setView] = useState("3d");
+// A resort's trail map: our 3D model, or the resort's own drawing. Where the
+// drawing carries live lift status (children), that view is the one shown first.
+export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage, children }) {
+  const [view, setView] = useState(children ? "official" : "3d");
   return (
     <figure className="official-trail-map trail-3d-switch">
       <div className="trail-3d-tabs" role="group" aria-label="雪道圖樣式">
@@ -16,7 +17,7 @@ export default function Trail3DMap({ resort, name, courses, officialMapUrl, offi
         <Suspense fallback={<div className="ski3d is-loading">3D 雪道載入中…</div>}>
           <SkiScene3D key={resort} resort={resort} courses={courses} />
         </Suspense>
-      ) : (
+      ) : children ?? (
         <a href={officialMapUrl} target="_blank" rel="noreferrer">
           <img src={officialMapImage} alt={`${name}官方雪道圖`} />
         </a>

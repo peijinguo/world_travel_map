@@ -376,7 +376,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
     element.className = `ski3d-label${extra.course ? "" : extra.place ? " is-place" : " is-lift"}`;
-    element.textContent = extra.course ? text.replace(/コース$/, "") : text;
+    element.textContent = extra.course ? text.replace(/・?コース$/, "") : text;
     if (extra.course) {
       element.type = "button";
       element.style.setProperty("--dot", extra.color);
@@ -402,7 +402,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   });
 
   for (const lift of data.lifts) {
-    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind });
+    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind, resort });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
 
@@ -428,7 +428,8 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const { state } = hands;
 
   const HEADING = THREE.MathUtils.degToRad(view.heading);
-  const POLAR = THREE.MathUtils.degToRad(55);
+  // A hill with a ridge in front of it is looked at from higher up.
+  const POLAR = THREE.MathUtils.degToRad(view.polar ?? 55);
   // Stand just far enough back that every run is in the picture.
   const frame = () => {
     Object.assign(state, { polar: POLAR, heading: HEADING });

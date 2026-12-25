@@ -50,18 +50,102 @@ const quadShape = (hooded = true) => {
   };
 };
 
-// A six-seat gondola cabin: rounded body, a band of windows, a hanger arm.
-const cabinShape = () => {
+// The cabins of each resort's gondola, coloured from photos of them: the shell
+// below the windows, the frame round them, the glass and the car's number.
+const CABINS = {
+  nanae: { body: "#dfe3e6", frame: "#aab3bc", glass: "#1f6e94", number: "47", ink: "#3f9bd8" },
+  aomori: { body: "#b4bcc4", frame: "#1b212b", glass: "#1c3157", number: "25", ink: "#3f9bd8" },
+  kokusai: { body: "#e4651c", frame: "#c9540f", glass: "#3c4c55", number: "10", ink: "#f4f6f8" },
+  teine: { body: "#2272bd", frame: "#1a5c9c", glass: "#22344c" },
+};
+
+// A skin over rounded rectangles stacked from the bottom up, closed at both
+// ends. Each level is [height, half width, half depth].
+const loft = (levels) => {
+  const ring = ([y, w, d]) => {
+    const r = Math.min(w, d) * 0.38;
+    return [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([sx, sz], corner) =>
+      [0, 1, 2, 3].map((i) => {
+        const angle = (corner + i / 3) * (Math.PI / 2);
+        return [sx * (w - r) + Math.cos(angle) * r, y, sz * (d - r) + Math.sin(angle) * r];
+      }),
+    );
+  };
+  const rings = levels.map(ring);
+  const n = rings[0].length;
+  const position = rings.flat(2);
+  const index = [];
+  for (let level = 0; level < rings.length - 1; level++) {
+    for (let i = 0; i < n; i++) {
+      const low = level * n + i;
+      const next = level * n + ((i + 1) % n);
+      index.push(low, low + n, next, next, low + n, next + n);
+    }
+  }
+  // The caps have their own corners, so the sides keep their normals.
+  for (const [points, y, up] of [[rings[0], levels[0][0], false], [rings.at(-1), levels.at(-1)[0], true]]) {
+    const first = position.length / 3;
+    position.push(...points.flat(), 0, y, 0);
+    for (let i = 0; i < n; i++) {
+      const edge = [first + i, first + ((i + 1) % n)];
+      index.push(first + n, ...(up ? edge.reverse() : edge));
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array((position.length / 3) * 2), 2));
+  geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  return geometry;
+};
+
+// A gondola cabin: an egg-shaped car, widest at the sill, glazed all round,
+// hung from a swan-neck arm.
+const cabinShape = ({ number }) => {
   const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
-  const drum = (radius, height, y) => new THREE.CylinderGeometry(radius, radius, height, 8).rotateY(Math.PI / 8).translate(0, y, 0);
+  const bar = (points, radius) =>
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), 10, radius, 6);
+  const windows = [[-6, 2.2, 2.3], [-4.9, 2.18, 2.26], [-3.95, 1.95, 2.02]];
+  // A strip up the glass, where it stands [sx, sz] from the middle.
+  const post = (sx, sz, inset) => bar(windows.map(([y, w, d]) => [sx * (w - inset), y, sz * (d - inset)]), 0.12);
   return {
-    frame: [box(0.35, 3.2, 0.35, 0, -1.6, 0), box(0.5, 0.4, 1.6, 0, 0, 0)],
-    seat: [drum(2.2, 1.7, -6.9), drum(2, 0.5, -3.4)],
-    glass: [drum(2.12, 2.4, -4.85)],
+    shell: [loft([[-8.1, 1.45, 1.6], [-7.8, 1.85, 2], [-6.9, 2.16, 2.27], [-6.15, 2.22, 2.32]])],
+    rim: [
+      loft([[-6.18, 2.27, 2.37], [-5.93, 2.27, 2.37]]), // the sill
+      loft([[-3.98, 2.02, 2.09], [-3.62, 1.82, 1.9], [-3.35, 1.2, 1.3]]), // the roof
+      ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sz]) => post(sx, sz, 0.21)),
+      post(1, 0, -0.02), // between the two leaves of each door
+      post(-1, 0, -0.02),
+    ],
+    pane: [loft(windows)],
+    arm: [
+      bar([[0, -3.4, 0], [0.15, -2.8, 0], [1, -2.1, 0], [1.05, -1.2, 0], [0.35, -0.45, 0], [0, 0, 0]], 0.2),
+      box(0.45, 0.35, 1.7, 0, 0, 0), // the grip on the cable
+      box(2.2, 0.18, 0.5, 0, -3.3, 0),
+    ],
+    ...(number && {
+      number: [
+        new THREE.PlaneGeometry(1.7, 0.95).translate(0, -6.85, 2.34),
+        new THREE.PlaneGeometry(1.7, 0.95).translate(0, -6.85, 2.34).rotateY(Math.PI),
+      ],
+    }),
   };
 };
 
-export function buildLift(scene, points, { place, line, kind = "pair" }) {
+const numberPaint = ({ number, ink }) => {
+  const canvas = Object.assign(document.createElement("canvas"), { width: 128, height: 72 });
+  const pen = canvas.getContext("2d");
+  pen.font = "bold 64px sans-serif";
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  pen.fillStyle = ink;
+  pen.fillText(number, 64, 39);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  return map;
+};
+
+export function buildLift(scene, points, { place, line, kind = "pair", resort }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
   const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
   const total = lengths.reduce((sum, n) => sum + n, 0);
@@ -72,7 +156,8 @@ export function buildLift(scene, points, { place, line, kind = "pair" }) {
     const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
     return { at, side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
   };
-  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], glass: [] };
+  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], shell: [], rim: [], pane: [], arm: [], number: [] };
+  const cabin = CABINS[resort] ?? CABINS.nanae;
   const put = (list, geometry, position, turn) => list.push(geometry.rotateY(turn).translate(position.x, position.y, position.z));
 
   const spans = Math.ceil(total / 75);
@@ -94,7 +179,7 @@ export function buildLift(scene, points, { place, line, kind = "pair" }) {
     if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
   });
 
-  const shape = kind === "gondola" ? cabinShape() : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
+  const shape = kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
   const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
   for (const offset of [-GAUGE, GAUGE]) {
@@ -121,10 +206,10 @@ export function buildLift(scene, points, { place, line, kind = "pair" }) {
   }
   chair.forEach(([, geometry]) => geometry.dispose());
 
-  const seats = kind === "gondola" ? "#c8362f" : "#3b4556";
-  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", seats], ["pad", "#f2bd1d"], ["glass", "#23364f"], ["hood", "#d9772b"]]) {
+  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"]]) {
     if (!parts[name].length) continue;
     const material = solid(color);
+    if (name === "number") Object.assign(material, { map: numberPaint(cabin), alphaTest: 0.5 });
     if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), material));
     parts[name].forEach((geometry) => geometry.dispose());

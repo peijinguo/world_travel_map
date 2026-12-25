@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createSkiScene, LEVEL_COLORS } from "./skiScene";
 import "./SkiScene3D.css";
+import resorts from "../../scripts/ski3d-resorts.json";
 
 // The colours of each resort's own map.
 const LEGENDS = {
+  ...Object.fromEntries(Object.entries(resorts).map(([key, resort]) => [key, resort.legend])),
   greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
   nanae: [["easy", "初級"], ["mid", "中級"], ["hard", "上級"]],
   canmore: [["easy", "初級・緩坡"], ["hard", "中級"], ["mid", "上級"], ["expert", "超上級"]],
