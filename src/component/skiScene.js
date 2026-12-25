@@ -27,7 +27,7 @@ const loadImage = (url) => new Promise((resolve, reject) => {
   image.src = url;
 });
 
-export async function createSkiScene(holder, { onPick }) {
+export async function createSkiScene(holder, { onPick, slopes }) {
   const [data, maskImage] = await Promise.all([
     fetch(DATA_URL).then((response) => {
       if (!response.ok) throw new Error(`${response.status} ${DATA_URL}`);
@@ -323,6 +323,11 @@ export async function createSkiScene(holder, { onPick }) {
       element.type = "button";
       element.style.setProperty("--dot", extra.color);
       element.addEventListener("click", () => onPick(extra.course));
+      if (slopes[extra.course]) {
+        const slope = document.createElement("b");
+        slope.textContent = `${slopes[extra.course]}°`;
+        element.append(slope);
+      }
     }
     labels.append(element);
     tags.push({ element, anchor, priority, course: extra.course, size: null });
@@ -402,9 +407,18 @@ export async function createSkiScene(holder, { onPick }) {
       const tall = item.size[1];
       const onScreen = x >= 0 && x <= w;
       x = THREE.MathUtils.clamp(x, halfW + 4, Math.max(halfW + 4, w - halfW - 4));
-      // Above its spot; if another tag is there, try stacking higher or below.
-      const top = [y - tall - 4, y - tall * 2 - 8, y + 6].find((candidate) =>
-        !taken.some((t) => x - halfW < t.right && x + halfW > t.left && candidate < t.bottom && candidate + tall > t.top));
+      // Above its spot; if another tag is there, try stacking higher or below,
+      // and for a run (never to be left out if it can be helped) to one side.
+      const rises = [y - tall - 4, y - tall * 2 - 8, y + 6];
+      if (course) rises.push(y - tall * 3 - 12, y + tall + 10);
+      const shifts = course ? [0, -halfW - 14, halfW + 14] : [0];
+      let top;
+      for (const shift of shifts) {
+        const at = THREE.MathUtils.clamp(x + shift, halfW + 4, Math.max(halfW + 4, w - halfW - 4));
+        top = rises.find((candidate) =>
+          !taken.some((t) => at - halfW < t.right && at + halfW > t.left && candidate < t.bottom && candidate + tall > t.top));
+        if (top !== undefined) { x = at; break; }
+      }
       if (seen.z > 1 || top === undefined || !onScreen || y < 0 || y > h) {
         element.style.display = "none";
         continue;

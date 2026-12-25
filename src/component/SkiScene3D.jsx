@@ -15,7 +15,11 @@ export default function SkiScene3D({ courses }) {
   useEffect(() => {
     let gone = false;
     const holder = holderRef.current;
-    createSkiScene(holder, { onPick: setPicked })
+    createSkiScene(holder, {
+      onPick: setPicked,
+      // The official steepest pitch of each run, shown on its name tag.
+      slopes: Object.fromEntries(courses.map((item) => [item.name, item.maximum])),
+    })
       .then((scene) => {
         if (gone) return scene.dispose();
         sceneRef.current = scene;
@@ -30,6 +34,8 @@ export default function SkiScene3D({ courses }) {
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
+    // The hill is built once; the published slopes do not change under it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => { sceneRef.current?.highlight(picked); }, [picked, state]);
@@ -86,6 +92,7 @@ export default function SkiScene3D({ courses }) {
               <li style={{ "--dot": LEVEL_COLORS.hard }}>中上級</li>
               <li style={{ "--dot": LEVEL_COLORS.expert }}>上級</li>
               <li className="is-lift">纜車</li>
+              <li className="is-slope">° 最大坡度</li>
             </ul>
           )}
         </>

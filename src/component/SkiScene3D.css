@@ -40,3 +40,5 @@
   .ski3d-label { font-size: 11px; padding: 5px 8px; }
 }
 .ski3d-compass { transform: rotate(var(--north, 0rad)); }
+.ski3d-label b { border-radius: 999px; background: #eaf0f6; padding: 2px 5px; margin: -2px -3px -2px 0; font-size: 11px; font-weight: 900; }
+.ski3d-legend li.is-slope::before { display: none; }
