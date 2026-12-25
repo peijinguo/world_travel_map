@@ -1,9 +1,9 @@
 // 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。
 export const canmoreStatus = {
   "sourceUrl": "https://www.canmore-ski.jp/",
-  "updatedAt": "2026.12.21 10:40",
+  "updatedAt": "2026.12.25 12:41",
   "notes": [
-    "12/19 OPEN! 当面の間、ナイター営業はありません"
+    "12/26 よりナイター営業開始！ ※ラビットコースAのみ"
   ],
   "lifts": [
     {
@@ -90,6 +90,12 @@ export const canmoreStatus = {
     }
   ],
   "notices": [
+    {
+      "date": "2026.12.25",
+      "title": "12/26よりナイター営業開始！",
+      "summary": "お待たせいたしました！ 12/26（金）より ナイター営業を開始いたします！ 12/26（金） ナイター時間（16：30～20：30） ラビットコースAのみ ※メイプルコースは滑走",
+      "url": "https://www.canmore-ski.jp/12-26%e3%82%88%e3%82%8a%e3%83%8a%e3%82%a4%e3%82%bf%e3%83%bc%e5%96%b6%e6%a5%ad%e9%96%8b%e5%a7%8b%ef%bc%81/"
+    },
     {
       "date": "2026.12.17",
       "title": "12/19 OPEN決定！",
