@@ -1936,7 +1936,7 @@ function ResortDetail() {
           ) : null}
           {isSapporoMoiwa ? (
             <>
-              <Trail3DMap resort="sapporomoiwa" name="札幌藻岩山滑雪場" courses={ski3dCourses("sapporomoiwa")}>
+              <Trail3DMap tab={statusTab} resort="sapporomoiwa" name="札幌藻岩山滑雪場" courses={ski3dCourses("sapporomoiwa")}>
               <figure className="official-trail-map sapporo-moiwa-official-map">
                 <a href={sapporoMoiwaSkiAreaUrl} target="_blank" rel="noreferrer">
                   <span className="moiwa-live-map">
@@ -1969,7 +1969,7 @@ function ResortDetail() {
               </section>
             </>
           ) : isSapporoKokusai ? (
-            <Trail3DMap resort="kokusai" name="札幌國際滑雪場" courses={ski3dCourses("kokusai")}>
+            <Trail3DMap tab={statusTab} resort="kokusai" name="札幌國際滑雪場" courses={ski3dCourses("kokusai")}>
               <div className="swap-map-frame" style={{ "--map-ratio": "1861 / 1278" }}>
                 <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
                   {kokusaiLiftStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KokusaiLiveMap /></span>}
@@ -2350,7 +2350,7 @@ function ResortDetail() {
               </section>
             </>
           ) : isZaoOnsen ? (
-            <Trail3DMap resort="zao" name="藏王溫泉滑雪場" courses={ski3dCourses("zao")}>
+            <Trail3DMap tab={statusTab} resort="zao" name="藏王溫泉滑雪場" courses={ski3dCourses("zao")}>
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "2560 / 1810" }}>
               <a href={statusTab === "lifts" ? zaoLiftStatusUrl : zaoTrailMapUrl} target="_blank" rel="noreferrer">
                 <span className="swap-map-layer zao-live-layer" hidden={statusTab !== "lifts"}><ZaoLiveMap /></span>
@@ -2414,7 +2414,7 @@ function ResortDetail() {
               officialMapImage={furanoCourseMapImage}
             />
           ) : isKamuiSkiLinks ? (
-            <Trail3DMap resort="kamui" name="Kamui Ski Links" courses={ski3dCourses("kamui")}>
+            <Trail3DMap tab={statusTab} resort="kamui" name="Kamui Ski Links" courses={ski3dCourses("kamui")}>
             <div className="swap-map-frame" style={{ "--map-ratio": "1518.93 / 965.8" }}>
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
                 {kamuiStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KamuiLiveMap /></span>}

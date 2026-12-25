@@ -1340,9 +1340,15 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 @keyframes kamui-lift-run { to { stroke-dashoffset: 11; } }
 @media (prefers-reduced-motion: reduce) { .kamui-live-map .kamui-course-map-flow-running { animation: none; } }
 // 纜車分頁（會動的官網圖）和雪道分頁（原本的雪道圖）疊在同一個固定比例的框裡，兩張都先載好，切換只換顯示，不會跳。
-.swap-map-frame > a { position: relative; aspect-ratio: var(--map-ratio); background: #fff; }
+// display: block, or the frame has no height inside the 3D switch and the map vanishes.
+.swap-map-frame > a { position: relative; display: block; aspect-ratio: var(--map-ratio); background: #fff; }
 .swap-map-frame .swap-map-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .swap-map-frame .swap-map-layer[hidden] { display: block; visibility: hidden; }
 .swap-map-frame .swap-map-layer > img, .swap-map-frame img.swap-map-layer { width: 100%; height: 100%; object-fit: contain; }
 .swap-map-frame img.swap-map-layer.is-cover { object-fit: cover; }
 .swap-map-frame .swap-map-layer > .moiwa-live-map, .swap-map-frame .swap-map-layer > .kokusai-live-map, .swap-map-frame .swap-map-layer > .kamui-live-map { width: 100%; height: 100%; }
+
+// 3D / official map switch (Trail3DMap).
+.trail-3d-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.trail-3d-tabs button { border: 1px solid #c9dbe6; border-radius: 999px; background: #fff; color: #16324f; font-weight: 800; font-size: 14px; padding: 6px 16px; }
+.trail-3d-tabs button[aria-pressed="true"] { background: #16324f; border-color: #16324f; color: #fff; }

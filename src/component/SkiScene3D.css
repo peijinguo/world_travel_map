@@ -1,6 +1,3 @@
-.trail-3d-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-.trail-3d-tabs button { border: 1px solid #c9dbe6; border-radius: 999px; background: #fff; color: #16324f; font-weight: 800; font-size: 14px; padding: 6px 16px; }
-.trail-3d-tabs button[aria-pressed="true"] { background: #16324f; border-color: #16324f; color: #fff; }
 .ski3d { position: relative; height: clamp(500px, 62vw, 640px); border: 1px solid #dce8ee; border-radius: 20px; overflow: hidden; background: linear-gradient(#a9c6e0, #e6eef6 55%); isolation: isolate; }
 .ski3d.is-loading { display: grid; place-items: center; color: #16324f; font-weight: 800; }
 .ski3d.is-full { position: fixed; inset: 0; height: auto; border: 0; border-radius: 0; z-index: 3000; isolation: auto; }
