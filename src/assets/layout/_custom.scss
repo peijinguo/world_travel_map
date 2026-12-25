@@ -583,7 +583,9 @@ img { max-width: 100%; height: auto; }
 .brush-title::after {
   content: "";
   position: absolute;
-  top: calc(100% + 1px);
+  // The same gap under the characters whatever the line height (half the line
+  // plus half a character is their lower edge).
+  top: calc(.5lh + .5em + 7px);
   left: -2px;
   right: 2px;
   height: 7px;
