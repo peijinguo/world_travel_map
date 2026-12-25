@@ -17,10 +17,10 @@ const zones = [
 ];
 const colors = { 初級: "#1f9d55", 中級: "#1d5fc4", 上級: "#14181d" };
 
-export default function FuranoCourseTable() {
+export default function FuranoCourseTable({ tables = zones, levelColors = colors }) {
   return (
     <div className="furano-course-table">
-      {zones.map(([zone, runs]) => (
+      {tables.map(([zone, runs]) => (
         <table key={zone}>
           <caption>{zone}</caption>
           <thead><tr><th>雪道</th><th>難度</th><th>最大</th><th>平均</th><th>距離</th></tr></thead>
@@ -28,7 +28,7 @@ export default function FuranoCourseTable() {
             {runs.map(([name, level, length, maximum, average]) => (
               <tr key={name}>
                 <th scope="row">{name}</th>
-                <td><span style={{ background: colors[level] }}>{level}</span></td>
+                <td><span style={{ background: levelColors[level] }}>{level}</span></td>
                 <td>{maximum}°</td>
                 <td>{average}°</td>
                 <td>{length.toLocaleString()} m</td>

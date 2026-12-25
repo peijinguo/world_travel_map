@@ -656,15 +656,21 @@ const horotachiCourses = [
 ];
 // As the resort's 2026-27 trail map prints them. Names and slopes feed the 3D view.
 const hakodateNanaeCourses = [
-  { name: "小沼コース", level: "初級", length: 1000, maximum: 11 },
-  { name: "ファミリーコース", level: "初級", length: 2000, maximum: 15 },
-  { name: "大沼コース", level: "初級", length: 1000, maximum: 11 },
-  { name: "からまつコース", level: "初級", length: 2000, maximum: 10 },
-  { name: "しらかばコース", level: "初級", length: 2000, maximum: 18 },
-  { name: "チャンピオンコース", level: "中級", length: 800, maximum: 29 },
-  { name: "チャレンジコース", level: "中級", length: 2000, maximum: 26 },
-  { name: "とどまつコース", level: "上級", length: 1000, maximum: 24 },
+  { name: "小沼コース", level: "初級", length: 1000, maximum: 11, average: 6 },
+  { name: "ファミリーコース", level: "初級", length: 2000, maximum: 15, average: 10 },
+  { name: "大沼コース", level: "初級", length: 1000, maximum: 11, average: 6 },
+  { name: "からまつコース", level: "初級", length: 2000, maximum: 10, average: 8 },
+  { name: "しらかばコース", level: "初級", length: 2000, maximum: 18, average: 12 },
+  { name: "チャンピオンコース", level: "中級", length: 800, maximum: 29, average: 16 },
+  { name: "チャレンジコース", level: "中級", length: 2000, maximum: 26, average: 12 },
+  { name: "とどまつコース", level: "上級", length: 1000, maximum: 24, average: 11 },
 ];
+const hakodateNanaeCourseTables = [[
+  "函館七飯滑雪場",
+  hakodateNanaeCourses.map(({ name, level, length, maximum, average }) => [name.replace("コース", ""), level, length, maximum, average]),
+]];
+// The 3D tags' colours.
+const hakodateNanaeLevelColors = { 初級: "#1f9d55", 中級: "#9b3f98", 上級: "#e03c3c" };
 // As Santa Present Park's own map prints them.
 const santaCourses = [
   { name: "登山道コース", level: "中級", length: 1000, maximum: 12 },
@@ -2128,6 +2134,7 @@ function ResortDetail() {
               }))}
               officialMapUrl={hakodateNanaeCourseMapImage}
               officialMapImage={hakodateNanaeCourseMapImage}
+              officialNote={<FuranoCourseTable tables={hakodateNanaeCourseTables} levelColors={hakodateNanaeLevelColors} />}
             />
           ) : isGreenpiaOnuma ? (
             <>
