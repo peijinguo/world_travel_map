@@ -78,12 +78,12 @@ function sumTwd(expenses, liveRate) {
 
 // The chip on a stop: what was spent there, in the currency it was paid in
 // when they all match, otherwise as one NT$ total.
-export function StopExpenseButton({ country, liveRate, expenses, open, onClick }) {
+export function StopExpenseButton({ country, liveRate, expenses, open, onClick, emptyLabel = "＋ 記帳" }) {
   const local = countryCurrency(country);
   const currency = expenses[0]?.currency;
   const sameCurrency = expenses.every((entry) => entry.currency === currency);
   const label = !expenses.length
-    ? "＋ 記帳"
+    ? emptyLabel
     : sameCurrency
       ? `${symbolOf(currency, local)}${formatAmount(expenses.reduce((total, entry) => total + entry.amount, 0))}`
       : formatTwd(sumTwd(expenses, liveRate).total);
@@ -92,6 +92,7 @@ export function StopExpenseButton({ country, liveRate, expenses, open, onClick }
       type="button"
       className={`planner-expense-chip ${expenses.length ? "has-money" : ""}`}
       aria-expanded={open}
+      aria-label={expenses.length ? undefined : "記帳"}
       onClick={onClick}
     >
       {label}

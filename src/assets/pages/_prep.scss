@@ -229,3 +229,4 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 .prep-paid .planner-expense-face { width: 28px; height: 28px; }
 .prep-paid .planner-expense-pair .planner-expense-face { width: 22px; height: 22px; }
 .prep-paid .planner-expense-pair .planner-expense-face + .planner-expense-face { margin-left: -13px; }
+.prep-expense-toggle .planner-expense-chip:not(.has-money) { min-width: 0; width: 30px; height: 30px; min-height: 0; padding: 0; font-size: 12px; }
