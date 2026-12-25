@@ -391,7 +391,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
 
   const runs = data.runs.map((run) => {
     const points = drape(run.points);
-    const color = LEVEL_COLORS[run.level];
+    const color = run.color ?? LEVEL_COLORS[run.level];
     const rimLine = line(points, "#ffffff", 7, 1, run.dashed);
     const core = line(points, color, 3.4, 2, run.dashed);
     rimLine.visible = false;

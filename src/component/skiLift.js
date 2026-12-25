@@ -36,15 +36,17 @@ const chairShape = () => {
 };
 
 // A four-seat chair with its weather hood raised behind and over the heads.
-const quadShape = () => {
+const quadShape = (hooded = true) => {
   const { frame } = chairShape();
   const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
   return {
     frame: [...frame.slice(0, 2), box(6.4, 0.25, 0.25, 0, -3.9, -0.9), box(6.4, 0.2, 0.2, 0, -5.2, 1.2), box(0.22, 2.4, 0.22, -3.1, -5, -0.9), box(0.22, 2.4, 0.22, 3.1, -5, -0.9)],
     seat: [-2.25, -0.75, 0.75, 2.25].flatMap((x) => [box(1.35, 0.35, 1.5, x, -6.1, -0.1), box(1.35, 1.45, 0.28, x, -5.1, -0.85)]),
     // A quarter barrel from behind the backs to over the laps.
-    hood: [new THREE.CylinderGeometry(2.1, 2.1, 6.3, 12, 1, true, Math.PI * 0.95, Math.PI * 0.6)
-      .rotateZ(Math.PI / 2).translate(0, -5.4, 0.2)],
+    ...(hooded && {
+      hood: [new THREE.CylinderGeometry(2.1, 2.1, 6.3, 12, 1, true, Math.PI * 0.95, Math.PI * 0.6)
+        .rotateZ(Math.PI / 2).translate(0, -5.4, 0.2)],
+    }),
   };
 };
 
@@ -92,9 +94,9 @@ export function buildLift(scene, points, { place, line, kind = "pair" }) {
     if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
   });
 
-  const shape = kind === "gondola" ? cabinShape() : kind === "quad" ? quadShape() : chairShape();
+  const shape = kind === "gondola" ? cabinShape() : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
-  const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : 30;
+  const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
   for (const offset of [-GAUGE, GAUGE]) {
     const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, CABLE_UP, side.y * offset)));
     line(cable, "#2b3440", 1.8, 3);

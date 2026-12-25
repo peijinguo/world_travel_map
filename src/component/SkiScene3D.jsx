@@ -6,6 +6,10 @@ import "./SkiScene3D.css";
 const LEGENDS = {
   greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
   nanae: [["easy", "初級"], ["mid", "中級"], ["hard", "上級"]],
+  canmore: [["easy", "初級・緩坡"], ["hard", "中級"], ["mid", "上級"], ["expert", "超上級"]],
+  onze: [["easy", "初級・初中級"], ["hard", "中級"], ["expert", "上級"]],
+  // Their map gives each run a colour of its own rather than a level.
+  shokanbetsu: [],
 };
 
 // A resort's hill in 3D: real terrain, snowy woods, runs coloured by level and

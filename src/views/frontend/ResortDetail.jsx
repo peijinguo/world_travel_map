@@ -2000,11 +2000,13 @@ function ResortDetail() {
             </>
           ) : isOfficialOnze ? (
             <>
-              <figure className="official-trail-map">
-                <a href={onzeCourseMapImage} target="_blank" rel="noreferrer">
-                  <img src={onzeCourseMapImage} alt="Snow Cruise Onze 官方ゲレンデマップ" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="onze"
+                name="Snow Cruise Onze"
+                courses={onzeCourses.map((course) => ({ ...course, length: parseInt(course.length, 10), maximum: parseInt(course.maximum, 10) }))}
+                officialMapUrl={onzeCourseMapImage}
+                officialMapImage={onzeCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2167,11 +2169,13 @@ function ResortDetail() {
             </>
           ) : isShokanbetsu ? (
             <>
-              <figure className="official-trail-map">
-                <a href={shokanbetsuCourseMapImage} target="_blank" rel="noreferrer">
-                  <img src={shokanbetsuCourseMapImage} alt="暑寒別岳スキー場官方コース案内図" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="shokanbetsu"
+                name="暑寒別岳スキー場"
+                courses={shokanbetsuCourses}
+                officialMapUrl={shokanbetsuCourseMapImage}
+                officialMapImage={shokanbetsuCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2201,11 +2205,13 @@ function ResortDetail() {
             </>
           ) : isCanmore ? (
             <>
-              <figure className="official-trail-map">
-                <a href={canmoreCourseMapImage} target="_blank" rel="noreferrer">
-                  <img src={canmoreCourseMapImage} alt="キャンモアスキービレッジ官方雪道圖" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="canmore"
+                name="キャンモアスキービレッジ"
+                courses={canmoreCourses}
+                officialMapUrl={canmoreCourseMapImage}
+                officialMapImage={canmoreCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
