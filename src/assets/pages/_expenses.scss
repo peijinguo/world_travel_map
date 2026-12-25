@@ -33,9 +33,10 @@
 .planner-expense-panel button.planner-expense-person:not(.is-active) img { opacity: .35; }
 .planner-expense-panel button.planner-expense-person.is-active { border-color: #6c7675; background: #e8ecee; color: #123653; }
 // The girl's picture is drawn smaller inside its frame (as on the route map).
-.planner-expense-face { flex: 0 0 auto; display: inline-grid; place-items: center; width: 36px; height: 36px; }
-.planner-expense-face img { width: 36px; height: 36px; max-width: none; }
-.planner-expense-face.is-girl img { width: 45px; height: 45px; }
+.planner-expense-face { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
+.planner-expense-face img { flex: 0 0 auto; width: 36px; height: 36px; max-width: none; }
+// Her long hair hangs low, so she is lifted to bring the two faces level.
+.planner-expense-face.is-girl img { width: 45px; height: 45px; transform: translateY(-7%); }
 .planner-expense-who .planner-expense-face,
 .planner-expense-payers .planner-expense-face { width: 24px; height: 24px; }
 .planner-expense-who .planner-expense-face img,
@@ -44,7 +45,6 @@
 .planner-expense-payers .planner-expense-face.is-girl img { width: 30px; height: 30px; }
 .planner-expense-panel .planner-expense-who { display: flex; align-items: center; gap: 5px; }
 .planner-expense-payers span { display: inline-flex; align-items: center; gap: 4px; }
-.planner-expense-payers .planner-expense-face { display: inline-grid; }
 .planner-expense-submit,
 .planner-expense-cancel { min-height: 40px; padding: 6px 14px; border: 1.5px solid #c7cdd1; border-radius: 8px; background: #fff; color: #526875; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .planner-expense-submit { flex: 1; border-color: #6c7675; background: #6c7675; color: #fff; }
