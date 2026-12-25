@@ -91,36 +91,6 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
   font-family: "DM Sans", "Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
 }
 
-// Snow piling up along the top edge, with drips over the frame, and clumps
-// that slide off onto the list once it is full (PrepSnowfall.jsx). A sideways
-// swipe brushes it all away; vertical drags still scroll the page.
-.prep-notebook { touch-action: pan-y; }
-// The cap is the original snow shape, grown upward from the frame line (y 19
-// of its 30) as the level rises: it starts from the frame line itself (20px
-// down its 42), so a thin layer sits right on the frame, and starts narrower
-// so its ends stay inside the rounded corners, fading out at both ends.
-.prep-snowcap { position: absolute; top: -20px; left: -5px; z-index: 3; width: calc(100% + 10px); height: 42px; overflow: visible; pointer-events: none; transform: scale(calc(.86 + .14 * var(--level)), var(--level)); transform-origin: 50% 47.6%; transition: transform .25s linear;
-  // While thin, the ends fade into the frame instead of ending in lumps.
-  --fade: calc((1 - var(--level)) * 14%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-}
-.prep-snowcap path { fill: #fff; stroke: #34434a; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.prep-snowcap.is-brushed path { animation: prep-snow-brush .5s ease-in forwards; }
-.prep-snow-clumps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.prep-snow-clump { position: absolute; height: 36px; overflow: visible; filter: drop-shadow(0 2px 1px rgba(52, 67, 74, .12)); animation: prep-snow-fall .7s cubic-bezier(.5, 0, .7, 1.2) both; }
-.prep-snow-clump path { fill: #fff; stroke: #34434a; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.prep-snow-clump.is-brushed { animation: prep-snow-brush .5s ease-in forwards; }
-@keyframes prep-snow-fall {
-  from { opacity: 0; transform: translateY(var(--fall)) scale(.6, .8); }
-  60% { opacity: 1; }
-  85% { transform: translateY(2px) scale(1.06, .9); }
-  to { transform: none; }
-}
-@keyframes prep-snow-brush {
-  to { opacity: 0; transform: translateX(calc(var(--brush) * 140px)) rotate(calc(var(--brush) * 14deg)); }
-}
-.prep-notebook { padding-top: 42px; }
 .prep-sheet { position: relative; }
 // The thin dashed line just inside the outline, as on the 路線地圖 card.
 .prep-notebook::before { content: ""; position: absolute; inset: 5px 9px; z-index: 0; pointer-events: none; border: 1px dashed rgba(52,67,74,.48); border-radius: 23px 18px 26px 20px; transform: rotate(.13deg); }
@@ -185,7 +155,6 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .prep-text > span { transition: none; }
   .prep-box-tick { animation: none; stroke-dashoffset: 0; }
-  .prep-snow-clump { animation: none; }
 }
 
 // Every row sits on its own pair of ruled lines: the title block is exactly two
