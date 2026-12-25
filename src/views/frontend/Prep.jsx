@@ -7,7 +7,6 @@ import CountryScene from "../../component/CountryScene";
 import { ExpensePanel, ExpenseTotals, StopExpenseButton } from "../../component/DayExpenses";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
 import { prepStarterFor } from "../../data/prepStarters";
-import usePrepSnowfall from "../../component/PrepSnowfall";
 import { storageKeyFor } from "../../services/syncCode";
 
 // How long a finger rests on a row before the row is picked up to move.
@@ -66,10 +65,6 @@ function Prep() {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const cloudReadyRef = useRef(false);
-  const sheetRef = useRef(null);
-  // Snow piles up on the notebook only for Japan (the ski trip); other
-  // countries' notebooks stay clear.
-  const snow = usePrepSnowfall(sheetRef, country === "japan");
 
   // Follow the trip's list; a trip with no list yet starts from this device's.
   useEffect(() => {
@@ -321,10 +316,8 @@ function Prep() {
     <section className="prep-page">
       {/* Each country shows its own picture. */}
       <CountryScene country={country} page="prep" />
-      <div className="prep-notebook" {...snow.swipeHandlers}>
-        {snow.cap}
-        <div className="prep-sheet" ref={sheetRef}>
-        {snow.fallen}
+      <div className="prep-notebook">
+        <div className="prep-sheet">
         <header className="prep-heading">
           <h1><span className="brush-title">行前準備</span></h1>
           <p>
