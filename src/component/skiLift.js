@@ -54,6 +54,7 @@ const quadShape = (hooded = true) => {
 // below the windows, the frame round them, the glass and the car's number.
 const CABINS = {
   happo: { body: "#eef0f2", frame: "#c3cad1", glass: "#8fa6b8", stripe: "#b8323c" },
+  zaotop: { body: "#2b2628", frame: "#161517", glass: "#8fa6b8", stripe: "#8e2436" },
   noah: { body: "#e3e6ea", frame: "#3a3f46", glass: "#8fa6b8", other: "#8e2f3a" },
   hirafu: { body: "#3b424b", frame: "#1d2229", glass: "#93a6b4" },
   annupuri: { body: "#e2e5e8", frame: "#aab2ba", glass: "#a8c6da", stripe: "#b8323c", number: "30", ink: "#23262b" },
@@ -205,7 +206,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
   });
 
-  const shape = kind === "tram" ? tramShape() : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
+  const shape = kind === "cable" ? {} : kind === "tram" ? tramShape() : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
   const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
   for (const offset of [-GAUGE, GAUGE]) {
@@ -226,7 +227,8 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     const back = offset > 0 ? 0 : Math.PI;
     // A ropeway has one car on each side, passing part way.
     const stops = kind === "tram" ? [total * (offset > 0 ? 0.35 : 0.65)] : [];
-    for (let d = offset > 0 ? 12 : 28; kind !== "tram" && d < total - 8; d += gap) stops.push(d);
+    // "cable": no photo of the cabin yet, so only the line is drawn.
+    for (let d = offset > 0 ? 12 : 28; kind !== "tram" && kind !== "cable" && d < total - 8; d += gap) stops.push(d);
     for (const [i, d] of stops.entries()) {
       const hook = hung(d);
       const turn = along(d).turn + back;

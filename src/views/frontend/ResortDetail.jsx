@@ -2348,12 +2348,14 @@ function ResortDetail() {
               </section>
             </>
           ) : isZaoOnsen ? (
+            <Trail3DMap resort="zao" name="藏王溫泉滑雪場" courses={ski3dCourses("zao")}>
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "2560 / 1810" }}>
               <a href={statusTab === "lifts" ? zaoLiftStatusUrl : zaoTrailMapUrl} target="_blank" rel="noreferrer">
                 <span className="swap-map-layer zao-live-layer" hidden={statusTab !== "lifts"}><ZaoLiveMap /></span>
                 <img className="swap-map-layer is-cover" hidden={statusTab === "lifts"} src={zaoTrailMapUrl} alt="藏王溫泉滑雪場雪道圖" />
               </a>
             </figure>
+            </Trail3DMap>
           ) : isZaoSarukura ? (
             <>
               <Trail3DMap
