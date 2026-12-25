@@ -19,7 +19,11 @@ with open("scripts/nanae-runs.json", encoding="utf-8") as f:
 
 
 def run(course, level, width, name, label=None):
-    return {"course": course, "level": level, "width": width, "points": path([T[name]]), **({"label": label} if label else {})}
+    return {"course": course, "level": level, "width": width, "points": path([T[name]]), **({"label": label, "code": CODES[course]} if label else {})}
+
+
+# The letter the official map gives each course.
+CODES = dict(zip(["小沼コース", "ファミリーコース", "大沼コース", "からまつコース", "しらかばコース", "チャンピオンコース", "チャレンジコース", "とどまつコース"], "ABCDEFGH"))
 
 
 # level, as the map colours them: easy (green), mid (purple), hard (red).

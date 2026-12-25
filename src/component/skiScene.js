@@ -376,7 +376,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
     element.className = `ski3d-label${extra.course ? "" : extra.place ? " is-place" : " is-lift"}`;
-    element.textContent = extra.course ? text.replace(/・?コース$/, "") : text;
+    element.textContent = extra.course ? `${extra.code ? `${extra.code} ` : ""}${text.replace(/・?コース$/, "")}` : text;
     if (extra.course) {
       element.type = "button";
       element.style.setProperty("--dot", extra.color);
@@ -397,7 +397,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
     const rimLine = line(points, "#ffffff", 7, 1, run.dashed);
     const core = line(points, color, 3.4, 2, run.dashed);
     rimLine.visible = false;
-    if (run.label) tag(run.course, points[Math.floor((points.length - 1) * run.label)], 1, { course: run.course, color });
+    if (run.label) tag(run.course, points[Math.floor((points.length - 1) * run.label)], 1, { course: run.course, color, code: run.code });
     return { course: run.course, rim: rimLine, core };
   });
 
