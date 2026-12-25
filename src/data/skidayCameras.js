@@ -3,10 +3,6 @@ export const skidayCameras = {
   "比布滑雪場": {
     "frames": [
       {
-        "time": 1798104645,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798104645.jpg"
-      },
-      {
         "time": 1798106448,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798106448.jpg"
       },
@@ -193,19 +189,15 @@ export const skidayCameras = {
       {
         "time": 1798189246,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798189246.jpg"
+      },
+      {
+        "time": 1798191052,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798191052.jpg"
       }
     ]
   },
   "Canmore Ski Village": {
     "frames": [
-      {
-        "time": 1798104378,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224182618.jpg"
-      },
-      {
-        "time": 1798105289,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224184129.jpg"
-      },
       {
         "time": 1798106178,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261224185618.jpg"
@@ -581,6 +573,14 @@ export const skidayCameras = {
       {
         "time": 1798189888,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261225181128.jpg"
+      },
+      {
+        "time": 1798190788,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261225182628.jpg"
+      },
+      {
+        "time": 1798191688,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261225184128.jpg"
       }
     ]
   }
