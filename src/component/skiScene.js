@@ -6,6 +6,7 @@ import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePa
 import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
 import { mapGestures } from "./mapGestures";
+import { flatShapes, snowBelt } from "./skiGround";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
@@ -152,14 +153,6 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     pen.ellipse((tree.x + 4) * scale, (tree.z - 2) * scale, tree.size * 0.36 * scale, tree.size * 0.2 * scale, -0.5, 0, Math.PI * 2);
     pen.fill();
   }
-  tint(1, [110, 119, 133], 0);
-  for (const area of data.areas) {
-    pen.beginPath();
-    area.points.forEach(([x, z]) => pen.lineTo(x * scale, z * scale));
-    pen.closePath();
-    pen.fillStyle = area.color;
-    pen.fill();
-  }
   const texture = new THREE.CanvasTexture(skin);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -173,6 +166,10 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   const grain = snowGrain(random(7));
   snowGrain.apply(snow, grain);
   scene.add(new THREE.Mesh(terrain, snow));
+
+  // Roads, parking and the play areas are shapes of their own laid on the
+  // snow, not paint on the ground picture, so their edges stay sharp close up.
+  flatShapes(scene, data, { width, depth, ground });
 
   // The cut sides of the block, so its edge does not look like paper.
   const rim = [];
@@ -262,25 +259,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     cabin.rotation.y = THREE.MathUtils.degToRad(24);
     scene.add(cabin);
   }
-  // Snow escalators: a dark belt with yellow treads.
-  const belt = new THREE.MeshLambertMaterial({ color: "#232b38" });
-  const tread = new THREE.MeshLambertMaterial({ color: "#f2c230" });
-  for (const [[ax, az], [bx, bz]] of data.carpets) {
-    const steps = 9;
-    for (let i = 0; i < steps; i += 1) {
-      const from = place(ax + ((bx - ax) * i) / steps, az + ((bz - az) * i) / steps, 1.2);
-      const to = place(ax + ((bx - ax) * (i + 1)) / steps, az + ((bz - az) * (i + 1)) / steps, 1.2);
-      const piece = new THREE.Group();
-      piece.add(
-        new THREE.Mesh(new THREE.BoxGeometry(5, 0.8, from.distanceTo(to)), belt),
-        new THREE.Mesh(new THREE.BoxGeometry(4, 0.4, 0.9).translate(0, 0.5, 0), tread),
-      );
-      piece.position.copy(from).lerp(to, 0.5);
-      piece.lookAt(to);
-      scene.add(piece);
-    }
-  }
-
+  // Snow escalators: rubber belts lying on the snow.
+  for (const ends of data.carpets) snowBelt(scene, ends, { place });
   const rope = new THREE.MeshLambertMaterial({ color: "#d8332c" });
   for (const [[ax, az], [bx, bz]] of data.ropes) {
     const steps = 6;
