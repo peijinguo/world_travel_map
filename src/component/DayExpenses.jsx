@@ -14,6 +14,9 @@ const cleanAmount = (value) => {
   return rest.length ? `${whole}.${rest.join("").slice(0, 2)}` : whole;
 };
 
+// The people who travel together; 誰付的 picks one of them.
+const PAYERS = ["弘哥", "小津"];
+
 const formatAmount = (value) => value.toLocaleString("zh-TW", { maximumFractionDigits: 2 });
 const formatTwd = (value) => `NT$${Math.round(value).toLocaleString("zh-TW")}`;
 
@@ -66,7 +69,7 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
   const [name, setName] = useState("");
   const [amount, setAmount] = useState("");
   const [currency, setCurrency] = useState(local.code);
-  const [payer, setPayer] = useState(() => payers.at(-1) ?? "");
+  const [payer, setPayer] = useState(() => payers.findLast((known) => PAYERS.includes(known)) ?? PAYERS[0]);
 
   const editing = expenses.find((entry) => entry.id === editingId);
   const value = Number(amount);
@@ -87,7 +90,7 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
       id: editing?.id ?? makeExpenseId(),
       amount: value,
       currency,
-      payer: payer.trim(),
+      payer,
     };
     if (askName) entry.name = name.trim() || "其他支出";
     if (rate) entry.rate = rate;
@@ -101,7 +104,7 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
     setName(entry.name ?? "");
     setAmount(String(entry.amount));
     setCurrency(entry.currency);
-    setPayer(entry.payer ?? "");
+    setPayer(entry.payer || PAYERS[0]);
   };
 
   return (
@@ -169,25 +172,15 @@ export function ExpensePanel({ country, liveRate, expenses, payers, askName = fa
             onCompositionEnd={(event) => setAmount(cleanAmount(event.currentTarget.value))}
           />
         </span>
-        <span className="planner-expense-payer">
-          {payers.map((known) => (
-            <button
-              type="button"
-              key={known}
-              className={`planner-expense-person ${payer === known ? "is-active" : ""}`}
-              aria-pressed={payer === known}
-              onClick={() => setPayer(payer === known ? "" : known)}
-            >
-              {known}
-            </button>
-          ))}
-          <input
-            value={payers.includes(payer) ? "" : payer}
-            placeholder={payers.length ? "其他人" : "誰付的"}
-            aria-label="誰付的"
-            onChange={(event) => setPayer(event.target.value)}
-          />
-        </span>
+        <label className="planner-expense-payer">
+          <span>誰付的</span>
+          <select value={payer} onChange={(event) => setPayer(event.target.value)}>
+            {/* A name typed before the list existed stays selectable while editing. */}
+            {(PAYERS.includes(payer) ? PAYERS : [...PAYERS, payer]).map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </label>
         <button type="submit" className="planner-expense-submit" disabled={!(value > 0)}>
           {editing ? "更新" : "記下"}
         </button>
