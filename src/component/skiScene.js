@@ -5,14 +5,13 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
-import { mapGestures } from "./mapGestures";
+import { LIMITS, mapGestures } from "./mapGestures";
+import { floodlights, peakBell } from "./skiExtras";
 import { flatShapes, snowBelt } from "./skiGround";
 import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
-export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
-const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
-const MASK_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d-mask.png`;
+export const LEVEL_COLORS = { easy: "#17a75a", mid: "#9b3d96", hard: "#e23b3f", expert: "#14161c" };
 // Heights are the survey's own, metre for metre, so every slope is as steep as
 // it really is. Only the shading pretends the hill is taller, to show its shape.
 const RISE = 1;
@@ -38,7 +37,10 @@ const loadImage = (url) => new Promise((resolve, reject) => {
   image.src = url;
 });
 
-export async function createSkiScene(holder, { onPick, slopes }) {
+// resort: whose hill, as in public/ski-map/<resort>-3d.json.
+export async function createSkiScene(holder, { resort, onPick, slopes }) {
+  const DATA_URL = `${import.meta.env.BASE_URL}ski-map/${resort}-3d.json`;
+  const MASK_URL = `${import.meta.env.BASE_URL}ski-map/${resort}-3d-mask.png`;
   const [data, maskImage] = await Promise.all([
     fetch(DATA_URL).then((response) => {
       if (!response.ok) throw new Error(`${response.status} ${DATA_URL}`);
@@ -47,11 +49,16 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     loadImage(MASK_URL),
   ]);
   const { width, depth } = data;
+  // How the first picture is taken, and how finely the hill is drawn: a bigger
+  // hill gets wider spacing, so a phone draws about as much of it.
+  const view = { heading: 24, spacing: 13, mesh: 13, ...data.view };
+  const coarse = view.spacing / 13;
+  const big = Math.max(1, Math.hypot(width, depth) / 2600);
   const base = Math.min(...data.heights);
-  // The hill is drawn about every 13 m: finer is more than a phone can turn
-  // smoothly. Runs and trees sit on this same surface.
-  const cols = Math.round(width / 13) + 1;
-  const rows = Math.round(depth / 13) + 1;
+  // Finer than this is more than a phone can turn smoothly. Runs and trees sit
+  // on this same surface.
+  const cols = Math.round(width / view.mesh) + 1;
+  const rows = Math.round(depth / view.mesh) + 1;
   const heights = Array.from({ length: cols * rows }, (_, i) => {
     const fx = ((i % cols) / (cols - 1)) * (data.cols - 1.001);
     const fz = (Math.floor(i / cols) / (rows - 1)) * (data.rows - 1.001);
@@ -120,7 +127,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   holder.append(renderer.domElement, labels);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(HAZE, 2400, 14000);
+  scene.fog = new THREE.Fog(HAZE, 2400 * big ** 1.5, 14000);
   scene.add(new THREE.HemisphereLight("#e2eaf8", "#737f97", 1.85));
   const sun = new THREE.DirectionalLight("#fff0da", 1.6);
   sun.position.copy(SUN);
@@ -131,12 +138,12 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   // Trees everywhere the ground is not cleared.
   const next = random(20261225);
   const trees = [];
-  const SPACING = 13;
+  const SPACING = view.spacing;
   for (let z = SPACING; z < depth - SPACING; z += SPACING) {
     for (let x = SPACING; x < width - SPACING; x += SPACING) {
       const tx = x + (next() - 0.5) * SPACING;
       const tz = z + (next() - 0.5) * SPACING;
-      const size = 14 + next() ** 1.4 * 13;
+      const size = (14 + next() ** 1.4 * 13) * (1 + (coarse - 1) * 0.6);
       // Firs grow in stands among the broadleaves.
       const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.35;
       // The woods' edge wanders in and out, not along the ruled line of the cut.
@@ -150,8 +157,11 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   }
 
   // The woods go on past the edge of the hill, thinner and without shadows.
-  const WIDE = 21;
-  for (let z = -620; z < depth + 1600; z += WIDE) {
+  const WIDE = 21 * coarse;
+  // More of them behind the eye's side of the hill, which fills the foreground.
+  const south = Math.cos(THREE.MathUtils.degToRad(view.heading)) > 0;
+  const [before, after] = south ? [620, 1600] : [1600, 620];
+  for (let z = -before; z < depth + after; z += WIDE) {
     for (let x = -720; x < width + 720; x += WIDE) {
       const tx = x + (next() - 0.5) * WIDE;
       const tz = z + (next() - 0.5) * WIDE;
@@ -165,10 +175,11 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   // Low brush where the woods meet open snow.
   const around = (x, z, r) => [[r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => masked(x + dx, z + dz));
   const brush = [];
-  for (let z = 9; z < depth - 9; z += 9) {
-    for (let x = 9; x < width - 9; x += 9) {
-      const bx = x + (next() - 0.5) * 11;
-      const bz = z + (next() - 0.5) * 11;
+  const BUSH = 9 * coarse;
+  for (let z = BUSH; z < depth - BUSH; z += BUSH) {
+    for (let x = BUSH; x < width - BUSH; x += BUSH) {
+      const bx = x + (next() - 0.5) * 11 * coarse;
+      const bz = z + (next() - 0.5) * 11 * coarse;
       const size = 5 + next() * 6;
       if (masked(bx, bz) || around(bx, bz, 2) || !around(bx, bz, 9)) continue;
       brush.push({ x: bx, z: bz, size, kind: "bush" });
@@ -268,7 +279,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   pictures.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const frost = treeMaterial(pictures);
   const PATCHES = 7;
-  const reach = { x: -740, z: -640, w: width + 1480, d: depth + 2260 };
+  const reach = { x: -740, z: -before - 20, w: width + 1480, d: depth + before + after + 40 };
   // Patches of light and shade through the woods.
   const mottle = (x, z) => (Math.sin(x / 71 + Math.sin(z / 53) * 2) + Math.cos(z / 88 + x / 190)) * 0.06;
   const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
@@ -300,6 +311,8 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     scene.add(treePatch(list, frost));
   }
 
+  floodlights(scene, data.lamps ?? [], { place });
+  for (const [x, z] of data.bells ?? []) scene.add(peakBell(place(x, z)));
   for (const building of data.buildings) scene.add(house(building, { ground, width, depth }));
   // Cabins: timber walls, a door and lit windows, and a pitched roof under snow.
   const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });
@@ -387,7 +400,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   });
 
   for (const lift of data.lifts) {
-    const { middle } = buildLift(scene, lift.points, { place, line });
+    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
 
@@ -399,6 +412,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   const spots = [...data.runs.flatMap((run) => run.points), ...data.places.map((spot) => spot.at)].map(([x, z]) => place(x, z));
   const middle = new THREE.Box3().setFromPoints(spots).getCenter(new THREE.Vector3());
   const camera = new THREE.PerspectiveCamera(42, 1, 10, 32000);
+  const farthest = LIMITS.far * big;
   let moving = false;
   let queued = 0;
   const redraw = () => { queued ||= requestAnimationFrame(draw); };
@@ -407,17 +421,18 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     bounds: { x: width / 2, z: depth / 2 },
     onChange: redraw,
     onActive: (active) => { moving = active; redraw(); },
+    far: farthest,
   });
   const { state } = hands;
 
-  const HEADING = THREE.MathUtils.degToRad(24);
+  const HEADING = THREE.MathUtils.degToRad(view.heading);
   const POLAR = THREE.MathUtils.degToRad(55);
   // Stand just far enough back that every run is in the picture.
   const frame = () => {
     Object.assign(state, { polar: POLAR, heading: HEADING });
     const away = new THREE.Vector3(-Math.sin(HEADING), 0, -Math.cos(HEADING));
     const seen = new THREE.Vector3();
-    for (state.distance = 800; state.distance < 4000; state.distance += 60) {
+    for (state.distance = 800; state.distance < farthest; state.distance += 60) {
       state.target.copy(middle);
       let across = 0;
       let top = 0;
@@ -526,9 +541,10 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     },
     // Close in on the foot of the hill, where the buildings and carpets are.
     foot() {
-      const [x, z] = data.carpets[1][0];
-      state.target.copy(place(x + 18, z + 8));
-      Object.assign(state, { distance: holder.clientWidth < 600 ? 430 : 300, polar: THREE.MathUtils.degToRad(57), heading: HEADING });
+      const [x, z] = view.foot ?? [data.carpets[1][0][0] + 18, data.carpets[1][0][1] + 8];
+      const distance = view.footDistance ?? 300;
+      state.target.copy(place(x, z));
+      Object.assign(state, { distance: holder.clientWidth < 600 ? distance + 130 : distance, polar: THREE.MathUtils.degToRad(57), heading: HEADING });
       hands.apply();
     },
     zoom: (factor) => hands.zoom(factor),

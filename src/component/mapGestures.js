@@ -6,12 +6,12 @@ import * as THREE from "three";
 export const LIMITS = { near: 55, far: 4200, flat: 0.15, low: 1.42 };
 const SLOP = 6; // px of travel before a touch counts as a drag
 
-export function mapGestures(element, camera, { ground, bounds, onChange, onActive }) {
+export function mapGestures(element, camera, { ground, bounds, onChange, onActive, far = LIMITS.far }) {
   const state = { target: new THREE.Vector3(), distance: 900, polar: 0.84, heading: 0.42 };
   let embedded = true;
 
   const apply = () => {
-    state.distance = THREE.MathUtils.clamp(state.distance, LIMITS.near, LIMITS.far);
+    state.distance = THREE.MathUtils.clamp(state.distance, LIMITS.near, far);
     state.polar = THREE.MathUtils.clamp(state.polar, LIMITS.flat, LIMITS.low);
     state.target.x = THREE.MathUtils.clamp(state.target.x, -bounds.x, bounds.x);
     state.target.z = THREE.MathUtils.clamp(state.target.z, -bounds.z, bounds.z);
@@ -44,7 +44,7 @@ export function mapGestures(element, camera, { ground, bounds, onChange, onActiv
   // Grow or turn the map about the ground under a screen point.
   const about = (point, factor, twist = 0) => {
     const held = under(point.x, point.y);
-    const distance = THREE.MathUtils.clamp(state.distance * factor, LIMITS.near, LIMITS.far);
+    const distance = THREE.MathUtils.clamp(state.distance * factor, LIMITS.near, far);
     const grown = distance / state.distance;
     const x = (state.target.x - held.x) * grown;
     const z = (state.target.z - held.z) * grown;
@@ -60,11 +60,11 @@ export function mapGestures(element, camera, { ground, bounds, onChange, onActiv
     const eye = camera.position;
     const way = state.target.clone().sub(eye).normalize();
     const point = new THREE.Vector3();
-    for (let t = 20; t < 6000; t += Math.max(6, t * 0.02)) {
+    for (let t = 20; t < far * 1.45; t += Math.max(6, t * 0.02)) {
       point.copy(eye).addScaledVector(way, t);
       if (Math.abs(point.x) > bounds.x || Math.abs(point.z) > bounds.z) return;
       if (point.y <= ground(point.x, point.z)) {
-        if (t < LIMITS.near || t > LIMITS.far) return;
+        if (t < LIMITS.near || t > far) return;
         state.target.copy(point);
         state.distance = t;
         return;

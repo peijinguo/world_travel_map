@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-// A double chairlift: T-shaped towers with yellow padding and sheave wheels,
+// A lift: a double chairlift, a hooded quad or a gondola. T-shaped towers with yellow padding and sheave wheels,
 // a cable up and a cable down, a bullwheel at each end, and chairs with a
 // seat, a back and a safety bar. Everything of one colour is merged, so a
 // whole lift costs a handful of draws.
@@ -35,7 +35,31 @@ const chairShape = () => {
   };
 };
 
-export function buildLift(scene, points, { place, line }) {
+// A four-seat chair with its weather hood raised behind and over the heads.
+const quadShape = () => {
+  const { frame } = chairShape();
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  return {
+    frame: [...frame.slice(0, 2), box(6.4, 0.25, 0.25, 0, -3.9, -0.9), box(6.4, 0.2, 0.2, 0, -5.2, 1.2), box(0.22, 2.4, 0.22, -3.1, -5, -0.9), box(0.22, 2.4, 0.22, 3.1, -5, -0.9)],
+    seat: [-2.25, -0.75, 0.75, 2.25].flatMap((x) => [box(1.35, 0.35, 1.5, x, -6.1, -0.1), box(1.35, 1.45, 0.28, x, -5.1, -0.85)]),
+    // A quarter barrel from behind the backs to over the laps.
+    hood: [new THREE.CylinderGeometry(2.1, 2.1, 6.3, 12, 1, true, Math.PI * 0.95, Math.PI * 0.6)
+      .rotateZ(Math.PI / 2).translate(0, -5.4, 0.2)],
+  };
+};
+
+// A six-seat gondola cabin: rounded body, a band of windows, a hanger arm.
+const cabinShape = () => {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const drum = (radius, height, y) => new THREE.CylinderGeometry(radius, radius, height, 8).rotateY(Math.PI / 8).translate(0, y, 0);
+  return {
+    frame: [box(0.35, 3.2, 0.35, 0, -1.6, 0), box(0.5, 0.4, 1.6, 0, 0, 0)],
+    seat: [drum(2.2, 1.7, -6.9), drum(2, 0.5, -3.4)],
+    glass: [drum(2.12, 2.4, -4.85)],
+  };
+};
+
+export function buildLift(scene, points, { place, line, kind = "pair" }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
   const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
   const total = lengths.reduce((sum, n) => sum + n, 0);
@@ -46,7 +70,7 @@ export function buildLift(scene, points, { place, line }) {
     const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
     return { at, side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
   };
-  const parts = { steel: [], frame: [], seat: [], pad: [] };
+  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], glass: [] };
   const put = (list, geometry, position, turn) => list.push(geometry.rotateY(turn).translate(position.x, position.y, position.z));
 
   const spans = Math.ceil(total / 75);
@@ -68,8 +92,9 @@ export function buildLift(scene, points, { place, line }) {
     if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
   });
 
-  const { frame, seat } = chairShape();
-  const chair = { frame: mergeGeometries(frame), seat: mergeGeometries(seat) };
+  const shape = kind === "gondola" ? cabinShape() : kind === "quad" ? quadShape() : chairShape();
+  const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
+  const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : 30;
   for (const offset of [-GAUGE, GAUGE]) {
     const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, CABLE_UP, side.y * offset)));
     line(cable, "#2b3440", 1.8, 3);
@@ -86,18 +111,20 @@ export function buildLift(scene, points, { place, line }) {
     };
     // One side rides up, the other comes back facing down the hill.
     const back = offset > 0 ? 0 : Math.PI;
-    for (let d = offset > 0 ? 12 : 28; d < total - 8; d += 30) {
+    for (let d = offset > 0 ? 12 : 28; d < total - 8; d += gap) {
       const hook = hung(d);
       const turn = along(d).turn + back;
-      put(parts.frame, chair.frame.clone(), hook, turn);
-      put(parts.seat, chair.seat.clone(), hook, turn);
+      for (const [part, geometry] of chair) put(parts[part], geometry.clone(), hook, turn);
     }
   }
-  chair.frame.dispose();
-  chair.seat.dispose();
+  chair.forEach(([, geometry]) => geometry.dispose());
 
-  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"]]) {
-    scene.add(new THREE.Mesh(mergeGeometries(parts[name]), solid(color)));
+  const seats = kind === "gondola" ? "#c8362f" : "#3b4556";
+  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", seats], ["pad", "#f2bd1d"], ["glass", "#23364f"], ["hood", "#d9772b"]]) {
+    if (!parts[name].length) continue;
+    const material = solid(color);
+    if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
+    scene.add(new THREE.Mesh(mergeGeometries(parts[name]), material));
     parts[name].forEach((geometry) => geometry.dispose());
   }
   return { middle: along(total / 2).at };

@@ -4,90 +4,14 @@ Heights: GSI elevation tiles. Runs and lifts: public/ski-map/japan-ski.geojson
 (OpenStreetMap). Cleared ground and buildings were traced by hand over GSI
 aerial photos. Run by hand: python3 scripts/build-greenpia-3d.py
 """
-import io, json, math, urllib.error, urllib.request
-from PIL import Image, ImageDraw
+import math
+from ski3d import Hill
 
 # The area modelled, and the window the tracing below was made in (1 px ~ 1 m).
 WEST, EAST, SOUTH, NORTH = 140.588, 140.608, 41.999, 42.0165
-TRACE = (140.5915, 140.6045, 42.002, 42.0135, 1100, 1300)
-M_LON = 111320 * math.cos(math.radians((SOUTH + NORTH) / 2))
-M_LAT = 111130
-width_m, depth_m = (EAST - WEST) * M_LON, (NORTH - SOUTH) * M_LAT
-
-
-def metres(point):
-    """[lon, lat] -> [east, south] in metres from the north-west corner."""
-    return [round((point[0] - WEST) * M_LON, 1), round((NORTH - point[1]) * M_LAT, 1)]
-
-
-def traced(x, y):
-    x0, x1, y0, y1, w, h = TRACE
-    return metres([x0 + x / w * (x1 - x0), y1 - y / h * (y1 - y0)])
-
-
-tiles = {}
-
-
-def height(lon, lat, z=14, sea=None):
-    n = 2 ** z
-    x = (lon + 180) / 360 * n - 0.5 / 256
-    y = (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n - 0.5 / 256
-
-    def pixel(px, py):
-        key = (z, px // 256, py // 256)
-        if key not in tiles:
-            url = f"https://cyberjapandata.gsi.go.jp/xyz/dem_png/{z}/{key[1]}/{key[2]}.png"
-            try:
-                raw = urllib.request.urlopen(url).read()
-                tiles[key] = Image.open(io.BytesIO(raw)).convert("RGB")
-            except urllib.error.HTTPError as error:
-                # Open sea has no tile at all.
-                if error.code != 404 or sea is None:
-                    raise
-                tiles[key] = Image.new("RGB", (256, 256), (128, 0, 0))
-        r, g, b = tiles[key].getpixel((px % 256, py % 256))
-        v = r * 65536 + g * 256 + b
-        if v == 2 ** 23:
-            if sea is not None:
-                return sea
-            raise ValueError("no elevation data here")
-        return (v if v < 2 ** 23 else v - 2 ** 24) * 0.01
-
-    fx, fy = x * 256, y * 256
-    ix, iy = int(fx), int(fy)
-    tx, ty = fx - ix, fy - iy
-    top = pixel(ix, iy) * (1 - tx) + pixel(ix + 1, iy) * tx
-    low = pixel(ix, iy + 1) * (1 - tx) + pixel(ix + 1, iy + 1) * tx
-    return top * (1 - ty) + low * ty
-
-
-STEP = 8
-cols, rows = int(width_m // STEP) + 1, int(depth_m // STEP) + 1
-heights = [
-    round(height(WEST + (EAST - WEST) * c / (cols - 1), NORTH - (NORTH - SOUTH) * r / (rows - 1)) * 10)
-    for r in range(rows) for c in range(cols)
-]
-
-with open("public/ski-map/japan-ski.geojson", encoding="utf-8") as f:
-    features = json.load(f)["features"]
-
-
-def near(point):
-    return abs(point[0] - 140.598) < 0.015 and abs(point[1] - 42.008) < 0.012
-
-
-local = [f for f in features if f["geometry"]["type"] == "LineString" and near(f["geometry"]["coordinates"][0])]
-
-
-def segment(start, end):
-    """The OSM line running from about start to about end."""
-    def close(a, b):
-        return math.dist(metres(a), metres(b)) < 8
-    for f in local:
-        line = f["geometry"]["coordinates"]
-        if close(line[0], start) and close(line[-1], end):
-            return line
-    raise ValueError(f"OSM line not found: {start} -> {end}; check the geometry")
+hill = Hill(WEST, EAST, SOUTH, NORTH, trace=(140.5915, 140.6045, 42.002, 42.0135, 1100, 1300))
+metres, traced, path = hill.metres, hill.traced, hill.path
+segment = hill.finder((140.598, 42.008))
 
 
 def split(line, *nodes):
@@ -108,27 +32,6 @@ family = [
     segment([140.60163, 42.00373], [140.60299, 42.00307]),
 ]
 
-
-def path(lines):
-    out = []
-    for line in lines:
-        out += [metres(p) for p in line][1 if out else 0:]
-    return out
-
-
-def layer(west, east, south, north, step, z):
-    """A coarser sheet of country around the hill, placed in the same metres."""
-    x, y = metres([west, north])
-    w, d = (east - west) * M_LON, (north - south) * M_LAT
-    across, down = int(w // step) + 1, int(d // step) + 1
-    values = [round(height(west + (east - west) * c / (across - 1), north - (north - south) * r / (down - 1), z, sea=0.0) * 10)
-              for r in range(down) for c in range(across)]
-    return {"x": x, "z": y, "width": round(w, 1), "depth": round(d, 1), "cols": across, "rows": down, "heights": values}
-
-
-# The country round about, and the mountains on the horizon.
-around = layer(WEST - 0.02, EAST + 0.02, SOUTH - 0.022, NORTH + 0.022, 60, 14)
-far = layer(140.46, 140.74, 41.93, 42.17, 230, 11)
 
 # level: easy (green), hard (red), expert (black). width: metres of cleared snow.
 runs = [
@@ -221,38 +124,10 @@ PLACES = [
     ((1022,1115), "自備雪橇區", 6, 4),
 ]
 
-# Where no trees grow. Red: cleared snow. Green: roads. 2 m per pixel.
-MASK_SCALE = 2
-size = (round(width_m / MASK_SCALE), round(depth_m / MASK_SCALE))
-cleared, road = Image.new("L", size), Image.new("L", size)
-draw = ImageDraw.Draw(cleared)
-
-
-def pix(p):
-    return (p[0] / MASK_SCALE, p[1] / MASK_SCALE)
-
-
-def stroke(d, points, width):
-    pts = [pix(p) for p in points]
-    w = width / MASK_SCALE
-    d.line(pts, fill=255, width=round(w), joint="curve")
-    for x, y in pts:
-        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=255)
-
-
-for polygon in CLEARINGS:
-    draw.polygon([pix(traced(*p)) for p in polygon], fill=255)
-for run in runs:
-    # Cut wider than the run itself, so it reads as a corridor from far off.
-    stroke(draw, run["points"], max(run["width"] * 1.4, 40))
-for lift in lifts:
-    stroke(draw, lift["points"], 26)
-roads = ImageDraw.Draw(road)
-for line, width in ROADS:
-    stroke(roads, [metres(p) for p in line], width + 3)
-for polygon in PARKING:
-    roads.polygon([pix(metres(p)) for p in polygon], fill=255)
-Image.merge("RGB", (cleared, road, Image.new("L", size))).save("public/ski-map/greenpia-3d-mask.png")
+strokes = [(run["points"], max(run["width"] * 1.4, 40)) for run in runs]  # wider than the run, to read as a corridor
+strokes += [(lift["points"], 26) for lift in lifts]
+hill.mask("greenpia", [[traced(*p) for p in polygon] for polygon in CLEARINGS], strokes,
+          [([metres(p) for p in line], width) for line, width in ROADS], [[metres(p) for p in polygon] for polygon in PARKING])
 
 buildings = [{"points": [traced(*p) for p in outline], "height": h, "wall": wall, "roof": roof}
              for outline, h, wall, roof in BUILDINGS]
@@ -266,9 +141,6 @@ parking = [[metres(p) for p in polygon] for polygon in PARKING]
 huts = [{"at": traced(*at), "width": w, "depth": d, "roof": roof} for at, w, d, roof in HUTS]
 areas = [{"points": [traced(*p) for p in outline], "color": color} for outline, color in AREAS]
 places = [{"at": traced(*at), "name": name, "up": up, "priority": priority} for at, name, up, priority in PLACES]
-with open("public/ski-map/greenpia-3d.json", "w", encoding="utf-8") as f:
-    json.dump({"width": round(width_m, 1), "depth": round(depth_m, 1), "cols": cols, "rows": rows,
-               "heights": heights, "around": around, "far": far, "runs": runs, "lifts": lifts, "buildings": buildings,
-               "carpets": carpets, "roads": road_lines, "parking": parking, "huts": huts, "areas": areas, "places": places},
-              f, ensure_ascii=False, separators=(",", ":"))
-print(cols, rows, min(heights) / 10, max(heights) / 10)
+hill.save("greenpia", 8, around=(WEST - 0.02, EAST + 0.02, SOUTH - 0.022, NORTH + 0.022, 60, 14),
+          far=(140.46, 140.74, 41.93, 42.17, 230, 11), runs=runs, lifts=lifts, buildings=buildings,
+          carpets=carpets, roads=road_lines, parking=parking, huts=huts, areas=areas, places=places)

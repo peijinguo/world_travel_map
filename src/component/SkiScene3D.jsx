@@ -2,10 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { createSkiScene, LEVEL_COLORS } from "./skiScene";
 import "./SkiScene3D.css";
 
+// The colours of each resort's own map.
+const LEGENDS = {
+  greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
+  nanae: [["easy", "初級"], ["mid", "中級"], ["hard", "上級"]],
+};
+
 // A resort's hill in 3D: real terrain, snowy woods, runs coloured by level and
-// the lifts. Data from scripts/build-greenpia-3d.py.
+// the lifts. Data from scripts/build-<resort>-3d.py.
 // courses: [{ name, level, length, maximum, status }].
-export default function SkiScene3D({ courses }) {
+export default function SkiScene3D({ resort, courses }) {
   const holderRef = useRef(null);
   const sceneRef = useRef(null);
   const [state, setState] = useState("loading");
@@ -16,6 +22,7 @@ export default function SkiScene3D({ courses }) {
     let gone = false;
     const holder = holderRef.current;
     createSkiScene(holder, {
+      resort,
       onPick: setPicked,
       // The official steepest pitch of each run, shown on its name tag.
       slopes: Object.fromEntries(courses.map((item) => [item.name, item.maximum])),
@@ -88,9 +95,7 @@ export default function SkiScene3D({ courses }) {
             </div>
           ) : (
             <ul className="ski3d-legend" aria-label="雪道難度">
-              <li style={{ "--dot": LEVEL_COLORS.easy }}>初級・初中級</li>
-              <li style={{ "--dot": LEVEL_COLORS.hard }}>中上級</li>
-              <li style={{ "--dot": LEVEL_COLORS.expert }}>上級</li>
+              {LEGENDS[resort].map(([level, label]) => <li key={level} style={{ "--dot": LEVEL_COLORS[level] }}>{label}</li>)}
               <li className="is-lift">纜車</li>
               <li className="is-slope">° 最大坡度</li>
             </ul>

@@ -3,7 +3,7 @@ import { fetchResortForecast } from "../../services/weatherForecast";
 import { WeatherIcon, forecastDayLabel, weatherKind, weatherLabels } from "../../component/WeatherIcon";
 import { Link, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
-import GreenpiaTrailMap from "../../component/GreenpiaTrailMap";
+import Trail3DMap from "../../component/Trail3DMap";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
 import { zaoCourseStatuses, zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
@@ -616,6 +616,17 @@ const horotachiCourses = [
   { id: 2, name: "ほろたちコース", level: "高級・未壓雪", length: 700, average: 25, maximum: 44 },
   { id: 3, name: "からまつコース", level: "中級・壓雪", length: 800, average: 15, maximum: 26 },
   { id: 4, name: "林間コース", level: "初級・壓雪", length: 1100, average: 10, maximum: 18 },
+];
+// As the resort's 2026-27 trail map prints them. Names and slopes feed the 3D view.
+const hakodateNanaeCourses = [
+  { name: "小沼コース", level: "初級", length: 1000, maximum: 11 },
+  { name: "ファミリーコース", level: "初級", length: 2000, maximum: 15 },
+  { name: "大沼コース", level: "初級", length: 1000, maximum: 11 },
+  { name: "からまつコース", level: "初級", length: 2000, maximum: 10 },
+  { name: "しらかばコース", level: "初級", length: 2000, maximum: 18 },
+  { name: "チャンピオンコース", level: "中級", length: 800, maximum: 29 },
+  { name: "チャレンジコース", level: "中級", length: 2000, maximum: 26 },
+  { name: "とどまつコース", level: "上級", length: 1000, maximum: 24 },
 ];
 // The status feed spells one name differently, so match on the official name.
 const greenpiaStatusId = (name) =>
@@ -2032,14 +2043,21 @@ function ResortDetail() {
               </a>
             </figure>
           ) : isHakodateNanae ? (
-            <figure className="official-trail-map">
-              <a href={hakodateNanaeCourseMapImage} target="_blank" rel="noreferrer">
-                <img src={hakodateNanaeCourseMapImage} alt="函館七飯滑雪場官方雪道圖" />
-              </a>
-            </figure>
+            <Trail3DMap
+              resort="nanae"
+              name="函館七飯滑雪場"
+              courses={hakodateNanaeCourses.map((course) => ({
+                ...course,
+                status: nanaeLiftStatus.courses.find((item) => item.officialName === course.name)?.status,
+              }))}
+              officialMapUrl={hakodateNanaeCourseMapImage}
+              officialMapImage={hakodateNanaeCourseMapImage}
+            />
           ) : isGreenpiaOnuma ? (
             <>
-              <GreenpiaTrailMap
+              <Trail3DMap
+                resort="greenpia"
+                name="グリーンピア大沼スキー場"
                 courses={greenpiaOnumaCourses.map((course) => ({
                   ...course,
                   status: greenpiaStatus.courses.find((item) => item.id === greenpiaStatusId(course.name))?.status,
