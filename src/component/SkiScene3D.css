@@ -35,3 +35,4 @@
   .ski3d-label { font-size: 11px; padding: 5px 8px; }
   .ski3d-zoom button { width: 34px; height: 34px; }
 }
+.ski3d-compass { display: block; width: 100%; height: 100%; transform: rotate(var(--north, 0rad)); }

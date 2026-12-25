@@ -229,6 +229,19 @@ export async function createSkiScene(holder, { onPick }) {
     }
   }
 
+  const rope = new THREE.MeshLambertMaterial({ color: "#d8332c" });
+  for (const [[ax, az], [bx, bz]] of data.ropes) {
+    const steps = 6;
+    for (let i = 0; i < steps; i += 1) {
+      const from = place(ax + ((bx - ax) * i) / steps, az + ((bz - az) * i) / steps, 2);
+      const to = place(ax + ((bx - ax) * (i + 1)) / steps, az + ((bz - az) * (i + 1)) / steps, 2);
+      const piece = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, from.distanceTo(to)), rope);
+      piece.position.copy(from).lerp(to, 0.5);
+      piece.lookAt(to);
+      scene.add(piece);
+    }
+  }
+
   const lineMaterials = [];
   const line = (points, color, linewidth, order, dashed = false) => {
     const geometry = new LineGeometry();
@@ -359,6 +372,8 @@ export async function createSkiScene(holder, { onPick }) {
   const draw = () => {
     queued = 0;
     renderer.render(scene, camera);
+    // The compass needle in the toolbar follows the view.
+    holder.parentElement.style.setProperty("--north", `${controls.getAzimuthalAngle()}rad`);
     const { clientWidth: w, clientHeight: h } = holder;
     const taken = [];
     const order = [...tags].sort((a, b) => (b.course === picked) - (a.course === picked) || a.priority - b.priority);
@@ -416,9 +431,9 @@ export async function createSkiScene(holder, { onPick }) {
     reset: () => { frame(); redraw(); },
     // Close in on the foot of the hill, where the buildings and carpets are.
     foot() {
-      const [x, z] = data.carpets[0][0];
-      controls.target.copy(place(x + 20, z + 10));
-      camera.position.setFromSphericalCoords(holder.clientWidth < 600 ? 620 : 420, THREE.MathUtils.degToRad(46), HEADING).add(controls.target);
+      const [x, z] = data.carpets[1][0];
+      controls.target.copy(place(x + 18, z + 8));
+      camera.position.setFromSphericalCoords(holder.clientWidth < 600 ? 430 : 300, THREE.MathUtils.degToRad(46), HEADING).add(controls.target);
       controls.update();
       redraw();
     },
@@ -429,8 +444,8 @@ export async function createSkiScene(holder, { onPick }) {
       controls.update();
       redraw();
     },
-    turn(angle) {
-      camera.position.sub(controls.target).applyAxisAngle(camera.up, angle).add(controls.target);
+    faceNorth() {
+      camera.position.sub(controls.target).applyAxisAngle(camera.up, -controls.getAzimuthalAngle()).add(controls.target);
       controls.update();
       redraw();
     },

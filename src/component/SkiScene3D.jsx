@@ -60,7 +60,13 @@ export default function SkiScene3D({ courses }) {
           <div className="ski3d-zoom">
             <button type="button" aria-label="放大" onClick={() => sceneRef.current.zoom(0.75)}>＋</button>
             <button type="button" aria-label="縮小" onClick={() => sceneRef.current.zoom(1 / 0.75)}>−</button>
-            <button type="button" aria-label="向右轉" onClick={() => sceneRef.current.turn(Math.PI / 4)}>↻</button>
+            <button type="button" aria-label="指南針（轉成北方朝上）" title="轉成北方朝上" onClick={() => sceneRef.current.faceNorth()}>
+              <svg className="ski3d-compass" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 3 L21 16 H11 Z" fill="#e23b3f" />
+                <path d="M16 29 L11 16 H21 Z" fill="#9aabbf" />
+                <text x="16" y="15" textAnchor="middle" fontSize="8" fontWeight="900" fill="#fff">N</text>
+              </svg>
+            </button>
           </div>
           {course ? (
             <div className="ski3d-card">
@@ -80,7 +86,7 @@ export default function SkiScene3D({ courses }) {
           )}
         </>
       )}
-      <p className="ski3d-credit">地形・空照 国土地理院 · 雪道 © OpenStreetMap</p>
+      <p className="ski3d-credit">地形・空照 國土地理院 · 雪道 © OpenStreetMap</p>
     </div>
   );
 }

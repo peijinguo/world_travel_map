@@ -117,9 +117,9 @@ runs = [
     {"course": "ロマンスコース", "level": "easy", "width": 32, "label": 0.55, "points": path([outer_top, outer_far])},
     {"course": "スカイウェイ", "level": "hard", "width": 28, "label": 0.5, "points": path([skyway])},
     # Not in OpenStreetMap: placed by eye from the official map (about 200 m,
-    # branching off コスミック and rejoining it). Drawn dashed.
+    # from コスミック down to the foot of パノラマ). Drawn dashed.
     {"course": "超上級者コース", "level": "expert", "width": 20, "label": 0.5, "dashed": True,
-     "points": [traced(*p) for p in [(250, 315), (285, 322), (312, 357), (327, 415), (340, 505)]]},
+     "points": [traced(*p) for p in [(284, 375), (325, 392), (362, 430), (385, 475), (401, 518)]]},
 ]
 lifts = [
     {"name": "第 1 雙人吊椅", "points": path([segment([140.60299, 42.00307], [140.59668, 42.00688])])},
@@ -169,73 +169,49 @@ BUILDINGS = [
     ([(370,676),(384,678),(382,688),(368,686)], 4, "#b98a5a", "#9a4a3c"),
     ([(120,224),(130,224),(130,234),(120,234)], 4, "#b98a5a", "#9a4a3c"),
 ]
-# The two free snow escalators (official: 第1 24 m, 第2 27 m), heading uphill.
-CARPETS = [((933,1188), 24), ((921,1205), 27)]
-UPHILL = (-0.78, -0.63)
-# Painted areas: outline, colour.
+# The two free snow escalators, one above the other as the official map draws
+# them: 第1 (24 m) below, 第2 (27 m) above and a little to its left.
+# Each: traced foot, traced head (both heading up the hill), length in m.
+CARPETS = [((963,1240), (952,1219), 24), ((938,1213), (926,1189), 27)]
+# The rope that keeps the sledding apart from the skiers.
+ROPES = [[(916,1188), (928,1232)]]
+# Painted areas: outline, colour. Order across the slope foot, west to east, as
+# on the official map: キッズコース, そり, rope, ski/board, carpets, kids' slope.
 AREAS = [
-    ([(888,1170),(897,1167),(915,1196),(906,1201)], "#f3b7b2"),  # そりゲレンデ
-    ([(873,1196),(893,1190),(905,1210),(887,1218)], "#ffe39a"),  # キッズコース
+    ([(903,1192),(914,1189),(926,1229),(915,1232)], "#f3b7b2"),  # そりゲレンデ
+    ([(878,1166),(894,1163),(899,1182),(884,1186)], "#ffe39a"),  # キッズコース
     ([(995,1103),(1018,1092),(1040,1100),(1048,1122),(1030,1138),(1003,1130)], "#f0a9cc"),  # 持ち込み用そり
 ]
 # Names on the map: traced spot, label, metres above ground, priority.
 PLACES = [
-    ((991,1252), "無料休憩室", 16, 3),
-    ((938,1196), "魔毯（2 條）", 8, 3),
+    ((958,1229), "第1魔毯 24 m", 5, 3),
+    ((932,1200), "第2魔毯 27 m", 5, 3),
+    ((991,1252), "免費休息室", 16, 3),
+    ((973,1205), "兒童雪道", 4, 3),
+    ((927,1226), "雙板・單板", 4, 4),
+    ((909,1206), "雪橇區", 4, 3),
+    ((887,1174), "兒童闖關區", 4, 4),
     ((962,1270), "雪票・租借・雪校", 18, 3),
     ((897,1262), "餐廳もりもり", 16, 4),
     ((860,1420), "飯店", 40, 4),
     ((987,1335), "停車場", 8, 5),
     ((1165,1200), "停車場", 8, 5),
-    ((885,1205), "兒童雪道", 4, 4),
-    ((900,1175), "雪橇場", 4, 4),
     ((1022,1115), "自備雪橇區", 6, 4),
 ]
-
-# Red: cleared snow. Green: road. 2 m per pixel.
-MASK_SCALE = 2
-size = (round(width_m / MASK_SCALE), round(depth_m / MASK_SCALE))
-cleared, road = Image.new("L", size), Image.new("L", size)
-draw = ImageDraw.Draw(cleared)
-
-
-def pix(p):
-    return (p[0] / MASK_SCALE, p[1] / MASK_SCALE)
-
-
-def stroke(d, points, width):
-    pts = [pix(p) for p in points]
-    w = width / MASK_SCALE
-    d.line(pts, fill=255, width=round(w), joint="curve")
-    for x, y in pts:
-        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=255)
-
-
-for polygon in CLEARINGS:
-    draw.polygon([pix(traced(*p)) for p in polygon], fill=255)
-for run in runs:
-    stroke(draw, run["points"], run["width"])
-for lift in lifts:
-    stroke(draw, lift["points"], 16)
-roads = ImageDraw.Draw(road)
-for line in ROADS:
-    stroke(roads, [traced(*p) for p in line], 8)
-for polygon in PARKING:
-    roads.polygon([pix(traced(*p)) for p in polygon], fill=255)
-Image.merge("RGB", (cleared, road, Image.new("L", size))).save("public/ski-map/greenpia-3d-mask.png")
 
 buildings = [{"points": [traced(*p) for p in outline], "height": h, "wall": wall, "roof": roof}
              for outline, h, wall, roof in BUILDINGS]
 carpets = []
-for (x, y), length in CARPETS:
-    start = traced(x, y)
-    norm = math.hypot(*UPHILL)
-    carpets.append([start, [round(start[0] + UPHILL[0] / norm * length, 1), round(start[1] + UPHILL[1] / norm * length, 1)]])
+for low, high, length in CARPETS:
+    start, end = traced(*low), traced(*high)
+    run_m = math.dist(start, end)
+    carpets.append([start, [round(start[i] + (end[i] - start[i]) / run_m * length, 1) for i in (0, 1)]])
+ropes = [[traced(*p) for p in rope] for rope in ROPES]
 areas = [{"points": [traced(*p) for p in outline], "color": color} for outline, color in AREAS]
 places = [{"at": traced(*at), "name": name, "up": up, "priority": priority} for at, name, up, priority in PLACES]
 with open("public/ski-map/greenpia-3d.json", "w", encoding="utf-8") as f:
     json.dump({"width": round(width_m, 1), "depth": round(depth_m, 1), "cols": cols, "rows": rows,
                "heights": heights, "runs": runs, "lifts": lifts, "buildings": buildings,
-               "carpets": carpets, "areas": areas, "places": places},
+               "carpets": carpets, "ropes": ropes, "areas": areas, "places": places},
               f, ensure_ascii=False, separators=(",", ":"))
 print(cols, rows, min(heights) / 10, max(heights) / 10)
