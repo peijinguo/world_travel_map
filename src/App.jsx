@@ -6,7 +6,8 @@ function App() {
 
   return (
     <AuthProvider>
-      <RouterProvider router={router} />      
+      {/* The globe redraws every frame, which starves a deferred page change. */}
+      <RouterProvider router={router} useTransitions={false} />      
     </AuthProvider>
   )
 }

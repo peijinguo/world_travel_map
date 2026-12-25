@@ -1,19 +1,19 @@
 // Keep the selected tempura artwork inline so the small itinerary icon also
 // works in mobile browsers and offline-style previews without a separate image request.
-import tempuraShrimpIcon from "../assets/tempura-shrimp-icon-v4.png?inline";
-import resortSignIcon from "../assets/resort-sign-icon.png?inline";
-import gondolaSkiIcon from "../assets/gondola-ski-icon.png?inline";
-import curryPlateIcon from "../assets/curry-plate-icon.png?inline";
-import sweetPieIcon from "../assets/sweet-pie-icon.png?inline";
-import hotDogIcon from "../assets/hot-dog-icon.png?inline";
+import tempuraShrimpIcon from "../assets/tempura-shrimp-icon-v4.webp?inline";
+import resortSignIcon from "../assets/resort-sign-icon.webp?inline";
+import gondolaSkiIcon from "../assets/gondola-ski-icon.webp?inline";
+import curryPlateIcon from "../assets/curry-plate-icon.webp?inline";
+import sweetPieIcon from "../assets/sweet-pie-icon.webp?inline";
+import hotDogIcon from "../assets/hot-dog-icon.webp?inline";
 import cutleryIcon from "../assets/cutlery-icon.svg?inline";
-import airportPlaneIcon from "../assets/airport-plane-icon.png?inline";
-import parkingSignIcon from "../assets/parking-sign-icon.png?inline";
-import skiTowIcon from "../assets/ski-tow-icon.png?inline";
-import rentalCarKeyIcon from "../assets/rental-car-key-icon.png?inline";
-import michiNoEkiIcon from "../assets/michi-no-eki-icon.png?inline";
-import parkBenchIcon from "../assets/park-icon.png?inline";
-import birchTreeIcon from "../assets/birch-tree-icon.png?inline";
+import airportPlaneIcon from "../assets/airport-plane-icon.webp?inline";
+import parkingSignIcon from "../assets/parking-sign-icon.webp?inline";
+import skiTowIcon from "../assets/ski-tow-icon.webp?inline";
+import rentalCarKeyIcon from "../assets/rental-car-key-icon.webp?inline";
+import michiNoEkiIcon from "../assets/michi-no-eki-icon.webp?inline";
+import parkBenchIcon from "../assets/park-icon.webp?inline";
+import birchTreeIcon from "../assets/birch-tree-icon.webp?inline";
 
 const motifColors = {
   mountain: "#78aeca", yotei: "#78aeca", lantern: "#e87543", clock: "#d9a24f", tvTower: "#d95743", apple: "#e0574e", cherry: "#c54f72",

@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import PlannerDatePicker, { toDateInputValue } from "../../component/PlannerDatePicker";
 import { useSearchParams } from "react-router-dom";
-import { snowTowns } from "./Home";
+import { snowTowns } from "../../data/snowTowns";
 import DayExpenses, {
   ExpensePanel,
   StopExpenseButton,
@@ -11,7 +11,7 @@ import { expenseKeyOf } from "../../component/expenseKeys";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import RouteMap from "../../component/RouteMap";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
-import walkingStepsIcon from "../../assets/walking-steps-icon.png?inline";
+import walkingStepsIcon from "../../assets/walking-steps-icon.webp?inline";
 import { useAuth } from "../../context/AuthContext";
 import {
   listBackupsCloud,

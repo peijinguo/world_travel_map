@@ -5,6 +5,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({mode}) => ({
   base: mode === 'production' ? '/world_travel_map/' : '/',
   plugins: [react()],
+  // One stylesheet, as before: split per page, the rules would apply in a
+  // different order depending on which page was opened first.
+  build: { cssCodeSplit: false },
   css: {
     preprocessorOptions: {
       scss: {

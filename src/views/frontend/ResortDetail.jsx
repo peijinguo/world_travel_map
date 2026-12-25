@@ -35,8 +35,9 @@ import {
   subscribeResortNoteCloud,
 } from "../../services/firebase";
 import "../../assets/pages/_resort-detail.scss";
-import { snowTowns } from "./Home";
+import { snowTowns } from "../../data/snowTowns";
 
+import FuranoCourseTable from "../../component/FuranoCourseTable";
 import { mapImage } from "../../component/mapMirror";
 const zaoTrailMapUrl =
   "https://zaomountainresort.com/wp-content/uploads/2025/12/ed53c4ff5e3d9f4e6125d52781bc7b50-scaled.jpg";
@@ -2414,6 +2415,7 @@ function ResortDetail() {
           ) : isFurano ? (
             <Trail3DMap
               resort="furano"
+              officialNote={<FuranoCourseTable />}
               name="富良野滑雪場"
               courses={ski3dCourses("furano")}
               officialMapUrl={furanoCourseMapImage}

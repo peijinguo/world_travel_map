@@ -1352,3 +1352,13 @@ $tab-bars: ".teine-status-tabs, .bankei-status-tabs, .kokusai-status-tabs";
 .trail-3d-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .trail-3d-tabs button { border: 1px solid #c9dbe6; border-radius: 999px; background: #fff; color: #16324f; font-weight: 800; font-size: 14px; padding: 6px 16px; }
 .trail-3d-tabs button[aria-pressed="true"] { background: #16324f; border-color: #16324f; color: #fff; }
+
+// Furano's course list under its official map (FuranoCourseTable).
+.furano-course-table { display: grid; gap: 18px; margin-top: 14px; }
+.furano-course-table table { width: 100%; border-collapse: collapse; background: #fff; color: #16324f; font-size: 14px; font-variant-numeric: tabular-nums; }
+.furano-course-table caption { caption-side: top; padding: 0 4px 6px; color: #16324f; font-weight: 900; font-size: 15px; }
+.furano-course-table th, .furano-course-table td { padding: 8px 4px; border-bottom: 1px solid #dce8ee; text-align: right; white-space: nowrap; }
+.furano-course-table thead th { color: #5d7488; font-size: 12px; font-weight: 800; }
+.furano-course-table tr > :first-child { text-align: left; font-weight: 800; white-space: normal; }
+.furano-course-table tr > :nth-child(2) { text-align: center; }
+.furano-course-table td span { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #fff; font-size: 12px; font-weight: 800; }

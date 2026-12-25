@@ -16,7 +16,7 @@ out tags geom;`;
 // overpass-api.de often refuses; this mirror answers.
 const OVERPASS = "https://maps.mail.ru/osm/tools/overpass/api/interpreter";
 
-// Resort name (as in Home.jsx snowTowns) -> its OSM ski area name, or a
+// Resort name (as in src/data/snowTowns.js) -> its OSM ski area name, or a
 // [longitude, latitude] where OSM has no area of its own.
 const RESORTS = {
   "Hakodate Nanae Snow Park": "函館七飯スノーパーク",

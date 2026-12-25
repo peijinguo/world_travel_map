@@ -5,7 +5,7 @@ const SkiScene3D = lazy(() => import("./SkiScene3D"));
 
 // A resort's trail map: our 3D model, or the resort's own drawing. Where the
 // drawing carries live lift status (children), that view is the one shown first.
-export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage, children, tab }) {
+export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage, children, tab, officialNote }) {
   const [view, setView] = useState(children ? "official" : "3d");
   // Picking the lift status tab brings the live drawing back.
   const [lastTab, setLastTab] = useState(tab);
@@ -38,6 +38,7 @@ export default function Trail3DMap({ resort, name, courses, officialMapUrl, offi
           <img src={officialMapImage} alt={`${name}官方雪道圖`} />
         </a>
       )}
+      {view === "official" && officialNote}
     </figure>
   );
 }
