@@ -53,6 +53,7 @@ const quadShape = (hooded = true) => {
 // The cabins of each resort's gondola, coloured from photos of them: the shell
 // below the windows, the frame round them, the glass and the car's number.
 const CABINS = {
+  happo: { body: "#eef0f2", frame: "#c3cad1", glass: "#8fa6b8", stripe: "#b8323c" },
   hirafu: { body: "#3b424b", frame: "#1d2229", glass: "#93a6b4" },
   annupuri: { body: "#e2e5e8", frame: "#aab2ba", glass: "#a8c6da", stripe: "#b8323c", number: "30", ink: "#23262b" },
   niseko: { body: "#d9dde1", frame: "#9aa3ad", glass: "#a9c4d4" },
