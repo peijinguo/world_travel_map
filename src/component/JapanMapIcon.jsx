@@ -12,7 +12,7 @@ const JAPAN =
 function JapanMapIcon() {
   return (
     <svg className="japan-map-icon" viewBox="0 0 48 48" aria-hidden="true">
-      <path className="japan-map-icon-land" transform="translate(0 -1)" d={JAPAN} fill="#93c07f" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path className="japan-map-icon-land" transform="translate(0 -1)" d={JAPAN} fill="#93c07f" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
     </svg>
   );
 }

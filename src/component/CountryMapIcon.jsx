@@ -25,7 +25,7 @@ function CountryMapIcon({ country }) {
   if (country?.id === "japan") return <JapanMapIcon />;
   return (
     <svg className="japan-map-icon country-map-icon" viewBox="0 0 48 48" aria-hidden="true">
-      <path className="japan-map-icon-land" d={d} fill="#93c07f" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path className="japan-map-icon-land" d={d} fill="#93c07f" stroke={INK} strokeWidth="2.6" strokeLinejoin="round" />
     </svg>
   );
 }
