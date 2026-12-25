@@ -1936,6 +1936,7 @@ function ResortDetail() {
           ) : null}
           {isSapporoMoiwa ? (
             <>
+              <Trail3DMap resort="sapporomoiwa" name="札幌藻岩山滑雪場" courses={ski3dCourses("sapporomoiwa")}>
               <figure className="official-trail-map sapporo-moiwa-official-map">
                 <a href={sapporoMoiwaSkiAreaUrl} target="_blank" rel="noreferrer">
                   <span className="moiwa-live-map">
@@ -1948,6 +1949,7 @@ function ResortDetail() {
                   </span>
                 </a>
               </figure>
+              </Trail3DMap>
               <section className="sapporo-moiwa-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                 </div>
