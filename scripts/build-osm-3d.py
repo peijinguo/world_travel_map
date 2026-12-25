@@ -64,7 +64,7 @@ def build(key):
         if p["kind"] != "run":
             continue
         start = f"@{c[0][0]:.5f},{c[0][1]:.5f}"
-        known = resort["runs"].get(start) or resort["runs"].get(p["name"])
+        known = p["name"] and (resort["runs"].get(start) or resort["runs"].get(p["name"]))
         if known:
             course, level = known
             run = {"course": course, "level": level, "width": resort.get("width", 30), "points": hill.path([c])}

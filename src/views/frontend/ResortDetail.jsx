@@ -2396,13 +2396,16 @@ function ResortDetail() {
               officialMapImage={santaPresentCourseMapImage}
             />
           ) : isFurano ? (
-            <figure className="official-trail-map">
-              <a href={furanoCourseMapImage} target="_blank" rel="noreferrer">
-                <img src={furanoCourseMapImage} alt="富良野滑雪場 2026-2027 官方雪道圖" />
-              </a>
-            </figure>
+            <Trail3DMap
+              resort="furano"
+              name="富良野滑雪場"
+              courses={ski3dCourses("furano")}
+              officialMapUrl={furanoCourseMapImage}
+              officialMapImage={furanoCourseMapImage}
+            />
           ) : isKamuiSkiLinks ? (
-            <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1518.93 / 965.8" }}>
+            <Trail3DMap resort="kamui" name="Kamui Ski Links" courses={ski3dCourses("kamui")}>
+            <div className="swap-map-frame" style={{ "--map-ratio": "1518.93 / 965.8" }}>
               <a href={kamuiCourseMapUrl} target="_blank" rel="noreferrer">
                 {kamuiStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KamuiLiveMap /></span>}
                 <img
@@ -2412,7 +2415,8 @@ function ResortDetail() {
                   alt="Kamui Ski Links 官方 Course Map"
                 />
               </a>
-            </figure>
+            </div>
+            </Trail3DMap>
           ) : (
             isAsari || isBankei ? (
               <Trail3DMap

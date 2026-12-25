@@ -414,7 +414,9 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const spots = [...data.runs.flatMap((run) => run.points), ...data.places.map((spot) => spot.at)].map(([x, z]) => place(x, z));
   const middle = new THREE.Box3().setFromPoints(spots).getCenter(new THREE.Vector3());
   const camera = new THREE.PerspectiveCamera(42, 1, 10, 32000);
-  const farthest = LIMITS.far * big;
+  // Room to stand back from a hill that is much wider than a phone.
+  const farthest = LIMITS.far * big * 1.6;
+  const haze = { near: scene.fog.near, far: scene.fog.far };
   let moving = false;
   let queued = 0;
   const redraw = () => { queued ||= requestAnimationFrame(draw); };
@@ -468,6 +470,9 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
     // Shade is too small to see from far off, and costs a phone to draw.
     shadows.visible = !moving && state.distance < 1000;
     sky.position.copy(camera.position);
+    // From far back the haze starts beyond the hill, not on it.
+    scene.fog.near = Math.max(haze.near, state.distance * 0.85);
+    scene.fog.far = Math.max(haze.far, state.distance * 2.4);
     renderer.render(scene, camera);
     // The compass needle in the toolbar follows the view.
     holder.parentElement.style.setProperty("--north", `${state.heading}rad`);

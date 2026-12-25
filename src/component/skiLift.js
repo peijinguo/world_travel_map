@@ -56,6 +56,8 @@ const CABINS = {
   nanae: { body: "#dfe3e6", frame: "#aab3bc", glass: "#7fc0dc", number: "47", ink: "#3f9bd8" },
   aomori: { body: "#b4bcc4", frame: "#1b212b", glass: "#7f9cc8", number: "25", ink: "#3f9bd8" },
   kokusai: { body: "#e4651c", frame: "#c9540f", glass: "#a9bdc8", number: "10", ink: "#f4f6f8" },
+  furano: { body: "#e4e8ea", frame: "#b4bcc3", glass: "#9fd0e8", number: "24", ink: "#2b9fdd" },
+  kamui: { body: "#f2c318", frame: "#d9ab0c", glass: "#a9c4d4", number: "43", ink: "#1b212b" },
   teine: { body: "#2272bd", frame: "#1a5c9c", glass: "#8fb0d0" },
 };
 
@@ -132,6 +134,22 @@ const cabinShape = ({ number }) => {
   };
 };
 
+// Furano's ropeway: two big dark cars for 101, each under a tall white yoke,
+// with the red, blue and green stripes down the side.
+const tramShape = () => {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const sides = [-1, 1];
+  return {
+    tram: [box(5, 2.6, 8.4, 0, -10.2, 0), box(5, 0.5, 8.4, 0, -6.6, 0),
+      ...sides.flatMap((x) => [-4.1, -1.4, 1.4, 4.1].map((z) => box(0.25, 2.4, 0.25, x * 2.4, -7.9, z)))],
+    pane: [box(4.8, 2.2, 8.2, 0, -7.95, 0)],
+    arm: [box(0.6, 5.8, 0.9, 0, -3.4, 0), box(0.8, 0.5, 4, 0, -6.2, 0), box(0.7, 0.6, 3.4, 0, -0.4, 0)],
+    red: sides.map((x) => box(0.1, 0.3, 6, x * 2.55, -9.5, 0)),
+    blue: sides.map((x) => box(0.1, 0.3, 6, x * 2.55, -9.9, 0.5)),
+    green: sides.map((x) => box(0.1, 0.3, 6, x * 2.55, -10.3, 1)),
+  };
+};
+
 const numberPaint = ({ number, ink }) => {
   const canvas = Object.assign(document.createElement("canvas"), { width: 128, height: 72 });
   const pen = canvas.getContext("2d");
@@ -156,7 +174,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", resort })
     const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
     return { at, side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
   };
-  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], shell: [], rim: [], pane: [], arm: [], number: [] };
+  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], shell: [], rim: [], pane: [], arm: [], number: [], tram: [], red: [], blue: [], green: [] };
   const cabin = CABINS[resort] ?? CABINS.nanae;
   const put = (list, geometry, position, turn) => list.push(geometry.rotateY(turn).translate(position.x, position.y, position.z));
 
@@ -179,7 +197,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", resort })
     if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
   });
 
-  const shape = kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
+  const shape = kind === "tram" ? tramShape() : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
   const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
   for (const offset of [-GAUGE, GAUGE]) {
@@ -198,7 +216,10 @@ export function buildLift(scene, points, { place, line, kind = "pair", resort })
     };
     // One side rides up, the other comes back facing down the hill.
     const back = offset > 0 ? 0 : Math.PI;
-    for (let d = offset > 0 ? 12 : 28; d < total - 8; d += gap) {
+    // A ropeway has one car on each side, passing part way.
+    const stops = kind === "tram" ? [total * (offset > 0 ? 0.35 : 0.65)] : [];
+    for (let d = offset > 0 ? 12 : 28; kind !== "tram" && d < total - 8; d += gap) stops.push(d);
+    for (const d of stops) {
       const hook = hung(d);
       const turn = along(d).turn + back;
       for (const [part, geometry] of chair) put(parts[part], geometry.clone(), hook, turn);
@@ -206,7 +227,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", resort })
   }
   chair.forEach(([, geometry]) => geometry.dispose());
 
-  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"]]) {
+  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"], ["tram", "#1c222b"], ["red", "#c8362f"], ["blue", "#2a62c4"], ["green", "#2f9a62"]]) {
     if (!parts[name].length) continue;
     const material = solid(color);
     if (name === "number") Object.assign(material, { map: numberPaint(cabin), alphaTest: 0.5 });
