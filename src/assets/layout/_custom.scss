@@ -51,25 +51,15 @@
 
 .brand-copy { display: grid; gap: 1px; }
 .brand-copy strong { position: relative; font-size: 29px; font-weight: 900; letter-spacing: .1em; }
-// The same brown brush stroke as under 「DAY 1」 on the route map title.
-.brand-copy strong::after { content: ""; position: absolute; top: calc(100% + 1px); left: -2px; right: 2px; height: 7px; pointer-events: none; border-top: 3px solid #8b5a3c; border-radius: 50%; transform: rotate(-2deg); opacity: .72; }
 .brand:hover, .brand:focus-visible, .brand:hover .brand-copy, .brand:hover strong { text-decoration: none; }
-// Hover: the snowflake turns once, the name lifts a touch and the brush line
-// is redrawn from the left, a little darker.
+// Hover: the snowflake turns once and the name lifts a touch.
 .brand-mark--image img { transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
 .brand-copy strong { transition: transform .25s ease, color .25s ease; }
-.brand-copy strong::after { transform-origin: left center; transition: opacity .25s ease, border-color .25s ease; }
 .brand:hover .brand-mark--image img, .brand:focus-visible .brand-mark--image img { transform: rotate(60deg) scale(1.08); }
 .brand:hover .brand-copy strong, .brand:focus-visible .brand-copy strong { transform: translateY(-2px); color: #1d4a6d; }
-.brand:hover .brand-copy strong::after, .brand:focus-visible .brand-copy strong::after { border-color: #6f4228; opacity: 1; animation: brand-brush-draw .5s ease-out; }
-@keyframes brand-brush-draw {
-  from { transform: rotate(-2deg) scaleX(0); }
-  to { transform: rotate(-2deg) scaleX(1); }
-}
 @media (prefers-reduced-motion: reduce) {
   .brand-mark--image img, .brand-copy strong { transition: none; }
   .brand:hover .brand-mark--image img, .brand:hover .brand-copy strong { transform: none; }
-  .brand:hover .brand-copy strong::after { animation: none; }
 }
 // The folded-map logo (BrandLogo.jsx). It brings its own colours, so it
 // opts out of the white line style above.
@@ -504,14 +494,43 @@ img { max-width: 100%; height: auto; }
 }
 .topbar--home .menu-toggle { background: rgba(255, 255, 255, .7); }
 
+// Inside a country the header is the same floating, see-through bar as on the
+// globe home page, with a softer shadow for the light pages under it.
+.topbar:not(.topbar--home) {
+  top: 10px;
+  margin: 10px 12px -10px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 8px 24px rgba(18, 54, 83, .2);
+}
+// Its two circles match the home page's one, with drawings as bold as the
+// logo's: heavier menu lines and a notepad with a red pencil.
+.topbar:not(.topbar--home) .menu-toggle,
+.topbar:not(.topbar--home) .header-login { background: rgba(255, 255, 255, .7); }
+.topbar:not(.topbar--home) .menu-toggle:hover, .topbar:not(.topbar--home) .menu-toggle:focus-visible,
+.topbar:not(.topbar--home) .header-login:hover, .topbar:not(.topbar--home) .header-login:focus-visible { background: #e7edf0; }
+.topbar:not(.topbar--home) .menu-toggle span { height: 2.6px; }
+.topbar:not(.topbar--home) .header-login-icon.is-notepad {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.2;
+  .pencil { stroke: #b8433a; }
+}
+
+// Its phone menu drops over maps and titles, so it is solid.
+@media (max-width: 760px) {
+  .topbar:not(.topbar--home) .nav { background: #fff; }
+}
+
 // ---- Header inside a country (Header.jsx, not the home page) ----
 // The site logo (back to the globe), a short divider, then the country's map
 // and name (to the country's map page).
 .brand-group { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-divider { width: 2px; height: 30px; border-radius: 2px; background: #d3dfe6; }
 .brand--country { gap: 10px; }
-// A country's name stands without the brush stroke; only 世界旅圖 has it.
-.brand--country .brand-copy strong::after { content: none; }
 .brand-mark--logo .japan-map-icon { width: 100%; height: 100%; overflow: visible; fill: initial; stroke: initial; stroke-width: initial; }
 .japan-map-icon-sun, .japan-map-icon-land { transform-box: fill-box; transform-origin: center; }
 .japan-map-icon-sun { animation: japan-sun-rise .6s cubic-bezier(.3, 1.4, .5, 1) .2s both; }
@@ -558,7 +577,7 @@ img { max-width: 100%; height: auto; }
 .brand--logo-only:hover .brand-tip,
 .brand--logo-only:focus-visible .brand-tip { opacity: 1; transform: none; }
 
-// The brown brush stroke under 「日本」 in the header, for page and section
+// A brown brush stroke, for page and section
 // titles on the Japan pages: <h1><span className="brush-title">…</span></h1>.
 .brush-title { position: relative; display: inline-block; }
 .brush-title::after {
