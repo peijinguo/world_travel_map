@@ -4,6 +4,7 @@ import { WeatherIcon, forecastDayLabel, weatherKind, weatherLabels } from "../..
 import { Link, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import Trail3DMap from "../../component/Trail3DMap";
+import ski3dResorts from "../../../scripts/ski3d-resorts.json";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
 import { zaoCourseStatuses, zaoLiftStatuses, zaoMapLayers } from "../../data/zaoLiftStatus";
@@ -637,6 +638,14 @@ const santaCourses = [
   { name: "グリーンコース", level: "上級", length: 700, maximum: 13 },
   { name: "スラロームバーン", level: "上級", length: 800, maximum: 13 },
 ];
+// Course names, levels and published steepest pitches for the 3D views.
+const ski3dCourses = (key) => {
+  const { runs, legend, max = {} } = ski3dResorts[key];
+  const levels = Object.fromEntries(legend);
+  return [...new Map(Object.values(runs)).entries()].map(([name, level]) => ({ name, level: levels[level], maximum: max[name] ?? null }));
+};
+const asariCourseMapImage = `${import.meta.env.BASE_URL}assets/asari-course-map.png`;
+const bankeiCourseMapImage = `${import.meta.env.BASE_URL}assets/bankei-course-map.png`;
 // The status feed spells one name differently, so match on the official name.
 const greenpiaStatusId = (name) =>
   greenpiaStatus.courses.find((item) => name.startsWith(item.officialName.slice(0, 3)))?.id;
@@ -1950,33 +1959,36 @@ function ResortDetail() {
               </section>
             </>
           ) : isSapporoKokusai ? (
-            <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "1861 / 1278" }}>
-              <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
-                {kokusaiLiftStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KokusaiLiveMap /></span>}
-                <img
-                  className="swap-map-layer is-cover"
-                  hidden={Boolean(kokusaiLiftStatus.map) && statusTab === "lifts"}
-                  src={sapporoKokusaiCourseMapImage}
-                  alt="札幌國際滑雪場官方 Course Map"
-                />
-              </a>
-            </figure>
+            <Trail3DMap resort="kokusai" name="札幌國際滑雪場" courses={ski3dCourses("kokusai")}>
+              <div className="swap-map-frame" style={{ "--map-ratio": "1861 / 1278" }}>
+                <a href={sapporoKokusaiSlopesUrl} target="_blank" rel="noreferrer">
+                  {kokusaiLiftStatus.map && <span className="swap-map-layer" hidden={statusTab !== "lifts"}><KokusaiLiveMap /></span>}
+                  <img
+                    className="swap-map-layer is-cover"
+                    hidden={Boolean(kokusaiLiftStatus.map) && statusTab === "lifts"}
+                    src={sapporoKokusaiCourseMapImage}
+                    alt="札幌國際滑雪場官方 Course Map"
+                  />
+                </a>
+              </div>
+            </Trail3DMap>
           ) : isTeine ? (
-            <figure className="official-trail-map">
-              <a href={teineCourseMapUrl} target="_blank" rel="noreferrer">
-                <img
-                  src={teineCourseMapImage}
-                  alt="札幌手稻滑雪場官方 Highland Zone 與 Olympia Zone 雪道圖"
-                />
-              </a>
-            </figure>
+            <Trail3DMap
+              resort="teine"
+              name="札幌手稻滑雪場"
+              courses={ski3dCourses("teine")}
+              officialMapUrl={teineCourseMapUrl}
+              officialMapImage={teineCourseMapImage}
+            />
           ) : isAomoriSpring ? (
             <>
-              <figure className="official-trail-map">
-                <a href={aomoriSpringMapPdfUrl} target="_blank" rel="noreferrer">
-                  <img src={aomoriSpringCourseMapImage} alt="青森スプリング・スキーリゾート官方ゲレンデマップ" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="aomori"
+                name="青森スプリング・スキーリゾート"
+                courses={ski3dCourses("aomori")}
+                officialMapUrl={aomoriSpringMapPdfUrl}
+                officialMapImage={aomoriSpringCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2402,7 +2414,17 @@ function ResortDetail() {
               </a>
             </figure>
           ) : (
-            <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
+            isAsari || isBankei ? (
+              <Trail3DMap
+                resort={isAsari ? "asari" : "bankei"}
+                name={isAsari ? "朝里川溫泉滑雪場" : "札幌盤溪滑雪場"}
+                courses={ski3dCourses(isAsari ? "asari" : "bankei")}
+                officialMapUrl={isAsari ? asariCourseMapImage : bankeiCourseMapImage}
+                officialMapImage={isAsari ? asariCourseMapImage : bankeiCourseMapImage}
+              />
+            ) : (
+              <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
+            )
           )}
           <div className="lift-route-section">
             {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
