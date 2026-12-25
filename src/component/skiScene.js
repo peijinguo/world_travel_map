@@ -3,8 +3,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { paintTrees, treeCell, treeMaterial, treePatch } from "./frostTrees";
+import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
+import { buildLift } from "./skiLift";
+import { snowGrain } from "./snowGrain";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
@@ -104,7 +105,7 @@ export async function createSkiScene(holder, { onPick }) {
       const tz = z + (next() - 0.5) * SPACING;
       const size = 15 + next() * 10;
       // Firs grow in stands among the broadleaves.
-      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 2.2;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.8;
       if ([[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].some(([dx, dz]) => masked(tx + dx, tz + dz))) continue;
       trees.push({ x: tx, z: tz, size, kind: fir ? "fir" : "broadleaf" });
     }
@@ -125,8 +126,8 @@ export async function createSkiScene(holder, { onPick }) {
 
   // The ground: snow, a shade darker under the woods, with a shadow per tree.
   const skin = document.createElement("canvas");
-  skin.width = 1024;
-  skin.height = Math.round((1024 * depth) / width);
+  skin.width = Math.min(2048, renderer.capabilities.maxTextureSize);
+  skin.height = Math.round((skin.width * depth) / width);
   const pen = skin.getContext("2d");
   const scale = skin.width / width;
   pen.fillStyle = "#cbd8e8";
@@ -145,7 +146,7 @@ export async function createSkiScene(holder, { onPick }) {
     pen.filter = "none";
   };
   tint(0, [250, 252, 255], 4);
-  pen.fillStyle = "rgba(64, 90, 126, 0.15)";
+  pen.fillStyle = "rgba(64, 90, 126, 0.08)";
   for (const tree of trees) {
     pen.beginPath();
     pen.ellipse((tree.x + 4) * scale, (tree.z - 2) * scale, tree.size * 0.36 * scale, tree.size * 0.2 * scale, -0.5, 0, Math.PI * 2);
@@ -168,7 +169,10 @@ export async function createSkiScene(holder, { onPick }) {
   const positions = terrain.attributes.position;
   for (let i = 0; i < positions.count; i += 1) positions.setY(i, ((heights[i] - base) / 10) * RISE);
   terrain.computeVertexNormals();
-  scene.add(new THREE.Mesh(terrain, new THREE.MeshLambertMaterial({ map: texture })));
+  const snow = new THREE.MeshLambertMaterial({ map: texture });
+  const grain = snowGrain(random(7));
+  snowGrain.apply(snow, grain);
+  scene.add(new THREE.Mesh(terrain, snow));
 
   // The cut sides of the block, so its edge does not look like paper.
   const rim = [];
@@ -196,7 +200,23 @@ export async function createSkiScene(holder, { onPick }) {
     patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)]
       .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.kind, next) });
   }
-  for (const list of patches) if (list.length) scene.add(treePatch(list, frost));
+  // The sun's side is west-south-west: shade falls the other way.
+  const SHADE = new THREE.Vector2(0.87, -0.48).normalize();
+  const shade = shadowMaterial(pictures);
+  const shadows = new THREE.Group();
+  scene.add(shadows);
+  for (const list of patches) {
+    if (!list.length) continue;
+    for (const tree of list) {
+      const rise = (dx, dz) => ground(tree.x + width / 2 + dx, tree.z + depth / 2 + dz) - tree.y - 0.5;
+      const length = tree.size * 0.8;
+      const half = tree.size * 0.67;
+      tree.along = [SHADE.x * length, rise(SHADE.x * length, SHADE.y * length), SHADE.y * length];
+      tree.across = [-SHADE.y * half, rise(-SHADE.y * half / 2, SHADE.x * half / 2) * 2, SHADE.x * half];
+    }
+    shadows.add(shadowPatch(list, shade));
+    scene.add(treePatch(list, frost));
+  }
 
   // Buildings from their footprints: walls, and a roof slab in their colour.
   const block = (points, from, to, color) => {
@@ -291,7 +311,7 @@ export async function createSkiScene(holder, { onPick }) {
     const [ax, az] = points[i];
     const steps = Math.max(1, Math.ceil(Math.hypot(x - ax, z - az) / 6));
     return Array.from({ length: steps + (i === points.length - 2 ? 1 : 0) }, (_, s) =>
-      place(ax + ((x - ax) * s) / steps, az + ((z - az) * s) / steps, 3.5));
+      place(ax + ((x - ax) * s) / steps, az + ((z - az) * s) / steps, 2.5));
   });
 
   const tags = [];
@@ -317,52 +337,9 @@ export async function createSkiScene(holder, { onPick }) {
     return { course: run.course, rim: rimLine, core };
   });
 
-  // Every mast, arm and chair, merged so the lifts cost two draws, not 200.
-  const steelParts = [];
-  const seatParts = [];
-  const set = (geometry, position, turn) => geometry.rotateY(turn).translate(position.x, position.y, position.z);
   for (const lift of data.lifts) {
-    const vertices = lift.points.map(([x, z]) => new THREE.Vector2(x, z));
-    const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
-    const total = lengths.reduce((sum, n) => sum + n, 0);
-    const along = (distance) => {
-      let i = 0;
-      while (i < lengths.length - 1 && distance > lengths[i]) distance -= lengths[i++];
-      const at = vertices[i].clone().lerp(vertices[i + 1], Math.min(1, distance / lengths[i]));
-      const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
-      return { at, side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
-    };
-    const spans = Math.ceil(total / 75);
-    const towers = Array.from({ length: spans + 1 }, (_, i) => along((total * i) / spans));
-    for (const { at, turn } of towers) {
-      const foot = place(at.x, at.y);
-      steelParts.push(
-        set(new THREE.CylinderGeometry(0.9, 1.3, 15, 5).translate(0, 6.5, 0), foot, 0),
-        set(new THREE.BoxGeometry(9, 1.2, 1.4).translate(0, 14, 0), foot, turn),
-      );
-    }
-    for (const offset of [-3.8, 3.8]) {
-      const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, 14.6 * 1, side.y * offset)));
-      line(cable, "#2b3440", 1.3, 3);
-      const curve = (distance) => {
-        const span = total / spans;
-        const i = Math.min(spans - 1, Math.floor(distance / span));
-        return cable[i].clone().lerp(cable[i + 1], distance / span - i);
-      };
-      for (let d = offset > 0 ? 12 : 28; d < total; d += 34) {
-        const hook = curve(d);
-        const { turn } = along(d);
-        steelParts.push(set(new THREE.BoxGeometry(0.5, 4.5, 0.5).translate(0, -2.2, 0), hook, turn));
-        seatParts.push(set(new THREE.BoxGeometry(3.6, 1.6, 1.6).translate(0, -4.8, 0), hook, turn));
-      }
-    }
-    const middle = along(total / 2).at;
+    const { middle } = buildLift(scene, lift.points, { place, line });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
-  }
-
-  for (const [parts, color] of [[steelParts, "#3b4654"], [seatParts, "#d8412f"]]) {
-    scene.add(new THREE.Mesh(mergeGeometries(parts), new THREE.MeshLambertMaterial({ color })));
-    parts.forEach((part) => part.dispose());
   }
 
   for (const { at: [x, z], name, up, priority } of data.places) {
@@ -376,9 +353,11 @@ export async function createSkiScene(holder, { onPick }) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = true;
   controls.screenSpacePanning = false;
-  controls.minDistance = 130;
+  controls.minDistance = 55;
+  // Pinching goes in toward the fingers, not just the middle of the view.
+  controls.zoomToCursor = true;
   controls.maxDistance = 4200;
-  controls.maxPolarAngle = 1.3;
+  controls.maxPolarAngle = 1.42;
 
   const HEADING = THREE.MathUtils.degToRad(24);
   const POLAR = THREE.MathUtils.degToRad(48);
@@ -403,6 +382,8 @@ export async function createSkiScene(holder, { onPick }) {
   let picked = null;
   const draw = () => {
     queued = 0;
+    // Shade is too small to see from far off, and costs a phone to draw.
+    shadows.visible = camera.position.distanceTo(controls.target) < 650;
     renderer.render(scene, camera);
     // The compass needle in the toolbar follows the view.
     holder.parentElement.style.setProperty("--north", `${controls.getAzimuthalAngle()}rad`);
@@ -433,7 +414,20 @@ export async function createSkiScene(holder, { onPick }) {
     }
   };
   const redraw = () => { queued ||= requestAnimationFrame(draw); };
-  controls.addEventListener("change", redraw);
+  // Close in, the point looked at rides on the snow, and the eye stays above it.
+  const settle = () => {
+    const { target } = controls;
+    const under = (v) => ground(v.x + width / 2, v.z + depth / 2);
+    if (camera.position.distanceTo(target) < 700) {
+      const off = under(target) + 4 - target.y;
+      target.y += off;
+      camera.position.y += off;
+    }
+    camera.position.y = Math.max(camera.position.y, under(camera.position) + 14);
+    camera.lookAt(target);
+    redraw();
+  };
+  controls.addEventListener("change", settle);
   controls.addEventListener("start", () => { renderer.setPixelRatio(moving); redraw(); });
   controls.addEventListener("end", () => { renderer.setPixelRatio(sharp); redraw(); });
 
