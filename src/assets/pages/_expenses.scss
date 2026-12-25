@@ -28,7 +28,7 @@
 .planner-expense-amount { flex: 1 1 100%; display: flex; gap: 6px; align-items: center; min-width: 0; }
 .planner-expense-amount i { font-style: normal; font-weight: 800; }
 .planner-expense-amount input { flex: 1; width: 100%; }
-.planner-expense-payer { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.planner-expense-payer { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
 .planner-expense-panel button.planner-expense-person { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 8px; border: 2px solid #d3dce1; border-radius: 10px; background: #fff; color: #7e939e; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .planner-expense-panel button.planner-expense-person:not(.is-active) img { opacity: .35; }
 .planner-expense-panel button.planner-expense-person.is-active { border-color: #6c7675; background: #e8ecee; color: #123653; }
@@ -55,3 +55,9 @@
 @media (max-width: 600px) {
   .planner-list .planner-stop-expense { grid-column: 1 / 5; }
 }
+// Three choices get their own line under 「誰付的」.
+.planner-expense-payer > span:first-child { flex: 1 0 100%; }
+.planner-expense-panel button.planner-expense-person { min-width: 0; padding-inline: 2px; }
+// 各自付 is the two heads side by side.
+.planner-expense-pair { display: inline-flex; align-items: center; }
+.planner-expense-pair .planner-expense-face + .planner-expense-face { margin-left: -2px; }
