@@ -74,10 +74,13 @@ def build(key):
         if p["kind"] != "run":
             continue
         start = f"@{c[0][0]:.5f},{c[0][1]:.5f}"
-        known = p["name"] and (resort["runs"].get(start) or resort["runs"].get(p["name"]))
+        # Unnamed OSM runs are matched to the official map one by one, by "@start>end".
+        exact = f"{start}>{c[-1][0]:.5f},{c[-1][1]:.5f}"
+        known = resort["runs"].get(exact) or (p["name"] and (resort["runs"].get(start) or resort["runs"].get(p["name"])))
         if known:
-            course, level = known
-            run = {"course": course, "level": level, "width": resort.get("width", 30), "points": hill.path([c])}
+            # A third item is the number or letter the official map gives the run.
+            course, level, *code = known
+            run = {**({"code": code[0]} if code else {}), "course": course, "level": level, "width": resort.get("width", 30), "points": hill.path([c])}
             if length(c) > longest.get(course, (0, None))[0]:
                 longest[course] = (length(c), run)
         else:
@@ -86,7 +89,7 @@ def build(key):
         runs.append(run)
     for _, run in longest.values():
         run["label"] = 0.5
-    missing = {course for course, _ in resort["runs"].values()} - set(longest)
+    missing = {entry[0] for entry in resort["runs"].values()} - set(longest)
     if missing:
         print(key, "NOT FOUND:", missing)
 
