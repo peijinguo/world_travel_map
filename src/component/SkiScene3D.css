@@ -19,7 +19,9 @@
 .ski3d-tools { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; display: flex; gap: 8px; }
 .ski3d-tools button { border-radius: 999px; font-size: 13px; padding: 7px 12px; }
 .ski3d-zoom { position: absolute; right: 10px; bottom: 44px; display: grid; gap: 6px; }
-.ski3d-zoom button { width: 36px; height: 36px; border-radius: 50%; font-size: 18px; line-height: 1; padding: 0; }
+/* Three of a size: every icon is a drawing in the same fixed box. */
+.ski3d-zoom button { display: grid; place-items: center; width: 40px; height: 40px; min-width: 0; min-height: 0; border-radius: 50%; padding: 0; appearance: none; }
+.ski3d-zoom svg { display: block; width: 24px; height: 24px; }
 .ski3d-legend, .ski3d-card { position: absolute; left: 10px; bottom: 28px; margin: 0; background: rgb(255 255 255 / 92%); color: #16324f; box-shadow: 0 2px 8px rgb(16 40 66 / 22%); }
 .ski3d-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; max-width: calc(100% - 70px); list-style: none; border-radius: 14px; padding: 7px 12px; font-size: 12px; font-weight: 800; }
 .ski3d-legend li { display: flex; align-items: center; gap: 4px; }
@@ -36,6 +38,5 @@
 @media (max-width: 480px) {
   .ski3d-legend { font-size: 11px; gap: 3px 8px; padding: 6px 10px; }
   .ski3d-label { font-size: 11px; padding: 5px 8px; }
-  .ski3d-zoom button { width: 34px; height: 34px; }
 }
-.ski3d-compass { display: block; width: 100%; height: 100%; transform: rotate(var(--north, 0rad)); }
+.ski3d-compass { transform: rotate(var(--north, 0rad)); }

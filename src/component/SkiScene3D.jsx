@@ -58,8 +58,12 @@ export default function SkiScene3D({ courses }) {
             <button type="button" onClick={() => setFull(!full)}>{full ? "✕ 關閉" : "⛶ 全螢幕"}</button>
           </div>
           <div className="ski3d-zoom">
-            <button type="button" aria-label="放大" onClick={() => sceneRef.current.zoom(0.75)}>＋</button>
-            <button type="button" aria-label="縮小" onClick={() => sceneRef.current.zoom(1 / 0.75)}>−</button>
+            <button type="button" aria-label="放大" onClick={() => sceneRef.current.zoom(0.75)}>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16H25M16 7V25" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" /></svg>
+            </button>
+            <button type="button" aria-label="縮小" onClick={() => sceneRef.current.zoom(1 / 0.75)}>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16H25" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" /></svg>
+            </button>
             <button type="button" aria-label="指南針（轉成北方朝上）" title="轉成北方朝上" onClick={() => sceneRef.current.faceNorth()}>
               <svg className="ski3d-compass" viewBox="0 0 32 32" aria-hidden="true">
                 <path d="M16 3 L21 16 H11 Z" fill="#e23b3f" />
