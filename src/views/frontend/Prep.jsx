@@ -4,7 +4,8 @@ import { useAuth } from "../../context/AuthContext";
 import { savePrepCloud, subscribePrepCloud } from "../../services/firebase";
 import "../../assets/pages/_prep.scss";
 import CountryScene from "../../component/CountryScene";
-import { ExpensePanel, ExpenseTotals, StopExpenseButton } from "../../component/DayExpenses";
+import { ExpensePanel, ExpenseTotals, PaidFaces, StopExpenseButton } from "../../component/DayExpenses";
+import { hasPaidFaces } from "../../component/expenseKeys";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
 import { prepStarterFor } from "../../data/prepStarters";
 import { storageKeyFor } from "../../services/syncCode";
@@ -379,7 +380,14 @@ function Prep() {
                 aria-label={`打勾「${item.text}」`}
                 onClick={() => tick(item.id)}
               >
-                <HandBox done={item.done} />
+                {/* A paid-for item shows who paid where its ticked box was. */}
+                {item.done && hasPaidFaces(item.expenses) ? (
+                  <span className="prep-paid">
+                    <PaidFaces expenses={item.expenses} />
+                  </span>
+                ) : (
+                  <HandBox done={item.done} />
+                )}
               </button>
               {editing?.id === item.id ? (
                 <input
