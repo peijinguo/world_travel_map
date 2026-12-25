@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { holdPlace } from "./holdPlace";
 import { countryCurrency } from "./LodgingPrice";
 import { payersOf } from "./expenseKeys";
 import boyAvatar from "../assets/route-avatar-boy.webp";
@@ -100,7 +101,7 @@ export function StopExpenseButton({ country, liveRate, expenses, open, onClick }
 
 // The list and entry form for one stop (or, with `askName`, for spending that
 // belongs to no stop). `onSave(entry)` adds or replaces; `onRemove(id)`.
-export function ExpensePanel({ country, liveRate, expenses, askName = false, defaultCurrency, onSave, onRemove }) {
+export function ExpensePanel({ country, liveRate, expenses, askName = false, defaultCurrency, onSave, onDone, onRemove }) {
   const local = countryCurrency(country);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState("");
@@ -135,6 +136,7 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
     else delete entry.rate;
     onSave(entry);
     clearForm();
+    onDone?.();
   };
 
   const startEdit = (entry) => {
@@ -232,7 +234,7 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
           {editing ? "更新" : "記下"}
         </button>
         {editing && (
-          <button type="button" className="planner-expense-cancel" onClick={clearForm}>
+          <button type="button" className="planner-expense-cancel" onClick={() => { clearForm(); onDone?.(); }}>
             取消
           </button>
         )}
@@ -279,6 +281,7 @@ export function ExpenseTotals({ liveRate, expenses, label }) {
 // spending that is on no stop of the version being shown.
 function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSave, onRemove }) {
   const [open, setOpen] = useState(false);
+  const returnRef = useRef(null);
   const loose = expenses.filter((entry) => !stopKeys.has(entry.stopKey));
   const day = sumTwd(expenses, liveRate);
 
@@ -292,7 +295,10 @@ function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSa
         </strong>
       </header>
       <PayerTotals expenses={expenses} liveRate={liveRate} />
-      <button type="button" className="planner-expense-other" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button type="button" className="planner-expense-other" aria-expanded={open} onClick={() => {
+          returnRef.current = holdPlace(".planner-expense-other");
+          setOpen(!open);
+        }}>
         其他支出{loose.length ? `（${loose.length} 筆）` : " ＋"}
       </button>
       {(open || loose.length > 0) && (
@@ -302,6 +308,7 @@ function DayExpenses({ country, liveRate, expenses, stopKeys, tripExpenses, onSa
           expenses={loose}
           askName
           onSave={onSave}
+          onDone={() => returnRef.current?.()}
           onRemove={onRemove}
         />
       )}

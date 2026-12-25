@@ -5,6 +5,7 @@ import { savePrepCloud, subscribePrepCloud } from "../../services/firebase";
 import "../../assets/pages/_prep.scss";
 import CountryScene from "../../component/CountryScene";
 import { ExpensePanel, ExpenseTotals, PaidFaces, StopExpenseButton } from "../../component/DayExpenses";
+import { holdPlace } from "../../component/holdPlace";
 import { hasPaidFaces } from "../../component/expenseKeys";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
 import { prepStarterFor } from "../../data/prepStarters";
@@ -120,6 +121,16 @@ function Prep() {
   // an item asks for it in a sheet; `ticked` tells that apart from opening the
   // sheet on an amount already written down.
   const [sheet, setSheet] = useState(null);
+  // Closing the sheet puts the item back where it was on screen.
+  const returnRef = useRef(null);
+  const openSheet = (id, ticked) => {
+    returnRef.current = holdPlace(`.prep-list > li[data-id="${CSS.escape(id)}"]`);
+    setSheet({ id, ticked });
+  };
+  const closeSheet = () => {
+    setSheet(null);
+    returnRef.current?.();
+  };
   const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
   const changeExpenses = (id, change) =>
     commit((list) =>
@@ -272,7 +283,7 @@ function Prep() {
     }
     const item = latestRef.current.find((entry) => entry.id === id);
     toggle(id);
-    if (item && !item.done && !item.expenses?.length) setSheet({ id, ticked: true });
+    if (item && !item.done && !item.expenses?.length) openSheet(id, true);
   };
   // Renaming: the box ticks, the words open for editing. Enter or leaving the
   // field saves, Esc (or an empty name) keeps the old one.
@@ -301,7 +312,11 @@ function Prep() {
   const sheetItem = sheet && items.find((item) => item.id === sheet.id);
   useEffect(() => {
     if (!sheet) return undefined;
-    const closeOnEscape = (event) => event.key === "Escape" && setSheet(null);
+    const closeOnEscape = (event) => {
+      if (event.key !== "Escape") return;
+      setSheet(null);
+      returnRef.current?.();
+    };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [sheet]);
@@ -353,6 +368,7 @@ function Prep() {
           {items.map((item) => (
             <li
               key={item.id}
+              data-id={item.id}
               className={[item.done && "is-done", draggingId === item.id && "is-dragging"].filter(Boolean).join(" ") || undefined}
               onPointerDown={(event) => rowPointerDown(event, item.id)}
               onPointerMove={rowPointerMove}
@@ -418,7 +434,7 @@ function Prep() {
                     liveRate={liveRate}
                     expenses={item.expenses}
                     open={sheet?.id === item.id}
-                    onClick={() => setSheet({ id: item.id, ticked: false })}
+                    onClick={() => openSheet(item.id, false)}
                   />
                 </span>
               )}
@@ -458,7 +474,7 @@ function Prep() {
         </div>
       </div>
       {sheetItem && createPortal(
-        <div className="prep-sheet-backdrop" onClick={() => setSheet(null)}>
+        <div className="prep-sheet-backdrop" onClick={closeSheet}>
           <div
             className="prep-money-sheet"
             role="dialog"
@@ -476,11 +492,11 @@ function Prep() {
               defaultCurrency="TWD"
               onSave={(entry) => {
                 saveExpense(sheetItem.id, entry);
-                setSheet(null);
+                closeSheet();
               }}
               onRemove={(entryId) => removeExpense(sheetItem.id, entryId)}
             />
-            <button type="button" className="prep-money-skip" onClick={() => setSheet(null)}>
+            <button type="button" className="prep-money-skip" onClick={closeSheet}>
               {sheet.ticked ? "不用記，只打勾" : "關閉"}
             </button>
           </div>
