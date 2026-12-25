@@ -60,7 +60,8 @@ def build(key):
             owners = [r["name"] for r in OFFICIAL.values() if r.get("named_only") and name in r[kind]]
         else:
             owners = list(LOCATIONS)
-        if owners and min(owners, key=lambda n: km(LOCATIONS[n], middle)) == resort["name"]:
+        # "also": a connected resort drawn on the same official map.
+        if owners and min(owners, key=lambda n: km(LOCATIONS[n], middle)) in [resort["name"], *resort.get("also", [])]:
             mine.append(feature)
     points = [p for f in mine for p in f["geometry"]["coordinates"]]
     lons, lats = [p[0] for p in points], [p[1] for p in points]
