@@ -75,7 +75,7 @@ const sapporoMoiwaSkiAreaUrl = "https://sapporo-moiwa.jp/skiareainformation/#cou
 const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.jpg`;
 const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
 const greenpiaOnumaCourseMapUrl =
-  "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_22.pdf";
+  "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_26.pdf";
 const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-onuma-course-map.jpg`;
 // Weathernews ski live cameras (https://weathernews.jp/ski/camera/) for resorts on the map:
 // camera id and the Weathernews spot page.

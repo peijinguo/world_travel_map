@@ -28,6 +28,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # A queued run must start from the latest main, not the commit it was
+          # triggered on, or its status commit conflicts with the run before it.
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

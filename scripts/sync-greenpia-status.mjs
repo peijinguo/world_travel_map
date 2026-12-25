@@ -132,11 +132,15 @@ try {
 
   const status = extractStatus(await response.text());
   const header = "// 此檔案由 scripts/sync-greenpia-status.mjs 自動產生，請勿手動修改。\nexport const greenpiaStatus = ";
-  // 只有官網內容變動時才改檔（syncedAt 每次都不同，不然每次都會產生 commit）。
+  // 官網內容沒變時，每小時仍更新一次 syncedAt，頁面上的「最後檢查」才不會停在很久以前。
   const previous = await readFile(outputPath, "utf8").catch(() => "");
   const strip = (text) => text.replace(/"syncedAt": "[^"]*",?/, "");
   const source = `${header}${JSON.stringify(status, null, 2)};\n`;
-  if (strip(previous) === strip(source)) {
+  // syncedAt 是日本時間的「YYYY.MM.DD HH:MM」。
+  const checkedAt = previous.match(/"syncedAt": "(\d{4})\.(\d\d)\.(\d\d) (\d\d:\d\d)"/);
+  const recentlyChecked = checkedAt
+    && Date.now() - Date.parse(`${checkedAt[1]}-${checkedAt[2]}-${checkedAt[3]}T${checkedAt[4]}:00+09:00`) < 60 * 60 * 1000;
+  if (strip(previous) === strip(source) && recentlyChecked) {
     console.log("グリーンピア大沼官網狀態沒有變動。");
   } else {
     await mkdir(dirname(outputPath), { recursive: true });

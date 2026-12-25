@@ -24,6 +24,10 @@ jobs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued run must start from the latest main, not the commit it was
+          # triggered on, or its status commit conflicts with the run before it.
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
