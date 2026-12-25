@@ -609,17 +609,19 @@ const usePhoneLayout = () => {
 };
 
 function Home() {
-  const [activeId, setActiveId] = useState(null);
+  // A resort page's 「返回北海道／本州」 opens the map on that island, with the
+  // town the resort belongs to still picked (?region=…&town=…).
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [openingTown] = useState(() => snowTowns.find((town) => town.id === searchParams.get("town")) ?? null);
+  const [activeId, setActiveId] = useState(openingTown?.id ?? null);
   // A clicked town stays on the card while the mouse passes over other towns;
   // until one is clicked, hovering previews each town. Clicking the pinned
   // town again lets hovering take over again.
-  const [pinnedId, setPinnedId] = useState(null);
+  const [pinnedId, setPinnedId] = useState(openingTown?.id ?? null);
   // While another town is pinned, the town under the mouse gets a copy drawn
   // on top of every marker. Moving the hovered marker itself in the DOM would
   // drop its :hover and pointer state, so it stays put and the copy shows.
   const [hoverId, setHoverId] = useState(null);
-  // A resort page's 「返回北海道／本州」 opens the map on that island.
-  const [searchParams, setSearchParams] = useSearchParams();
   const zoomView = readZoomView(searchParams.get("map"));
   const saveZoomView = (view) => setSearchParams((params) => {
     if (view) params.set("map", [...view.center, view.zoom].map((n) => n.toFixed(4)).join(","));
@@ -627,9 +629,32 @@ function Home() {
     return params;
   }, { replace: true });
   const [regionId, setRegionId] = useState(() => {
+    if (openingTown) return regionOfTown(openingTown);
     const region = searchParams.get("region");
     return mapRegions[region] ? region : null;
   });
+  // The picked town stays in the address too, so the browser's own back (or an
+  // iPhone swipe) from a resort page also returns to it.
+  useEffect(() => {
+    if ((searchParams.get("town") ?? null) === pinnedId) return;
+    setSearchParams((params) => {
+      if (pinnedId) {
+        params.set("town", pinnedId);
+        params.set("region", regionId);
+      } else {
+        params.delete("town");
+        if (regionId) params.set("region", regionId);
+        else params.delete("region");
+      }
+      return params;
+    }, { replace: true });
+    // Only a change of the picked town or island writes the address.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinnedId, regionId]);
+  // The resort page may have been scrolled far down; come back to the map.
+  useEffect(() => {
+    if (openingTown) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [openingTown]);
   const pickRegion = (id) => {
     if (!id || editing) return;
     setActiveId(null);

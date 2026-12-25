@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchResortForecast } from "../../services/weatherForecast";
 import { WeatherIcon, forecastDayLabel, weatherKind, weatherLabels } from "../../component/WeatherIcon";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import Trail3DMap from "../../component/Trail3DMap";
 import ski3dResorts from "../../../scripts/ski3d-resorts.json";
@@ -1723,6 +1723,8 @@ function AppiLiftStatus() {
 
 function ResortDetail() {
   const { townId, resortIndex } = useParams();
+  // Set when the page was opened from the zoomed map, to go back to that view.
+  const mapSearch = useLocation().state?.mapSearch;
   const town = snowTowns.find((item) => item.id === townId);
   const index = Number(resortIndex);
   const resort = town?.resorts[index];
@@ -1901,9 +1903,9 @@ function ResortDetail() {
       <section className="resort-detail-hero" ref={heroRef}>
         <div>
           {town?.prefecture === "北海道"
-            ? <Link className="back-to-map" to="/japan?region=hokkaido">← 返回北海道</Link>
+            ? <Link className="back-to-map" to={mapSearch ? `/japan${mapSearch}` : `/japan?region=hokkaido&town=${town.id}`}>← 返回北海道</Link>
             : town
-              ? <Link className="back-to-map" to="/japan?region=honshu">← 返回本州</Link>
+              ? <Link className="back-to-map" to={mapSearch ? `/japan${mapSearch}` : `/japan?region=honshu&town=${town.id}`}>← 返回本州</Link>
               : <Link className="back-to-map" to="/japan">← 返回地圖</Link>}
           <p className="resort-location">{town.prefecture} · {town.name}</p>
           <h1 className="fit-title" style={{ "--title-em": titleEm(resort) }}>{resort}</h1>
