@@ -402,7 +402,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   });
 
   for (const lift of data.lifts) {
-    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind, resort });
+    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
 
