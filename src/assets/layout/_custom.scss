@@ -525,6 +525,17 @@ img { max-width: 100%; height: auto; }
   .topbar:not(.topbar--home) .nav { background: #fff; }
 }
 
+// The four trip pages are white, which leaves a see-through header looking
+// solid: a band of the map's sea colour at the top gives it something to show.
+body:has(.topbar--tinted) {
+  display: flow-root; // or the header's top margin pushes the band down
+  background-image: linear-gradient(#9aabbf 0, #9aabbf 70px, rgba(154, 171, 191, 0) 190px) !important;
+  background-repeat: no-repeat !important;
+}
+
+// The planner paints its own white over that band, so it fades in below it.
+body:has(.topbar--tinted) .planner-page { background: linear-gradient(rgba(255, 255, 255, 0), #fff 120px); }
+
 // ---- Header inside a country (Header.jsx, not the home page) ----
 // The site logo (back to the globe), a short divider, then the country's map
 // and name (to the country's map page).
@@ -583,7 +594,9 @@ img { max-width: 100%; height: auto; }
 .brush-title::after {
   content: "";
   position: absolute;
-  top: calc(100% + 1px);
+  // The same gap under the characters whatever the line height (half the line
+  // plus half a character is their lower edge).
+  top: calc(.5lh + .5em + 7px);
   left: -2px;
   right: 2px;
   height: 7px;

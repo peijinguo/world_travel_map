@@ -150,7 +150,7 @@ function Header() {
 
 
   return (
-    <header ref={topbarRef} className={`topbar${isHome ? " topbar--home" : ""}`}>
+    <header ref={topbarRef} className={`topbar${isHome ? " topbar--home" : ""}${/\/(prep|planner|hotel|wishlist)$/.test(pathname) ? " topbar--tinted" : ""}`}>
       {isHome ? (
         <Link className="brand" to="/" aria-label="世界旅圖首頁" onClick={() => setIsMobileMenuOpen(false)}>
           <span className="brand-mark brand-mark--logo" aria-hidden="true">
