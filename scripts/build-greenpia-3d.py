@@ -198,19 +198,11 @@ HUTS = [
 # them: 第1 (24 m) below, 第2 (27 m) above and a little to its left.
 # Each: traced foot, traced head (both heading up the hill), length in m.
 CARPETS = [((967,1240), (956,1219), 24), ((945,1214), (933,1190), 27)]
-# The line the official map draws between the sledding and the skiers.
-ROPES = [[(921,1189), (931,1218)]]
 # Painted areas: outline, colour. Order across the slope foot, west to east, as
-# on the official map: キッズコース, そり, rope, ski/board, carpets, kids' slope.
+# on the official map: キッズコース, そり, ski/board, carpets, kids' slope.
 AREAS = [
     ([(872,1163),(889,1160),(895,1180),(878,1185)], "#ffe39a"),  # キッズコース
     ([(995,1103),(1018,1092),(1040,1100),(1048,1122),(1030,1138),(1003,1130)], "#f0a9cc"),  # 持ち込み用そり
-]
-# The two little slopes side by side under the woods (そりゲレンデ and
-# スキー・スノボ): snow to slide down, the line above running between them.
-LANES = [
-    [(916,1176), (901.5,1181), (924,1227), (932,1224)],
-    [(918,1175), (926,1172), (942,1220), (935,1223)],
 ]
 # Names on the map: traced spot, label, metres above ground, priority.
 PLACES = [
@@ -269,16 +261,14 @@ for low, high, length in CARPETS:
     start, end = traced(*low), traced(*high)
     run_m = math.dist(start, end)
     carpets.append([start, [round(start[i] + (end[i] - start[i]) / run_m * length, 1) for i in (0, 1)]])
-ropes = [[traced(*p) for p in rope] for rope in ROPES]
 road_lines = [{"points": [metres(p) for p in line], "width": width} for line, width in ROADS]
 parking = [[metres(p) for p in polygon] for polygon in PARKING]
 huts = [{"at": traced(*at), "width": w, "depth": d, "roof": roof} for at, w, d, roof in HUTS]
 areas = [{"points": [traced(*p) for p in outline], "color": color} for outline, color in AREAS]
-areas += [{"points": [traced(*p) for p in outline], "lane": True} for outline in LANES]
 places = [{"at": traced(*at), "name": name, "up": up, "priority": priority} for at, name, up, priority in PLACES]
 with open("public/ski-map/greenpia-3d.json", "w", encoding="utf-8") as f:
     json.dump({"width": round(width_m, 1), "depth": round(depth_m, 1), "cols": cols, "rows": rows,
                "heights": heights, "around": around, "far": far, "runs": runs, "lifts": lifts, "buildings": buildings,
-               "carpets": carpets, "ropes": ropes, "roads": road_lines, "parking": parking, "huts": huts, "areas": areas, "places": places},
+               "carpets": carpets, "roads": road_lines, "parking": parking, "huts": huts, "areas": areas, "places": places},
               f, ensure_ascii=False, separators=(",", ":"))
 print(cols, rows, min(heights) / 10, max(heights) / 10)

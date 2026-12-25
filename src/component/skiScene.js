@@ -396,9 +396,6 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   });
 
 
-  // Lies on the snow: a line between the two slopes, nothing to duck under.
-  for (const [from, to] of data.ropes) line(drape([from, to]).map((point) => point.setY(point.y - 1.4)), "#d9776a", 2, 1, true);
-
   const tags = [];
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
