@@ -41,11 +41,16 @@ jobs:
             node "scripts/sync-${script}.mjs" || echo "::warning::sync-${script} failed."
           done
 
+      # Light copies of the big map drawings, remade when a resort redraws one.
+      - name: Refresh the official map copies
+        run: |
+          pip install pillow && python scripts/sync-map-images.py || echo "::warning::sync-map-images failed."
+
       - name: Detect changes
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data; then
+          if [ -z "$(git status --porcelain -- src/data public/assets/mirror)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Official status has not changed."
           else
@@ -57,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data
+          git add -A src/data public/assets/mirror
           git commit -m "chore: daily ski resort status sync (08:00 JST)"
           git pull --rebase origin main
           git push

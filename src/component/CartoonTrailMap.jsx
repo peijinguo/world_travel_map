@@ -6528,7 +6528,7 @@ function GrandHirafuTrailMap({ resort }) {
       ))}
       <image
         className="hirafu-illustrated-base"
-        href={`${import.meta.env.BASE_URL}assets/grand-hirafu-handdrawn-map-v2.png`}
+        href={`${import.meta.env.BASE_URL}assets/grand-hirafu-handdrawn-map-v2.webp`}
         x="0"
         y="0"
         width="900"
@@ -6690,7 +6690,7 @@ function CartoonTrailMap({ resort }) {
         aria-label="開啟朝里川溫泉滑雪場官方雪道資訊"
       >
         <img
-          src={`${import.meta.env.BASE_URL}assets/asari-course-map.png`}
+          src={`${import.meta.env.BASE_URL}assets/asari-course-map.webp`}
           alt="朝里川溫泉滑雪場官方 Course Map"
         />
       </a>
@@ -6709,7 +6709,7 @@ function CartoonTrailMap({ resort }) {
         aria-label="開啟札幌盤溪滑雪場官方資訊"
       >
         <img
-          src={`${import.meta.env.BASE_URL}assets/bankei-course-map.png`}
+          src={`${import.meta.env.BASE_URL}assets/bankei-course-map.webp`}
           alt="札幌盤溪滑雪場官方 Course Map"
         />
       </a>

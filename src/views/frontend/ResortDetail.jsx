@@ -37,11 +37,14 @@ import {
 import "../../assets/pages/_resort-detail.scss";
 import { snowTowns } from "./Home";
 
+import { mapImage } from "../../component/mapMirror";
 const zaoTrailMapUrl =
   "https://zaomountainresort.com/wp-content/uploads/2025/12/ed53c4ff5e3d9f4e6125d52781bc7b50-scaled.jpg";
+// The light copy to draw; the link still opens the resort's own file.
+const zaoTrailMapImage = mapImage(zaoTrailMapUrl);
 const zaoSarukuraWinterUrl = "http://www.zao-sarukura.co.jp/winter.html";
 const zaoSarukuraGelandeUrl = "http://www.zao-sarukura.co.jp/gelande/index.html";
-const zaoSarukuraCourseMapImage = `${import.meta.env.BASE_URL}assets/zao-sarukura-course-map.png`;
+const zaoSarukuraCourseMapImage = `${import.meta.env.BASE_URL}assets/zao-sarukura-course-map.webp`;
 const zaoLiftStatusUrl =
   "https://zaomountainresort.com/ropeway-lift-information/";
 const zaoMapBase =
@@ -56,27 +59,27 @@ const appiLiftStatusMapUrl =
   "https://www.appi.co.jp/snow-mountain-resort/assets/img/info/condition_back.jpg";
 const kamuiCourseMapUrl =
   "https://www.kamui-skilinks.com/pdf_data/coursemap2024.pdf";
-const furanoCourseMapImage = `${import.meta.env.BASE_URL}assets/furano-course-map.jpg`;
-const santaPresentCourseMapImage = `${import.meta.env.BASE_URL}assets/santa-present-park-course-map.jpg`;
-const kurodakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kurodake-course-map.jpg`;
+const furanoCourseMapImage = `${import.meta.env.BASE_URL}assets/furano-course-map.webp`;
+const santaPresentCourseMapImage = `${import.meta.env.BASE_URL}assets/santa-present-park-course-map.webp`;
+const kurodakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kurodake-course-map.webp`;
 const kamuiCourseMapImage =
-  `${import.meta.env.BASE_URL}assets/kamui-ski-links-course-map.png`;
+  `${import.meta.env.BASE_URL}assets/kamui-ski-links-course-map.webp`;
 const onzeCourseMapImage =
-  `${import.meta.env.BASE_URL}assets/onze-course-map-ja.png`;
+  `${import.meta.env.BASE_URL}assets/onze-course-map-ja.webp`;
 const onzeGuideUrl = "https://onze.jp/course/";
 const teineCourseMapUrl =
   "https://sapporo-teine.com/snow/wp-content/themes/teine-snow/files/course/course_map.pdf";
 const teineCourseMapImage =
-  `${import.meta.env.BASE_URL}assets/teine-course-map.png`;
+  `${import.meta.env.BASE_URL}assets/teine-course-map.webp`;
 const sapporoKokusaiSlopesUrl = "https://www.sapporo-kokusai.jp/slopes/";
 const sapporoKokusaiCourseMapImage =
-  `${import.meta.env.BASE_URL}assets/sapporo-kokusai-course-map.png`;
+  `${import.meta.env.BASE_URL}assets/sapporo-kokusai-course-map.webp`;
 const sapporoMoiwaSkiAreaUrl = "https://sapporo-moiwa.jp/skiareainformation/#course-guide";
-const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.jpg`;
+const hakodateNanaeCourseMapImage = `${import.meta.env.BASE_URL}assets/hakodate-nanae-course-map.webp`;
 const greenpiaOnumaCourseUrl = "https://www.gp-onuma.com/ski/ski_course/";
 const greenpiaOnumaCourseMapUrl =
   "https://www.gp-onuma.com/wp/wp-content/themes/gp-onuma_ver2/img/ski/map_26.pdf";
-const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-onuma-course-map.jpg`;
+const greenpiaOnumaCourseMapImage = `${import.meta.env.BASE_URL}assets/greenpia-onuma-course-map.webp`;
 // Weathernews ski live cameras (https://weathernews.jp/ski/camera/) for resorts on the map:
 // camera id and the Weathernews spot page.
 const liveCameras = {
@@ -495,7 +498,7 @@ function LiveCamera({ resort, camId, spot }) {
 
 // 取自キャンモア官網ゲレンデガイド（https://www.canmore-ski.jp/guide/）。
 const canmoreGuideUrl = "https://www.canmore-ski.jp/guide/";
-const canmoreCourseMapImage = `${import.meta.env.BASE_URL}assets/canmore-course-map.jpg`;
+const canmoreCourseMapImage = `${import.meta.env.BASE_URL}assets/canmore-course-map.webp`;
 const canmoreCourses = [
   { id: 1, name: "ラビットコース", level: "初級", length: 700, average: 8, maximum: 12 },
   { id: 2, name: "メイプルコース", level: "中級", length: 1280, average: 10, maximum: 15 },
@@ -508,7 +511,7 @@ const canmoreCourses = [
 ];
 // 取自かもい岳国際スキー場官網（https://www.kamoidake.co.jp）的東ゲレンデ MAP 與コース說明。
 const kamoidakeUrl = "https://www.kamoidake.co.jp";
-const kamoidakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kamoidake-east-course-map.jpg`;
+const kamoidakeCourseMapImage = `${import.meta.env.BASE_URL}assets/kamoidake-east-course-map.webp`;
 const kamoidakeCourses = [
   { id: "①", name: "バンビコース", level: "初級", length: "600 m", slope: "12–18°" },
   { id: "②", name: "第1ゲレンデ", level: "中級", length: "1,400 m", slope: "最大 27°" },
@@ -561,7 +564,7 @@ const shokanbetsuCourses = [
 // 取自大鰐温泉スキー場官網ゲレンデ情報（https://www.owani-ski.com/slope/），雪道圖為官網 2026–27 ゲレンデマップ PDF。
 const owaniGuideUrl = "https://www.owani-ski.com/slope/";
 const owaniMapPdfUrl = "https://www.owani-ski.com/wp-content/uploads/2026/12/map2027.pdf";
-const owaniCourseMapImage = `${import.meta.env.BASE_URL}assets/owani-course-map.jpg`;
+const owaniCourseMapImage = `${import.meta.env.BASE_URL}assets/owani-course-map.webp`;
 const onzeCourses = [
   { id: 1, name: "ディアコース", level: "初・中級", length: "200 m", average: "11°", maximum: "15°" },
   { id: 2, name: "パノラマコース", level: "初・中級", length: "500 m", average: "15°", maximum: "24°" },
@@ -577,7 +580,7 @@ const onzeCourses = [
 
 const aomoriSpringGuideUrl = "https://aomorispring.com/ja/ski/mountain";
 const aomoriSpringMapPdfUrl = "https://d3tm25asqtyj7x.cloudfront.net/ski/2612%E3%83%9E%E3%83%83%E3%83%97_%E6%97%A5%E6%9C%AC%E8%AA%9E.pdf";
-const aomoriSpringCourseMapImage = `${import.meta.env.BASE_URL}assets/aomori-spring-course-map.jpg`;
+const aomoriSpringCourseMapImage = `${import.meta.env.BASE_URL}assets/aomori-spring-course-map.webp`;
 const aomoriSpringCourses = [
   { id: 1, name: "パノラマコース", level: "初級", length: "1,300 m", average: "11°", maximum: "15°" },
   { id: 2, name: "メインライン－スカイライン", level: "初級", length: "3,400 m", average: "10°", maximum: "18°" },
@@ -650,8 +653,8 @@ const ski3dCourses = (key) => {
   const levels = Object.fromEntries(legend);
   return [...new Map(Object.values(runs)).entries()].map(([name, level]) => ({ name, level: levels[level], maximum: max[name] ?? null }));
 };
-const asariCourseMapImage = `${import.meta.env.BASE_URL}assets/asari-course-map.png`;
-const bankeiCourseMapImage = `${import.meta.env.BASE_URL}assets/bankei-course-map.png`;
+const asariCourseMapImage = `${import.meta.env.BASE_URL}assets/asari-course-map.webp`;
+const bankeiCourseMapImage = `${import.meta.env.BASE_URL}assets/bankei-course-map.webp`;
 // The status feed spells one name differently, so match on the official name.
 const greenpiaStatusId = (name) =>
   greenpiaStatus.courses.find((item) => name.startsWith(item.officialName.slice(0, 3)))?.id;
@@ -1094,7 +1097,7 @@ function KokusaiLiveMap() {
   const { map } = kokusaiLiftStatus;
   return (
     <span className="kokusai-live-map">
-      <img src="https://www.sapporo-kokusai.jp/slopes/images/slopemap.png" alt="札幌國際滑雪場官方 Course Map（即時纜車運行狀態）" />
+      <img src={mapImage("https://www.sapporo-kokusai.jp/slopes/images/slopemap.png")} alt="札幌國際滑雪場官方 Course Map（即時纜車運行狀態）" />
       <svg viewBox={map.viewBox} aria-hidden="true">
         {map.lifts.map((lift) => {
           const status = kokusaiLiftStatus.lifts.find((item) => item.officialName === lift.officialName)?.status;
@@ -1583,7 +1586,7 @@ function ZaoLiveMap() {
       {zaoMapLayers.map((file, index) => (
         <img
           key={file}
-          src={`${zaoMapBase}${file}`}
+          src={mapImage(`${zaoMapBase}${file}`)}
           alt={index ? "" : "藏王溫泉滑雪場官方纜車與雪道運行地圖"}
           referrerPolicy="no-referrer"
         />
@@ -1942,8 +1945,8 @@ function ResortDetail() {
                   <span className="moiwa-live-map">
                     {["pc", "sp"].map((device) => (
                       <span key={device} className={`moiwa-live-map-${device}`}>
-                        <img src={moiwaLiftStatus.map[device].background} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
-                        {moiwaLiftStatus.map[device].layers.map((layer) => <img key={layer} src={layer} alt="" aria-hidden="true" />)}
+                        <img loading="lazy" src={mapImage(moiwaLiftStatus.map[device].background)} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
+                        {moiwaLiftStatus.map[device].layers.map((layer) => <img loading="lazy" key={layer} src={layer} alt="" aria-hidden="true" />)}
                       </span>
                     ))}
                   </span>
@@ -1976,6 +1979,7 @@ function ResortDetail() {
                   <img
                     className="swap-map-layer is-cover"
                     hidden={Boolean(kokusaiLiftStatus.map) && statusTab === "lifts"}
+                    fetchPriority={statusTab === "lifts" ? "low" : "auto"}
                     src={sapporoKokusaiCourseMapImage}
                     alt="札幌國際滑雪場官方 Course Map"
                   />
@@ -2354,7 +2358,7 @@ function ResortDetail() {
             <figure className="official-trail-map swap-map-frame" style={{ "--map-ratio": "2560 / 1810" }}>
               <a href={statusTab === "lifts" ? zaoLiftStatusUrl : zaoTrailMapUrl} target="_blank" rel="noreferrer">
                 <span className="swap-map-layer zao-live-layer" hidden={statusTab !== "lifts"}><ZaoLiveMap /></span>
-                <img className="swap-map-layer is-cover" hidden={statusTab === "lifts"} src={zaoTrailMapUrl} alt="藏王溫泉滑雪場雪道圖" />
+                <img className="swap-map-layer is-cover" hidden={statusTab === "lifts"} fetchPriority={statusTab === "lifts" ? "low" : "auto"} src={zaoTrailMapImage} alt="藏王溫泉滑雪場雪道圖" />
               </a>
             </figure>
             </Trail3DMap>
@@ -2421,6 +2425,7 @@ function ResortDetail() {
                 <img
                   className="swap-map-layer is-cover"
                   hidden={Boolean(kamuiStatus.map) && statusTab === "lifts"}
+                  fetchPriority={statusTab === "lifts" ? "low" : "auto"}
                   src={kamuiCourseMapImage}
                   alt="Kamui Ski Links 官方 Course Map"
                 />

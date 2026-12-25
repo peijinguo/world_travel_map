@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { useEffect, lazy, Suspense, useState } from "react";
 
 // three.js only loads when the 3D view is shown.
 const SkiScene3D = lazy(() => import("./SkiScene3D"));
@@ -13,6 +13,16 @@ export default function Trail3DMap({ resort, name, courses, officialMapUrl, offi
     setLastTab(tab);
     if (tab === "lifts") setView("official");
   }
+  // Fetch a still official map ahead of the tap, behind everything else on the page.
+  useEffect(() => {
+    if (children || !officialMapImage) return undefined;
+    const timer = setTimeout(() => {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = officialMapImage;
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [children, officialMapImage]);
   return (
     <figure className="official-trail-map trail-3d-switch">
       <div className="trail-3d-tabs" role="group" aria-label="雪道圖樣式">

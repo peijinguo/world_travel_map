@@ -1806,7 +1806,7 @@
     "超上級"
    ]
   ],
-  "map": "assets/happo-course-map.png"
+  "map": "assets/happo-course-map.webp"
  },
  "iwatake": {
   "name": "白馬岩岳 Snow Field",
@@ -1955,7 +1955,7 @@
     "上級"
    ]
   ],
-  "map": "assets/sanosaka-course-map.jpg",
+  "map": "assets/sanosaka-course-map.webp",
   "lifts": {
    "第２クワッド": [
     "第 2 四人吊椅",
@@ -2084,7 +2084,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "yakebitai": {
   "name": "志賀高原－燒額山",
@@ -2203,7 +2203,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "ichinose": {
   "name": "志賀高原－一之瀨",
@@ -2314,7 +2314,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "takamagahara": {
   "name": "志賀高原－高天原",
@@ -2401,7 +2401,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "terakoya": {
   "name": "志賀高原－寺小屋",
@@ -2464,7 +2464,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "higashidate": {
   "name": "志賀高原－東館山／發哺溫泉",
@@ -2523,7 +2523,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "yokote": {
   "name": "志賀高原－橫手山・澀峠",
@@ -2622,7 +2622,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "kumanoyu": {
   "name": "志賀高原－熊之湯",
@@ -2729,7 +2729,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "sunvalley": {
   "name": "志賀高原－Sun Valley／丸池／蓮池",
@@ -2840,7 +2840,7 @@
     "上級"
    ]
   ],
-  "map": "assets/shiga-kogen-area-map.jpg"
+  "map": "assets/shiga-kogen-area-map.webp"
  },
  "zao": {
   "name": "藏王溫泉滑雪場",
@@ -3076,7 +3076,7 @@
     "上級"
    ]
   ],
-  "map": "assets/zao-onsen-course-map.jpg"
+  "map": "assets/zao-onsen-course-map.webp"
  },
  "moiwa": {
   "name": "Niseko Moiwa",
@@ -3157,7 +3157,7 @@
     "上級"
    ]
   ],
-  "map": "assets/niseko-moiwa-course-map.jpg"
+  "map": "assets/niseko-moiwa-course-map.webp"
  },
  "sapporomoiwa": {
   "name": "札幌藻岩山滑雪場",
@@ -3256,7 +3256,7 @@
     "上級"
    ]
   ],
-  "map": "assets/sapporo-moiwa-course-map.jpg"
+  "map": "assets/sapporo-moiwa-course-map.webp"
  },
  "tenguyama": {
   "name": "小樽天狗山滑雪場",
@@ -3313,7 +3313,7 @@
     "上級"
    ]
   ],
-  "map": "assets/otaru-tenguyama-course-map.jpg"
+  "map": "assets/otaru-tenguyama-course-map.webp"
  },
  "hakkoda": {
   "name": "八甲田滑雪場",
@@ -3511,7 +3511,7 @@
     "上級"
    ]
   ],
-  "map": "assets/goryu-47-course-map.jpg"
+  "map": "assets/goryu-47-course-map.webp"
  },
  "hakuba47": {
   "name": "Hakuba 47",
@@ -3667,7 +3667,7 @@
     "上級"
    ]
   ],
-  "map": "assets/goryu-47-course-map.jpg"
+  "map": "assets/goryu-47-course-map.webp"
  },
  "hyakuzawa": {
   "name": "岩木山百澤滑雪場",

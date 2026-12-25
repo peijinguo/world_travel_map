@@ -146,6 +146,7 @@ def main():
     web_map = Image.open(io.BytesIO(fetch(urljoin(PAGE_URL, map_link.group(1))))).convert("RGB")
     image, page_number, covered = build_map(pdf_bytes, web_map)
     image.save(IMAGE_PATH, quality=86)
+    image.save(IMAGE_PATH.with_suffix(".webp"), quality=80, method=6)  # what the page loads
     STATE_PATH.write_text(json.dumps({
         "pdfUrl": pdf_url,
         "pdfSha256": digest,
