@@ -7,6 +7,7 @@ import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
 import { mapGestures } from "./mapGestures";
 import { flatShapes, snowBelt } from "./skiGround";
+import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
@@ -206,6 +207,35 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       pen.stroke();
     }
   }
+  // And the tracks of skiers winding down over it.
+  const wander = random(29);
+  for (const run of data.runs) {
+    const along = run.points.slice(1).flatMap(([x, z], i) => {
+      const [ax, az] = run.points[i];
+      const long = Math.hypot(x - ax, z - az);
+      return Array.from({ length: Math.ceil(long / 4) }, (_, s) => {
+        const t = s / Math.ceil(long / 4);
+        return [ax + (x - ax) * t, az + (z - az) * t, -(z - az) / long, (x - ax) / long];
+      });
+    });
+    for (let track = 0; track < 7; track += 1) {
+      const side = (wander() - 0.5) * run.width * 0.8;
+      const swing = 2 + wander() * 5;
+      const beat = 14 + wander() * 16;
+      const begin = Math.floor(wander() * along.length * 0.7);
+      const end = begin + Math.floor(along.length * (0.25 + wander() * 0.5));
+      for (const [apart, color] of [[0, "rgba(92, 112, 150, 0.2)"], [1.1, "rgba(255, 255, 255, 0.4)"]]) {
+        pen.strokeStyle = color;
+        pen.lineWidth = 0.8 * scale;
+        pen.beginPath();
+        along.slice(begin, end).forEach(([x, z, nx, nz], i) => {
+          const off = side + apart + Math.sin((i * 4) / beat * Math.PI) * swing;
+          pen[i ? "lineTo" : "moveTo"]((x + nx * off) * scale, (z + nz * off) * scale);
+        });
+        pen.stroke();
+      }
+    }
+  }
   pen.fillStyle = "rgba(54, 70, 102, 0.18)";
   for (const tree of trees) {
     if (tree.outer) continue;
@@ -288,7 +318,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     const row = THREE.MathUtils.clamp(Math.floor(((tree.z - reach.z) / reach.d) * PATCHES), 0, PATCHES - 1);
     const tone = relief(tree.x, tree.z) + mottle(tree.x, tree.z) + (next() - 0.5) * 0.14;
     patches[row * PATCHES + column]
-      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.kind, next), tone, outer: tree.outer });
+      .push({ x: at.x, y: at.y, z: at.z, size: tree.kind === "broadleaf" ? tree.size * 1.12 : tree.size, cell: treeCell(tree.kind, next), tone, outer: tree.outer });
   }
   // The sun's side is west-south-west: shade falls the other way.
   const SHADE = new THREE.Vector2(0.87, -0.48).normalize();
@@ -309,25 +339,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     scene.add(treePatch(list, frost));
   }
 
-  // Buildings from their footprints: walls, and a roof slab in their colour.
-  // grow: the outline scaled about its middle, for trim that stands proud of the
-  // wall or snow that stops short of the eaves.
-  const block = (outline, from, to, color, grow = 1) => {
-    const [cx, cz] = [0, 1].map((k) => outline.reduce((sum, point) => sum + point[k], 0) / outline.length);
-    const points = outline.map(([x, z]) => [cx + (x - cx) * grow, cz + (z - cz) * grow]);
-    const shape = new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x - width / 2, depth / 2 - z)));
-    const geometry = new THREE.ExtrudeGeometry(shape, { depth: to - from, bevelEnabled: false });
-    geometry.rotateX(-Math.PI / 2).translate(0, from, 0);
-    scene.add(new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color })));
-  };
-  for (const { points, height, wall, roof } of data.buildings) {
-    const floor = Math.min(...points.map(([x, z]) => ground(x, z)));
-    block(points, floor - 2, floor + height, wall);
-    block(points, floor + height, floor + height + 1.4, roof, 1.06);
-    block(points, floor + height + 1.4, floor + height + 2.3, "#eef3fa", 0.9);
-    // A row of windows to each storey.
-    for (let storey = 2.4; storey < height - 2; storey += 4.5) block(points, floor + storey, floor + storey + 1.7, "#4d617f", 1.012);
-  }
+  for (const building of data.buildings) scene.add(house(building, { ground, width, depth }));
   // Cabins: timber walls, a door and lit windows, and a pitched roof under snow.
   const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });
   const doorWood = new THREE.MeshLambertMaterial({ color: "#3f2a1d" });

@@ -32,10 +32,10 @@ const dot = (pen, x, y, radius, color) => {
 };
 
 // Wood under rime: blue-grey bark, or pale for a birch.
-const DARK = ["#333a49", "#475063"];
+const DARK = ["#1d2330", "#2b3344"];
 const BIRCH = ["#cfccc6", "#a9a7a6"];
 // Rime from its shaded side to its sunny side.
-const RIME = [[112, 128, 156], [172, 187, 209], [250, 252, 255]];
+const RIME = [[106, 120, 146], [166, 179, 201], [234, 239, 247]];
 const rime = (light) => {
   const t = Math.min(0.999, Math.max(0, light)) * 2;
   const [from, to] = t < 1 ? [RIME[0], RIME[1]] : [RIME[1], RIME[2]];
@@ -94,7 +94,7 @@ const crown = (pen, next, { cx, cy, rx, ry, foot, tips, limbs, bark, trunk }) =>
       if (far < near) { near = far; best = at; }
     }
     const bend = [(best[0] + tip.x) / 2 + (next() - 0.5) * 14, (best[1] + tip.y) / 2 + 4 + next() * 7];
-    stroke(pen, [best[0], best[1], bend[0], bend[1], tip.x, tip.y], 1.4 + next() * 0.8, bark[tip.z > 0 ? 0 : 1]);
+    stroke(pen, [best[0], best[1], bend[0], bend[1], tip.x, tip.y], 2.2 + next() * 1.1, bark[tip.z > 0 ? 0 : 1]);
   };
   const tuft = (tip) => {
     const light = 0.62 - ((tip.x - cx) / rx) * 0.22 - ((tip.y - cy) / ry) * 0.34 + tip.z * 0.24;
@@ -103,8 +103,8 @@ const crown = (pen, next, { cx, cy, rx, ry, foot, tips, limbs, bark, trunk }) =>
       const length = 6 + next() * 10;
       const ex = tip.x + Math.cos(angle) * length;
       const ey = tip.y + Math.sin(angle) * length;
-      stroke(pen, [tip.x, tip.y, (tip.x + ex) / 2, (tip.y + ey) / 2 - 2, ex, ey], 1.1, bark[1]);
-      knob(pen, ex, ey, 1.7 + next() * 2.1, light + (next() - 0.5) * 0.2);
+      stroke(pen, [tip.x, tip.y, (tip.x + ex) / 2, (tip.y + ey) / 2 - 2, ex, ey], 1.6, bark[1]);
+      knob(pen, ex, ey, 1.6 + next() * 1.9, light + (next() - 0.5) * 0.2);
     }
     for (let i = 0; i < 3; i += 1) {
       knob(pen, tip.x + (next() - 0.5) * 16, tip.y + (next() - 0.5) * 12, 1.4 + next() * 2.3, light + (next() - 0.5) * 0.24);
@@ -115,10 +115,10 @@ const crown = (pen, next, { cx, cy, rx, ry, foot, tips, limbs, bark, trunk }) =>
   const half = Math.floor(points.length * 0.45);
   for (const tip of points.slice(0, half)) { branch(tip); tuft(tip); }
   for (const stem of stems) {
-    stroke(pen, [fork[0], fork[1], stem.mid[0], stem.mid[1], stem.end[0], stem.end[1]], trunk * 0.42, bark[0]);
+    stroke(pen, [fork[0], fork[1], stem.mid[0], stem.mid[1], stem.end[0], stem.end[1]], trunk * 0.5, bark[0]);
     stroke(pen, [fork[0] - 1.5, fork[1], stem.mid[0] - 1.5, stem.mid[1] - 1, stem.end[0] - 1, stem.end[1] - 1], 1.1, "#c3cfe0");
   }
-  for (const item of forks) bough(item, 2.6 + next() * 1.4);
+  for (const item of forks) bough(item, 3.2 + next() * 1.5);
   for (const tip of points.slice(half)) { branch(tip); tuft(tip); }
   stroke(pen, [128 - trunk * 0.32, foot, 128 - trunk * 0.3, (foot + fork[1]) / 2, fork[0] - trunk * 0.3, fork[1]], 2, "#c3cfe0");
   if (bark === BIRCH) {
@@ -133,8 +133,8 @@ const broadleaf = (pen, next, cell) => {
   const bark = cell === 4 || cell === 5 ? BIRCH : DARK;
   const slim = bark === BIRCH ? 0.7 : 1;
   crown(pen, next, {
-    cx: 128 + (next() - 0.5) * 12, cy: 172 + next() * 24, rx: 112 + next() * 12, ry: 128 + next() * 18,
-    foot: 382, tips: cell % 3 === 2 ? 170 : 250, limbs: 5 + Math.floor(next() * 3), bark, trunk: 15 * slim,
+    cx: 128 + (next() - 0.5) * 12, cy: 172 + next() * 24, rx: 128 + next() * 10, ry: 138 + next() * 16,
+    foot: 382, tips: cell % 3 === 2 ? 170 : 250, limbs: 5 + Math.floor(next() * 3), bark, trunk: 19 * slim,
   });
 };
 
@@ -168,11 +168,25 @@ const fir = (pen, next) => {
         stroke(pen, [nx, ny, nx, ny + 4, nx + (next() - 0.5) * 11, ny + 6 + next() * 8], 1.6, "#22344a");
       }
       const light = 0.74 - across * 0.24 - (1 - Math.abs(across)) * 0.04;
-      for (let k = 0; k < 6; k += 1) {
-        const u = 0.42 + next() * 0.58;
+      // A slab of snow lying along the bough, ragged underneath.
+      const from = 0.22 + next() * 0.16;
+      const run = Array.from({ length: 7 }, (_, k) => {
+        const u = from + ((1 - from) * k) / 6;
         const [sx, sy] = curve(u);
-        knob(pen, sx + (next() - 0.5) * 7, sy - 2 + (next() - 0.5) * 4, 1.8 + next() * 3 * u, light + (next() - 0.5) * 0.25);
-      }
+        const thick = Math.sin((Math.PI * (k + 0.6)) / 7.2);
+        return { x: sx, top: sy - 3 - thick * (4 + next() * 3), low: sy - 1 + thick * next() * 4 + (k % 2) * 2 };
+      });
+      const slab = (drop, shade) => {
+        pen.fillStyle = rime(shade);
+        pen.beginPath();
+        pen.moveTo(run[0].x, run[0].top + drop);
+        for (const point of run.slice(1)) pen.lineTo(point.x, point.top + drop);
+        for (const point of [...run].reverse()) pen.lineTo(point.x, point.low + drop);
+        pen.fill();
+      };
+      const lit = light + (next() - 0.5) * 0.14;
+      slab(3, lit - 0.45);
+      slab(0, lit);
     }
   }
   knob(pen, 128, 28, 4, 0.9);
@@ -253,7 +267,7 @@ export const treeMaterial = (texture) => new THREE.ShaderMaterial({
       float far = max(0.0, log2(max(step.x, step.y)));
       float alpha = texel.a * (1.0 + far * 0.2);
       if (alpha < 0.22) discard;
-      gl_FragColor = vec4(texel.rgb / max(texel.a, 0.001) * vLight * 0.92, min(1.0, alpha * 1.3));
+      gl_FragColor = vec4(texel.rgb / max(texel.a, 0.001) * vLight * 1.04, min(1.0, alpha * 1.3));
       #include <colorspace_fragment>
       #include <fog_fragment>
     }
