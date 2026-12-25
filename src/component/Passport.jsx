@@ -115,7 +115,7 @@ function Passport({ finished, loaded, today, onOpenTrip, onRemove, onShowMap, on
     <section className="passport" aria-label="旅行護照">
       <header>
         <h2>旅行護照</h2>
-        <span>{loaded ? `${visited} / ${globeCountries.length} 國` : "…"}</span>
+        <span>{loaded ? `${visited} / ${globeCountries.length}` : "…"}</span>
       </header>
       <ul>
         {globeCountries.map((country) => {
