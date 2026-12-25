@@ -3610,5 +3610,45 @@
    ]
   ],
   "map": "assets/hyakuzawa-course-map.jpg"
+ },
+ "asahidake": {
+  "name": "旭岳 Ropeway 滑雪路線",
+  "reach": 4,
+  "runs": {
+   "A": [
+    "A 路線",
+    "blue"
+   ],
+   "B": [
+    "B 路線",
+    "blue"
+   ],
+   "C": [
+    "C 路線",
+    "blue"
+   ],
+   "D": [
+    "D 路線",
+    "blue"
+   ]
+  },
+  "links": {
+   "easy": "blue",
+   "intermediate": "blue",
+   "advanced": "blue"
+  },
+  "lifts": {
+   "大雪山旭岳ロープウェイ": [
+    "旭岳空中纜車",
+    "cable"
+   ]
+  },
+  "legend": [
+   [
+    "blue",
+    "雪道（官方圖未分級）"
+   ]
+  ],
+  "map": "assets/asahidake-course-map.jpg"
  }
 }
