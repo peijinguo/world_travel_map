@@ -91,6 +91,10 @@ html:has(.prep-page), html:has(.prep-page) body { background: #fff; }
   font-family: "DM Sans", "Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
 }
 
+// Still snow on the top edge, grown upward from the frame line (y 19 of 30).
+.prep-snowcap { position: absolute; top: -20px; left: -5px; z-index: 3; width: calc(100% + 10px); height: 42px; overflow: visible; pointer-events: none; }
+.prep-snowcap path { fill: #fff; stroke: #34434a; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.prep-notebook { padding-top: 42px; }
 .prep-sheet { position: relative; }
 // The thin dashed line just inside the outline, as on the 路線地圖 card.
 .prep-notebook::before { content: ""; position: absolute; inset: 5px 9px; z-index: 0; pointer-events: none; border: 1px dashed rgba(52,67,74,.48); border-radius: 23px 18px 26px 20px; transform: rotate(.13deg); }
