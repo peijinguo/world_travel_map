@@ -27,8 +27,8 @@ const FACES = { 弘哥: boyAvatar, 小津: girlAvatar };
 function Face({ name }) {
   if (!FACES[name]) return null;
   return (
-    <span className={`planner-expense-face ${name === "小津" ? "is-girl" : ""}`} aria-hidden="true">
-      <img src={FACES[name]} alt="" />
+    <span className={`planner-expense-face ${name === "小津" ? "is-girl" : ""}`}>
+      <img src={FACES[name]} alt={name} title={name} />
     </span>
   );
 }
@@ -137,8 +137,9 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
                   <span>
                     {askName && title && <span>{title}</span>}
                     <small className="planner-expense-who">
-                      <Face name={entry.payer} />
-                      {entry.payer ? `${entry.payer} 付` : "未填付款人"}
+                      {FACES[entry.payer] ? (
+                        <Face name={entry.payer} />
+                      ) : entry.payer || "未填付款人"}
                     </small>
                   </span>
                   <span className="planner-expense-money">
@@ -202,8 +203,7 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
               aria-pressed={payer === name}
               onClick={() => setPayer(name)}
             >
-              <Face name={name} />
-              {name}
+              {FACES[name] ? <Face name={name} /> : name}
             </button>
           ))}
         </span>
@@ -230,8 +230,7 @@ function PayerTotals({ expenses, liveRate }) {
     <p className="planner-expense-payers">
       {rows.map(([payer, list]) => (
         <span key={payer}>
-          <Face name={payer} />
-          {payer} 付 <b>{formatTwd(sumTwd(list, liveRate).total)}</b>
+          {FACES[payer] ? <Face name={payer} /> : payer} <b>{formatTwd(sumTwd(list, liveRate).total)}</b>
         </span>
       ))}
     </p>

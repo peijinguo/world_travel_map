@@ -30,7 +30,7 @@
 .planner-expense-amount input { flex: 1; width: 100%; }
 .planner-expense-payer { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; white-space: nowrap; }
 .planner-expense-panel button.planner-expense-person { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 8px; border: 2px solid #d3dce1; border-radius: 10px; background: #fff; color: #7e939e; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
-.planner-expense-panel button.planner-expense-person:not(.is-active) img { filter: grayscale(1); opacity: .55; }
+.planner-expense-panel button.planner-expense-person:not(.is-active) img { opacity: .35; }
 .planner-expense-panel button.planner-expense-person.is-active { border-color: #6c7675; background: #e8ecee; color: #123653; }
 // The girl's picture is drawn smaller inside its frame (as on the route map).
 .planner-expense-face { flex: 0 0 auto; display: inline-grid; place-items: center; width: 36px; height: 36px; }
