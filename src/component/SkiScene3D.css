@@ -11,6 +11,8 @@
 .ski3d-label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
 .ski3d-label.is-lift { background: #16324f; color: #fff; font-size: 11px; }
 .ski3d-label.is-lift::before { display: none; }
+.ski3d-label.is-place { font-size: 11px; color: #3a4a5e; background: rgb(255 248 230 / 95%); }
+.ski3d-label.is-place::before { display: none; }
 .ski3d-label.is-picked { outline: 2px solid var(--dot); }
 .ski3d-message { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; text-align: center; color: #16324f; font-weight: 800; }
 .ski3d button:not(.ski3d-label) { border: 0; background: rgb(255 255 255 / 92%); color: #16324f; font-weight: 800; box-shadow: 0 2px 8px rgb(16 40 66 / 22%); }

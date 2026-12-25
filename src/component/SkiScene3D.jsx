@@ -54,6 +54,7 @@ export default function SkiScene3D({ courses }) {
         <>
           <div className="ski3d-tools">
             <button type="button" onClick={() => { setPicked(null); sceneRef.current.reset(); }}>回到全景</button>
+            <button type="button" onClick={() => { setPicked(null); sceneRef.current.foot(); }}>山腳設施</button>
             <button type="button" onClick={() => setFull(!full)}>{full ? "✕ 關閉" : "⛶ 全螢幕"}</button>
           </div>
           <div className="ski3d-zoom">

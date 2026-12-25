@@ -622,11 +622,11 @@ const greenpiaStatusId = (name) =>
   greenpiaStatus.courses.find((item) => name.startsWith(item.officialName.slice(0, 3)))?.id;
 const greenpiaOnumaCourses = [
   { id: 1, name: "ファミリーロード", level: "初級〜中級", length: 1200, maximum: 14 },
-  { id: 2, name: "ミルキーウェイ", level: "初級〜中級", length: 550, maximum: 17 },
+  { id: 2, name: "ミルキーウェイ", level: "初級〜中級", length: 800, maximum: 17 },
   { id: 3, name: "パノラマコース", level: "初級〜中級", length: 800, maximum: 22 },
   { id: 4, name: "スカイウェイ", level: "中級〜上級", length: 400, maximum: 30 },
-  { id: 5, name: "ロマンスコース", level: "初級", length: 800, maximum: 17 },
-  { id: 6, name: "コスミックコース", level: "上級", length: 560, maximum: 24 },
+  { id: 5, name: "ロマンスコース", level: "初級", length: 550, maximum: 17 },
+  { id: 6, name: "コスミックコース", level: "中級〜上級", length: 560, maximum: 24 },
   { id: 7, name: "超上級者コース", level: "上級", length: 200, maximum: 26 },
 ];
 const sapporoMoiwaCourseGuide = [
@@ -2065,11 +2065,11 @@ function ResortDetail() {
                     </article>
                   ))}
                 </div>
-                <p className="zao-sarukura-course-note">另有兒童專用的キッズゲレンデ與そりゲレンデ。3D 圖未畫出超上級者コース（沒有路線資料）。</p>
+                <p className="zao-sarukura-course-note">另有兒童專用的キッズゲレンデ與そりゲレンデ。3D 圖的超上級者コース（虛線）與設施位置依官方雪道圖推估。</p>
                 <details className="weather-source">
                   <summary aria-label="資料來源">i</summary>
                   <p>
-                    資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>
+                    資料來源：<a href={greenpiaOnumaCourseUrl} target="_blank" rel="noreferrer">グリーンピア大沼 コースのご紹介 ↗</a>、<a href={greenpiaOnumaCourseMapUrl} target="_blank" rel="noreferrer">本季雪道圖 ↗</a>
                   </p>
                 </details>
               </section>

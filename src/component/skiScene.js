@@ -152,6 +152,13 @@ export async function createSkiScene(holder, { onPick }) {
     pen.fill();
   }
   tint(1, [110, 119, 133], 0);
+  for (const area of data.areas) {
+    pen.beginPath();
+    area.points.forEach(([x, z]) => pen.lineTo(x * scale, z * scale));
+    pen.closePath();
+    pen.fillStyle = area.color;
+    pen.fill();
+  }
   const texture = new THREE.CanvasTexture(skin);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -191,23 +198,45 @@ export async function createSkiScene(holder, { onPick }) {
   }
   for (const list of patches) if (list.length) scene.add(treePatch(list, frost));
 
-  for (const [x, z, w, d, h, turn] of data.buildings) {
-    const house = new THREE.Group();
-    const walls = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2 - 2, 0), new THREE.MeshLambertMaterial({ color: "#e8d9c4" }));
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w + 3, 2.5, d + 3).translate(0, h - 1, 0), new THREE.MeshLambertMaterial({ color: h > 12 ? "#2f7a63" : "#9a4a3c" }));
-    house.add(walls, roof);
-    house.position.copy(place(x, z));
-    house.rotation.y = THREE.MathUtils.degToRad(turn);
-    scene.add(house);
+  // Buildings from their footprints: walls, and a roof slab in their colour.
+  const block = (points, from, to, color) => {
+    const shape = new THREE.Shape(points.map(([x, z]) => new THREE.Vector2(x - width / 2, depth / 2 - z)));
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: to - from, bevelEnabled: false });
+    geometry.rotateX(-Math.PI / 2).translate(0, from, 0);
+    scene.add(new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color })));
+  };
+  for (const { points, height, wall, roof } of data.buildings) {
+    const floor = Math.min(...points.map(([x, z]) => ground(x, z)));
+    block(points, floor - 2, floor + height, wall);
+    block(points, floor + height, floor + height + 2, roof);
+  }
+  // Snow escalators: a dark belt with yellow treads.
+  const belt = new THREE.MeshLambertMaterial({ color: "#232b38" });
+  const tread = new THREE.MeshLambertMaterial({ color: "#f2c230" });
+  for (const [[ax, az], [bx, bz]] of data.carpets) {
+    const steps = 9;
+    for (let i = 0; i < steps; i += 1) {
+      const from = place(ax + ((bx - ax) * i) / steps, az + ((bz - az) * i) / steps, 1.2);
+      const to = place(ax + ((bx - ax) * (i + 1)) / steps, az + ((bz - az) * (i + 1)) / steps, 1.2);
+      const piece = new THREE.Group();
+      piece.add(
+        new THREE.Mesh(new THREE.BoxGeometry(5, 0.8, from.distanceTo(to)), belt),
+        new THREE.Mesh(new THREE.BoxGeometry(4, 0.4, 0.9).translate(0, 0.5, 0), tread),
+      );
+      piece.position.copy(from).lerp(to, 0.5);
+      piece.lookAt(to);
+      scene.add(piece);
+    }
   }
 
   const lineMaterials = [];
-  const line = (points, color, linewidth, order) => {
+  const line = (points, color, linewidth, order, dashed = false) => {
     const geometry = new LineGeometry();
     geometry.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
-    const material = new LineMaterial({ color, linewidth, transparent: true, depthWrite: false });
+    const material = new LineMaterial({ color, linewidth, transparent: true, depthWrite: false, dashed, dashSize: 12, gapSize: 7 });
     lineMaterials.push(material);
     const mesh = new Line2(geometry, material);
+    if (dashed) mesh.computeLineDistances();
     mesh.renderOrder = order;
     scene.add(mesh);
     return mesh;
@@ -223,7 +252,7 @@ export async function createSkiScene(holder, { onPick }) {
   const tags = [];
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
-    element.className = `ski3d-label${extra.course ? "" : " is-lift"}`;
+    element.className = `ski3d-label${extra.course ? "" : extra.place ? " is-place" : " is-lift"}`;
     element.textContent = text;
     if (extra.course) {
       element.type = "button";
@@ -237,8 +266,8 @@ export async function createSkiScene(holder, { onPick }) {
   const runs = data.runs.map((run) => {
     const points = drape(run.points);
     const color = LEVEL_COLORS[run.level];
-    const rimLine = line(points, "#ffffff", 7, 1);
-    const core = line(points, color, 4, 2);
+    const rimLine = line(points, "#ffffff", 7, 1, run.dashed);
+    const core = line(points, color, 4, 2, run.dashed);
     if (run.label) tag(run.course, points[Math.floor((points.length - 1) * run.label)], 1, { course: run.course, color });
     return { course: run.course, rim: rimLine, core };
   });
@@ -291,8 +320,12 @@ export async function createSkiScene(holder, { onPick }) {
     parts.forEach((part) => part.dispose());
   }
 
+  for (const { at: [x, z], name, up, priority } of data.places) {
+    tag(name, place(x, z, up), priority, { place: true });
+  }
+
   // Look up the hill from the base side, as the resort's own map does.
-  const spots = data.runs.flatMap((run) => run.points.map(([x, z]) => place(x, z)));
+  const spots = [...data.runs.flatMap((run) => run.points), ...data.places.map((spot) => spot.at)].map(([x, z]) => place(x, z));
   const middle = new THREE.Box3().setFromPoints(spots).getCenter(new THREE.Vector3());
   const camera = new THREE.PerspectiveCamera(36, 1, 10, 12000);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -381,6 +414,14 @@ export async function createSkiScene(holder, { onPick }) {
   return {
     setFull,
     reset: () => { frame(); redraw(); },
+    // Close in on the foot of the hill, where the buildings and carpets are.
+    foot() {
+      const [x, z] = data.carpets[0][0];
+      controls.target.copy(place(x + 20, z + 10));
+      camera.position.setFromSphericalCoords(holder.clientWidth < 600 ? 620 : 420, THREE.MathUtils.degToRad(46), HEADING).add(controls.target);
+      controls.update();
+      redraw();
+    },
     zoom(factor) {
       const offset = camera.position.clone().sub(controls.target);
       offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance));
