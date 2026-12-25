@@ -1,19 +1,47 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-// Night-skiing floodlights: a pole with a warm lamp head at each spot.
+// A soft warm halo, drawn once and shared by every lamp.
+const glowPicture = () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 64;
+  const pen = canvas.getContext("2d");
+  const fade = pen.createRadialGradient(32, 32, 2, 32, 32, 32);
+  fade.addColorStop(0, "rgba(255,226,140,0.85)");
+  fade.addColorStop(0.35, "rgba(255,196,80,0.35)");
+  fade.addColorStop(1, "rgba(255,180,60,0)");
+  pen.fillStyle = fade;
+  pen.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(canvas);
+};
+
+// Night-skiing lamps, old lanterns on black posts: a six-sided lit glass in an
+// iron cage under a pointed cap. Everything of one colour is merged.
 export function floodlights(scene, spots, { place }) {
   if (!spots.length) return;
-  const poles = [];
-  const lamps = [];
+  const iron = [];
+  const glass = [];
+  const halos = [];
   for (const [x, z] of spots) {
     const foot = place(x, z);
-    poles.push(new THREE.CylinderGeometry(0.3, 0.45, 13, 6).translate(foot.x, foot.y + 6, foot.z));
-    lamps.push(new THREE.BoxGeometry(2.2, 1.1, 1.2).translate(foot.x, foot.y + 12.8, foot.z));
+    const put = (list, geometry) => list.push(geometry.toNonIndexed().translate(foot.x, foot.y, foot.z));
+    put(iron, new THREE.CylinderGeometry(0.24, 0.32, 9.6, 6).translate(0, 4.8, 0));
+    put(iron, new THREE.CylinderGeometry(0.7, 0.45, 0.3, 6).translate(0, 9.6, 0));
+    put(glass, new THREE.CylinderGeometry(0.95, 0.65, 1.8, 6).translate(0, 10.6, 0));
+    for (let i = 0; i < 6; i += 1) {
+      const turn = (i * Math.PI) / 3;
+      put(iron, new THREE.BoxGeometry(0.13, 1.85, 0.13).translate(0, 10.6, 0.83).rotateY(turn));
+    }
+    put(iron, new THREE.ConeGeometry(1.45, 1.1, 6).translate(0, 12.05, 0));
+    put(iron, new THREE.SphereGeometry(0.24, 8, 6).translate(0, 12.75, 0));
+    halos.push(foot.x, foot.y + 10.7, foot.z);
   }
-  scene.add(new THREE.Mesh(mergeGeometries(poles), new THREE.MeshLambertMaterial({ color: "#4a5464" })));
-  scene.add(new THREE.Mesh(mergeGeometries(lamps), new THREE.MeshBasicMaterial({ color: "#ffd45e" })));
-  [...poles, ...lamps].forEach((geometry) => geometry.dispose());
+  scene.add(new THREE.Mesh(mergeGeometries(iron), new THREE.MeshLambertMaterial({ color: "#232830" })));
+  scene.add(new THREE.Mesh(mergeGeometries(glass), new THREE.MeshBasicMaterial({ color: "#ffe9a8" })));
+  [...iron, ...glass].forEach((geometry) => geometry.dispose());
+  const points = new THREE.BufferGeometry();
+  points.setAttribute("position", new THREE.Float32BufferAttribute(halos, 3));
+  scene.add(new THREE.Points(points, new THREE.PointsMaterial({ map: glowPicture(), size: 11, transparent: true, depthWrite: false })));
 }
 
 // A summit bell hung from a curved post.

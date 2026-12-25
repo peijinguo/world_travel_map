@@ -26,6 +26,12 @@ h = segment([140.76717, 41.96809], [140.75783, 41.97181])
 links = [segment([140.75783, 41.97181], [140.75403, 41.97801]), segment([140.75685, 41.97439], [140.75667, 41.97181])]
 
 
+# The official map's purple runs on past where F meets the family course: the
+# stretch from the middle junction out to that point is F too, not B.
+meet = min(range(len(b)), key=lambda i: abs(b[i][0] - f[-1][0]) + abs(b[i][1] - f[-1][1]))
+f_link, b = b[: meet + 1], b[meet:]
+
+
 def run(course, level, width, line, label=None):
     return {"course": course, "level": level, "width": width, "points": path([line]), **({"label": label} if label else {})}
 
@@ -40,6 +46,7 @@ runs = [
     run("しらかばコース", "easy", 26, e, 0.4),
     run("チャンピオンコース", "mid", 34, f, 0.45),
     run("チャンピオンコース", "mid", 28, f_down),
+    run("チャンピオンコース", "mid", 28, f_link),
     run("チャレンジコース", "mid", 30, g, 0.4),
     run("チャレンジコース", "mid", 24, g_top),
     run("とどまつコース", "hard", 26, h, 0.45),

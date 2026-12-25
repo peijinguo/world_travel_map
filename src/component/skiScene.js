@@ -11,7 +11,7 @@ import { flatShapes, snowBelt } from "./skiGround";
 import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
-export const LEVEL_COLORS = { easy: "#17a75a", mid: "#9b3d96", hard: "#e23b3f", expert: "#14161c", maroon: "#7d1224", pink: "#e5127d", blue: "#1f5fc4" };
+export const LEVEL_COLORS = { easy: "#17a75a", mid: "#9b3d96", hard: "#e23b3f", expert: "#14161c", maroon: "#7d1224", pink: "#e5127d", blue: "#1f5fc4", teal: "#2f8f86" };
 // Heights are the survey's own, metre for metre, so every slope is as steep as
 // it really is. Only the shading pretends the hill is taller, to show its shape.
 const RISE = 1;
@@ -54,7 +54,8 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const view = { heading: 24, spacing: 13, mesh: 13, ...data.view };
   const coarse = view.spacing / 13;
   const big = Math.max(1, Math.hypot(width, depth) / 2600);
-  const base = Math.min(...data.heights);
+  // (A big hill has more heights than can be passed as arguments.)
+  const base = data.heights.reduce((low, h) => Math.min(low, h), Infinity);
   // Finer than this is more than a phone can turn smoothly. Runs and trees sit
   // on this same surface.
   const cols = Math.round(width / view.mesh) + 1;
