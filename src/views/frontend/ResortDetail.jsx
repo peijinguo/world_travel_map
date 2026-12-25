@@ -667,7 +667,7 @@ const hakodateNanaeCourses = [
 ];
 const hakodateNanaeCourseTables = [[
   "函館七飯滑雪場",
-  hakodateNanaeCourses.map(({ name, level, length, maximum, average }) => [name.replace("コース", ""), level, length, maximum, average]),
+  hakodateNanaeCourses.map(({ name, level, length, maximum, average }, index) => [`${"ABCDEFGH"[index]} ${name.replace("コース", "")}`, level, length, maximum, average]),
 ]];
 // The 3D tags' colours.
 const hakodateNanaeLevelColors = { 初級: "#1f9d55", 中級: "#9b3f98", 上級: "#e03c3c" };
