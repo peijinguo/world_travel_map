@@ -244,7 +244,7 @@ for polygon in CLEARINGS:
     draw.polygon([pix(traced(*p)) for p in polygon], fill=255)
 for run in runs:
     # Cut wider than the run itself, so it reads as a corridor from far off.
-    stroke(draw, run["points"], run["width"] * 1.4)
+    stroke(draw, run["points"], max(run["width"] * 1.4, 40))
 for lift in lifts:
     stroke(draw, lift["points"], 26)
 roads = ImageDraw.Draw(road)

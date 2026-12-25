@@ -13,15 +13,17 @@ import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry"
 export const LEVEL_COLORS = { easy: "#17a75a", hard: "#e23b3f", expert: "#14161c" };
 const DATA_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d.json`;
 const MASK_URL = `${import.meta.env.BASE_URL}ski-map/greenpia-3d-mask.png`;
-// Heights are stretched a little so a small hill still reads as one.
-const RISE = 1.9;
+// Heights are the survey's own, metre for metre, so every slope is as steep as
+// it really is. Only the shading pretends the hill is taller, to show its shape.
+const RISE = 1;
+const SHADING = 1.9;
 // Snow under the woods, and groomed snow in the open.
 const FLOOR = "#9ba8bd";
 const PISTE = [235, 240, 248];
 // Where the sun stands: west-south-west, not high.
 const SUN = new THREE.Vector3(-0.8, 0.55, 0.35).normalize();
 // How far down the picture the view is pushed, to leave room for the sky.
-const SKY = 0.13;
+const SKY = 0.17;
 
 // The same woods every visit.
 const random = (seed) => () => {
@@ -88,11 +90,11 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   // bright, gullies and the far side dim. It is what gives the hill its shape.
   const relief = (x, z) => {
     const e = 28;
-    const nx = -(ground(x + e, z) - ground(x - e, z)) / (2 * e);
-    const nz = -(ground(x, z + e) - ground(x, z - e)) / (2 * e);
+    const nx = (-(ground(x + e, z) - ground(x - e, z)) / (2 * e)) * SHADING;
+    const nz = (-(ground(x, z + e) - ground(x, z - e)) / (2 * e)) * SHADING;
     const lit = (nx * SUN.x + SUN.y + nz * SUN.z) / Math.hypot(nx, 1, nz);
     const ridge = ground(x, z) - (ground(x + 90, z) + ground(x - 90, z) + ground(x, z + 90) + ground(x, z - 90)) / 4;
-    return THREE.MathUtils.clamp(1 + (lit - SUN.y) * 1.15 + ridge * 0.024, 0.58, 1.14);
+    return THREE.MathUtils.clamp(1 + (lit - SUN.y) * 1.15 + ridge * SHADING * 0.024, 0.58, 1.14);
   };
   const place = (x, z, lift = 0) => new THREE.Vector3(x - width / 2, ground(x, z) + lift, z - depth / 2);
 
@@ -195,47 +197,6 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     pen.filter = "none";
   };
   tint(0, PISTE, 5);
-  // Corduroy left by the grooming machines, running down each run.
-  pen.lineCap = "round";
-  pen.lineJoin = "round";
-  for (const run of data.runs) {
-    for (const [shift, color] of [[-0.3, "rgba(255,255,255,0.22)"], [0, "rgba(120,142,178,0.12)"], [0.3, "rgba(255,255,255,0.22)"]]) {
-      pen.strokeStyle = color;
-      pen.lineWidth = run.width * 0.14 * scale;
-      pen.beginPath();
-      run.points.forEach(([x, z], i) => pen[i ? "lineTo" : "moveTo"]((x + shift * run.width) * scale, z * scale));
-      pen.stroke();
-    }
-  }
-  // And the tracks of skiers winding down over it.
-  const wander = random(29);
-  for (const run of data.runs) {
-    const along = run.points.slice(1).flatMap(([x, z], i) => {
-      const [ax, az] = run.points[i];
-      const long = Math.hypot(x - ax, z - az);
-      return Array.from({ length: Math.ceil(long / 4) }, (_, s) => {
-        const t = s / Math.ceil(long / 4);
-        return [ax + (x - ax) * t, az + (z - az) * t, -(z - az) / long, (x - ax) / long];
-      });
-    });
-    for (let track = 0; track < 7; track += 1) {
-      const side = (wander() - 0.5) * run.width * 0.8;
-      const swing = 2 + wander() * 5;
-      const beat = 14 + wander() * 16;
-      const begin = Math.floor(wander() * along.length * 0.7);
-      const end = begin + Math.floor(along.length * (0.25 + wander() * 0.5));
-      for (const [apart, color] of [[0, "rgba(92, 112, 150, 0.2)"], [1.1, "rgba(255, 255, 255, 0.4)"]]) {
-        pen.strokeStyle = color;
-        pen.lineWidth = 0.8 * scale;
-        pen.beginPath();
-        along.slice(begin, end).forEach(([x, z, nx, nz], i) => {
-          const off = side + apart + Math.sin((i * 4) / beat * Math.PI) * swing;
-          pen[i ? "lineTo" : "moveTo"]((x + nx * off) * scale, (z + nz * off) * scale);
-        });
-        pen.stroke();
-      }
-    }
-  }
   pen.fillStyle = "rgba(54, 70, 102, 0.18)";
   for (const tree of trees) {
     if (tree.outer) continue;
@@ -450,7 +411,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   const { state } = hands;
 
   const HEADING = THREE.MathUtils.degToRad(24);
-  const POLAR = THREE.MathUtils.degToRad(62);
+  const POLAR = THREE.MathUtils.degToRad(55);
   // Stand just far enough back that every run is in the picture.
   const frame = () => {
     Object.assign(state, { polar: POLAR, heading: HEADING });
