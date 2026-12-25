@@ -97,16 +97,29 @@ export async function createSkiScene(holder, { onPick }) {
   // Trees everywhere the ground is not cleared.
   const next = random(20261225);
   const trees = [];
-  const SPACING = 11.5;
+  const SPACING = 13;
   for (let z = SPACING; z < depth - SPACING; z += SPACING) {
     for (let x = SPACING; x < width - SPACING; x += SPACING) {
       const tx = x + (next() - 0.5) * SPACING;
       const tz = z + (next() - 0.5) * SPACING;
-      const size = 13 + next() * 9;
+      const size = 15 + next() * 10;
       // Firs grow in stands among the broadleaves.
-      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.5;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 2.2;
       if ([[0, 0], [5, 0], [-5, 0], [0, 5], [0, -5]].some(([dx, dz]) => masked(tx + dx, tz + dz))) continue;
-      trees.push({ x: tx, z: tz, size, fir });
+      trees.push({ x: tx, z: tz, size, kind: fir ? "fir" : "broadleaf" });
+    }
+  }
+
+  // Low brush where the woods meet open snow.
+  const around = (x, z, r) => [[r, 0], [-r, 0], [0, r], [0, -r]].some(([dx, dz]) => masked(x + dx, z + dz));
+  const brush = [];
+  for (let z = 6; z < depth - 6; z += 6) {
+    for (let x = 6; x < width - 6; x += 6) {
+      const bx = x + (next() - 0.5) * 6;
+      const bz = z + (next() - 0.5) * 6;
+      const size = 5 + next() * 4;
+      if (masked(bx, bz) || around(bx, bz, 2) || !around(bx, bz, 9)) continue;
+      brush.push({ x: bx, z: bz, size, kind: "bush" });
     }
   }
 
@@ -116,7 +129,7 @@ export async function createSkiScene(holder, { onPick }) {
   skin.height = Math.round((1024 * depth) / width);
   const pen = skin.getContext("2d");
   const scale = skin.width / width;
-  pen.fillStyle = "#b4c4d8";
+  pen.fillStyle = "#cbd8e8";
   pen.fillRect(0, 0, skin.width, skin.height);
   const tint = (channel, color, blur) => {
     const layer = document.createElement("canvas");
@@ -132,7 +145,7 @@ export async function createSkiScene(holder, { onPick }) {
     pen.filter = "none";
   };
   tint(0, [250, 252, 255], 4);
-  pen.fillStyle = "rgba(52, 78, 114, 0.26)";
+  pen.fillStyle = "rgba(64, 90, 126, 0.15)";
   for (const tree of trees) {
     pen.beginPath();
     pen.ellipse((tree.x + 4) * scale, (tree.z - 2) * scale, tree.size * 0.36 * scale, tree.size * 0.2 * scale, -0.5, 0, Math.PI * 2);
@@ -171,10 +184,10 @@ export async function createSkiScene(holder, { onPick }) {
   const frost = treeMaterial(pictures);
   const PATCHES = 4;
   const patches = Array.from({ length: PATCHES * PATCHES }, () => []);
-  for (const tree of trees) {
+  for (const tree of [...trees, ...brush]) {
     const at = place(tree.x, tree.z, -0.5);
     patches[Math.floor((tree.z / depth) * PATCHES) * PATCHES + Math.floor((tree.x / width) * PATCHES)]
-      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.fir, next) });
+      .push({ x: at.x, y: at.y, z: at.z, size: tree.size, cell: treeCell(tree.kind, next) });
   }
   for (const list of patches) if (list.length) scene.add(treePatch(list, frost));
 
@@ -285,7 +298,7 @@ export async function createSkiScene(holder, { onPick }) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = true;
   controls.screenSpacePanning = false;
-  controls.minDistance = 250;
+  controls.minDistance = 130;
   controls.maxDistance = 4200;
   controls.maxPolarAngle = 1.3;
 
