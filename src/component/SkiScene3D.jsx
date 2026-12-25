@@ -10,6 +10,10 @@ const LEGENDS = {
   onze: [["easy", "初級・初中級"], ["hard", "中級"], ["expert", "上級"]],
   // Their map gives each run a colour of its own rather than a level.
   shokanbetsu: [],
+  santa: [],
+  horotachi: [["easy", "初級"], ["hard", "中級・中上級"], ["maroon", "上級"]],
+  kamoidake: [["easy", "初級"], ["hard", "中級"]],
+  owani: [["easy", "初級"], ["pink", "中級"], ["blue", "上級"]],
 };
 
 // A resort's hill in 3D: real terrain, snowy woods, runs coloured by level and
@@ -93,7 +97,7 @@ export default function SkiScene3D({ resort, courses }) {
             <div className="ski3d-card">
               <div>
                 <strong>{course.name}</strong>
-                <small>{course.level} · {course.length.toLocaleString()} m · 最大 {course.maximum}°{course.status && ` · ${course.status}`}</small>
+                <small>{[course.level, course.length && `${course.length.toLocaleString()} m`, course.maximum && `最大 ${course.maximum}°`, course.status].filter(Boolean).join(" · ")}</small>
               </div>
               <button type="button" aria-label="關閉雪道資訊" onClick={() => setPicked(null)}>✕</button>
             </div>

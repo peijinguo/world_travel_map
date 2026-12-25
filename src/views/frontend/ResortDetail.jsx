@@ -628,6 +628,15 @@ const hakodateNanaeCourses = [
   { name: "チャレンジコース", level: "中級", length: 2000, maximum: 26 },
   { name: "とどまつコース", level: "上級", length: 1000, maximum: 24 },
 ];
+// As Santa Present Park's own map prints them.
+const santaCourses = [
+  { name: "登山道コース", level: "中級", length: 1000, maximum: 12 },
+  { name: "スノパラコース", level: "中級", length: 600, maximum: 20 },
+  { name: "ブラッキーコース", level: "中級", length: 900, maximum: 13 },
+  { name: "センターコース", level: "初級", length: 350, maximum: 8 },
+  { name: "グリーンコース", level: "上級", length: 700, maximum: 13 },
+  { name: "スラロームバーン", level: "上級", length: 800, maximum: 13 },
+];
 // The status feed spells one name differently, so match on the official name.
 const greenpiaStatusId = (name) =>
   greenpiaStatus.courses.find((item) => name.startsWith(item.officialName.slice(0, 3)))?.id;
@@ -2096,11 +2105,13 @@ function ResortDetail() {
             </>
           ) : isKamoidake ? (
             <>
-              <figure className="official-trail-map">
-                <a href={kamoidakeCourseMapImage} target="_blank" rel="noreferrer">
-                  <img src={kamoidakeCourseMapImage} alt="かもい岳国際スキー場 東ゲレンデ官方雪道圖" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="kamoidake"
+                name="かもい岳国際スキー場"
+                courses={kamoidakeCourses.map((course) => ({ ...course, length: parseInt(course.length.replace(",", ""), 10) || null, maximum: parseInt(course.slope.split("–").at(-1).replace(/\D/g, ""), 10) || null }))}
+                officialMapUrl={kamoidakeCourseMapImage}
+                officialMapImage={kamoidakeCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2242,11 +2253,13 @@ function ResortDetail() {
             </>
           ) : isOwani ? (
             <>
-              <figure className="official-trail-map">
-                <a href={owaniMapPdfUrl} target="_blank" rel="noreferrer">
-                  <img src={owaniCourseMapImage} alt="大鰐温泉スキー場 2026–27 官方雪道圖" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="owani"
+                name="大鰐温泉スキー場"
+                courses={[...owaniCourses, { name: "チャンピオン" }, { name: "馬の背" }]}
+                officialMapUrl={owaniMapPdfUrl}
+                officialMapImage={owaniCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2279,11 +2292,13 @@ function ResortDetail() {
             </>
           ) : isHorotachi ? (
             <>
-              <figure className="official-trail-map">
-                <a href={horotachiCourseMapImage} target="_blank" rel="noreferrer">
-                  <img src={horotachiCourseMapImage} alt="幌加内・ほろたちスキー場官方雪道圖" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="horotachi"
+                name="ほろたちスキー場"
+                courses={horotachiCourses}
+                officialMapUrl={horotachiCourseMapImage}
+                officialMapImage={horotachiCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2361,11 +2376,13 @@ function ResortDetail() {
               </a>
             </figure>
           ) : isSantaPresent ? (
-            <figure className="official-trail-map">
-              <a href={santaPresentCourseMapImage} target="_blank" rel="noreferrer">
-                <img src={santaPresentCourseMapImage} alt="旭川 Santa Present Park 官方雪道圖" />
-              </a>
-            </figure>
+            <Trail3DMap
+              resort="santa"
+              name="旭川 Santa Present Park"
+              courses={santaCourses}
+              officialMapUrl={santaPresentCourseMapImage}
+              officialMapImage={santaPresentCourseMapImage}
+            />
           ) : isFurano ? (
             <figure className="official-trail-map">
               <a href={furanoCourseMapImage} target="_blank" rel="noreferrer">

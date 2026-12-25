@@ -188,7 +188,7 @@ def finish(hill, name, runs, lifts, clearings=(), **parts):
     strokes += [(l["points"], 22) for l in lifts]
     parts.setdefault("roads", [])
     parts.setdefault("parking", [])
-    for key in ("buildings", "carpets", "huts", "areas", "places", "lamps", "bells"):
+    for key in ("buildings", "carpets", "huts", "areas", "places", "lamps", "bells", "towers"):
         parts.setdefault(key, [])
     # Open ground round every building, or the woods hide it.
     clearings = list(clearings)

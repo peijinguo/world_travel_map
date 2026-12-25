@@ -6,12 +6,12 @@ import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePa
 import { buildLift } from "./skiLift";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
-import { floodlights, peakBell } from "./skiExtras";
+import { floodlights, lookout, peakBell } from "./skiExtras";
 import { flatShapes, snowBelt } from "./skiGround";
 import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
-export const LEVEL_COLORS = { easy: "#17a75a", mid: "#9b3d96", hard: "#e23b3f", expert: "#14161c" };
+export const LEVEL_COLORS = { easy: "#17a75a", mid: "#9b3d96", hard: "#e23b3f", expert: "#14161c", maroon: "#7d1224", pink: "#e5127d", blue: "#1f5fc4" };
 // Heights are the survey's own, metre for metre, so every slope is as steep as
 // it really is. Only the shading pretends the hill is taller, to show its shape.
 const RISE = 1;
@@ -313,6 +313,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
 
   floodlights(scene, data.lamps ?? [], { place });
   for (const [x, z] of data.bells ?? []) scene.add(peakBell(place(x, z)));
+  for (const [x, z] of data.towers ?? []) scene.add(lookout(place(x, z)));
   for (const building of data.buildings) scene.add(house(building, { ground, width, depth }));
   // Cabins: timber walls, a door and lit windows, and a pitched roof under snow.
   const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });

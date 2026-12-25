@@ -29,3 +29,17 @@ export function peakBell(at) {
   bell.scale.setScalar(1.3);
   return bell;
 }
+
+// A lookout tower: a white shaft with a round glazed room near the top.
+export function lookout(at) {
+  const tower = new THREE.Group();
+  const add = (geometry, color) => tower.add(new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color })));
+  add(new THREE.BoxGeometry(12, 9, 12).translate(0, 4, 0), "#c9a27a");
+  add(new THREE.CylinderGeometry(2.6, 3.4, 38, 12).translate(0, 27, 0), "#eef1f4");
+  add(new THREE.CylinderGeometry(6, 4.5, 3, 16).translate(0, 46, 0), "#dfe4ea");
+  add(new THREE.CylinderGeometry(6, 6, 3, 16).translate(0, 49, 0), "#2c4a6e");
+  add(new THREE.ConeGeometry(6.4, 3.5, 16).translate(0, 52.2, 0), "#eef1f4");
+  add(new THREE.CylinderGeometry(0.2, 0.2, 7, 6).translate(0, 57, 0), "#4a5464");
+  tower.position.copy(at);
+  return tower;
+}
