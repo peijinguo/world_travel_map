@@ -33,18 +33,15 @@
 .planner-expense-panel button.planner-expense-person:not(.is-active) img { opacity: .35; }
 .planner-expense-panel button.planner-expense-person.is-active { border-color: #6c7675; background: #e8ecee; color: #123653; }
 // The girl's picture is drawn smaller inside its frame (as on the route map).
-.planner-expense-face { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
-.planner-expense-face img { flex: 0 0 auto; width: 36px; height: 36px; max-width: none; }
-// Both heads are shifted by their pictures' uneven margins, so the whole head
-// (hair included) sits in the middle of its box.
-.planner-expense-face img { transform: translateY(-2.4%); }
-.planner-expense-face.is-girl img { width: 45px; height: 45px; transform: translateY(-2.85%); }
+// The image is placed by hand (not by flex or grid) so every browser draws it
+// in the same spot, including when it is bigger than its box.
+.planner-expense-face { position: relative; flex: 0 0 auto; display: inline-block; width: 36px; height: 36px; }
+.planner-expense-face img { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; max-width: none; transform: translate(-50%, -52.4%); }
+// The girl's picture has wider margins, so it is drawn larger. Her face sits
+// high inside the long hair, so she is set a little low to look centred.
+.planner-expense-face.is-girl img { width: 125%; height: 125%; transform: translate(-50%, -45.5%); }
 .planner-expense-who .planner-expense-face,
 .planner-expense-payers .planner-expense-face { width: 24px; height: 24px; }
-.planner-expense-who .planner-expense-face img,
-.planner-expense-payers .planner-expense-face img { width: 24px; height: 24px; }
-.planner-expense-who .planner-expense-face.is-girl img,
-.planner-expense-payers .planner-expense-face.is-girl img { width: 30px; height: 30px; }
 .planner-expense-panel .planner-expense-who { display: flex; align-items: center; gap: 5px; }
 .planner-expense-payers span { display: inline-flex; align-items: center; gap: 4px; }
 .planner-expense-submit,
