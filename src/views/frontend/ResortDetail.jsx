@@ -638,6 +638,12 @@ const santaCourses = [
   { name: "グリーンコース", level: "上級", length: 700, maximum: 13 },
   { name: "スラロームバーン", level: "上級", length: 800, maximum: 13 },
 ];
+const kurodakeCourses = [
+  { name: "スラローム", level: "中級", maximum: null },
+  { name: "リフト下", level: "初級", maximum: null },
+  { name: "林間", level: "初級", maximum: null },
+  { name: "雪庇", level: "初級", maximum: null },
+];
 // Course names, levels and published steepest pitches for the 3D views.
 const ski3dCourses = (key) => {
   const { runs, legend, max = {} } = ski3dResorts[key];
@@ -2354,11 +2360,13 @@ function ResortDetail() {
             </figure>
           ) : isZaoSarukura ? (
             <>
-              <figure className="official-trail-map zao-sarukura-official-map">
-                <a href={zaoSarukuraGelandeUrl} target="_blank" rel="noreferrer">
-                  <img src={zaoSarukuraCourseMapImage} alt="藏王猿倉滑雪場官方雪道圖" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="sarukura"
+                name="藏王猿倉滑雪場"
+                courses={ski3dCourses("sarukura")}
+                officialMapUrl={zaoSarukuraGelandeUrl}
+                officialMapImage={zaoSarukuraCourseMapImage}
+              />
               <section className="sapporo-moiwa-course-guide zao-sarukura-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2382,11 +2390,13 @@ function ResortDetail() {
               </section>
             </>
           ) : isKurodake ? (
-            <figure className="official-trail-map">
-              <a href={kurodakeCourseMapImage} target="_blank" rel="noreferrer">
-                <img src={kurodakeCourseMapImage} alt="大雪山黒岳スキー場官方雪道圖" />
-              </a>
-            </figure>
+            <Trail3DMap
+              resort="kurodake"
+              name="大雪山黑岳滑雪場"
+              courses={kurodakeCourses}
+              officialMapUrl={kurodakeCourseMapImage}
+              officialMapImage={kurodakeCourseMapImage}
+            />
           ) : isSantaPresent ? (
             <Trail3DMap
               resort="santa"

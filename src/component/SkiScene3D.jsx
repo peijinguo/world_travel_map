@@ -5,6 +5,7 @@ import resorts from "../../scripts/ski3d-resorts.json";
 
 // The colours of each resort's own map.
 const LEGENDS = {
+  kurodake: [["easy", "初級"], ["hard", "中級"]],
   ...Object.fromEntries(Object.entries(resorts).map(([key, resort]) => [key, resort.legend])),
   greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
   nanae: [["easy", "初級"], ["mid", "中級"], ["hard", "上級"]],
