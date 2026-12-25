@@ -376,7 +376,14 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const tag = (text, anchor, priority, extra) => {
     const element = document.createElement(extra.course ? "button" : "span");
     element.className = `ski3d-label${extra.course ? "" : extra.place ? " is-place" : " is-lift"}`;
-    element.textContent = extra.course ? `${extra.code ? `${extra.code} ` : ""}${text.replace(/・?コース$/, "")}` : text;
+    element.textContent = extra.course ? text.replace(/・?コース$/, "") : text;
+    // A run the official map letters shows the letter in the run's colour, in place of the dot.
+    if (extra.code) {
+      const code = document.createElement("strong");
+      code.textContent = extra.code;
+      element.classList.add("has-code");
+      element.prepend(code);
+    }
     if (extra.course) {
       element.type = "button";
       element.style.setProperty("--dot", extra.color);

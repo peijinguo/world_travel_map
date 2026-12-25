@@ -9,6 +9,8 @@
 .ski3d-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .ski3d-label { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 5px; white-space: nowrap; border: 0; border-radius: 999px; background: #fff; color: #16324f; font-size: 12px; font-weight: 800; line-height: 1; padding: 6px 9px; box-shadow: 0 2px 8px rgb(16 40 66 / 28%); pointer-events: auto; }
 .ski3d-label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+.ski3d-label.has-code::before { display: none; }
+.ski3d-label strong { color: var(--dot); font-size: 1.25em; font-weight: 900; line-height: 0.8; }
 .ski3d-label.is-lift { background: #16324f; color: #fff; font-size: 11px; }
 .ski3d-label.is-lift::before { display: none; }
 .ski3d-label.is-place { font-size: 11px; color: #3a4a5e; background: rgb(255 248 230 / 95%); }
