@@ -82,8 +82,8 @@ def build(key):
         if known:
             # A third item is the number or letter the official map gives the run.
             course, level, *code = known
-            run = {**({"code": code[0]} if code else {}), "course": course, "level": level, "width": resort.get("width", 30), "points": hill.path([c])}
-            if length(c) > longest.get(course, (0, None))[0]:
+            run = {**({"code": code[0]} if code else {}), "course": course, "level": level, "width": resort.get("width", 30) if course else 18, "points": hill.path([c])}
+            if course and length(c) > longest.get(course, (0, None))[0]:
                 longest[course] = (length(c), run)
         else:
             run = {"course": "", "level": resort.get("links", {}).get(p["type"], LINK_LEVEL.get(p["type"], "easy")),
@@ -91,7 +91,7 @@ def build(key):
         runs.append(run)
     for _, run in longest.values():
         run["label"] = 0.5
-    missing = {entry[0] for entry in resort["runs"].values()} - set(longest)
+    missing = {entry[0] for entry in resort["runs"].values()} - set(longest) - {""}
     if missing:
         print(key, "NOT FOUND:", missing)
 
