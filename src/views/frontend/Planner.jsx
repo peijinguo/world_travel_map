@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import PlannerDatePicker, { toDateInputValue } from "../../component/PlannerDatePicker";
 import { useSearchParams } from "react-router-dom";
 import { snowTowns } from "./Home";
+import DayExpenses from "../../component/DayExpenses";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import RouteMap from "../../component/RouteMap";
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
@@ -1627,6 +1628,7 @@ const hasPlannerContent = (plannerDays) =>
   Array.isArray(plannerDays) && plannerDays.some(
     (day) =>
       Boolean(day.date) ||
+      Boolean(day.expenses?.length) ||
       day.items?.some((item) => Boolean(item.text?.trim())),
   );
 
@@ -3296,6 +3298,14 @@ function Planner() {
     );
   };
 
+  // Spending belongs to the day, not to one of its A／B versions, and is saved
+  // as soon as it is entered.
+  const saveDayExpenses = (dayId, expenses) => {
+    updateDay(dayId, { expenses });
+    setPlannerSaveStatus(cloudKey ? "記帳已儲存，正在同步…" : "記帳已儲存在此裝置");
+    setSaveRequest((request) => request + 1);
+  };
+
   const getDayVersions = (day) =>
     Array.isArray(day.versions) && day.versions.length
       ? day.versions.map((version, index) => ({
@@ -4290,6 +4300,13 @@ function Planner() {
                       <span className="planner-save-status" role="status">
                         {plannerSaveStatus}
                       </span>
+                      <DayExpenses
+                        key={day.id}
+                        country={country}
+                        expenses={day.expenses}
+                        tripExpenses={days.flatMap((entry) => entry.expenses ?? [])}
+                        onChange={(expenses) => saveDayExpenses(day.id, expenses)}
+                      />
                       {cloudKey && (
                         <button
                           className="planner-backup-open"
@@ -4431,8 +4448,8 @@ function Planner() {
                 {day.date && <small>{formatItineraryDate(day.date)}</small>}
               </h2>
               <p id="planner-confirm-message">
-                {itemCount
-                  ? `這一天的 ${itemCount} 個行程和住宿紀錄會一起刪除，刪除後無法復原。`
+                {itemCount || day.expenses?.length
+                  ? `這一天的 ${itemCount} 個行程、住宿${day.expenses?.length ? `和 ${day.expenses.length} 筆記帳` : ""}紀錄會一起刪除，刪除後無法復原。`
                   : "這一天會被刪除，刪除後無法復原。"}
               </p>
               <div className="planner-confirm-actions">
