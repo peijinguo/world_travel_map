@@ -14,7 +14,7 @@ const CELL_H = DRAW_H * SHARP;
 const COLUMNS = 4;
 const ROWS = 3;
 // Cells: bare broadleaves, then firs, then the low brush at the woods' edge.
-const KINDS = { broadleaf: [0, 6], fir: [6, 2], bush: [8, 4] };
+const KINDS = { broadleaf: [0, 6], fir: [6, 4], bush: [10, 2] };
 
 const stroke = (pen, points, width, color) => {
   pen.strokeStyle = color;
@@ -143,53 +143,52 @@ const bush = (pen, next) => {
   crown(pen, next, { cx: 128, cy: 302, rx: 96, ry: 66, foot: 382, tips: 70, limbs: 5, bark: DARK, trunk: 7 });
 };
 
-// A fir bowed under snow: whorl on whorl of drooping boughs, dark needles with
-// each one's load heaped on top, brighter on the side the sun is.
+// A heap of snow as it sits on a bough: a few lumps run together, shaded below.
+const clump = (pen, next, x, y, wide, light) => {
+  const lumps = Array.from({ length: 4 }, () => [x + (next() - 0.5) * wide, y + (next() - 0.5) * wide * 0.22, wide * (0.17 + next() * 0.2)]);
+  for (const [lx, ly, r] of lumps) dot(pen, lx + 1, ly + 2.6, r, rime(light - 0.4));
+  for (const [lx, ly, r] of lumps) dot(pen, lx, ly, r * 0.86, rime(light + (next() - 0.5) * 0.16));
+};
+
+// A fir as it grows, not as a child draws one: a ragged column with a blunt,
+// leaning head, boughs of uneven length with gaps between, each sagging under
+// its own lumps of snow. No two are alike.
 const fir = (pen, next) => {
-  pen.fillStyle = "#363a44";
-  pen.fillRect(122, 300, 12, 84);
-  const whorls = 19;
-  for (let t = 0; t < whorls; t += 1) {
-    const y = 344 - t * 16.5;
-    const half = 98 * (1 - t / (whorls + 1.2)) * (0.85 + next() * 0.3);
-    // Outer boughs first, the ones reaching toward the viewer last.
-    for (const across of [-1, 1, -0.68, 0.68, -0.36, 0.36, 0]) {
-      const ex = 128 + (across + (next() - 0.5) * 0.16) * half;
-      const ey = y + 8 + (1 - Math.abs(across)) * 14 + next() * 6;
-      const curve = (u) => [128 + (ex - 128) * u, y - 18 + (ey - y + 18) * u * u];
-      pen.fillStyle = next() > 0.5 ? "#1c2b3b" : "#27394b";
-      pen.beginPath();
-      pen.moveTo(128, y - 24);
-      pen.quadraticCurveTo(128 + (ex - 128) * 0.7, y - 16, ex, ey);
-      pen.quadraticCurveTo(128 + (ex - 128) * 0.45, ey + 7, 128, y + 2);
-      pen.fill();
-      for (let k = 0; k < 7; k += 1) {
-        const [nx, ny] = curve(0.3 + next() * 0.7);
-        stroke(pen, [nx, ny, nx, ny + 4, nx + (next() - 0.5) * 11, ny + 6 + next() * 8], 1.6, "#22344a");
-      }
-      const light = 0.74 - across * 0.24 - (1 - Math.abs(across)) * 0.04;
-      // A slab of snow lying along the bough, ragged underneath.
-      const from = 0.22 + next() * 0.16;
-      const run = Array.from({ length: 7 }, (_, k) => {
-        const u = from + ((1 - from) * k) / 6;
-        const [sx, sy] = curve(u);
-        const thick = Math.sin((Math.PI * (k + 0.6)) / 7.2);
-        return { x: sx, top: sy - 3 - thick * (4 + next() * 3), low: sy - 1 + thick * next() * 4 + (k % 2) * 2 };
-      });
-      const slab = (drop, shade) => {
-        pen.fillStyle = rime(shade);
-        pen.beginPath();
-        pen.moveTo(run[0].x, run[0].top + drop);
-        for (const point of run.slice(1)) pen.lineTo(point.x, point.top + drop);
-        for (const point of [...run].reverse()) pen.lineTo(point.x, point.low + drop);
-        pen.fill();
-      };
-      const lit = light + (next() - 0.5) * 0.14;
-      slab(3, lit - 0.45);
-      slab(0, lit);
+  const lean = (next() - 0.5) * 16;
+  const top = 30 + next() * 44;
+  const girth = 66 + next() * 34;
+  const axis = (h) => 128 + lean * h * h;
+  stroke(pen, [128, 382, 128, (382 + top) / 2, axis(1), top + 8], 9, "#2c313d");
+  const boughs = 112 + Math.floor(next() * 28);
+  // From the foot up, so higher boughs hang over lower ones.
+  for (let i = 0; i < boughs; i += 1) {
+    const h = Math.min(0.97, (i + next() * 2.4) / boughs);
+    const y = 346 - h * (346 - top);
+    const side = next() > 0.5 ? 1 : -1;
+    const reach = girth * ((1 - h) ** 0.62 * 0.92 + 0.08) * (0.4 + next() ** 0.6 * 0.82);
+    const x = axis(h);
+    // Some reach sideways, others toward or away from the eye.
+    const across = side * reach * (0.25 + next() * 0.75);
+    const sag = 7 + Math.abs(across) * 0.3 + next() * 8;
+    const ex = x + across;
+    const ey = y + sag;
+    const curve = (u) => [x + across * u, y - 6 + (ey - y + 6) * u * u];
+    const tone = next() > 0.5 ? "#1f2c3a" : "#2c3c4b";
+    stroke(pen, [x, y - 6, x + across * 0.6, y - 8, ex, ey], 3.2, tone);
+    for (let k = 0; k < 16; k += 1) {
+      const u = 0.1 + next() * 0.9;
+      const [nx, ny] = curve(u);
+      const spread = (next() - 0.5) * 13;
+      stroke(pen, [nx, ny, nx + spread * 0.5, ny + 3, nx + spread, ny + 5 + next() * 9], 2.4, tone);
+    }
+    const light = 0.68 - (across / girth) * 0.3 + (h - 0.5) * 0.14;
+    const heaps = next() < 0.1 ? 0 : 1 + Math.floor(next() * 2.6);
+    for (let k = 0; k < heaps; k += 1) {
+      const [sx, sy] = curve(0.45 + next() * 0.55);
+      clump(pen, next, sx, sy - 3, 8 + next() * 13 * (1 - h * 0.5), light);
     }
   }
-  knob(pen, 128, 28, 4, 0.9);
+  clump(pen, next, axis(1), top + 6, 11, 0.85);
 };
 
 export function paintTrees(next) {

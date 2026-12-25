@@ -62,7 +62,28 @@ export function flatShapes(scene, data, { width, depth, ground }) {
   for (const { points, width: across } of data.roads) lay(band(points, across / 2 + 0.6), "#93a2ba", 0.8);
   for (const { points, width: across } of data.roads) lay(band(points, across / 2), "#bac6d8", 1.1);
   // Play areas: a faint wash with a fine edge, not a painted slab.
-  for (const { points, color } of data.areas) {
+  // The little slopes: groomed white snow, combed down the fall line, with a
+  // fine blue edge.
+  for (const { points } of data.areas.filter((area) => area.lane)) {
+    lay(fill(points), "#f1f5fd", 1.2, 0.8);
+    const [topLeft, topRight, footRight, footLeft] = points[1][0] > points[0][0]
+      ? points
+      : [points[1], points[0], points[3], points[2]];
+    const between = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    // Two pairs of tracks weaving down it.
+    for (const [start, swing] of [[0.34, 0.14], [0.66, -0.17]]) {
+      for (const apart of [0, 0.07]) {
+        const track = Array.from({ length: 25 }, (_, i) => {
+          const u = i / 24;
+          const t = start + apart + Math.sin(u * Math.PI * 3) * swing;
+          return between(between(topLeft, topRight, t), between(footLeft, footRight, t), u);
+        });
+        lay(band(track, 0.14), "#b4c3de", 1.4);
+      }
+    }
+    lay(band(closed(points), 0.14), "#9fb4d8", 1.6, 0.7);
+  }
+  for (const { points, color } of data.areas.filter((area) => !area.lane)) {
     lay(fill(points), color, 1.2, 0.34);
     lay(band(closed(points), 0.22), new THREE.Color(color).multiplyScalar(0.7), 1.5);
   }

@@ -136,7 +136,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       const tz = z + (next() - 0.5) * SPACING;
       const size = 14 + next() ** 1.4 * 13;
       // Firs grow in stands among the broadleaves.
-      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.15;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.35;
       // The woods' edge wanders in and out, not along the ruled line of the cut.
       const wx = tx + Math.sin(tz / 23) * 6 + Math.sin(tz / 61) * 7;
       const wz = tz + Math.cos(tx / 19) * 6 + Math.cos(tx / 53) * 7;
@@ -155,7 +155,7 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       const tz = z + (next() - 0.5) * WIDE;
       if (tx > SPACING && tx < width - SPACING && tz > SPACING && tz < depth - SPACING) continue;
       if (Math.sin(tx / 210) + Math.cos(tz / 170) + next() * 1.6 < -0.5) continue;
-      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.15;
+      const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.35;
       trees.push({ x: tx, z: tz, size: 18 + next() * 11, kind: fir ? "fir" : "broadleaf", outer: true });
     }
   }
@@ -374,21 +374,6 @@ export async function createSkiScene(holder, { onPick, slopes }) {
   }
   // Snow escalators: rubber belts lying on the snow.
   for (const ends of data.carpets) snowBelt(scene, ends, { place });
-  const post = new THREE.MeshLambertMaterial({ color: "#4a5568" });
-  const cord = [];
-  for (const [[ax, az], [bx, bz]] of data.ropes) {
-    const count = Math.max(2, Math.round(Math.hypot(bx - ax, bz - az) / 6));
-    const points = [];
-    for (let i = 0; i <= count; i += 1) {
-      const x = ax + ((bx - ax) * i) / count;
-      const z = az + ((bz - az) * i) / count;
-      const pole = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.8, 0.3), post);
-      pole.position.copy(place(x, z, 0.9));
-      scene.add(pole);
-      points.push(place(x, z, 1.7));
-    }
-    cord.push(points);
-  }
 
   const lineMaterials = [];
   const line = (points, color, linewidth, order, dashed = false) => {
@@ -410,7 +395,9 @@ export async function createSkiScene(holder, { onPick, slopes }) {
       place(ax + ((x - ax) * s) / steps, az + ((z - az) * s) / steps, 2.5));
   });
 
-  for (const points of cord) line(points, "#d8463c", 1.4, 1);
+
+  // Lies on the snow: a line between the two slopes, nothing to duck under.
+  for (const [from, to] of data.ropes) line(drape([from, to]).map((point) => point.setY(point.y - 1.4)), "#d9776a", 2, 1, true);
 
   const tags = [];
   const tag = (text, anchor, priority, extra) => {
@@ -509,7 +496,12 @@ export async function createSkiScene(holder, { onPick, slopes }) {
     // The compass needle in the toolbar follows the view.
     holder.parentElement.style.setProperty("--north", `${state.heading}rad`);
     const { clientWidth: w, clientHeight: h } = holder;
-    const taken = [];
+    // No name goes under the buttons or the legend.
+    const view = holder.getBoundingClientRect();
+    const taken = Array.from(holder.parentElement.querySelectorAll(".ski3d-tools button, .ski3d-zoom button, .ski3d-legend"), (node) => {
+      const box = node.getBoundingClientRect();
+      return { left: box.left - view.left, right: box.right - view.left, top: box.top - view.top, bottom: box.bottom - view.top };
+    });
     const order = [...tags].sort((a, b) => (b.course === picked) - (a.course === picked) || a.priority - b.priority);
     for (const item of order) {
       const { element, anchor, course } = item;
