@@ -8,6 +8,7 @@ import { ExpensePanel, ExpenseTotals, StopExpenseButton } from "../../component/
 import { countryCurrency, useTwdRate } from "../../component/LodgingPrice";
 import { prepStarterFor } from "../../data/prepStarters";
 import { storageKeyFor } from "../../services/syncCode";
+import PrepSnowCap from "../../component/PrepSnowCap";
 
 // How long a finger rests on a row before the row is picked up to move.
 const LONG_PRESS_MS = 380;
@@ -317,6 +318,7 @@ function Prep() {
       {/* Each country shows its own picture. */}
       <CountryScene country={country} page="prep" />
       <div className="prep-notebook">
+        {country === "japan" && <PrepSnowCap />}
         <div className="prep-sheet">
         <header className="prep-heading">
           <h1><span className="brush-title">行前準備</span></h1>

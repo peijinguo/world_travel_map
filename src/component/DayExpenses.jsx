@@ -18,13 +18,25 @@ const cleanAmount = (value) => {
 };
 
 // The people who travel together; 誰付的 picks one of them.
-const PAYERS = ["弘哥", "小津"];
+const PEOPLE = ["弘哥", "小津"];
+// 各自付: each paid their own half of the amount entered.
+const SPLIT = "各自付";
+const PAYERS = [...PEOPLE, SPLIT];
 const DEFAULT_PAYER = "小津";
 // The two heads that walk the route map.
 const FACES = { 弘哥: boyAvatar, 小津: girlAvatar };
 
+const hasFace = (name) => name === SPLIT || Boolean(FACES[name]);
+
 // A name from before the list existed has no head, so it stays as text.
 function Face({ name }) {
+  if (name === SPLIT) {
+    return (
+      <span className="planner-expense-pair" role="img" aria-label={SPLIT} title={SPLIT}>
+        {PEOPLE.map((person) => <Face key={person} name={person} />)}
+      </span>
+    );
+  }
   if (!FACES[name]) return null;
   return (
     <span className={`planner-expense-face ${name === "小津" ? "is-girl" : ""}`}>
@@ -137,7 +149,7 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
                   <span>
                     {askName && title && <span>{title}</span>}
                     <small className="planner-expense-who">
-                      {FACES[entry.payer] ? (
+                      {hasFace(entry.payer) ? (
                         <Face name={entry.payer} />
                       ) : entry.payer || "未填付款人"}
                     </small>
@@ -203,7 +215,7 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
               aria-pressed={payer === name}
               onClick={() => setPayer(name)}
             >
-              {FACES[name] ? <Face name={name} /> : name}
+              {hasFace(name) ? <Face name={name} /> : name}
             </button>
           ))}
         </span>
@@ -220,7 +232,13 @@ export function ExpensePanel({ country, liveRate, expenses, askName = false, def
   );
 }
 
-function PayerTotals({ expenses, liveRate }) {
+function PayerTotals({ expenses: entered, liveRate }) {
+  // A 各自付 entry counts half for each.
+  const expenses = entered.flatMap((entry) =>
+    entry.payer === SPLIT
+      ? PEOPLE.map((payer) => ({ ...entry, payer, amount: entry.amount / PEOPLE.length }))
+      : entry,
+  );
   const payers = payersOf(expenses);
   if (!payers.length) return null;
   const unnamed = expenses.filter((entry) => !entry.payer);
@@ -230,7 +248,7 @@ function PayerTotals({ expenses, liveRate }) {
     <p className="planner-expense-payers">
       {rows.map(([payer, list]) => (
         <span key={payer}>
-          {FACES[payer] ? <Face name={payer} /> : payer} <b>{formatTwd(sumTwd(list, liveRate).total)}</b>
+          {hasFace(payer) ? <Face name={payer} /> : payer} <b>{formatTwd(sumTwd(list, liveRate).total)}</b>
         </span>
       ))}
     </p>
