@@ -6,6 +6,7 @@ import DayExpenses, {
   ExpensePanel,
   StopExpenseButton,
 } from "../../component/DayExpenses";
+import { holdPlace } from "../../component/holdPlace";
 import { expenseKeyOf } from "../../component/expenseKeys";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import RouteMap from "../../component/RouteMap";
@@ -3322,6 +3323,8 @@ function Planner() {
   const removeExpense = (id) =>
     saveDayExpenses(activeDayId, (activeDay.expenses ?? []).filter((entry) => entry.id !== id));
   const [expenseItemId, setExpenseItemId] = useState(null);
+  // Puts the stop back where it was on screen once its money is written down.
+  const expenseReturnRef = useRef(null);
   const liveRate = useTwdRate(countryCurrency(country).code)?.rate;
   const tripExpenses = days.flatMap((day) => day.expenses ?? []);
 
@@ -4298,7 +4301,10 @@ function Planner() {
                                   liveRate={liveRate}
                                   expenses={stopExpenses}
                                   open={expenseOpen}
-                                  onClick={() => setExpenseItemId(expenseOpen ? null : item.id)}
+                                  onClick={() => {
+                                    expenseReturnRef.current = holdPlace(`.planner-list > li[data-item-id="${CSS.escape(item.id)}"]`);
+                                    setExpenseItemId(expenseOpen ? null : item.id);
+                                  }}
                                 />
                                 {expenseOpen && (
                                   <ExpensePanel
@@ -4306,6 +4312,7 @@ function Planner() {
                                     liveRate={liveRate}
                                     expenses={stopExpenses}
                                     onSave={(entry) => saveExpense({ ...entry, stopKey, stopName })}
+                                    onDone={() => expenseReturnRef.current?.()}
                                     onRemove={removeExpense}
                                   />
                                 )}
