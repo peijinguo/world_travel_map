@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.26 17:28",
+  "updatedAt": "2026.12.26 17:35",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -49,7 +49,7 @@ export const teineLiftStatus = {
       "name": "Shirakaba No. 1 Lift",
       "officialName": "白樺第1リフト",
       "status": "停止運行",
-      "detail": "9:00〜16:00 運休中"
+      "detail": "9:00〜19:40 運休中"
     },
     {
       "id": 7,
