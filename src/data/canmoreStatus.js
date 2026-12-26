@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。
 export const canmoreStatus = {
   "sourceUrl": "https://www.canmore-ski.jp/",
-  "updatedAt": "2026.12.26 08:13",
+  "updatedAt": "2026.12.26 14:38",
   "notes": [
     "12/26 よりナイター営業開始！ ※ラビットコースAのみ クワッドリフトは15：30最終乗車"
   ],
@@ -12,7 +12,7 @@ export const canmoreStatus = {
       "hours": "",
       "officialStatus": "",
       "status": "運行中",
-      "note": "依開放雪道推算（メイプルコース、ロッキーコース）"
+      "note": "依開放雪道推算（メイプルコース、ロッキーコース、バッファローコース）"
     },
     {
       "officialName": "2人乗りリフト（ペア）",
@@ -68,8 +68,8 @@ export const canmoreStatus = {
       "id": 6,
       "officialName": "バッファローコース",
       "level": "中級 · 310 m · 未壓雪",
-      "officialStatus": "✕整備中",
-      "status": "整備中",
+      "officialStatus": "◯滑走可",
+      "status": "開放",
       "note": ""
     },
     {
