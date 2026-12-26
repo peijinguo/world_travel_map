@@ -2,15 +2,15 @@
 export const nanaeLiftStatus = {
   "sourceUrl": "https://hakodate-nanae.jp/gelande/",
   "photo": {
-    "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/1798252877646.jpg",
-    "takenAt": ""
+    "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/20261227_071245-scaled.jpg",
+    "takenAt": "12/27 07:12"
   },
-  "updatedAt": "2026.12.26 12:00",
+  "updatedAt": "2026.12.27 07:20",
   "lifts": [
     {
       "officialName": "ゴンドラ",
       "name": "纜車 Gondola",
-      "hours": "9:00〜14:30",
+      "hours": "9:00〜15:00",
       "officialStatus": "○",
       "status": "觀光運行",
       "note": "僅限觀光搭乘，不可攜帶雪具"
@@ -18,7 +18,7 @@ export const nanaeLiftStatus = {
     {
       "officialName": "第１ペアリフト",
       "name": "第 1 雙人吊椅",
-      "hours": "9:00〜15:00",
+      "hours": "9:00〜16:00",
       "officialStatus": "○",
       "status": "運行中",
       "note": ""
@@ -77,8 +77,8 @@ export const nanaeLiftStatus = {
       "id": "E",
       "officialName": "しらかばコース",
       "level": "初級",
-      "officialStatus": "×",
-      "status": "關閉",
+      "officialStatus": "○",
+      "status": "開放",
       "note": ""
     },
     {

@@ -1,10 +1,10 @@
-name: Live sync clock (every 15 min, 08:00–21:30 JST)
+name: Live sync clock (every 15 min, 07:15–21:30 JST)
 
-# GitHub delays or drops busy "*/15" schedules (they ran only every few
-# hours), so this job keeps its own clock during the resorts' operating
-# hours: it starts the sync workflow every 15 minutes, for at most about
-# 3.5 hours per run. The schedule starts a run every 3 hours from 07:50 JST;
-# a run queued behind another waits, and none runs past 21:30 JST.
+# GitHub delays or drops busy schedules (the "*/15" one ran only every few
+# hours, and these cron starts arrive 4–7 hours late), so this job keeps its
+# own clock: it starts the sync workflow every 15 minutes. A run lasts under
+# 6 hours (GitHub's job limit), so before it ends it starts its successor; the
+# chain stops at 21:30 JST and any scheduled start picks it up again.
 on:
   schedule:
     - cron: "50 22 * * *"
@@ -22,18 +22,19 @@ concurrency:
 jobs:
   clock:
     runs-on: ubuntu-latest
-    timeout-minutes: 230
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - name: Start the live sync every 15 minutes
         run: |
-          stop=$(( $(date +%s) + 215 * 60 ))
-          while [ "$(date +%s)" -lt "$stop" ]; do
+          stop=$(( $(date +%s) + 340 * 60 ))
+          while :; do
             jst=$(( 10#$(TZ=Asia/Tokyo date +%H) * 60 + 10#$(TZ=Asia/Tokyo date +%M) ))
-            if [ "$jst" -gt $(( 21 * 60 + 30 )) ]; then echo "After 21:30 JST, stopping."; break; fi
-            if [ "$jst" -ge $(( 8 * 60 )) ]; then
+            if [ "$jst" -gt $(( 21 * 60 + 30 )) ]; then echo "After 21:30 JST, stopping."; exit 0; fi
+            if [ "$(date +%s)" -ge "$stop" ]; then break; fi
+            if [ "$jst" -ge $(( 7 * 60 + 15 )) ]; then
               echo "Tick at $(TZ=Asia/Tokyo date '+%m/%d %H:%M') JST"
               # The sync workflow checks each resort's operating hours itself.
               gh workflow run sync-teine-lift-status.yml || echo "::warning::Could not start the live status sync."
@@ -41,3 +42,5 @@ jobs:
             now=$(date +%s)
             sleep $(( 900 - now % 900 + 5 ))
           done
+          # Still daytime (or before it): hand over to a new run.
+          gh workflow run live-sync-loop.yml

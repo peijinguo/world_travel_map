@@ -19,6 +19,8 @@
 //   usujiri 官網：ロープ塔 13:00–16:00、夜滑 18:00–21:00（日、假日另有 9:00–12:00）
 //   greenpia 官網 ski：9:00–17:00；夜滑每週五、六 17:00–21:00
 const START = "08:00";
+// 函館七飯官網約 07:00–07:20 就貼出當天的實景照和營運狀態。
+const EARLY_STARTS = { nanae: "07:00" };
 const GRACE_MINUTES = 15;
 
 const resorts = {
@@ -60,7 +62,7 @@ export function isSyncTime(resort, now = new Date()) {
   if (!closing) throw new Error(`未知的雪場：${resort}`);
   const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
   const minutes = jst.getUTCHours() * 60 + jst.getUTCMinutes();
-  return minutes >= toMinutes(START) && minutes <= toMinutes(closing(jst)) + GRACE_MINUTES;
+  return minutes >= toMinutes(EARLY_STARTS[resort] ?? START) && minutes <= toMinutes(closing(jst)) + GRACE_MINUTES;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

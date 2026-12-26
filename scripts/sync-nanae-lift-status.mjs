@@ -70,10 +70,16 @@ function extractStatus(html) {
   // 「本日の営業」那張當天早上拍的實景照；拍攝時間取自檔名（YYYYMMDD_HHMMSS）。
   const photoUrl = html.match(/class="row2 photo"\s+style="background-image:url\(([^)'"]+)\)/)?.[1] ?? "";
   const shot = photoUrl.match(/\/(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})\d{2}[^/]*$/);
+  // 當天稍後換上的照片，檔名可能只是毫秒時間戳。
+  const epoch = photoUrl.match(/\/(1\d{12})\.\w+$/);
+  const jst = epoch ? new Date(Number(epoch[1]) + 9 * 60 * 60 * 1000).toISOString() : "";
+  const takenAt = shot
+    ? `${Number(shot[2])}/${Number(shot[3])} ${shot[4]}:${shot[5]}`
+    : jst && `${Number(jst.slice(5, 7))}/${Number(jst.slice(8, 10))} ${jst.slice(11, 16)}`;
   return {
     sourceUrl: officialUrl,
     photo: photoUrl
-      ? { url: photoUrl, takenAt: shot ? `${Number(shot[2])}/${Number(shot[3])} ${shot[4]}:${shot[5]}` : "" }
+      ? { url: photoUrl, takenAt }
       : null,
     updatedAt: `${update[1]}.${update[2]}.${update[3]} ${update[4]}`,
     lifts,
