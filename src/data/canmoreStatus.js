@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。
 export const canmoreStatus = {
   "sourceUrl": "https://www.canmore-ski.jp/",
-  "updatedAt": "2026.12.27 08:06",
+  "updatedAt": "2026.12.27 08:40",
   "notes": [
     "12/26 よりナイター営業開始！ ナイターはメイプルコース＆ラビットコースです"
   ],

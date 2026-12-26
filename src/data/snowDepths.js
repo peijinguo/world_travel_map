@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-26T23:31:17.867Z",
+  "fetchedAt": "2026-12-26T23:46:06.451Z",
   "depths": {
     "sapporo/0": {
       "top": 200,
@@ -80,7 +80,7 @@ export const snowDepths = {
       "url": "https://www.kamui-skilinks.com/today/"
     },
     "higashikawa/1": {
-      "top": 155,
+      "top": 160,
       "bottom": null,
       "updatedAt": null,
       "source": "Asahidake Ropeway",

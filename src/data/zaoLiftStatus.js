@@ -10,7 +10,7 @@ export const zaoLiftStatuses = [
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "16:45"
   },
@@ -59,14 +59,14 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "15:45"
   },
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
@@ -188,6 +188,7 @@ export const zaoMapLayers = [
   "map02.png",
   "course/cg_4084_03.png",
   "course/cg_4087_03.png",
+  "course/cg_4088_03.png",
   "course/cg_4089_03.png",
   "course/cg_4097_03.png",
   "course/cg_4103_03.png",
@@ -195,7 +196,7 @@ export const zaoMapLayers = [
   "course/cg_4105_03.png",
   "course/cg_4107_03.png",
   "lift/lg_4054_03.gif",
-  "lift/lg_4055_02.gif",
+  "lift/lg_4055_03.gif",
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
   "lift/lg_4058_03.gif",
@@ -203,8 +204,8 @@ export const zaoMapLayers = [
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_02.gif",
-  "lift/lg_4063_02.gif",
-  "lift/lg_4064_02.gif",
+  "lift/lg_4063_03.gif",
+  "lift/lg_4064_03.gif",
   "lift/lg_4065_02.gif",
   "lift/lg_4066_02.gif",
   "lift/lg_4067_02.gif",
@@ -336,8 +337,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ザンゲ坂コース",
-    "officialStatus": "閉鎖中",
-    "comment": "ザンゲ坂コース不可"
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "樹氷原コース",
