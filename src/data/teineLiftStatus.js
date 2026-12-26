@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.26 12:08",
+  "updatedAt": "2026.12.26 12:19",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -64,16 +64,16 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 3 Lift",
       "officialName": "白樺第3リフト",
-      "status": "天候調查中",
-      "detail": "9:00〜16:00 天候調査中"
+      "status": "停止運行",
+      "detail": "9:00〜16:00 運休中"
     },
     {
       "id": 9,
       "zone": "Olympia Zone",
       "name": "Olympic Cauldron No. 1 Lift",
       "officialName": "聖火台第1リフト",
-      "status": "天候調查中",
-      "detail": "9:00〜16:00 天候調査中"
+      "status": "停止運行",
+      "detail": "9:00〜16:00 運休中"
     },
     {
       "id": 10,
