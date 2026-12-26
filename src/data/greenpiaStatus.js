@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-greenpia-status.mjs 自動產生，請勿手動修改。
 export const greenpiaStatus = {
   "sourceUrl": "https://www.gp-onuma.com/ski/",
-  "syncedAt": "2026.12.26 14:46",
+  "syncedAt": "2026.12.26 16:51",
   "officialNote": "営業前",
   "night": "每週五、六（營業前） 17:00～21:00 · 纜車最後搭乘 20:45",
   "lifts": [

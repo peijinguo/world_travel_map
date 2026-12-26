@@ -10,7 +10,7 @@ export const zaoLiftStatuses = [
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:45",
     "closeTime": "16:45"
   },
@@ -31,7 +31,7 @@ export const zaoLiftStatuses = [
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:30",
     "closeTime": "16:30"
   },
@@ -59,21 +59,21 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:45",
     "closeTime": "15:45"
   },
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
@@ -195,17 +195,17 @@ export const zaoMapLayers = [
   "course/cg_4105_03.png",
   "course/cg_4107_03.png",
   "lift/lg_4054_03.gif",
-  "lift/lg_4055_03.gif",
+  "lift/lg_4055_01.gif",
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
-  "lift/lg_4058_03.gif",
+  "lift/lg_4058_01.gif",
   "lift/lg_4059_01.gif",
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_01.gif",
-  "lift/lg_4063_03.gif",
-  "lift/lg_4064_03.gif",
-  "lift/lg_4065_03.gif",
+  "lift/lg_4063_01.gif",
+  "lift/lg_4064_01.gif",
+  "lift/lg_4065_01.gif",
   "lift/lg_4066_01.gif",
   "lift/lg_4067_01.gif",
   "lift/lg_4068_01.gif",

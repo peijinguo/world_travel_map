@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2026.12.26 15:01",
+  "updatedAt": "2026.12.26 16:22",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -32,8 +32,8 @@ export const teineLiftStatus = {
       "zone": "Highland Zone",
       "name": "Paradise Lift",
       "officialName": "パラダイスリフト",
-      "status": "運行中",
-      "detail": "9:00〜16:00 運行中 OLYMPIA ZONE"
+      "status": "停止運行",
+      "detail": "9:00〜16:00 運休中 OLYMPIA ZONE"
     },
     {
       "id": 5,
@@ -48,16 +48,16 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 1 Lift",
       "officialName": "白樺第1リフト",
-      "status": "運行中",
-      "detail": "9:00〜16:00 運行中"
+      "status": "停止運行",
+      "detail": "9:00〜16:00 運休中"
     },
     {
       "id": 7,
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 2 Lift",
       "officialName": "白樺第2リフト",
-      "status": "運行中",
-      "detail": "9:00〜16:00 運行中"
+      "status": "停止運行",
+      "detail": "9:00〜16:00 運休中"
     },
     {
       "id": 8,
@@ -125,7 +125,7 @@ export const teineLiftStatus = {
       "id": "HZ-7",
       "zone": "Highland Zone",
       "officialName": "パラダイス",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-1",
@@ -137,19 +137,19 @@ export const teineLiftStatus = {
       "id": "OZ-2",
       "zone": "Olympia Zone",
       "officialName": "白樺サンシャイン",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-3",
       "zone": "Olympia Zone",
       "officialName": "白樺サントラップ",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-4",
       "zone": "Olympia Zone",
       "officialName": "白樺サンライズ",
-      "status": "部分開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-5",
