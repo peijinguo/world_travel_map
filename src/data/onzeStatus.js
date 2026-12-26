@@ -1,25 +1,25 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "12月25日",
-  "updatedAt": "12/25 7:45",
-  "open": true,
+  "date": "12月26日",
+  "updatedAt": "12/26 7:40",
+  "open": false,
   "weather": {
-    "kind": "sun",
-    "label": "晴",
-    "temperature": "-4℃",
-    "wind": "０m",
-    "snowDepth": "30cm",
+    "kind": "snow",
+    "label": "雪",
+    "temperature": "-6℃",
+    "wind": "12m",
+    "snowDepth": "30~50cm",
     "snowQuality": "乾燥雪"
   },
-  "summary": "氣溫 -4℃ · 風速 ０m · 積雪 30cm · 雪質 乾燥雪",
-  "comment": "コース内一部ブッシュ・草など出ていますので、 十分注意の上、滑走してください！",
+  "summary": "氣溫 -6℃ · 風速 12m · 積雪 30~50cm · 雪質 乾燥雪",
+  "comment": "7:35現在悪天候の影響で営業準備が遅れています。現在17:00OPEN予定で準備を進めておりますのでご理解の程よろしくお願いいたします。",
   "lifts": [
     {
       "id": 1,
       "officialName": "４人乗りクワッドリフト",
       "name": "Panorama 四人座吊椅",
-      "hours": "9:00–22:45",
+      "hours": "17:00–22:45",
       "status": "運行中"
     },
     {

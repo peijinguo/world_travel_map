@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/25 20:30",
+  "updatedAt": "12/26 9:34",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
@@ -15,8 +15,8 @@ export const bankeiStatus = {
     },
     {
       "officialName": "ウエストペア",
-      "status": "停止運行",
-      "hours": ""
+      "status": "運行中",
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "イーストペア",
@@ -57,18 +57,18 @@ export const bankeiStatus = {
     },
     {
       "officialName": "きのこコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "グリーンAコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "グリーンBコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "イーストAコース",
@@ -107,13 +107,13 @@ export const bankeiStatus = {
     },
     {
       "officialName": "ウエストAコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "ウエスト林間コース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "わくわくスノーランド",

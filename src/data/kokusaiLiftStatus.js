@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/25 17:09",
+  "syncedAt": "2026/12/26 09:34",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -10,7 +10,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "12°",
       "averageSlope": "8°",
       "distance": "1.2 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 2,
@@ -19,7 +19,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "12°",
       "averageSlope": "8°",
       "distance": "2.4 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "16°",
       "averageSlope": "11°",
       "distance": "1.2 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 4,
@@ -37,7 +37,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "28°",
       "averageSlope": "10°",
       "distance": "2.0 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 5,
@@ -46,7 +46,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "20°",
       "averageSlope": "11°",
       "distance": "1.6 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 6,
@@ -55,7 +55,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "22°",
       "averageSlope": "12°",
       "distance": "1.0 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 7,
@@ -64,7 +64,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "30°",
       "averageSlope": "15°",
       "distance": "2.2 km",
-      "status": "開放中"
+      "status": "未開放"
     },
     {
       "id": 8,
@@ -73,7 +73,7 @@ export const kokusaiLiftStatus = {
       "maxSlope": "—",
       "averageSlope": "—",
       "distance": "—",
-      "status": "開放中"
+      "status": "未開放"
     }
   ],
   "lifts": [
@@ -83,7 +83,7 @@ export const kokusaiLiftStatus = {
       "name": "Sky Cabin 8",
       "type": "8 人座",
       "distance": "2,000 m",
-      "hours": "9:00～15:20",
+      "hours": "",
       "status": "停止運行"
     },
     {
@@ -92,7 +92,7 @@ export const kokusaiLiftStatus = {
       "name": "Meruhen Quad Lift",
       "type": "4 人座",
       "distance": "1,300 m",
-      "hours": "9:00～17:00",
+      "hours": "",
       "status": "停止運行"
     },
     {
@@ -101,7 +101,7 @@ export const kokusaiLiftStatus = {
       "name": "Echo Quad Lift",
       "type": "4 人座",
       "distance": "1,005 m",
-      "hours": "9:10～15:20",
+      "hours": "",
       "status": "停止運行"
     },
     {
@@ -119,8 +119,8 @@ export const kokusaiLiftStatus = {
       "name": "Snow Escalator",
       "type": "雪地電扶梯",
       "distance": "—",
-      "hours": "9:30～15:00",
-      "status": "運行中"
+      "hours": "",
+      "status": "停止運行"
     }
   ],
   "map": {

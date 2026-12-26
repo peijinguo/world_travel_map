@@ -5,7 +5,7 @@ export const nanaeLiftStatus = {
     "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/20261226_070827-scaled.jpg",
     "takenAt": "12/26 07:08"
   },
-  "updatedAt": "2026.12.26 07:20",
+  "updatedAt": "2026.12.26 08:00",
   "lifts": [
     {
       "officialName": "ゴンドラ",
@@ -61,8 +61,8 @@ export const nanaeLiftStatus = {
       "id": "C",
       "officialName": "大沼コース",
       "level": "初級",
-      "officialStatus": "×",
-      "status": "關閉",
+      "officialStatus": "○",
+      "status": "開放",
       "note": ""
     },
     {

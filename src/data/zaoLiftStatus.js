@@ -3,37 +3,37 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "16:45"
   },
   {
     "number": 3,
     "name": "蔵王中央ロープウェイ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 4,
     "name": "スカイケーブル",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "08:30",
+    "closeTime": "17:00"
   },
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "08:30",
+    "closeTime": "16:30"
   },
   {
     "number": 6,
@@ -59,44 +59,44 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "15:45"
   },
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "運行中",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "運休中",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "運休中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "運休中",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "準備中",
+    "openTime": "09:00",
+    "closeTime": "15:30"
   },
   {
     "number": 23,
@@ -150,9 +150,9 @@ export const zaoLiftStatuses = [
   {
     "number": 33,
     "name": "見返りペア",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "09:00",
+    "closeTime": "15:30"
   },
   {
     "number": 35,
@@ -186,22 +186,26 @@ export const zaoLiftStatuses = [
 
 export const zaoMapLayers = [
   "map02.png",
+  "course/cg_4087_03.png",
+  "course/cg_4097_03.png",
+  "course/cg_4103_03.png",
+  "course/cg_4104_03.png",
   "course/cg_4105_03.png",
-  "lift/lg_4054_01.gif",
-  "lift/lg_4055_01.gif",
-  "lift/lg_4056_01.gif",
-  "lift/lg_4057_01.gif",
-  "lift/lg_4058_01.gif",
+  "lift/lg_4054_03.gif",
+  "lift/lg_4055_03.gif",
+  "lift/lg_4056_03.gif",
+  "lift/lg_4057_03.gif",
+  "lift/lg_4058_03.gif",
   "lift/lg_4059_01.gif",
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
-  "lift/lg_4062_01.gif",
-  "lift/lg_4063_01.gif",
-  "lift/lg_4064_01.gif",
-  "lift/lg_4065_01.gif",
-  "lift/lg_4066_01.gif",
-  "lift/lg_4067_01.gif",
-  "lift/lg_4068_01.gif",
+  "lift/lg_4062_03.gif",
+  "lift/lg_4063_03.gif",
+  "lift/lg_4064_03.gif",
+  "lift/lg_4065_02.gif",
+  "lift/lg_4066_03.gif",
+  "lift/lg_4067_02.gif",
+  "lift/lg_4068_02.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
   "lift/lg_4073_01.gif",
@@ -239,8 +243,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "上の台ゲレンデ",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走可"
   },
   {
     "name": "ハーネンカムCコース",
@@ -304,12 +308,12 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "パラダイスゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
     "name": "パラダイス迂回コース",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
@@ -319,7 +323,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "菖蒲沼ゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
