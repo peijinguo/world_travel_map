@@ -323,7 +323,7 @@ function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pinnedId, regionId]);
   // The resort page may have been scrolled far down; come back to the map.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (openingTown) window.scrollTo({ top: 0, behavior: "instant" });
   }, [openingTown]);
   const pickRegion = (id) => {
@@ -510,9 +510,12 @@ function Home() {
     };
   }, [editing]);
   const [svgWidth, setSvgWidth] = useState(0);
-  useEffect(() => {
+  // Measured before the first paint: a map opened with a town already picked
+  // must not draw its icons at one size and then another.
+  useLayoutEffect(() => {
     const svg = svgRef.current;
     if (!svg || typeof ResizeObserver === "undefined") return undefined;
+    setSvgWidth(svg.clientWidth || svg.getBoundingClientRect().width);
     const observer = new ResizeObserver(() => setSvgWidth(svg.clientWidth || svg.getBoundingClientRect().width));
     observer.observe(svg);
     return () => observer.disconnect();
