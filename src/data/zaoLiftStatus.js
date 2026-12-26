@@ -186,7 +186,9 @@ export const zaoLiftStatuses = [
 
 export const zaoMapLayers = [
   "map02.png",
+  "course/cg_4084_03.png",
   "course/cg_4087_03.png",
+  "course/cg_4089_03.png",
   "course/cg_4097_03.png",
   "course/cg_4102_03.png",
   "course/cg_4103_03.png",
@@ -319,7 +321,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "連絡コース",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
@@ -339,7 +341,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "樹氷原コース",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   }
 ];
