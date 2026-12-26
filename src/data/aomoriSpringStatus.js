@@ -1,17 +1,17 @@
 // 此檔案由 scripts/sync-aomori-spring-status.mjs 自動產生，請勿手動修改。
 export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
-  "updatedAt": "12/26 7:42",
-  "temperature": "-4",
-  "snowDepth": "30",
+  "updatedAt": "12/27 7:34",
+  "temperature": "-6",
+  "snowDepth": "20",
   "lifts": [
     {
       "id": 1,
       "officialName": "ゴンドラ",
       "name": "纜車 Gondola",
-      "hours": "",
+      "hours": "8:30-15:30",
       "note": "2,967 m",
-      "status": "營業前"
+      "status": "運行中"
     },
     {
       "id": 2,
@@ -19,7 +19,7 @@ export const aomoriSpringStatus = {
       "name": "第 1 四人座吊椅",
       "hours": "",
       "note": "1,700 m",
-      "status": "營業前"
+      "status": "停止"
     },
     {
       "id": 3,
@@ -27,7 +27,7 @@ export const aomoriSpringStatus = {
       "name": "第 2 四人座吊椅",
       "hours": "",
       "note": "1,449 m",
-      "status": "營業前"
+      "status": "停止"
     },
     {
       "id": 4,
@@ -35,7 +35,7 @@ export const aomoriSpringStatus = {
       "name": "Diamond 雙人座吊椅",
       "hours": "",
       "note": "1,139 m",
-      "status": "營業前"
+      "status": "停止"
     }
   ],
   "courses": [
@@ -49,7 +49,7 @@ export const aomoriSpringStatus = {
       "id": 2,
       "officialName": "メインライン",
       "level": "初級",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": 3,
@@ -169,7 +169,7 @@ export const aomoriSpringStatus = {
       "id": 22,
       "officialName": "スカイライン",
       "level": "初級",
-      "status": "關閉"
+      "status": "開放"
     }
   ]
 };

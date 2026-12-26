@@ -1,10 +1,10 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-26T22:15:57.127Z",
+  "fetchedAt": "2026-12-26T23:15:17.412Z",
   "depths": {
     "sapporo/0": {
-      "top": 190,
-      "bottom": 140,
+      "top": 200,
+      "bottom": 150,
       "updatedAt": null,
       "source": "Sapporo Teine",
       "url": "https://www.sapporo-teine.com/snow/"
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 195,
-      "bottom": 75,
-      "updatedAt": "12/25 7:50",
+      "top": 220,
+      "bottom": 80,
+      "updatedAt": "12/27 7:34",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -47,21 +47,21 @@ export const snowDepths = {
     "hakuba/1": {
       "top": 80,
       "bottom": null,
-      "updatedAt": "12/27 07:08",
+      "updatedAt": "12/27 07:16",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/2": {
       "top": 100,
       "bottom": null,
-      "updatedAt": "12/26 06:59",
+      "updatedAt": "12/27 07:13",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/4": {
-      "top": 30,
+      "top": 15,
       "bottom": null,
-      "updatedAt": "12/27 07:08",
+      "updatedAt": "12/27 07:38",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -73,9 +73,9 @@ export const snowDepths = {
       "url": "https://sapporo-moiwa.jp/"
     },
     "asahikawa/0": {
-      "top": 120,
+      "top": 129,
       "bottom": null,
-      "updatedAt": "12/26 10:29",
+      "updatedAt": "12/27 07:19",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 25,
       "bottom": null,
-      "updatedAt": "12/27 07:00",
+      "updatedAt": "12/27 07:34",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
@@ -171,7 +171,7 @@ export const snowDepths = {
       "url": "https://www.shigakogen.gr.jp/"
     },
     "ajigasawa/0": {
-      "top": 30,
+      "top": 20,
       "bottom": null,
       "updatedAt": null,
       "source": "青森スプリング",
