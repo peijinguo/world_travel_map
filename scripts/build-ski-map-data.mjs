@@ -96,7 +96,7 @@ for (const [name, source] of Object.entries(RESORTS)) {
 
 // Ski areas that have shut for good, which OpenStreetMap still draws: no dot,
 // and none of the runs or lifts inside their outline. Only the user's picks.
-const CLOSED = new Set(["ニヤマ高原スキー場", "みやぎ蔵王セントメリースキー場", "アサヒテングストン", "赤沢スキー場"]);
+const CLOSED = new Set(["ニヤマ高原スキー場", "みやぎ蔵王セントメリースキー場", "アサヒテングストン", "赤沢スキー場", "あららぎスキー場"]);
 const shut = elements.filter((e) => e.tags?.landuse === "winter_sports" && CLOSED.has(e.tags.name));
 const isShut = (coordinates) => shut.some(({ bounds: b }) => coordinates.every(([lon, lat]) =>
   lon >= b.minlon - 0.001 && lon <= b.maxlon + 0.001 && lat >= b.minlat - 0.001 && lat <= b.maxlat + 0.001));
