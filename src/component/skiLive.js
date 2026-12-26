@@ -17,6 +17,14 @@ import { pippuStatus } from "../data/pippuStatus";
 import { teineLiftStatus } from "../data/teineLiftStatus";
 import { zaoCourseStatuses, zaoLiftStatuses } from "../data/zaoLiftStatus";
 
+// Mashike lights up to 21:00 on Fridays and Saturdays in January and February,
+// and Monday to Saturday in March.
+const mashikeNight = (jst) => {
+  const month = jst.getUTCMonth() + 1;
+  const day = jst.getUTCDay();
+  return ((month === 1 || month === 2) && (day === 5 || day === 6)) || (month === 3 && day !== 0) ? 21 : null;
+};
+
 // Per resort: its feed, its hours (JST, used where a lift lists none) and which
 // lift of the feed each lift of the 3D map is. A lift not listed stays still.
 const FEEDS = {
@@ -54,7 +62,7 @@ const FEEDS = {
   pippu: { data: pippuStatus, hours: [9, 20.5], lifts: {
     "第 6 吊椅": "第6リフト", "第 2 雙人吊椅 A 線": "第2リフトA", "第 2 雙人吊椅 B 線": "第2リフトB" } },
   // The town posts notices only when something changes, so age says nothing.
-  shokanbetsu: { data: mashikeStatus, hours: [9.5, 21], keeps: true, lifts: {
+  shokanbetsu: { data: mashikeStatus, hours: [9.5, 17], night: mashikeNight, keeps: true, lifts: {
     "第 1 雙人吊椅": "第1リフト", "第 2 雙人吊椅": "第2リフト" } },
   zao: { data: {
     lifts: zaoLiftStatuses.map((lift) => ({ officialName: lift.name, status: lift.officialStatus, hours: lift.openTime && `${lift.openTime}-${lift.closeTime}` })),
@@ -121,14 +129,16 @@ export function liveHill(resort, lifts, now = new Date()) {
   if (!feed) return { ...closed, state: "unknown" };
   const { data } = feed;
   if (!feed.keeps && !fresh(data.updatedAt, now)) return { ...closed, state: "stale", updatedAt: data.updatedAt };
-  const time = hour(japanTime(now));
+  const jst = japanTime(now);
+  const time = hour(jst);
+  const hours = [feed.hours[0], feed.night?.(jst) ?? feed.hours[1]];
   const running = new Set();
   let carrying = false;
   for (const name of lifts) {
     const wanted = [feed.lifts[name]].flat();
     const on = data.lifts.filter((lift) => wanted.includes(lift.officialName)
       && (RUNNING.test(lift.status) || (resort === "asari" && /\d:\d\d/.test(lift.officialStatus)))
-      && within(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, feed.hours, time));
+      && within(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, hours, time));
     if (!on.length) continue;
     running.add(name);
     carrying ||= on.some((lift) => !feed.sightseeing || lift.status !== feed.sightseeing);
