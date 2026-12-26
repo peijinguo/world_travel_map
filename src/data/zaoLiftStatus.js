@@ -80,21 +80,21 @@ export const zaoLiftStatuses = [
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
@@ -150,7 +150,7 @@ export const zaoLiftStatuses = [
   {
     "number": 33,
     "name": "見返りペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
@@ -190,7 +190,6 @@ export const zaoMapLayers = [
   "course/cg_4087_03.png",
   "course/cg_4089_03.png",
   "course/cg_4097_03.png",
-  "course/cg_4102_03.png",
   "course/cg_4103_03.png",
   "course/cg_4104_03.png",
   "course/cg_4105_03.png",
@@ -203,13 +202,13 @@ export const zaoMapLayers = [
   "lift/lg_4059_01.gif",
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
-  "lift/lg_4062_03.gif",
+  "lift/lg_4062_01.gif",
   "lift/lg_4063_03.gif",
   "lift/lg_4064_03.gif",
   "lift/lg_4065_03.gif",
-  "lift/lg_4066_03.gif",
-  "lift/lg_4067_03.gif",
-  "lift/lg_4068_03.gif",
+  "lift/lg_4066_01.gif",
+  "lift/lg_4067_01.gif",
+  "lift/lg_4068_01.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
   "lift/lg_4073_01.gif",
@@ -277,7 +276,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ユートピアゲレンデ",
-    "officialStatus": "営業中",
+    "officialStatus": "閉鎖中",
     "comment": ""
   },
   {
