@@ -101,6 +101,8 @@ export default function SkiScene3D({ resort, courses }) {
           {live && (
             <p className={`ski3d-live${live.state === "open" ? " is-open" : ""}`}>
               {live.state === "open" ? `纜車 ${live.running}／${live.lifts} 運行中${live.crowd ? ` · 人流推估：${live.crowd}` : ""}`
+                : live.state === "early" ? `纜車 ${live.opens} 開始營運（日本時間）`
+                : live.state === "over" ? "今天纜車已收班"
                 : live.state === "closed" ? "纜車目前未運行"
                 : live.state === "stale" ? "纜車資料未更新" : "無即時纜車資料"}
             </p>

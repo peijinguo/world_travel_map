@@ -95,11 +95,11 @@ const fresh = (updatedAt, now) => {
 };
 
 // A lift's listed hours, such as "13:00~20:30" or Asari's "10:00-16:45".
-const within = (text, [from, to], time) => {
+const span = (text, hours) => {
   const found = /(\d{1,2}):(\d{2})\s*[~〜～–-]\s*(\d{1,2}):(\d{2})/.exec(text ?? "");
-  if (found) [from, to] = [Number(found[1]) + found[2] / 60, Number(found[3]) + found[4] / 60];
-  return time >= from && time < to;
+  return found ? [Number(found[1]) + found[2] / 60, Number(found[3]) + found[4] / 60] : hours;
 };
+const clock = (time) => `${Math.floor(time)}:${String(Math.round((time % 1) * 60)).padStart(2, "0")}`;
 
 const plain = (name) => name.normalize("NFKC").replace(/[\s・·]/g, "").replace(/^\d+(?=\D)/, "")
   .replace(/(上部|下部)$/, "").replace(/コース|ゲレンデ/g, "").replace(/ウェ/g, "ウエ").replace(/ヤモ/g, "アモ");
@@ -134,11 +134,21 @@ export function liveHill(resort, lifts, now = new Date()) {
   const hours = [feed.hours[0], feed.night?.(jst) ?? feed.hours[1]];
   const running = new Set();
   let carrying = false;
+  // For lifts the feed counts as running but whose hours are not now.
+  let opens = null;
+  let ended = false;
   for (const name of lifts) {
     const wanted = [feed.lifts[name]].flat();
-    const on = data.lifts.filter((lift) => wanted.includes(lift.officialName)
-      && (RUNNING.test(lift.status) || (resort === "asari" && /\d:\d\d/.test(lift.officialStatus)))
-      && within(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, hours, time));
+    const on = data.lifts.filter((lift) => {
+      if (!wanted.includes(lift.officialName)) return false;
+      if (!RUNNING.test(lift.status) && !(resort === "asari" && /\d:\d\d/.test(lift.officialStatus))) return false;
+      const [from, to] = span(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, hours);
+      // Asari writes "10:00-10:00" for a lift that will not turn.
+      if (from >= to) return false;
+      if (time < from) opens = Math.min(opens ?? from, from);
+      else if (time >= to) ended = true;
+      return time >= from && time < to;
+    });
     if (!on.length) continue;
     running.add(name);
     carrying ||= on.some((lift) => !feed.sightseeing || lift.status !== feed.sightseeing);
@@ -151,5 +161,6 @@ export function liveHill(resort, lifts, now = new Date()) {
     return wanted.length > 0 && courses.some((course) => course.open && (course.name === wanted
       || (Math.min(course.name.length, wanted.length) >= 3 && (course.name.includes(wanted) || wanted.includes(course.name)))));
   };
-  return { running, skiable, state: running.size ? "open" : "closed", updatedAt: data.updatedAt };
+  const state = running.size ? "open" : opens !== null ? "early" : ended ? "over" : "closed";
+  return { running, skiable, state, opens: opens === null ? null : clock(opens), updatedAt: data.updatedAt };
 }

@@ -423,6 +423,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   onLive?.({
     state: live.state,
     updatedAt: live.updatedAt,
+    opens: live.opens,
     running: live.running.size,
     lifts: data.lifts.length,
     crowd: skiers ? busy.word : null,
