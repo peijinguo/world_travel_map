@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-// Toy-block skiers, in ten outfits. Each is put together from simple shapes,
+// Toy-block skiers and snowboarders. Each is put together from simple shapes,
 // then baked into one coloured geometry so a whole crowd costs a few draws.
 // Few sides to every round shape: they are only a few pixels across.
 let detail = 0.4;
@@ -78,6 +78,16 @@ const brick = (o) => () => {
 const stud = (g, mat, y) => add(g, cyl(0.3, 0.3, 0.3), mat, 0, y);
 const helmet = (c) => (g) => { dome(g, 0.75, gloss(c), 4.15, 0); stud(g, gloss(c), 4.9); };
 const front = (g, c, w, h, x, y) => add(g, box(w, h, 0.08), gloss(c), x, y, 0.62);
+// The same figures on snowboards.
+const goggles = (g, c, y = 3.98) => { add(g, box(1.05, 0.34, 0.25), gloss(c), 0, y, 0.68); add(g, ring(0.69, 0.06, 8, 28).rotateX(Math.PI / 2), DARK, 0, y); };
+const hair = (g, c) => { const h = gloss(c); dome(g, 0.76, h, 4.1, 0, 0.45); stud(g, h, 4.9); return h; };
+const boarder = (o, pose) => () => { const g = brick({ board: "#2ad0c8", ...o })(); pose?.(g); return g; };
+// Tilts or lifts the whole rider and board together.
+const moved = (tilt, up, spray) => (g) => {
+  const inner = new THREE.Group(); inner.add(...g.children.slice()); g.add(inner);
+  inner.rotation.z = tilt; inner.position.y = up;
+  if (spray) for (let i = 0; i < 14; i++) add(g, ball(0.08 + (i % 4) * 0.04), WHITE, 1.7 + (i % 6) * 0.2, 0.2 + (i % 5) * 0.26, -0.3 + (i % 4) * 0.28);
+};
 // Name, then how it is built. Feet at the origin, facing +z.
 export const OUTFITS = [
   ["原本的紅衣款", brick({ shirt: "#d92b2b", legs: "#1f4fc4", hat: (g) => { helmet("#f4f6f9")(g); stud(g, gloss("#ffcf1f"), 4.9); } })],
@@ -90,6 +100,14 @@ export const OUTFITS = [
   ["忍者裝", brick({ shirt: "#22252e", legs: "#22252e", belt: "#d92b2b", skis: "#d92b2b", hat: (g) => { const c = gloss("#22252e"); dome(g, 0.76, c, 4.05, 0, 0.48); stud(g, c, 4.9); add(g, cyl(0.72, 0.72, 0.45), c, 0, 3.55); add(g, ring(0.73, 0.09, 8, 28).rotateX(Math.PI / 2), gloss("#d92b2b"), 0, 4.22); rod(g, [-0.9, 1.9, -0.65], [0.95, 3.9, -0.65], 0.09, gloss("#9aa3ad")); } })],
   ["太空人", brick({ shirt: "#eef0f4", legs: "#eef0f4", belt: "#9aa3ad", skin: "#ffcf1f", skis: "#2a62c4", hat: (g) => { add(g, ball(1.02), new THREE.MeshLambertMaterial({ color: "#bfe4ff", transparent: true, opacity: 0.3, depthWrite: false }), 0, 3.95); add(g, ring(0.82, 0.13, 10, 28).rotateX(Math.PI / 2), gloss("#eef0f4"), 0, 3.32); add(g, box(1, 1.4, 0.55), gloss("#9aa3ad"), 0, 2.75, -0.8); front(g, "#2a62c4", 0.55, 0.4, 0, 2.8); } })],
   ["積木單板手", brick({ shirt: "#f2801d", legs: "#232a36", board: "#2ad0c8", hat: (g) => { beanie(g, "#14161c", 4.28, 0, "#14161c"); add(g, box(1.05, 0.34, 0.25), gloss("#7ee081"), 0, 3.98, 0.68); } })],
+  ["單板・紫衣毛帽", boarder({ shirt: "#9b3d96", legs: "#6b7280", hat: (g) => { beanie(g, "#14161c", 4.28, 0, "#14161c"); goggles(g, "#7ee081"); } })],
+  ["單板・全罩安全帽", boarder({ shirt: "#f2a81d", legs: "#232a36", board: "#14161c", stripe: "#f2a81d", hat: (g) => { dome(g, 0.82, gloss("#f4f6f9"), 4.12, 0, 0.52); stud(g, gloss("#f4f6f9"), 4.95); goggles(g, "#e5127d"); } })],
+  ["單板・連帽外套", boarder({ shirt: "#5c6b3f", legs: "#c9b48a", board: "#e4651c", hat: (g) => { const c = M("#5c6b3f"); add(g, ball(0.82), c, 0, 4.05, -0.22); add(g, ring(0.74, 0.22, 10, 28), c, 0, 3.95, 0.22); goggles(g, "#39b6e8"); } })],
+  ["單板・長馬尾女生", boarder({ shirt: "#ff7fa8", legs: "#f4f6f9", board: "#8a5cd1", hat: (g) => { const h = hair(g, "#6b4226"); rod(g, [0, 4.35, -0.65], [0.35, 3.6, -1.15], 0.24, h); rod(g, [0.35, 3.6, -1.15], [0.55, 2.7, -1.15], 0.16, h); add(g, ring(0.72, 0.09, 8, 28).rotateX(Math.PI / 2), M("#2ad0c8"), 0, 4.3); } })],
+  ["單板・小熊裝", boarder({ shirt: "#a56a3a", legs: "#a56a3a", board: "#19975c", hat: (g) => { const f = M("#a56a3a"); dome(g, 0.82, f, 4.1, 0, 0.45); for (const s of [-1, 1]) { add(g, ball(0.3), f, s * 0.6, 4.82, 0); add(g, ball(0.15), M("#f3ddc0"), s * 0.6, 4.82, 0.24); } front(g, "#f3ddc0", 0.9, 0.85, 0, 2.45); } })],
+  ["單板・兔耳帽背包", boarder({ shirt: "#7ec8e3", legs: "#2b3a66", board: "#ffcc33", stripe: "#e23b3f", hat: (g) => { dome(g, 0.76, WHITE, 4.14, 0); for (const s of [-1, 1]) { rod(g, [s * 0.3, 4.75, 0], [s * 0.6, 5.7, -0.05], 0.18, WHITE); rod(g, [s * 0.33, 4.9, 0.16], [s * 0.56, 5.55, 0.12], 0.07, M("#ff9ab5")); } add(g, box(1.2, 1.3, 0.6), M("#e23b3f"), 0, 2.6, -0.85); goggles(g, "#f29a1f"); } })],
+  ["單板・壓刃噴雪", boarder({ shirt: "#1f6fd1", legs: "#14161c", board: "#e23b3f", hat: (g) => { helmet("#14161c")(g); goggles(g, "#f29a1f"); } }, moved(0.32, 0.45, true))],
+  ["單板・空中跳躍", boarder({ shirt: "#e23b3f", legs: "#232a36", board: "#f2c318", stripe: "#14161c", hat: (g) => { beanie(g, "#f2c318", 4.28, 0, "#14161c"); goggles(g, "#39b6e8"); } }, moved(0.22, 0.65))],
 ];
 
 // Merged and coloured: solid parts, and any see-through ones (a helmet bubble).
