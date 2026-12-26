@@ -337,7 +337,7 @@ export const zaoCourseStatuses = [
   {
     "name": "ザンゲ坂コース",
     "officialStatus": "閉鎖中",
-    "comment": ""
+    "comment": "ザンゲ坂コース不可"
   },
   {
     "name": "樹氷原コース",
