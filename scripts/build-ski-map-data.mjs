@@ -94,10 +94,17 @@ for (const [name, source] of Object.entries(RESORTS)) {
   resorts[name] = centre(area);
 }
 
+// Ski areas that have shut for good, which OpenStreetMap still draws: no dot,
+// and none of the runs or lifts inside their outline. Only the user's picks.
+const CLOSED = new Set(["ニヤマ高原スキー場"]);
+const shut = elements.filter((e) => e.tags?.landuse === "winter_sports" && CLOSED.has(e.tags.name));
+const isShut = (coordinates) => shut.some(({ bounds: b }) => coordinates.every(([lon, lat]) =>
+  lon >= b.minlon - 0.001 && lon <= b.maxlon + 0.001 && lat >= b.minlat - 0.001 && lat <= b.maxlat + 0.001));
+
 const features = [];
 const seen = new Set();
 const add = (id, tags, coordinates) => {
-  if (seen.has(id) || coordinates.length < 2) return;
+  if (seen.has(id) || coordinates.length < 2 || isShut(coordinates)) return;
   seen.add(id);
   const lift = Boolean(tags.aerialway);
   const closed = coordinates[0].join() === coordinates.at(-1).join() && tags.area === "yes";
@@ -132,7 +139,7 @@ const PART_OF_OURS = new Set(["みつまたエリア", "田代エリア", "志�
 const areas = [];
 for (const e of elements) {
   const name = e.tags?.name;
-  if (e.tags?.landuse !== "winter_sports" || !name || oursByName.has(name) || PART_OF_OURS.has(name)) continue;
+  if (e.tags?.landuse !== "winter_sports" || !name || oursByName.has(name) || PART_OF_OURS.has(name) || CLOSED.has(name)) continue;
   const at = centre(e);
   if (Object.values(resorts).some((ours) => km(ours, at) < 1.2)) continue;
   if (areas.some((other) => km(other.geometry.coordinates, at) < 0.8)) continue;
