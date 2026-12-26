@@ -4,6 +4,8 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift } from "./skiLift";
+import { addSkiers } from "./skiers";
+import { crowd, liveHill } from "./skiLive";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
 import { floodlights, lookout, peakBell } from "./skiExtras";
@@ -38,7 +40,7 @@ const loadImage = (url) => new Promise((resolve, reject) => {
 });
 
 // resort: whose hill, as in public/ski-map/<resort>-3d.json.
-export async function createSkiScene(holder, { resort, onPick, slopes }) {
+export async function createSkiScene(holder, { resort, onPick, onLive, slopes }) {
   const DATA_URL = `${import.meta.env.BASE_URL}ski-map/${resort}-3d.json`;
   const MASK_URL = `${import.meta.env.BASE_URL}ski-map/${resort}-3d-mask.png`;
   const [data, maskImage] = await Promise.all([
@@ -405,13 +407,26 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
     const core = line(points, color, 3.4, 2, run.dashed);
     rimLine.visible = false;
     if (run.label) tag(run.course, points[Math.floor((points.length - 1) * run.label)], 1, { course: run.course, color, code: run.code });
-    return { course: run.course, rim: rimLine, core };
+    return { course: run.course, rim: rimLine, core, path: points };
   });
 
+  // What the official feed says is running right now.
+  const live = liveHill(resort, data.lifts.map((lift) => lift.name));
+  const busy = crowd();
+  const carriers = [];
   for (const lift of data.lifts) {
-    const { middle } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort });
+    const { middle, tick } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    if (tick) carriers.push(tick);
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
+  const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
+  onLive?.({
+    state: live.state,
+    updatedAt: live.updatedAt,
+    running: live.running.size,
+    lifts: data.lifts.length,
+    crowd: skiers ? busy.word : null,
+  });
 
   for (const { at: [x, z], name, up, priority } of data.places) {
     tag(name, place(x, z, up), priority, { place: true });
@@ -472,8 +487,16 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   };
 
   let picked = null;
+  // The clock of the cars and skiers. Figures grow as the view draws back, or
+  // they would vanish.
+  let seconds = 0;
+  const animate = () => {
+    for (const tick of carriers) tick(seconds);
+    skiers?.(seconds, THREE.MathUtils.clamp(state.distance / 270, 1, 8));
+  };
   function draw() {
     queued = 0;
+    animate();
     // Shade is too small to see from far off, and costs a phone to draw.
     shadows.visible = !moving && state.distance < 1000;
     sky.position.copy(camera.position);
@@ -486,7 +509,7 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
     const { clientWidth: w, clientHeight: h } = holder;
     // No name goes under the buttons or the legend.
     const view = holder.getBoundingClientRect();
-    const taken = Array.from(holder.parentElement.querySelectorAll(".ski3d-tools button, .ski3d-zoom button, .ski3d-legend"), (node) => {
+    const taken = Array.from(holder.parentElement.querySelectorAll(".ski3d-tools button, .ski3d-zoom button, .ski3d-legend, .ski3d-live"), (node) => {
       const box = node.getBoundingClientRect();
       return { left: box.left - view.left, right: box.right - view.left, top: box.top - view.top, bottom: box.bottom - view.top };
     });
@@ -547,6 +570,25 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
   const setFull = (full) => hands.setEmbedded(!full);
   setFull(false);
 
+  // Only a hill with something moving keeps drawing, at a pace a phone can
+  // hold, and only while it is on screen. Names are placed when the view moves.
+  let playing = 0;
+  let last = 0;
+  let onScreen = true;
+  const play = (now) => {
+    playing = requestAnimationFrame(play);
+    if (!onScreen) { last = now; return; }
+    if (now - last < 40) return;
+    seconds += Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (queued) return;
+    animate();
+    renderer.render(scene, camera);
+  };
+  const seen = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; });
+  seen.observe(holder);
+  if (carriers.length || skiers) playing = requestAnimationFrame(play);
+
   return {
     setFull,
     reset: () => frame(),
@@ -576,6 +618,8 @@ export async function createSkiScene(holder, { resort, onPick, slopes }) {
     },
     dispose() {
       cancelAnimationFrame(queued);
+      cancelAnimationFrame(playing);
+      seen.disconnect();
       watcher.disconnect();
       hands.dispose();
       scene.traverse((object) => {

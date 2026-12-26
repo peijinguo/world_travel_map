@@ -1,0 +1,145 @@
+// What is running on a resort's hill right now, from the official status feeds,
+// and a guess at how busy it is (no resort publishes a head count).
+import { aomoriSpringStatus } from "../data/aomoriSpringStatus";
+import { asariLiftStatus } from "../data/asariLiftStatus";
+import { bankeiStatus } from "../data/bankeiStatus";
+import { canmoreStatus } from "../data/canmoreStatus";
+import { greenpiaStatus } from "../data/greenpiaStatus";
+import { kamuiStatus } from "../data/kamuiStatus";
+import { kokusaiLiftStatus } from "../data/kokusaiLiftStatus";
+import { kurodakeStatus } from "../data/kurodakeStatus";
+import { mashikeStatus } from "../data/mashikeStatus";
+import { moiwaLiftStatus } from "../data/moiwaLiftStatus";
+import { nanaeLiftStatus } from "../data/nanaeLiftStatus";
+import { onzeStatus } from "../data/onzeStatus";
+import { owaniStatus } from "../data/owaniStatus";
+import { pippuStatus } from "../data/pippuStatus";
+import { teineLiftStatus } from "../data/teineLiftStatus";
+import { zaoCourseStatuses, zaoLiftStatuses } from "../data/zaoLiftStatus";
+
+// Per resort: its feed, its hours (JST, used where a lift lists none) and which
+// lift of the feed each lift of the 3D map is. A lift not listed stays still.
+const FEEDS = {
+  teine: { data: teineLiftStatus, hours: [9, 20], lifts: {
+    "パノラマ1号リフト": "パノラマ1号", "パノラマ2号リフト": "パノラマ2号", "Summit 四人吊椅": "サミットエクスプレス", "パラダイスリフト": "パラダイスリフト",
+    "8 人纜車": "エイトゴンドラ", "白樺第1リフトA線": "白樺第1リフト", "白樺第1リフトB線": "白樺第1リフト", "白樺第2リフト": "白樺第2リフト",
+    "白樺第3リフト": "白樺第3リフト", "聖火台第1リフト": "聖火台第1リフト" } },
+  kokusai: { data: { ...kokusaiLiftStatus, updatedAt: kokusaiLiftStatus.syncedAt }, hours: [9, 17], lifts: {
+    "8 人纜車": "スカイキャビン８", "Märchen 四人吊椅": "メルヘンクワッドリフト", "Echo 四人吊椅": "エコークワッドリフト", "Woody 雙人吊椅": "ウッディーペアリフト" } },
+  sapporomoiwa: { data: moiwaLiftStatus, hours: [9, 21], lifts: {
+    "第 1 雙人吊椅 A 線": "第1ペアリフトA線", "第 1 雙人吊椅 B 線": "第1ペアリフトB線", "第 2 三人吊椅": "第2トリプルリフト",
+    "第 3 雙人吊椅": "第3ペアリフト", "第 4 三人吊椅": "第4トリプルリフト" } },
+  nanae: { data: nanaeLiftStatus, hours: [9, 21], lifts: {
+    "6 人廂型纜車": "ゴンドラ", "第 1 雙人吊椅": ["第１ペアリフト", "第１ペアリフト(ナイター)"], "第 1 高速吊椅": "第１高速リフト" },
+    // Open to sightseers only: the cars turn, nobody skis down from it.
+    sightseeing: "觀光運行" },
+  greenpia: { data: { ...greenpiaStatus, updatedAt: greenpiaStatus.syncedAt }, hours: [9, 21], lifts: {
+    "第 1 雙人吊椅": "第１リフト", "第 2 雙人吊椅": "第２リフト" } },
+  kamui: { data: kamuiStatus, hours: [9, 16], lifts: {
+    "4 人纜車": "カムイゴンドラ", "第 1 雙人吊椅": "第1リフト", "第 2 雙人吊椅": "第2リフト", "第 3 雙人吊椅": "第3リフト",
+    "第 4 雙人吊椅": "第4リフト", "第 5 雙人吊椅": "第5リフト" } },
+  bankei: { data: bankeiStatus, hours: [9, 21], lifts: {
+    "センター": "センタートリプル", "オレンジ ペア": "オレンジペア", "ウェスト ペア": "ウエストペア", "イースト ペア": "イーストペア" } },
+  asari: { data: asariLiftStatus, hours: [9, 17], lifts: {
+    "黃線吊椅": "イエローリフト", "紅線吊椅": "レッドリフト", "綠線吊椅": "グリーンリフト", "紫線吊椅": "パープルリフト" } },
+  aomori: { data: aomoriSpringStatus, hours: [8.5, 16.5], lifts: {
+    "纜車 Gondola": "ゴンドラ", "第 1 四人吊椅": "クワッド1", "第 2 四人吊椅": "クワッド2", "Diamond 雙人吊椅": "ダイアモンド・ペアリフト" } },
+  canmore: { data: canmoreStatus, hours: [9, 20.5], lifts: {
+    "4 人吊椅": "4人乗りリフト（クワッド）", "2 人吊椅": "2人乗りリフト（ペア）" } },
+  kurodake: { data: kurodakeStatus, hours: [8, 16], lifts: { "雙人吊椅": "黒岳リフト（5 合目 ⇄ 7 合目）" } },
+  onze: { data: onzeStatus, hours: [9, 23], ownHours: false, lifts: {
+    "全景 4 人吊椅": "４人乗りクワッドリフト", "Sunshine 雙人吊椅": "２人乗りペアリフト" } },
+  owani: { data: owaniStatus, hours: [8.5, 16.5], lifts: {
+    "雨池雙人吊椅": "雨池ペアリフト", "國際 Family 吊椅": "国際ファミリーリフト", "第 3 雙人吊椅": "第3ペアリフト" } },
+  pippu: { data: pippuStatus, hours: [9, 20.5], lifts: {
+    "第 6 吊椅": "第6リフト", "第 2 雙人吊椅 A 線": "第2リフトA", "第 2 雙人吊椅 B 線": "第2リフトB" } },
+  // The town posts notices only when something changes, so age says nothing.
+  shokanbetsu: { data: mashikeStatus, hours: [9.5, 21], keeps: true, lifts: {
+    "第 1 雙人吊椅": "第1リフト", "第 2 雙人吊椅": "第2リフト" } },
+  zao: { data: {
+    lifts: zaoLiftStatuses.map((lift) => ({ officialName: lift.name, status: lift.officialStatus, hours: lift.openTime && `${lift.openTime}-${lift.closeTime}` })),
+    courses: zaoCourseStatuses.map((course) => ({ officialName: course.name, status: course.officialStatus })),
+  }, hours: [8.5, 21], keeps: true, lifts: {
+    "藏王空中纜車山麓線": "蔵王ロープウェイ山麓線", "藏王空中纜車山頂線": "蔵王ロープウェイ山頂線", "藏王中央空中纜車": "蔵王中央ロープウェイ",
+    "藏王 Sky Cable": "スカイケーブル", "溫泉第１雙人吊椅": "温泉第１ペア", "溫泉第２四人吊椅": "温泉第２クワット", "溫泉第３": "温泉第３パラレルＡＢ",
+    "龍山雙人吊椅 1": "竜山ペア", "龍山雙人吊椅 2": "竜山ペア", "中央第２雙人吊椅A,B": "中央第２ペアＡＢ", "中央第１雙人吊椅": "中央第１ペアＡＢ",
+    "片貝三人吊椅": "片貝トリプル", "Paradise 雙人吊椅A,B": "蔵王パラダイスペアＡ・Ｂ", "菖蒲沼第１第２": "菖蒲沼第２ペア",
+    "Utopia 第２雙人吊椅": "ユートピア第２ペア", "橫倉第１雙人吊椅": "横倉ペア", "Astoria 第２雙人吊椅": "アストリア第２ペア",
+    "Astoria 第３雙人吊椅": "アストリア第３ペア", "Sunrise 雙人吊椅": "サンライズペア", "中森第２雙人吊椅": "中森第２ペア",
+    "中森第１三人吊椅": "中森第１トリプル", "國体雙人吊椅": "蔵王国体ペア", "見返り雙人吊椅": "見返りペア", "Diamond 第２雙人吊椅": "ダイヤモンド第２ペア",
+    "溫泉第４四人吊椅": "温泉第４クワット", "大森四人吊椅": "大森クワトロ", "黑姫第１四人吊椅": "黒姫第１クワトロ" } },
+};
+
+const RUNNING = /^(運行中|観光運行|觀光運行|全場營業|減速運行|減速中|開放)/;
+const OPEN = /^(開放|営業中|OPEN|◯|○|滑走可|オープン|一部オープン|全場營業|部分開放)/;
+
+const japanTime = (now) => new Date(now.getTime() + 9 * 3600 * 1000);
+const hour = (jst) => jst.getUTCHours() + jst.getUTCMinutes() / 60;
+
+// Whether the feed was read in the last day or so (an unchanged page is not rewritten).
+const fresh = (updatedAt, now) => {
+  const found = /(?:(\d{4})[./-])?(\d{1,2})[./-](\d{1,2})/.exec(updatedAt ?? "");
+  if (!found) return false;
+  const jst = japanTime(now);
+  const day = Date.UTC(Number(found[1] ?? jst.getUTCFullYear()), found[2] - 1, Number(found[3]));
+  const today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
+  return today - day >= 0 && today - day <= 86400000;
+};
+
+// A lift's listed hours, such as "13:00~20:30" or Asari's "10:00-16:45".
+const within = (text, [from, to], time) => {
+  const found = /(\d{1,2}):(\d{2})\s*[~〜～–-]\s*(\d{1,2}):(\d{2})/.exec(text ?? "");
+  if (found) [from, to] = [Number(found[1]) + found[2] / 60, Number(found[3]) + found[4] / 60];
+  return time >= from && time < to;
+};
+
+const plain = (name) => name.normalize("NFKC").replace(/[\s・·]/g, "").replace(/^\d+(?=\D)/, "")
+  .replace(/(上部|下部)$/, "").replace(/コース|ゲレンデ/g, "").replace(/ウェ/g, "ウエ").replace(/ヤモ/g, "アモ");
+
+// New Year and the national holidays of the 2026-27 season.
+const HOLIDAYS = ["12-29", "12-30", "12-31", "1-1", "1-2", "1-3", "1-11", "2-11", "2-23", "3-22"];
+
+// How full the slopes are likely to be, 0 to 1: the kind of day and the hour.
+export function crowd(now = new Date()) {
+  const jst = japanTime(now);
+  const month = jst.getUTCMonth() + 1;
+  const date = jst.getUTCDate();
+  const day = jst.getUTCDay();
+  const busy = HOLIDAYS.includes(`${month}-${date}`) ? 1 : day === 0 || day === 6 ? 0.85
+    : (month === 12 && date >= 25) || (month === 1 && date <= 7) ? 0.6 : 0.35;
+  const time = hour(jst);
+  const [, share] = [[9, 0.35], [10, 0.6], [12, 0.95], [13, 0.75], [15, 1], [16, 0.75], [17, 0.5], [24, 0.35]].find(([until]) => time < until);
+  const level = busy * share;
+  return { level, word: level > 0.65 ? "多" : level > 0.35 ? "普通" : "少" };
+}
+
+// lifts: the 3D map's lift names. Returns which of them are turning, and a test
+// for whether a run may have skiers on it.
+export function liveHill(resort, lifts, now = new Date()) {
+  const feed = FEEDS[resort];
+  const closed = { running: new Set(), skiable: () => false };
+  if (!feed) return { ...closed, state: "unknown" };
+  const { data } = feed;
+  if (!feed.keeps && !fresh(data.updatedAt, now)) return { ...closed, state: "stale", updatedAt: data.updatedAt };
+  const time = hour(japanTime(now));
+  const running = new Set();
+  let carrying = false;
+  for (const name of lifts) {
+    const wanted = [feed.lifts[name]].flat();
+    const on = data.lifts.filter((lift) => wanted.includes(lift.officialName)
+      && (RUNNING.test(lift.status) || (resort === "asari" && /\d:\d\d/.test(lift.officialStatus)))
+      && within(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, feed.hours, time));
+    if (!on.length) continue;
+    running.add(name);
+    carrying ||= on.some((lift) => !feed.sightseeing || lift.status !== feed.sightseeing);
+  }
+  const courses = (data.courses ?? []).map((course) => ({ name: plain(course.officialName ?? course.name), open: OPEN.test(course.officialStatus ?? course.status) }));
+  const skiable = (run) => {
+    if (!carrying) return false;
+    if (!courses.length) return true;
+    const wanted = plain(run);
+    return wanted.length > 0 && courses.some((course) => course.open && (course.name === wanted
+      || (Math.min(course.name.length, wanted.length) >= 3 && (course.name.includes(wanted) || wanted.includes(course.name)))));
+  };
+  return { running, skiable, state: running.size ? "open" : "closed", updatedAt: data.updatedAt };
+}

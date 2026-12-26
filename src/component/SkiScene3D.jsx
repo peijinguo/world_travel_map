@@ -28,6 +28,7 @@ export default function SkiScene3D({ resort, courses }) {
   const [state, setState] = useState("loading");
   const [picked, setPicked] = useState(null);
   const [full, setFull] = useState(false);
+  const [live, setLive] = useState(null);
 
   useEffect(() => {
     let gone = false;
@@ -35,6 +36,7 @@ export default function SkiScene3D({ resort, courses }) {
     createSkiScene(holder, {
       resort,
       onPick: setPicked,
+      onLive: setLive,
       // The official steepest pitch of each run, shown on its name tag.
       slopes: Object.fromEntries(courses.map((item) => [item.name, item.maximum])),
     })
@@ -96,6 +98,13 @@ export default function SkiScene3D({ resort, courses }) {
               </svg>
             </button>
           </div>
+          {live && (
+            <p className={`ski3d-live${live.state === "open" ? " is-open" : ""}`}>
+              {live.state === "open" ? `纜車 ${live.running}／${live.lifts} 運行中${live.crowd ? ` · 人流推估：${live.crowd}` : ""}`
+                : live.state === "closed" ? "纜車目前未運行"
+                : live.state === "stale" ? "纜車資料未更新" : "無即時纜車資料"}
+            </p>
+          )}
           {course ? (
             <div className="ski3d-card">
               <div>
@@ -115,7 +124,10 @@ export default function SkiScene3D({ resort, courses }) {
       )}
       <details className="ski3d-credit">
         <summary aria-label="資料來源">i</summary>
-        <p>地形・空照 國土地理院 · 雪道 © OpenStreetMap</p>
+        <p>
+          地形・空照 國土地理院 · 雪道 © OpenStreetMap
+          <br />纜車依官網狀態{live?.updatedAt ? `（${live.updatedAt} 日本時間）` : ""}；滑雪客人數依平假日與時段推估，非實際人數。
+        </p>
       </details>
     </div>
   );

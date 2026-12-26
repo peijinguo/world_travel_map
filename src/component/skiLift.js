@@ -172,7 +172,8 @@ const numberPaint = ({ number, ink }) => {
   return map;
 };
 
-export function buildLift(scene, points, { place, line, kind = "pair", cabin: livery }) {
+// moving: the lift is running, and the returned tick(seconds) carries its cars.
+export function buildLift(scene, points, { place, line, kind = "pair", cabin: livery, moving = false }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
   const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
   const total = lengths.reduce((sum, n) => sum + n, 0);
@@ -209,6 +210,9 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   const shape = kind === "cable" ? {} : kind === "tram" ? tramShape() : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
   const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
+  // Metres a second: a touch quicker than life, to be seen from across the hill.
+  const speed = kind === "gondola" ? 9 : kind === "quad" ? 8 : 6;
+  const riders = [];
   for (const offset of [-GAUGE, GAUGE]) {
     const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, CABLE_UP, side.y * offset)));
     line(cable, "#2b3440", 1.8, 3);
@@ -228,7 +232,15 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     // A ropeway has one car on each side, passing part way.
     const stops = kind === "tram" ? [total * (offset > 0 ? 0.35 : 0.65)] : [];
     // "cable": no photo of the cabin yet, so only the line is drawn.
-    for (let d = offset > 0 ? 12 : 28; kind !== "tram" && kind !== "cable" && d < total - 8; d += gap) stops.push(d);
+    if (kind !== "tram" && kind !== "cable") {
+      // Running cars are spaced to close the loop without a jump in the gaps.
+      const step = moving ? total / Math.max(1, Math.round(total / gap)) : gap;
+      for (let d = offset > 0 ? 12 : 28; d < (moving ? total : total - 8); d += step) stops.push(d % total);
+    }
+    if (moving) {
+      riders.push({ offset, back, stops, hung });
+      continue;
+    }
     for (const [i, d] of stops.entries()) {
       const hook = hung(d);
       const turn = along(d).turn + back;
@@ -236,17 +248,62 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
       for (const [part, geometry] of chair) put(parts[part === "rim" && cabin.other && i % 2 ? "other" : part], geometry.clone(), hook, turn);
     }
   }
-  chair.forEach(([, geometry]) => geometry.dispose());
-
-  for (const [name, color] of [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"], ["stripe", cabin.stripe], ["other", cabin.other], ["tram", "#1c222b"], ["red", "#c8362f"], ["blue", "#2a62c4"], ["green", "#2f9a62"]]) {
-    if (!parts[name].length) continue;
-    const material = solid(color);
-    if (name === "number") Object.assign(material, { map: numberPaint(cabin), alphaTest: 0.5 });
+  const paints = [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"], ["stripe", cabin.stripe], ["other", cabin.other], ["tram", "#1c222b"], ["red", "#c8362f"], ["blue", "#2a62c4"], ["green", "#2f9a62"]];
+  const paint = (name) => {
+    const material = solid(paints.find(([part]) => part === name)[1]);
+    if (name === "number") Object.assign(material, { color: new THREE.Color("#ffffff"), map: numberPaint(cabin), alphaTest: 0.5 });
     // Light and a little clear, so the far side shows through.
     if (name === "pane") Object.assign(material, { transparent: true, opacity: 0.72 });
     if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
-    scene.add(new THREE.Mesh(mergeGeometries(parts[name]), material));
+    return material;
+  };
+  for (const [name] of paints) {
+    if (!parts[name].length) continue;
+    scene.add(new THREE.Mesh(mergeGeometries(parts[name]), paint(name)));
     parts[name].forEach((geometry) => geometry.dispose());
   }
-  return { middle: along(total / 2).at };
+
+  // A running lift's cars: one instanced mesh for each colour of each side.
+  const groups = [];
+  for (const rider of riders) {
+    const count = kind === "tram" ? 1 : rider.stops.length;
+    if (!count || !chair.length) continue;
+    for (const [part, geometry] of chair) {
+      // Every other car in the second colour, where a gondola has two.
+      const sets = part === "rim" && cabin.other ? [["rim", 0, 2], ["other", 1, 2]] : [[part, 0, 1]];
+      for (const [name, first, every] of sets) {
+        const mesh = new THREE.InstancedMesh(geometry.clone(), paint(name), Math.ceil((count - first) / every));
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+        groups.push({ mesh, rider, first, every });
+      }
+    }
+  }
+  chair.forEach(([, geometry]) => geometry.dispose());
+
+  const car = new THREE.Object3D();
+  const tick = groups.length ? (seconds) => {
+    for (const { mesh, rider, first, every } of groups) {
+      const { offset, back, stops, hung } = rider;
+      for (let i = 0; i < mesh.count; i += 1) {
+        let d;
+        if (kind === "tram") {
+          // The two cars shuttle, passing each other half way.
+          const up = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
+          d = total * (offset > 0 ? up : 1 - up);
+        } else {
+          // One side climbs while the other comes down.
+          d = (((stops[first + i * every] + Math.sign(offset) * speed * seconds) % total) + total) % total;
+        }
+        car.position.copy(hung(d));
+        car.rotation.y = along(d).turn + back;
+        car.updateMatrix();
+        mesh.setMatrixAt(i, car.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  } : null;
+  tick?.(0);
+  return { middle: along(total / 2).at, tick };
 }

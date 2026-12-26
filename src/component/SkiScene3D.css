@@ -33,7 +33,7 @@
 .ski3d-credit { position: absolute; left: 10px; bottom: max(4px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; font-size: 10px; color: #33506c; }
 .ski3d-credit summary { width: 18px; height: 18px; border-radius: 50%; background: rgb(255 255 255 / 80%); font-weight: 900; font-style: italic; text-align: center; line-height: 18px; list-style: none; cursor: pointer; }
 .ski3d-credit summary::-webkit-details-marker { display: none; }
-.ski3d-credit p { position: absolute; left: 24px; margin: 0; white-space: nowrap; border-radius: 999px; background: rgb(255 255 255 / 92%); padding: 3px 9px; }
+.ski3d-credit p { position: absolute; left: 24px; bottom: 0; margin: 0; width: max-content; max-width: min(330px, calc(100vw - 90px)); border-radius: 10px; background: rgb(255 255 255 / 92%); padding: 3px 9px; }
 @media (max-width: 480px) {
   .ski3d-legend { font-size: 11px; gap: 3px 8px; padding: 6px 10px; }
   .ski3d-label { font-size: 11px; padding: 5px 8px; }
@@ -41,3 +41,6 @@
 .ski3d-compass { transform: rotate(var(--north, 0rad)); }
 .ski3d-label b { border-radius: 999px; background: #eaf0f6; padding: 2px 5px; margin: -2px -3px -2px 0; font-size: 11px; font-weight: 900; }
 .ski3d-legend li.is-slope::before { display: none; }
+/* What is running now, under the buttons. */
+.ski3d-live { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 40px); right: 10px; margin: 0; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #5a6b7e; font-size: 12px; font-weight: 800; padding: 5px 11px; box-shadow: 0 2px 8px rgb(16 40 66 / 22%); }
+.ski3d-live.is-open { color: #0f7a43; }
