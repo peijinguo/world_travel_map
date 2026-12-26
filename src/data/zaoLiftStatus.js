@@ -158,8 +158,8 @@ export const zaoLiftStatuses = [
     "number": 35,
     "name": "ダイヤモンド第２ペア",
     "officialStatus": "準備中",
-    "openTime": "13:00",
-    "closeTime": "15:30"
+    "openTime": "09:00",
+    "closeTime": "15:15"
   },
   {
     "number": 37,
@@ -194,6 +194,7 @@ export const zaoMapLayers = [
   "course/cg_4103_03.png",
   "course/cg_4104_03.png",
   "course/cg_4105_03.png",
+  "course/cg_4107_03.png",
   "lift/lg_4054_03.gif",
   "lift/lg_4055_03.gif",
   "lift/lg_4056_03.gif",
@@ -306,7 +307,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ダイヤモンドバレーゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
