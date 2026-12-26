@@ -73,7 +73,7 @@ export const zaoLiftStatuses = [
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
@@ -87,14 +87,14 @@ export const zaoLiftStatuses = [
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
@@ -157,9 +157,9 @@ export const zaoLiftStatuses = [
   {
     "number": 35,
     "name": "ダイヤモンド第２ペア",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "準備中",
+    "openTime": "13:00",
+    "closeTime": "15:30"
   },
   {
     "number": 37,
@@ -188,6 +188,7 @@ export const zaoMapLayers = [
   "map02.png",
   "course/cg_4087_03.png",
   "course/cg_4097_03.png",
+  "course/cg_4102_03.png",
   "course/cg_4103_03.png",
   "course/cg_4104_03.png",
   "course/cg_4105_03.png",
@@ -202,10 +203,10 @@ export const zaoMapLayers = [
   "lift/lg_4062_03.gif",
   "lift/lg_4063_03.gif",
   "lift/lg_4064_03.gif",
-  "lift/lg_4065_02.gif",
+  "lift/lg_4065_03.gif",
   "lift/lg_4066_03.gif",
-  "lift/lg_4067_02.gif",
-  "lift/lg_4068_02.gif",
+  "lift/lg_4067_03.gif",
+  "lift/lg_4068_03.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
   "lift/lg_4073_01.gif",
@@ -213,7 +214,7 @@ export const zaoMapLayers = [
   "lift/lg_4075_01.gif",
   "lift/lg_4076_01.gif",
   "lift/lg_4077_01.gif",
-  "lift/lg_4078_01.gif",
+  "lift/lg_4078_02.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
   "lift/lg_4081_01.gif",
@@ -273,7 +274,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ユートピアゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
