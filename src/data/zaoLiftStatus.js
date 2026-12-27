@@ -12,7 +12,7 @@ export const zaoLiftStatuses = [
     "name": "蔵王ロープウェイ山頂線",
     "officialStatus": "運行中",
     "openTime": "08:45",
-    "closeTime": "16:45"
+    "closeTime": "15:15"
   },
   {
     "number": 3,
