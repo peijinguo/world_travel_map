@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-27T15:00:26.438Z",
+  "fetchedAt": "2026-12-27T23:09:38.481Z",
   "depths": {
     "sapporo/0": {
       "top": 200,
@@ -10,7 +10,7 @@ export const snowDepths = {
       "url": "https://www.sapporo-teine.com/snow/"
     },
     "sapporo/1": {
-      "top": 200,
+      "top": 230,
       "bottom": null,
       "updatedAt": null,
       "source": "Sapporo Kokusai",
@@ -38,16 +38,16 @@ export const snowDepths = {
       "url": "https://www.grand-hirafu.jp/winter/"
     },
     "hakuba/0": {
-      "top": 110,
+      "top": 105,
       "bottom": null,
-      "updatedAt": "12/27 08:27",
+      "updatedAt": "12/28 07:44",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/1": {
       "top": 80,
       "bottom": null,
-      "updatedAt": "12/27 23:08",
+      "updatedAt": "12/28 07:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -59,9 +59,9 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/4": {
-      "top": 30,
+      "top": 25,
       "bottom": null,
-      "updatedAt": "12/27 23:08",
+      "updatedAt": "12/28 07:35",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -73,9 +73,9 @@ export const snowDepths = {
       "url": "https://sapporo-moiwa.jp/"
     },
     "asahikawa/0": {
-      "top": 129,
+      "top": 134,
       "bottom": null,
-      "updatedAt": "12/27 10:31",
+      "updatedAt": "12/28 07:26",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 25,
       "bottom": null,
-      "updatedAt": "12/27 07:34",
+      "updatedAt": "12/28 08:06",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
@@ -187,7 +187,7 @@ export const snowDepths = {
     "hakuba/3": {
       "top": 50,
       "bottom": null,
-      "updatedAt": "12/27 10:50",
+      "updatedAt": "12/28 07:49",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     }
