@@ -188,8 +188,10 @@ export const zaoMapLayers = [
   "map02.png",
   "course/cg_4084_03.png",
   "course/cg_4087_03.png",
+  "course/cg_4088_03.png",
   "course/cg_4089_03.png",
   "course/cg_4097_03.png",
+  "course/cg_4102_03.png",
   "course/cg_4103_03.png",
   "course/cg_4104_03.png",
   "course/cg_4105_03.png",
@@ -276,7 +278,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ユートピアゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
@@ -336,8 +338,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "ザンゲ坂コース",
-    "officialStatus": "閉鎖中",
-    "comment": "ザンゲ坂コース不可"
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "樹氷原コース",
