@@ -4,6 +4,7 @@ import { WeatherIcon, forecastDayLabel, weatherKind, weatherLabels } from "../..
 import { Link, useLocation, useParams } from "react-router-dom";
 import HandDrawnMotif from "../../component/HandDrawnMotif";
 import Trail3DMap from "../../component/Trail3DMap";
+import { anyLiftNow, liftsNow } from "../../component/skiLive";
 import ski3dResorts from "../../../scripts/ski3d-resorts.json";
 import CartoonTrailMap from "../../component/CartoonTrailMap";
 import LiftRouteMap from "../../component/LiftRouteMap";
@@ -1015,7 +1016,8 @@ const asariLiftNames = {
 
 function AsariLiftStatus() {
   const isOpen = (status) => /open|運行|営業/u.test(status) && !/close|closed|停止|休止/u.test(status);
-  const openCount = asariLiftStatus.lifts.filter((lift) => isOpen(lift.officialStatus)).length;
+  const lifts = liftsNow("asari", asariLiftStatus.lifts);
+  const openCount = lifts.filter((lift) => isOpen(lift.officialStatus)).length;
   const summary = openCount === 0
     ? "目前全數停止運行"
     : `${openCount}／${asariLiftStatus.lifts.length} 項正在運行`;
@@ -1031,7 +1033,7 @@ function AsariLiftStatus() {
         </div>
       </div>
       <ul aria-label="朝里川溫泉滑雪場官方纜車運行狀況">
-        {asariLiftStatus.lifts.map((lift) => {
+        {lifts.map((lift) => {
           const open = isOpen(lift.officialStatus);
           return (
             <li key={lift.officialName}>
@@ -1055,12 +1057,22 @@ function AsariLiftStatus() {
   );
 }
 
+// 官網的纜車動畫圖層（lift1a_active.gif…）只留現在真的在轉的。
+function moiwaLayersNow(layers) {
+  const lifts = liftsNow("sapporomoiwa", moiwaLiftStatus.lifts);
+  const turning = { "1a": "第1ペアリフトA線", "1b": "第1ペアリフトB線", 2: "第2トリプルリフト", 3: "第3ペアリフト", 4: "第4トリプルリフト" };
+  return layers.filter((layer) => {
+    const name = turning[/lift(\d[ab]?)_active/.exec(layer)?.[1]];
+    return !name || lifts.some((lift) => lift.officialName === name && lift.status === "運行中");
+  });
+}
+
 function MoiwaLiftStatus({ tab, onTabChange }) {
   const [ownTab, setOwnTab] = useState("lifts");
   const activeTab = tab ?? ownTab;
   const setActiveTab = onTabChange ?? setOwnTab;
   const isCourseTab = activeTab === "courses";
-  const items = isCourseTab ? moiwaLiftStatus.courses : moiwaLiftStatus.lifts;
+  const items = isCourseTab ? moiwaLiftStatus.courses : liftsNow("sapporomoiwa", moiwaLiftStatus.lifts);
   const openCount = items.filter((item) => item.status === (isCourseTab ? "開放" : "運行中")).length;
   const summary = openCount > 0
     ? `${openCount}／${items.length} ${isCourseTab ? "項雪道開放" : "座纜車正在運行"}`
@@ -1125,9 +1137,12 @@ const svgProps = (attributes) => Object.fromEntries(Object.entries(attributes).m
 ]));
 function KamuiLiveMap() {
   const { map } = kamuiStatus;
+  // 流動虛線代表纜車運行中；營業時間外拿掉。
+  const turning = anyLiftNow("kamui");
+  const shapes = map.shapes.filter(([, attributes]) => turning || attributes.class !== "kamui-course-map-flow-running");
   return (
     <svg className="kamui-live-map" viewBox={map.viewBox} role="img" aria-label="Kamui Ski Links 官方 Course Map（即時雪道與纜車狀態）">
-      {map.shapes.map(([Tag, attributes], index) => <Tag key={index} {...svgProps(attributes)} />)}
+      {shapes.map(([Tag, attributes], index) => <Tag key={index} {...svgProps(attributes)} />)}
     </svg>
   );
 }
@@ -1136,12 +1151,13 @@ function KamuiLiveMap() {
 const kokusaiMapState = { 運行中: "service", 運行予定: "scheduled", 暫停運行: "suspend", 天候調查中: "suspend" };
 function KokusaiLiveMap() {
   const { map } = kokusaiLiftStatus;
+  const lifts = liftsNow("kokusai", kokusaiLiftStatus.lifts);
   return (
     <span className="kokusai-live-map">
       <img src={mapImage("https://www.sapporo-kokusai.jp/slopes/images/slopemap.png")} alt="札幌國際滑雪場官方 Course Map（即時纜車運行狀態）" />
       <svg viewBox={map.viewBox} aria-hidden="true">
         {map.lifts.map((lift) => {
-          const status = kokusaiLiftStatus.lifts.find((item) => item.officialName === lift.officialName)?.status;
+          const status = lifts.find((item) => item.officialName === lift.officialName)?.status;
           return (
             <g key={lift.officialName} className={`is-${kokusaiMapState[status] ?? "stop"}`}>
               <polyline points={lift.points} />
@@ -1169,7 +1185,8 @@ function SapporoKokusaiLiftStatus({ tab, onTabChange }) {
   const [ownTab, setOwnTab] = useState("lifts");
   const activeTab = tab ?? ownTab;
   const setActiveTab = onTabChange ?? setOwnTab;
-  const openCount = kokusaiLiftStatus.lifts.filter((lift) => lift.status === "運行中").length;
+  const lifts = liftsNow("kokusai", kokusaiLiftStatus.lifts);
+  const openCount = lifts.filter((lift) => lift.status === "運行中").length;
   const statusClass = (status) => status === "運行中" ? "is-open" : status === "運行予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : status === "暫停運行" ? "is-paused" : "";
   const courseStatusClass = (status) => status === "開放中" ? "is-open" : status === "開放予定" ? "is-scheduled" : status === "天候調查中" ? "is-checking" : "";
 
@@ -1211,7 +1228,7 @@ function SapporoKokusaiLiftStatus({ tab, onTabChange }) {
         {[["運行中", "is-open"], ["預定運行", "is-scheduled"], ["天候調查／暫停", "is-checking"], ["停止運行", ""]].map(([label, className]) => <span className={className} key={label}>{label}</span>)}
       </div>
       <ul aria-label="札幌國際滑雪場官方纜車運行狀況">
-        {kokusaiLiftStatus.lifts.map((lift) => (
+        {lifts.map((lift) => (
           <li key={lift.id}>
             <b className="kokusai-lift-number">{lift.id}</b>
             <div>
@@ -1259,6 +1276,7 @@ function TeineLiftStatus() {
   const [activeStatusTab, setActiveStatusTab] = useState("lifts");
   const reportUrl = "https://sapporo-teine.com/snow/gelande-report";
   const zones = ["Highland Zone", "Olympia Zone"];
+  const lifts = liftsNow("teine", teineLiftStatus.lifts);
   const liftGeometry = [
     [284.1, 146.5, 18.9, 261.1, 153.3, 200.7],
     [293.3, 154.7, 127.2, 296, 210.2, 224.4],
@@ -1322,7 +1340,7 @@ function TeineLiftStatus() {
               <img src={`${import.meta.env.BASE_URL}assets/teine-lift-status-map.jpg`} alt="札幌手稻 Highland 與 Olympia Zone 纜車運行狀態位置圖" />
               <svg className="teine-lift-lines" viewBox="0 0 670 870" aria-hidden="true">
                 {liftGeometry.map(([x1, y1, x2, y2, cx, cy], index) => (
-                  <g className={statusClasses[teineLiftStatus.lifts[index].status] ?? "is-stop"} key={teineLiftStatus.lifts[index].id}>
+                  <g className={statusClasses[lifts[index].status] ?? "is-stop"} key={lifts[index].id}>
                     <line x1={x1} y1={y1} x2={x2} y2={y2} />
                     <circle cx={cx} cy={cy} r="16.5" />
                     <text x={cx} y={cy}>{index + 1}</text>
@@ -1335,7 +1353,7 @@ function TeineLiftStatus() {
                 <section key={zone}>
                   <h4>{zone}</h4>
                   <ul>
-                    {teineLiftStatus.lifts.filter((lift) => lift.zone === zone).map((lift) => (
+                    {lifts.filter((lift) => lift.zone === zone).map((lift) => (
                       <li key={lift.id}>
                         <b>{lift.id}</b>
                         <div><strong>{lift.officialName}</strong><small>{lift.detail}</small></div>
@@ -1427,6 +1445,8 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
   const activeTab = tab ?? ownTab;
   const setActiveTab = onTabChange ?? setOwnTab;
   const isLiftTab = activeTab === "lifts";
+  const resort = { "aomori-spring": "aomori", mashike: "shokanbetsu" }[idPrefix] ?? idPrefix;
+  const lifts = data.lifts && liftsNow(resort, data.lifts);
   const statusClass = (status) => ({
     運行中: "is-open", 開放: "is-open", 部分運行: "is-partial", 部分開放: "is-partial",
     觀光運行: "is-scheduled", 營業前: "is-scheduled", 全場營業: "is-open", 請洽官方: "is-scheduled",
@@ -1478,7 +1498,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         <div className="teine-lift-zones nanae-status-list" id={`${idPrefix}-lift-panel`} role="tabpanel">
           {liftLegend}
           <ul aria-label={`${label}官方纜車運行狀況`}>
-            {data.lifts.map((lift, index) => (
+            {lifts.map((lift, index) => (
               <li key={lift.officialName}>
                 <b>{lift.id ?? index + 1}</b>
                 <div>
@@ -1558,7 +1578,7 @@ function FuranoStatusLinks() {
 function BankeiStatusTabs() {
   const [activeTab, setActiveTab] = useState("lifts");
   const isLiftTab = activeTab === "lifts";
-  const items = isLiftTab ? bankeiStatus.lifts : bankeiStatus.courses;
+  const items = isLiftTab ? liftsNow("bankei", bankeiStatus.lifts) : bankeiStatus.courses;
 
   return (
     <div className="bankei-live-status">
@@ -1622,9 +1642,12 @@ function ZaoLiftLine({ status }) {
 }
 
 function ZaoLiveMap() {
+  // 營業時間外，官網圖上的綠色（運行中，_03）纜車換成灰色（停駛，_01）。
+  const turning = anyLiftNow("zao");
+  const layers = turning ? zaoMapLayers : zaoMapLayers.map((file) => file.replace(/^(lift\/.+)_03\.gif$/, "$1_01.gif"));
   return (
     <span className="zao-lift-map-canvas">
-      {zaoMapLayers.map((file, index) => (
+      {layers.map((file, index) => (
         <img
           key={file}
           src={mapImage(`${zaoMapBase}${file}`)}
@@ -1991,7 +2014,7 @@ function ResortDetail() {
                     {["pc", "sp"].map((device) => (
                       <span key={device} className={`moiwa-live-map-${device}`}>
                         <img loading="lazy" src={mapImage(moiwaLiftStatus.map[device].background)} alt="札幌藻岩山滑雪場官方北斜面雪道圖（即時雪道與纜車狀態）" />
-                        {moiwaLiftStatus.map[device].layers.map((layer) => <img loading="lazy" key={layer} src={layer} alt="" aria-hidden="true" />)}
+                        {moiwaLayersNow(moiwaLiftStatus.map[device].layers).map((layer) => <img loading="lazy" key={layer} src={layer} alt="" aria-hidden="true" />)}
                       </span>
                     ))}
                   </span>

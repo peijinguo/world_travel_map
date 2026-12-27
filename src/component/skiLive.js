@@ -121,6 +121,37 @@ export function crowd(now = new Date()) {
   return { level, word: level > 0.65 ? "多" : level > 0.35 ? "普通" : "少" };
 }
 
+const counted = (resort, lift) => RUNNING.test(lift.status) || (resort === "asari" && /\d:\d\d/.test(lift.officialStatus));
+
+// When a lift the feed counts as running turns today: [from, to] in JST hours.
+const spanOf = (resort, feed, lift, jst) => span(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours ?? lift.detail,
+  [feed.hours[0], feed.night?.(jst) ?? feed.hours[1]]);
+
+// The feed's lifts as of now, for the status tables: one the official page
+// marks as running reads "9:00 開始" before its hours and "已收班" after them.
+export function liftsNow(resort, lifts, now = new Date()) {
+  const feed = FEEDS[resort];
+  if (!feed) return lifts;
+  const jst = japanTime(now);
+  const time = hour(jst);
+  return lifts.map((lift) => {
+    if (!counted(resort, lift)) return lift;
+    const [from, to] = spanOf(resort, feed, lift, jst);
+    if (from >= to || (time >= from && time < to)) return lift;
+    const status = time < from ? `${clock(from)} 開始` : "已收班";
+    // Asari and Zao are read by their official wording, so that changes too.
+    if (resort === "asari") return { ...lift, officialStatus: status };
+    if (resort === "zao") return { ...lift, status, officialStatus: "運休中" };
+    return { ...lift, status, mark: "" };
+  });
+}
+
+// Whether any lift of the resort is turning now, for the official live maps.
+export function anyLiftNow(resort, now = new Date()) {
+  const feed = FEEDS[resort];
+  return liftsNow(resort, feed.data.lifts, now).some((lift) => counted(resort, lift));
+}
+
 // lifts: the 3D map's lift names. Returns which of them are turning, and a test
 // for whether a run may have skiers on it.
 export function liveHill(resort, lifts, now = new Date()) {
@@ -131,7 +162,6 @@ export function liveHill(resort, lifts, now = new Date()) {
   if (!feed.keeps && !fresh(data.updatedAt, now)) return { ...closed, state: "stale", updatedAt: data.updatedAt };
   const jst = japanTime(now);
   const time = hour(jst);
-  const hours = [feed.hours[0], feed.night?.(jst) ?? feed.hours[1]];
   const running = new Set();
   let carrying = false;
   // For lifts the feed counts as running but whose hours are not now.
@@ -141,8 +171,8 @@ export function liveHill(resort, lifts, now = new Date()) {
     const wanted = [feed.lifts[name]].flat();
     const on = data.lifts.filter((lift) => {
       if (!wanted.includes(lift.officialName)) return false;
-      if (!RUNNING.test(lift.status) && !(resort === "asari" && /\d:\d\d/.test(lift.officialStatus))) return false;
-      const [from, to] = span(resort === "asari" ? lift.officialStatus : feed.ownHours === false ? "" : lift.hours, hours);
+      if (!counted(resort, lift)) return false;
+      const [from, to] = spanOf(resort, feed, lift, jst);
       // Asari writes "10:00-10:00" for a lift that will not turn.
       if (from >= to) return false;
       if (time < from) opens = Math.min(opens ?? from, from);
