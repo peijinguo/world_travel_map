@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-moiwa-lift-status.mjs 自動產生，請勿手動修改。
 export const moiwaLiftStatus = {
-  "updatedAt": "2026/12/27 08:30",
+  "updatedAt": "2026/12/27 08:54",
   "sourceUrl": "https://sapporo-moiwa.jp/skiareainformation/#course-guide",
   "lifts": [
     {
@@ -47,27 +47,27 @@ export const moiwaLiftStatus = {
   "courses": [
     {
       "officialName": "1うさぎ平コース",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "2ダイナミックコース 上部",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "2ダイナミックコース 下部",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "3クリスタルコース",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "4パノラマコース 上部",
@@ -77,9 +77,9 @@ export const moiwaLiftStatus = {
     },
     {
       "officialName": "4パノラマコース 下部",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "5ファミリーゲレンデ",
@@ -95,39 +95,39 @@ export const moiwaLiftStatus = {
     },
     {
       "officialName": "7連絡路コース",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "8観光道路コースA",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "8観光道路コースB",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "9からまつコースA",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "9からまつコースB",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "10林間コース",
-      "mark": "×",
-      "status": "關閉",
-      "officialStatus": "CLOSE"
+      "mark": "○",
+      "status": "開放",
+      "officialStatus": "滑走可"
     },
     {
       "officialName": "11Fun×Fun SQUARE",
@@ -140,21 +140,21 @@ export const moiwaLiftStatus = {
     "pc": {
       "background": "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/skiareainformation/img_area_bg_pc.jpg",
       "layers": [
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course1_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course2upper_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course2lower_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course3_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course1_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course2upper_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course2lower_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course3_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course4upper_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course4lower_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course4lower_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course5_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course6_open.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course7_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course8a_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course8b_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9a_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9b_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9lower_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course10_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course7_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course8a_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course8b_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9a_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9b_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course9lower_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/pc/course10_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift1b_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift1a_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift2_active.gif",
@@ -165,21 +165,21 @@ export const moiwaLiftStatus = {
     "sp": {
       "background": "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/skiareainformation/img_area_bg_sp.jpg",
       "layers": [
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course1_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course2upper_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course2lower_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course3_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course1_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course2upper_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course2lower_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course3_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course4upper_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course4lower_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course4lower_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course5_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course6_open.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course7_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course8a_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course8b_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9a_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9b_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9lower_close.png",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course10_close.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course7_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course8a_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course8b_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9a_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9b_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course9lower_open.png",
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/course-acrive-image2526/sp/course10_open.png",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift1b_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift1a_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift2_active.gif",
