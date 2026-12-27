@@ -468,7 +468,12 @@ export function subscribeMapMarkerOffsets(onData, onError) {
     if (stopped) return;
     unsubscribe = onSnapshot(
       ref,
-      (snapshot) => onData(snapshot.exists() ? snapshot.data().offsets ?? {} : {}),
+      (snapshot) => {
+        // Offline with nothing cached, Firestore reports "no document". That
+        // is not an empty layout: keep the positions this device already has.
+        if (!snapshot.exists() && snapshot.metadata.fromCache) return;
+        onData(snapshot.exists() ? snapshot.data().offsets ?? {} : {});
+      },
       onError,
     );
   });
