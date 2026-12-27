@@ -203,10 +203,6 @@ export const skidayCameras = {
   "Canmore Ski Village": {
     "frames": [
       {
-        "time": 1798266397,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261226152637.jpg"
-      },
-      {
         "time": 1798267297,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261226154137.jpg"
       },
@@ -581,6 +577,14 @@ export const skidayCameras = {
       {
         "time": 1798351014,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261227145654.jpg"
+      },
+      {
+        "time": 1798351922,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261227151202.jpg"
+      },
+      {
+        "time": 1798352812,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261227152652.jpg"
       }
     ]
   }
