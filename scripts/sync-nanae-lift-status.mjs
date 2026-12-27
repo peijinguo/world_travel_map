@@ -39,18 +39,6 @@ function rowsBetween(html, startTitle, endTitle) {
 }
 
 function extractStatus(html) {
-  const lifts = rowsBetween(html, "リフト運行状況", "コースオープン状況").map(([name, hours, mark, note]) => {
-    // 「観光ゴンドラ運行中」= 只開放觀光搭乘，不能帶雪具上山滑雪。
-    const sightseeingOnly = mark === "○" && /観光/.test(note);
-    return {
-      officialName: name,
-      name: liftNames[name] ?? name,
-      hours,
-      officialStatus: mark,
-      status: sightseeingOnly ? "觀光運行" : statusNames.lift[mark] ?? mark,
-      note: sightseeingOnly ? "僅限觀光搭乘，不可攜帶雪具" : note,
-    };
-  });
   const courses = rowsBetween(html, "コースオープン状況").map(([title, level, mark, note]) => {
     const [, id = "", name = title] = title.match(/^([A-Z])\s*(.+)$/) ?? [];
     return {
@@ -60,6 +48,22 @@ function extractStatus(html) {
       officialStatus: mark,
       status: statusNames.course[mark] ?? mark,
       note,
+    };
+  });
+  // E しらかば、G チャレンジ、H とどまつ 從纜車山頂站出發。
+  const summitOpen = courses.some((course) => ["E", "G", "H"].includes(course.id) && course.officialStatus !== "×");
+  const lifts = rowsBetween(html, "リフト運行状況", "コースオープン状況").map(([name, hours, mark, note]) => {
+    // 備考提到「観光」不一定代表不能滑：雪季中的「観光ゴンドラ最終14:30」只是
+    // 觀光客的末班時間。山頂下來的雪道都沒開（或官網寫明僅限觀光）才算只供觀光。
+    const sightseeingOnly = mark === "○" && /観光/.test(note) && (!summitOpen || /のみ|限定|専用/.test(note));
+    const lastSightseeing = note.match(/^観光ゴンドラ最終\s*(\d{1,2}:\d{2})$/);
+    return {
+      officialName: name,
+      name: liftNames[name] ?? name,
+      hours,
+      officialStatus: mark,
+      status: sightseeingOnly ? "觀光運行" : statusNames.lift[mark] ?? mark,
+      note: sightseeingOnly ? "僅限觀光搭乘，不可攜帶雪具" : lastSightseeing ? `觀光搭乘末班 ${lastSightseeing[1]}` : note,
     };
   });
   if (lifts.length < 1) throw new Error("官網纜車資料為空");
