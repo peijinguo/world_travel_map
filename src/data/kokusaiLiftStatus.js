@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/27 09:00",
+  "syncedAt": "2026/12/27 09:30",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -92,8 +92,8 @@ export const kokusaiLiftStatus = {
       "name": "Meruhen Quad Lift",
       "type": "4 人座",
       "distance": "1,300 m",
-      "hours": "10:00～17:00",
-      "status": "運行予定"
+      "hours": "9:20～17:00",
+      "status": "運行中"
     },
     {
       "id": 3,
