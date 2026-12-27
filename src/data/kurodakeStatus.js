@@ -7,7 +7,7 @@ export const kurodakeStatus = {
     {
       "officialName": "黒岳ロープウェイ（山麓 ⇄ 5 合目）",
       "name": "黑岳纜車 Ropeway",
-      "hours": "",
+      "hours": "8:00～16:00(上り最終15:20)",
       "officialStatus": "運行 OPEN",
       "status": "運行中",
       "note": ""
@@ -15,7 +15,7 @@ export const kurodakeStatus = {
     {
       "officialName": "黒岳リフト（5 合目 ⇄ 7 合目）",
       "name": "黑岳吊椅 Lift",
-      "hours": "",
+      "hours": "9:00～15:20",
       "officialStatus": "運行 OPEN",
       "status": "運行中",
       "note": ""
