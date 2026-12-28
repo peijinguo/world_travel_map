@@ -33,7 +33,7 @@ export const zaoLiftStatuses = [
     "name": "温泉第１ペア",
     "officialStatus": "準備中",
     "openTime": "08:30",
-    "closeTime": "16:30"
+    "closeTime": "21:00"
   },
   {
     "number": 6,
