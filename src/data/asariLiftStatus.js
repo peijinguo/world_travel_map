@@ -1,14 +1,14 @@
 // 此檔案由 scripts/sync-asari-lift-status.mjs 自動產生，請勿手動修改。
 export const asariLiftStatus = {
-  "updatedAt": "2026.12.27 11:00",
+  "updatedAt": "2026.12.28 11:00",
   "lifts": [
     {
       "officialName": "パープルリフト",
-      "officialStatus": "9:30-16:20"
+      "officialStatus": "9:30-15:20"
     },
     {
       "officialName": "グリーンリフト",
-      "officialStatus": "9:00-16:30"
+      "officialStatus": "9:00-15:30"
     },
     {
       "officialName": "レッドリフト",
@@ -16,7 +16,7 @@ export const asariLiftStatus = {
     },
     {
       "officialName": "イエローリフト",
-      "officialStatus": "9:00-16:45"
+      "officialStatus": "Close"
     },
     {
       "officialName": "わくわくエスカレーター",
