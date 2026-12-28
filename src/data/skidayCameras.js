@@ -3,10 +3,6 @@ export const skidayCameras = {
   "比布滑雪場": {
     "frames": [
       {
-        "time": 1798363840,
-        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798363840.jpg"
-      },
-      {
         "time": 1798365646,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798365646.jpg"
       },
@@ -193,6 +189,10 @@ export const skidayCameras = {
       {
         "time": 1798448444,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798448444.jpg"
+      },
+      {
+        "time": 1798450252,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/qEjydhpmHkCaDq8gTRLW/1798450252.jpg"
       }
     ]
   },
