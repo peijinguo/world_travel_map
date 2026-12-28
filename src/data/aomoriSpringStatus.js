@@ -1,9 +1,9 @@
 // 此檔案由 scripts/sync-aomori-spring-status.mjs 自動產生，請勿手動修改。
 export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
-  "updatedAt": "12/28 17:11",
+  "updatedAt": "12/29 8:28",
   "temperature": "-4",
-  "snowDepth": "30",
+  "snowDepth": "50",
   "lifts": [
     {
       "id": 1,
@@ -67,7 +67,7 @@ export const aomoriSpringStatus = {
       "id": 5,
       "officialName": "ファミリーコース",
       "level": "初級",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": 6,
@@ -169,7 +169,7 @@ export const aomoriSpringStatus = {
       "id": 22,
       "officialName": "スカイライン",
       "level": "初級",
-      "status": "開放"
+      "status": "關閉"
     }
   ]
 };

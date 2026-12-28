@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-28T23:16:17.373Z",
+  "fetchedAt": "2026-12-28T23:31:17.221Z",
   "depths": {
     "sapporo/0": {
       "top": 200,
@@ -66,9 +66,9 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "sapporo/3": {
-      "top": 75,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/28 17:56",
+      "updatedAt": "12/29 08:21",
       "source": "Sapporo Moiwayama",
       "url": "https://sapporo-moiwa.jp/"
     },
@@ -108,70 +108,70 @@ export const snowDepths = {
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
     "yamanouchi/0": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/1": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/2": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/3": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/4": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/5": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/6": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/7": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/8": {
-      "top": 30,
+      "top": 40,
       "bottom": null,
-      "updatedAt": "12/28",
+      "updatedAt": "12/29",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "ajigasawa/0": {
-      "top": 30,
+      "top": 50,
       "bottom": null,
       "updatedAt": null,
       "source": "青森スプリング",
