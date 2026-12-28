@@ -1,18 +1,18 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "12月28日",
-  "updatedAt": "12/28 7:45",
+  "date": "12月29日",
+  "updatedAt": "12/29 7:45",
   "open": true,
   "weather": {
-    "kind": "cloud",
-    "label": "陰",
-    "temperature": "-6℃",
-    "wind": "0m",
+    "kind": "sun",
+    "label": "晴",
+    "temperature": "-8℃",
+    "wind": "3m",
     "snowDepth": "55cm",
     "snowQuality": "乾燥雪"
   },
-  "summary": "氣溫 -6℃ · 風速 0m · 積雪 55cm · 雪質 乾燥雪",
+  "summary": "氣溫 -8℃ · 風速 3m · 積雪 55cm · 雪質 乾燥雪",
   "comment": "",
   "lifts": [
     {
