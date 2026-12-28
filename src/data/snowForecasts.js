@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-forecasts.mjs 自動產生，請勿手動修改。
 export const snowForecasts = {
-  "fetchedAt": "2026-12-28T12:01:41.195Z",
+  "fetchedAt": "2026-12-28T21:11:07.057Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
     "hakodate/0": "HakodateNanae",
@@ -60,30 +60,14 @@ export const snowForecasts = {
     "HakodateNanae": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/HakodateNanae/6day/mid",
       "elevation": 602,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 12,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 16,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 2
-        },
         {
           "date": "2026-12-29",
           "part": 0,
@@ -97,64 +81,64 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -8,
-          "wind": 30,
-          "snowfall": 1
+          "wind": 25,
+          "snowfall": 2
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -10,
-          "wind": 25,
-          "snowfall": 5
+          "wind": 20,
+          "snowfall": 7
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "にわか雪",
           "temperature": -10,
-          "wind": 30,
-          "snowfall": 1
+          "wind": 35,
+          "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "晴れる",
-          "temperature": -9,
+          "weather": "にわか雪",
+          "temperature": -10,
           "wind": 35,
           "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
-          "temperature": -8,
-          "wind": 15,
+          "weather": "にわか雪",
+          "temperature": -7,
+          "wind": 20,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -2,
+          "temperature": -3,
           "wind": 20,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
           "temperature": -1,
-          "wind": 30,
-          "snowfall": 3
+          "wind": 25,
+          "snowfall": 4
         },
         {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
           "temperature": 0,
-          "wind": 15,
-          "snowfall": 2
+          "wind": 5,
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
@@ -162,39 +146,39 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -1,
           "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -3,
-          "wind": 30,
           "snowfall": 2
         },
         {
           "date": "2027-01-01",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 60,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-01",
           "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 50,
-          "snowfall": 5
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 45,
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "にわか雪",
-          "temperature": -12,
+          "weather": "小雪",
+          "temperature": -11,
           "wind": 45,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -12,
+          "temperature": -11,
           "wind": 40,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -202,63 +186,87 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -12,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 35,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 35,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -7,
-        "wind": 5,
-        "snowfall": 3
+        "temperature": -8,
+        "minTemperature": -10,
+        "wind": 20,
+        "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
+          "date": "2026-12-29",
+          "snowfall": 10,
           "min": -11,
-          "max": -6,
+          "max": -8,
           "wind": 25,
           "weather": "小雪"
         },
         {
-          "date": "2026-12-29",
-          "snowfall": 7,
-          "min": -11,
-          "max": -8,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-30",
-          "snowfall": 1,
+          "snowfall": 0,
           "min": -12,
-          "max": -8,
+          "max": -7,
           "wind": 35,
           "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 5,
-          "min": -4,
+          "snowfall": 9,
+          "min": -5,
           "max": 0,
-          "wind": 30,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 8,
+          "snowfall": 6,
           "min": -13,
           "max": -1,
-          "wind": 50,
+          "wind": 60,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 11,
+          "snowfall": 12,
           "min": -13,
-          "max": -12,
+          "max": -11,
           "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 4,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
           "weather": "にわか雪"
         }
       ]
@@ -266,36 +274,20 @@ export const snowForecasts = {
     "Greenpia-Onuma": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Greenpia-Onuma/6day/mid",
       "elevation": 312,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
         "fresh": 18,
-        "lastSnow": "27 Dec 2026"
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 3
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -5,
-          "wind": 15,
+          "temperature": -6,
+          "wind": 10,
           "snowfall": 1
         },
         {
@@ -303,16 +295,16 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -6,
-          "wind": 20,
+          "wind": 15,
           "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 15,
-          "snowfall": 5
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 7
         },
         {
           "date": "2026-12-30",
@@ -333,8 +325,8 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
-          "temperature": -8,
+          "weather": "にわか雪",
+          "temperature": -6,
           "wind": 5,
           "snowfall": 0
         },
@@ -342,16 +334,16 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": 0,
+          "temperature": -1,
           "wind": 10,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
           "temperature": 0,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 4
         },
         {
@@ -359,32 +351,32 @@ export const snowForecasts = {
           "part": 2,
           "weather": "小雪",
           "temperature": 1,
-          "wind": 5,
+          "wind": 0,
           "snowfall": 4
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
-          "temperature": 1,
+          "temperature": 0,
           "wind": 10,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "小雪",
-          "temperature": -1,
-          "wind": 25,
-          "snowfall": 2
+          "temperature": -3,
+          "wind": 45,
+          "snowfall": 1
         },
         {
           "date": "2027-01-01",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -8,
-          "wind": 40,
-          "snowfall": 7
+          "wind": 35,
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -392,116 +384,124 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -9,
           "wind": 35,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 25,
+          "temperature": -9,
+          "wind": 30,
           "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 20,
+          "temperature": -10,
+          "wind": 15,
           "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -4,
-        "minTemperature": -5,
-        "wind": 5,
-        "snowfall": 2
+        "temperature": -6,
+        "minTemperature": -7,
+        "wind": 10,
+        "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -9,
-          "max": -4,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 7,
+          "snowfall": 9,
           "min": -9,
-          "max": -5,
-          "wind": 20,
+          "max": -6,
+          "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 1,
           "min": -11,
-          "max": -7,
+          "max": -6,
           "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 9,
+          "snowfall": 10,
           "min": -3,
           "max": 1,
-          "wind": 15,
+          "wind": 10,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 10,
+          "snowfall": 7,
           "min": -11,
-          "max": 1,
-          "wind": 40,
+          "max": 0,
+          "wind": 45,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 13,
+          "snowfall": 14,
           "min": -11,
           "max": -9,
           "wind": 35,
           "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 6,
+          "min": -10,
+          "max": -7,
+          "wind": 25,
+          "weather": "にわか雪"
         }
       ]
     },
     "Niseko": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko/6day/mid",
       "elevation": 706,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 220,
         "bottom": 80,
-        "fresh": 36,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 33,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 10
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -10,
-          "wind": 15,
+          "wind": 20,
           "snowfall": 4
         },
         {
@@ -517,16 +517,16 @@ export const snowForecasts = {
           "part": 2,
           "weather": "少量の雪",
           "temperature": -11,
-          "wind": 30,
-          "snowfall": 7
+          "wind": 25,
+          "snowfall": 8
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 2
+          "temperature": -12,
+          "wind": 35,
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
@@ -534,31 +534,31 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -11,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 10,
+          "temperature": -9,
+          "wind": 15,
           "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 25,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
           "temperature": -3,
-          "wind": 25,
-          "snowfall": 2
+          "wind": 20,
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
@@ -566,31 +566,31 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -2,
           "wind": 10,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
           "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
+          "wind": 5,
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -4,
+          "temperature": -3,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 9
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -9,
+          "temperature": -10,
           "wind": 45,
-          "snowfall": 18
+          "snowfall": 24
         },
         {
           "date": "2027-01-02",
@@ -606,7 +606,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -13,
           "wind": 35,
-          "snowfall": 5
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -614,44 +614,60 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -13,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 25,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -9,
-        "minTemperature": -11,
-        "wind": 10,
-        "snowfall": 1
+        "temperature": -10,
+        "minTemperature": -10,
+        "wind": 20,
+        "snowfall": 4
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 11,
-          "min": -11,
-          "max": -9,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 14,
+          "snowfall": 15,
           "min": -12,
           "max": -10,
-          "wind": 30,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 5,
-          "min": -13,
-          "max": -10,
-          "wind": 30,
+          "snowfall": 3,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 7,
           "min": -7,
           "max": -2,
           "wind": 25,
@@ -659,7 +675,7 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 28,
+          "snowfall": 37,
           "min": -14,
           "max": -2,
           "wind": 45,
@@ -668,268 +684,54 @@ export const snowForecasts = {
         {
           "date": "2027-01-02",
           "snowfall": 18,
-          "min": -14,
+          "min": -13,
           "max": -13,
           "wind": 40,
           "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -12,
+          "max": -11,
+          "wind": 30,
+          "weather": "小雪"
         }
       ]
     },
     "NisekoHigashiyama": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/NisekoHigashiyama/6day/mid",
       "elevation": 725,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 33,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 30,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 10
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -10,
           "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 25,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 7
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 7
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 45,
-          "snowfall": 17
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -13,
-          "wind": 40,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -13,
-          "wind": 35,
           "snowfall": 4
         },
         {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -13,
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
           "wind": 25,
-          "snowfall": 6
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -9,
-        "minTemperature": -11,
-        "wind": 10,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 11,
-          "min": -11,
-          "max": -9,
-          "wind": 20,
-          "weather": "小雪"
+          "snowfall": 3
         },
         {
           "date": "2026-12-29",
-          "snowfall": 13,
-          "min": -12,
-          "max": -10,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 3,
-          "min": -13,
-          "max": -10,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -7,
-          "max": -2,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 27,
-          "min": -14,
-          "max": -2,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 16,
-          "min": -14,
-          "max": -13,
-          "wind": 40,
-          "weather": "少量の雪"
-        }
-      ]
-    },
-    "NisekoAnnpuriKokusai": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/NisekoAnnpuriKokusai/6day/mid",
-      "elevation": 778,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 33,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -11,
-          "wind": 20,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
           "wind": 25,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -12,
-          "wind": 30,
           "snowfall": 7
         },
         {
@@ -938,31 +740,31 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -12,
           "wind": 35,
-          "snowfall": 2
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 1,
           "weather": "小雪",
           "temperature": -11,
-          "wind": 35,
+          "wind": 30,
           "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -10,
+          "temperature": -9,
           "wind": 15,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -4,
-          "wind": 30,
-          "snowfall": 1
+          "temperature": -5,
+          "wind": 25,
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
@@ -970,7 +772,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -3,
           "wind": 25,
-          "snowfall": 2
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
@@ -978,221 +780,15 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -2,
           "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 30,
-          "snowfall": 7
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 45,
-          "snowfall": 17
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -13,
-          "wind": 45,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -14,
-          "wind": 40,
           "snowfall": 4
         },
         {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 30,
-          "snowfall": 6
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -9,
-        "minTemperature": -11,
-        "wind": 10,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 11,
-          "min": -11,
-          "max": -9,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 13,
-          "min": -12,
-          "max": -10,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 3,
-          "min": -13,
-          "max": -10,
-          "wind": 35,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -7,
-          "max": -2,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
           "date": "2027-01-01",
-          "snowfall": 27,
-          "min": -14,
-          "max": -3,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 15,
-          "min": -14,
-          "max": -13,
-          "wind": 45,
-          "weather": "少量の雪"
-        }
-      ]
-    },
-    "Niseko-Hanazono-Resort": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Hanazono-Resort/6day/mid",
-      "elevation": 674,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 38,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 15,
-          "snowfall": 11
-        },
-        {
-          "date": "2026-12-29",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 15,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 7
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
           "weather": "小雪",
           "temperature": -2,
           "wind": 5,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
@@ -1200,15 +796,15 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -4,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 9
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -9,
+          "temperature": -10,
           "wind": 45,
-          "snowfall": 18
+          "snowfall": 23
         },
         {
           "date": "2027-01-02",
@@ -1224,7 +820,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -13,
           "wind": 35,
-          "snowfall": 5
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -1232,44 +828,60 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -13,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -8,
-        "minTemperature": -10,
-        "wind": 10,
-        "snowfall": 1
+        "temperature": -10,
+        "minTemperature": -11,
+        "wind": 20,
+        "snowfall": 4
       },
       "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 12,
-          "min": -11,
-          "max": -8,
-          "wind": 15,
-          "weather": "小雪"
-        },
         {
           "date": "2026-12-29",
           "snowfall": 14,
           "min": -12,
-          "max": -9,
-          "wind": 30,
+          "max": -10,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 3,
-          "min": -13,
-          "max": -10,
-          "wind": 30,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 5,
+          "snowfall": 7,
           "min": -7,
           "max": -2,
           "wind": 25,
@@ -1277,8 +889,8 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 28,
-          "min": -13,
+          "snowfall": 36,
+          "min": -14,
           "max": -2,
           "wind": 45,
           "weather": "小雪"
@@ -1290,87 +902,301 @@ export const snowForecasts = {
           "max": -13,
           "wind": 40,
           "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -12,
+          "max": -11,
+          "wind": 30,
+          "weather": "小雪"
         }
       ]
     },
-    "Niseko-Moiwa": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Moiwa/6day/mid",
-      "elevation": 565,
-      "issuedAt": "2 pm 28 Dec 2026",
+    "NisekoAnnpuriKokusai": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/NisekoAnnpuriKokusai/6day/mid",
+      "elevation": 778,
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 32,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 29,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 15,
-          "snowfall": 9
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -8,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
+          "temperature": -10,
           "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 25,
           "snowfall": 3
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -10,
+          "temperature": -11,
           "wind": 25,
-          "snowfall": 6
+          "snowfall": 7
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 30,
-          "snowfall": 2
+          "temperature": -12,
+          "wind": 35,
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 1,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 30,
+          "temperature": -11,
+          "wind": 35,
           "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 0
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 0,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 5,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -4,
+          "wind": 30,
+          "snowfall": 10
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -11,
+          "wind": 50,
+          "snowfall": 23
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -14,
+          "wind": 40,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -14,
+          "wind": 35,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -14,
+          "wind": 25,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 4
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -10,
+        "minTemperature": -11,
+        "wind": 20,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 14,
+          "min": -13,
+          "max": -10,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 7,
+          "min": -7,
+          "max": -2,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 37,
+          "min": -14,
+          "max": -3,
+          "wind": 50,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 17,
+          "min": -14,
+          "max": -14,
+          "wind": 40,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -13,
+          "max": -11,
+          "wind": 30,
+          "weather": "小雪"
+        }
+      ]
+    },
+    "Niseko-Hanazono-Resort": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Hanazono-Resort/6day/mid",
+      "elevation": 674,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 34,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 8
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
           "weather": "小雪",
           "temperature": -3,
           "wind": 20,
@@ -1378,10 +1204,216 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -3,
+          "wind": 25,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -10,
+          "wind": 45,
+          "snowfall": 24
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 35,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -13,
+          "wind": 35,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 25,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 30,
+          "snowfall": 4
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -10,
+        "minTemperature": -10,
+        "wind": 20,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 15,
+          "min": -12,
+          "max": -10,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -12,
+          "max": -9,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 6,
+          "min": -6,
+          "max": -2,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 37,
+          "min": -13,
+          "max": -2,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 18,
+          "min": -13,
+          "max": -13,
+          "wind": 35,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -12,
+          "max": -10,
+          "wind": 30,
+          "weather": "小雪"
+        }
+      ]
+    },
+    "Niseko-Moiwa": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Niseko-Moiwa/6day/mid",
+      "elevation": 565,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 27,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 7
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 20,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
           "temperature": -2,
-          "wind": 20,
+          "wind": 15,
           "snowfall": 1
         },
         {
@@ -1397,7 +1429,7 @@ export const snowForecasts = {
           "part": 0,
           "weather": "小雪",
           "temperature": -1,
-          "wind": 10,
+          "wind": 5,
           "snowfall": 3
         },
         {
@@ -1405,16 +1437,16 @@ export const snowForecasts = {
           "part": 1,
           "weather": "少量の雪",
           "temperature": -3,
-          "wind": 25,
-          "snowfall": 6
+          "wind": 30,
+          "snowfall": 8
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -8,
+          "temperature": -9,
           "wind": 40,
-          "snowfall": 16
+          "snowfall": 22
         },
         {
           "date": "2027-01-02",
@@ -1429,7 +1461,7 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -12,
-          "wind": 35,
+          "wind": 30,
           "snowfall": 4
         },
         {
@@ -1437,45 +1469,61 @@ export const snowForecasts = {
           "part": 2,
           "weather": "少量の雪",
           "temperature": -12,
+          "wind": 20,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
           "wind": 25,
-          "snowfall": 6
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 3
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -8,
-        "minTemperature": -10,
-        "wind": 10,
-        "snowfall": 1
+        "temperature": -9,
+        "minTemperature": -9,
+        "wind": 15,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 10,
-          "min": -10,
-          "max": -8,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 12,
+          "snowfall": 13,
           "min": -11,
-          "max": -8,
-          "wind": 25,
+          "max": -9,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 3,
-          "min": -12,
-          "max": -10,
+          "min": -11,
+          "max": -9,
           "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 5,
+          "snowfall": 6,
           "min": -6,
           "max": -1,
           "wind": 20,
@@ -1483,7 +1531,7 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 25,
+          "snowfall": 33,
           "min": -12,
           "max": -1,
           "wind": 40,
@@ -1491,55 +1539,47 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-02",
-          "snowfall": 15,
-          "min": -13,
+          "snowfall": 17,
+          "min": -12,
           "max": -12,
           "wind": 35,
           "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -11,
+          "max": -10,
+          "wind": 25,
+          "weather": "小雪"
         }
       ]
     },
     "OtaruTenguyama": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OtaruTenguyama/6day/mid",
       "elevation": 344,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 34,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 25,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 7
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -6,
+          "temperature": -7,
           "wind": 20,
-          "snowfall": 2
+          "snowfall": 3
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 25,
+          "wind": 30,
           "snowfall": 3
         },
         {
@@ -1547,8 +1587,8 @@ export const snowForecasts = {
           "part": 2,
           "weather": "少量の雪",
           "temperature": -8,
-          "wind": 35,
-          "snowfall": 6
+          "wind": 30,
+          "snowfall": 5
         },
         {
           "date": "2026-12-30",
@@ -1578,7 +1618,7 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -1,
+          "temperature": -2,
           "wind": 15,
           "snowfall": 0
         },
@@ -1594,7 +1634,7 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 1,
+          "temperature": 0,
           "wind": 5,
           "snowfall": 2
         },
@@ -1603,7 +1643,7 @@ export const snowForecasts = {
           "part": 0,
           "weather": "小雪",
           "temperature": 0,
-          "wind": 10,
+          "wind": 5,
           "snowfall": 2
         },
         {
@@ -1611,23 +1651,23 @@ export const snowForecasts = {
           "part": 1,
           "weather": "少量の雪",
           "temperature": -1,
-          "wind": 30,
-          "snowfall": 7
+          "wind": 20,
+          "snowfall": 6
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
           "temperature": -6,
-          "wind": 45,
-          "snowfall": 14
+          "wind": 50,
+          "snowfall": 16
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 40,
+          "wind": 35,
           "snowfall": 3
         },
         {
@@ -1636,39 +1676,55 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -9,
           "wind": 35,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -10,
+          "temperature": -9,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 35,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 35,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -8,
-        "wind": 10,
-        "snowfall": 1
+        "temperature": -7,
+        "minTemperature": -7,
+        "wind": 20,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 8,
-          "min": -8,
-          "max": -6,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
           "snowfall": 11,
-          "min": -8,
-          "max": -6,
-          "wind": 35,
+          "min": -9,
+          "max": -7,
+          "wind": 30,
           "weather": "小雪"
         },
         {
@@ -1683,16 +1739,16 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "snowfall": 2,
           "min": -5,
-          "max": 1,
+          "max": 0,
           "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 23,
+          "snowfall": 24,
           "min": -10,
           "max": 0,
-          "wind": 45,
+          "wind": 50,
           "weather": "小雪"
         },
         {
@@ -1700,7 +1756,15 @@ export const snowForecasts = {
           "snowfall": 13,
           "min": -10,
           "max": -9,
-          "wind": 40,
+          "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -9,
+          "max": -7,
+          "wind": 35,
           "weather": "小雪"
         }
       ]
@@ -1708,41 +1772,17 @@ export const snowForecasts = {
     "AsarigawaOnsen": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/AsarigawaOnsen/6day/mid",
       "elevation": 285,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 34,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 30,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 20,
-          "snowfall": 7
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 20,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
           "weather": "小雪",
           "temperature": -6,
           "wind": 20,
@@ -1750,10 +1790,18 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -8,
-          "wind": 30,
+          "wind": 25,
           "snowfall": 6
         },
         {
@@ -1778,13 +1826,13 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -7,
           "wind": 15,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -1,
+          "temperature": -2,
           "wind": 15,
           "snowfall": 0
         },
@@ -1800,7 +1848,7 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 1,
+          "temperature": 0,
           "wind": 5,
           "snowfall": 2
         },
@@ -1808,8 +1856,8 @@ export const snowForecasts = {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
-          "temperature": 1,
-          "wind": 10,
+          "temperature": 0,
+          "wind": 5,
           "snowfall": 2
         },
         {
@@ -1817,7 +1865,7 @@ export const snowForecasts = {
           "part": 1,
           "weather": "少量の雪",
           "temperature": 0,
-          "wind": 30,
+          "wind": 20,
           "snowfall": 6
         },
         {
@@ -1825,8 +1873,8 @@ export const snowForecasts = {
           "part": 2,
           "weather": "豪雪",
           "temperature": -6,
-          "wind": 45,
-          "snowfall": 14
+          "wind": 50,
+          "snowfall": 16
         },
         {
           "date": "2027-01-02",
@@ -1842,44 +1890,60 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -9,
           "wind": 35,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -9,
-          "wind": 25,
+          "wind": 20,
           "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 30,
+          "snowfall": 4
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -5,
+        "temperature": -6,
         "minTemperature": -7,
-        "wind": 10,
-        "snowfall": 0
+        "wind": 20,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 7,
-          "min": -7,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 11,
+          "snowfall": 12,
           "min": -8,
           "max": -6,
-          "wind": 30,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 3,
+          "snowfall": 4,
           "min": -8,
           "max": -7,
           "wind": 35,
@@ -1889,24 +1953,32 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "snowfall": 2,
           "min": -5,
-          "max": 1,
+          "max": 0,
           "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 22,
+          "snowfall": 24,
           "min": -9,
-          "max": 1,
-          "wind": 45,
+          "max": 0,
+          "wind": 50,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 12,
+          "snowfall": 13,
           "min": -10,
           "max": -9,
           "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -8,
+          "max": -7,
+          "wind": 30,
           "weather": "小雪"
         }
       ]
@@ -1914,30 +1986,14 @@ export const snowForecasts = {
     "Snow-CluesOnze": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Snow-CluesOnze/6day/mid",
       "elevation": 200,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 30,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 26,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -6,
-          "wind": 20,
-          "snowfall": 6
-        },
         {
           "date": "2026-12-29",
           "part": 0,
@@ -1959,7 +2015,7 @@ export const snowForecasts = {
           "part": 2,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 30,
+          "wind": 25,
           "snowfall": 5
         },
         {
@@ -1982,7 +2038,7 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -7,
+          "temperature": -6,
           "wind": 15,
           "snowfall": 0
         },
@@ -1990,8 +2046,8 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -1,
-          "wind": 15,
+          "temperature": -2,
+          "wind": 20,
           "snowfall": 0
         },
         {
@@ -1999,7 +2055,7 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": 1,
-          "wind": 15,
+          "wind": 20,
           "snowfall": 0
         },
         {
@@ -2022,17 +2078,17 @@ export const snowForecasts = {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 30,
+          "temperature": 1,
+          "wind": 20,
           "snowfall": 5
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -5,
+          "temperature": -4,
           "wind": 45,
-          "snowfall": 12
+          "snowfall": 13
         },
         {
           "date": "2027-01-02",
@@ -2048,46 +2104,62 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -8,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 2,
-          "weather": "小雪",
-          "temperature": -9,
+          "weather": "にわか雪",
+          "temperature": -8,
           "wind": 20,
-          "snowfall": 4
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -7,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 3
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -4,
+        "temperature": -5,
         "minTemperature": -6,
-        "wind": 10,
-        "snowfall": 0
+        "wind": 15,
+        "snowfall": 2
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 6,
-          "min": -7,
-          "max": -4,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
           "snowfall": 9,
-          "min": -7,
+          "min": -8,
           "max": -5,
-          "wind": 30,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 3,
-          "min": -8,
-          "max": -7,
+          "min": -7,
+          "max": -6,
           "wind": 35,
           "weather": "小雪"
         },
@@ -2096,23 +2168,31 @@ export const snowForecasts = {
           "snowfall": 2,
           "min": -5,
           "max": 1,
-          "wind": 15,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 19,
-          "min": -9,
+          "snowfall": 20,
+          "min": -8,
           "max": 1,
           "wind": 45,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 8,
-          "min": -10,
+          "snowfall": 10,
+          "min": -9,
           "max": -8,
           "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 7,
+          "min": -8,
+          "max": -7,
+          "wind": 30,
           "weather": "小雪"
         }
       ]
@@ -2120,36 +2200,20 @@ export const snowForecasts = {
     "Kamoidake-Kokusai": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Kamoidake-Kokusai/6day/mid",
       "elevation": 342,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 45,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 39,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 5,
-          "snowfall": 6
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -8,
-          "wind": 5,
+          "wind": 10,
           "snowfall": 5
         },
         {
@@ -2157,7 +2221,7 @@ export const snowForecasts = {
           "part": 1,
           "weather": "少量の雪",
           "temperature": -7,
-          "wind": 10,
+          "wind": 15,
           "snowfall": 7
         },
         {
@@ -2166,13 +2230,1297 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -8,
           "wind": 15,
+          "snowfall": 7
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 15,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 40,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -12,
+          "wind": 15,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 0,
+          "snowfall": 13
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 14
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -8,
+        "minTemperature": -9,
+        "wind": 10,
+        "snowfall": 5
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 19,
+          "min": -11,
+          "max": -7,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 5,
+          "min": -14,
+          "max": -9,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 7,
+          "min": -9,
+          "max": -1,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 13,
+          "min": -8,
+          "max": -1,
+          "wind": 40,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 9,
+          "min": -12,
+          "max": -9,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 30,
+          "min": -11,
+          "max": -9,
+          "wind": 20,
+          "weather": "豪雪"
+        }
+      ]
+    },
+    "TeineHighland": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/TeineHighland/6day/mid",
+      "elevation": 682,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 19,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 6
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 35,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 40,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 25,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 0,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -3,
+          "wind": 20,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 60,
+          "snowfall": 18
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -12,
+          "wind": 45,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -12,
+          "wind": 40,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -13,
+          "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 35,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 3
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -9,
+        "minTemperature": -10,
+        "wind": 15,
+        "snowfall": 2
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 11,
+          "min": -12,
+          "max": -9,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -12,
+          "max": -10,
+          "wind": 40,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 3,
+          "min": -7,
+          "max": -2,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 30,
+          "min": -13,
+          "max": -2,
+          "wind": 60,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 9,
+          "min": -13,
+          "max": -12,
+          "wind": 45,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 7,
+          "min": -12,
+          "max": -11,
+          "wind": 35,
+          "weather": "にわか雪"
+        }
+      ]
+    },
+    "SapporoKokusai": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoKokusai/6day/mid",
+      "elevation": 785,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 28,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 30,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 30,
           "snowfall": 8
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
+          "temperature": -13,
+          "wind": 35,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 40,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 5,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -4,
+          "wind": 20,
+          "snowfall": 11
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -10,
+          "wind": 60,
+          "snowfall": 23
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -13,
+          "wind": 45,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -13,
+          "wind": 40,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 25,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 35,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 35,
+          "snowfall": 5
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -10,
+        "minTemperature": -11,
+        "wind": 20,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 16,
+          "min": -13,
+          "max": -10,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 5,
+          "min": -13,
+          "max": -10,
+          "wind": 40,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 5,
+          "min": -7,
+          "max": -2,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 38,
+          "min": -14,
+          "max": -3,
+          "wind": 60,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 14,
+          "min": -14,
+          "max": -13,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -13,
+          "max": -12,
+          "wind": 35,
+          "weather": "小雪"
+        }
+      ]
+    },
+    "SapporoBankei": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoBankei/6day/mid",
+      "elevation": 383,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 14,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 15,
+          "snowfall": 5
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 0,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -1,
+          "wind": 15,
+          "snowfall": 7
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 45,
+          "snowfall": 15
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
           "temperature": -8,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 2
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -7,
+        "minTemperature": -8,
+        "wind": 5,
+        "snowfall": 2
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 9,
+          "min": -10,
+          "max": -7,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -11,
+          "max": -9,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 4,
+          "min": -6,
+          "max": 0,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 24,
+          "min": -10,
+          "max": 0,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 5,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 4,
+          "min": -11,
+          "max": -8,
+          "wind": 25,
+          "weather": "にわか雪"
+        }
+      ]
+    },
+    "SapporoMoiwayama": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoMoiwayama/6day/mid",
+      "elevation": 351,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 13,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 30,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 0,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -1,
+          "wind": 15,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 45,
+          "snowfall": 14
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 2
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -7,
+        "minTemperature": -8,
+        "wind": 5,
+        "snowfall": 1
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 7,
+          "min": -10,
+          "max": -7,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -10,
+          "max": -9,
+          "wind": 30,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 4,
+          "min": -6,
+          "max": 0,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 22,
+          "min": -10,
+          "max": 0,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 5,
+          "min": -12,
+          "max": -9,
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 3,
+          "min": -11,
+          "max": -8,
+          "wind": 25,
+          "weather": "にわか雪"
+        }
+      ]
+    },
+    "Mashike-Choei-Syokanbetsudake": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Mashike-Choei-Syokanbetsudake/6day/mid",
+      "elevation": 218,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 25,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 6
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": 0,
+          "wind": 5,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 15,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -4,
+          "wind": 45,
+          "snowfall": 17
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 30,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "豪雪",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 13
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 20,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 30,
+          "snowfall": 5
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -6,
+        "minTemperature": -7,
+        "wind": 15,
+        "snowfall": 3
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 13,
+          "min": -8,
+          "max": -6,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 5,
+          "min": -8,
+          "max": -7,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 7,
+          "min": -7,
+          "max": 0,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 23,
+          "min": -7,
+          "max": 0,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 16,
+          "min": -9,
+          "max": -7,
+          "wind": 30,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 24,
+          "min": -8,
+          "max": -7,
+          "wind": 30,
+          "weather": "豪雪"
+        }
+      ]
+    },
+    "Horotachi": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Horotachi/6day/mid",
+      "elevation": 258,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 41,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 5,
+          "snowfall": 5
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 15,
+          "snowfall": 5
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 8
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
           "wind": 15,
           "snowfall": 2
         },
@@ -2188,40 +3536,40 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -11,
+          "temperature": -10,
           "wind": 5,
-          "snowfall": 0
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -3,
+          "temperature": -7,
           "wind": 5,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
-          "temperature": -1,
-          "wind": 25,
+          "temperature": -4,
+          "wind": 15,
           "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -1,
           "wind": 10,
-          "snowfall": 6
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
           "temperature": -1,
-          "wind": 0,
+          "wind": 10,
           "snowfall": 2
         },
         {
@@ -2229,7 +3577,221 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -1,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 35,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 16
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "曇り",
+          "temperature": -9,
+          "wind": 0,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -8,
           "wind": 20,
+          "snowfall": 10
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -7,
+        "minTemperature": -8,
+        "wind": 5,
+        "snowfall": 5
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 18,
+          "min": -9,
+          "max": -7,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 5,
+          "min": -12,
+          "max": -9,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 6,
+          "min": -10,
+          "max": -1,
+          "wind": 15,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 11,
+          "min": -8,
+          "max": -1,
+          "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 27,
+          "min": -14,
+          "max": -7,
+          "wind": 25,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 13,
+          "min": -11,
+          "max": -8,
+          "wind": 20,
+          "weather": "小雪"
+        }
+      ]
+    },
+    "KamuiSkiLinks": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/KamuiSkiLinks/6day/mid",
+      "elevation": 450,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": 140,
+        "bottom": 80,
+        "fresh": 25,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 7
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -10,
+          "wind": 15,
+          "snowfall": 6
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 20,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 10,
           "snowfall": 3
         },
         {
@@ -2237,8 +3799,222 @@ export const snowForecasts = {
           "part": 2,
           "weather": "少量の雪",
           "temperature": -6,
-          "wind": 40,
-          "snowfall": 7
+          "wind": 45,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -13,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 0,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 8
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -8,
+        "minTemperature": -10,
+        "wind": 10,
+        "snowfall": 2
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 13,
+          "min": -11,
+          "max": -8,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 9,
+          "min": -14,
+          "max": -10,
+          "wind": 20,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 7,
+          "min": -10,
+          "max": -2,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 13,
+          "min": -9,
+          "max": -2,
+          "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 11,
+          "min": -15,
+          "max": -9,
+          "wind": 35,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 15,
+          "min": -12,
+          "max": -10,
+          "wind": 20,
+          "weather": "小雪"
+        }
+      ]
+    },
+    "Pippu": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Pippu/6day/mid",
+      "elevation": 415,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 24,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 10
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 20,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 5,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 15,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -1,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 35,
+          "snowfall": 6
         },
         {
           "date": "2027-01-02",
@@ -2246,7 +4022,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -8,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -2254,53 +4030,69 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -9,
           "wind": 25,
-          "snowfall": 1
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 15,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
           "weather": "小雪",
-          "temperature": -11,
+          "temperature": -10,
+          "wind": 0,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -10,
           "wind": 20,
-          "snowfall": 4
+          "snowfall": 9
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -9,
+        "temperature": -8,
+        "minTemperature": -10,
         "wind": 10,
-        "snowfall": 1
+        "snowfall": 2
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 7,
-          "min": -10,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 20,
-          "min": -12,
-          "max": -7,
-          "wind": 15,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 3,
-          "min": -14,
+          "snowfall": 15,
+          "min": -11,
           "max": -8,
           "wind": 20,
           "weather": "小雪"
         },
         {
+          "date": "2026-12-30",
+          "snowfall": 7,
+          "min": -12,
+          "max": -10,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
           "date": "2026-12-31",
-          "snowfall": 8,
-          "min": -8,
+          "snowfall": 3,
+          "min": -9,
           "max": -1,
           "wind": 25,
           "weather": "小雪"
@@ -2310,1701 +4102,45 @@ export const snowForecasts = {
           "snowfall": 12,
           "min": -9,
           "max": -1,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 7,
-          "min": -12,
-          "max": -8,
-          "wind": 30,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "TeineHighland": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/TeineHighland/6day/mid",
-      "elevation": 682,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 29,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 6
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -11,
           "wind": 35,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -11,
-          "wind": 40,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 5,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -3,
-          "wind": 30,
-          "snowfall": 8
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 55,
-          "snowfall": 15
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -12,
-          "wind": 45,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -12,
-          "wind": 40,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -13,
-          "wind": 30,
-          "snowfall": 3
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -8,
-        "minTemperature": -10,
-        "wind": 10,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 7,
-          "min": -11,
-          "max": -8,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 11,
-          "min": -12,
-          "max": -9,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 3,
-          "min": -12,
-          "max": -10,
-          "wind": 40,
-          "weather": "にわか雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 3,
-          "min": -7,
-          "max": -1,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 26,
-          "min": -13,
-          "max": -2,
-          "wind": 55,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 7,
-          "min": -14,
-          "max": -12,
-          "wind": 45,
-          "weather": "にわか雪"
-        }
-      ]
-    },
-    "SapporoKokusai": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoKokusai/6day/mid",
-      "elevation": 785,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 37,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -11,
-          "wind": 20,
-          "snowfall": 9
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 25,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -12,
-          "wind": 35,
-          "snowfall": 8
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -12,
-          "wind": 35,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -12,
-          "wind": 40,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 10,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 30,
-          "snowfall": 11
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 55,
-          "snowfall": 19
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -13,
-          "wind": 45,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -13,
-          "wind": 40,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 30,
-          "snowfall": 5
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -9,
-        "minTemperature": -11,
-        "wind": 10,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 10,
-          "min": -11,
-          "max": -9,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
           "snowfall": 16,
-          "min": -13,
-          "max": -10,
-          "wind": 35,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 4,
-          "min": -13,
-          "max": -10,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 4,
-          "min": -7,
-          "max": -2,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 34,
-          "min": -14,
-          "max": -3,
-          "wind": 55,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 13,
           "min": -15,
-          "max": -13,
-          "wind": 45,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "SapporoBankei": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoBankei/6day/mid",
-      "elevation": 383,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 23,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 20,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -1,
-          "wind": 25,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 45,
-          "snowfall": 13
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 35,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 30,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -11,
-          "wind": 15,
-          "snowfall": 2
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -8,
-        "wind": 5,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 4,
-          "min": -9,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 8,
-          "min": -11,
-          "max": -7,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 2,
-          "min": -11,
-          "max": -9,
-          "wind": 30,
-          "weather": "にわか雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 3,
-          "min": -6,
-          "max": 0,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 21,
-          "min": -11,
-          "max": 0,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 5,
-          "min": -14,
-          "max": -9,
-          "wind": 35,
-          "weather": "にわか雪"
-        }
-      ]
-    },
-    "SapporoMoiwayama": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/SapporoMoiwayama/6day/mid",
-      "elevation": 351,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 21,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 20,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -1,
-          "wind": 25,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -6,
-          "wind": 45,
-          "snowfall": 12
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -9,
-          "wind": 35,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -11,
-          "wind": 15,
-          "snowfall": 2
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -8,
-        "wind": 5,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 4,
-          "min": -9,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 8,
-          "min": -10,
-          "max": -7,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 2,
-          "min": -11,
           "max": -8,
           "wind": 30,
-          "weather": "にわか雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 3,
-          "min": -6,
-          "max": 0,
-          "wind": 20,
           "weather": "小雪"
         },
         {
-          "date": "2027-01-01",
-          "snowfall": 19,
-          "min": -11,
-          "max": 0,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 4,
-          "min": -14,
-          "max": -9,
-          "wind": 35,
-          "weather": "にわか雪"
-        }
-      ]
-    },
-    "Mashike-Choei-Syokanbetsudake": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Mashike-Choei-Syokanbetsudake/6day/mid",
-      "elevation": 218,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 40,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -6,
-          "wind": 20,
-          "snowfall": 7
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 7
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 30,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": 1,
-          "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": 1,
-          "wind": 5,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 25,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -6,
-          "wind": 45,
-          "snowfall": 13
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 30,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 7
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -5,
-        "minTemperature": -6,
-        "wind": 10,
-        "snowfall": 2
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 9,
-          "min": -7,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 13,
-          "min": -8,
-          "max": -6,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 5,
-          "min": -8,
-          "max": -7,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 7,
-          "min": -6,
-          "max": 1,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 19,
-          "min": -8,
-          "max": 0,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 16,
-          "min": -8,
-          "max": -7,
-          "wind": 30,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "Horotachi": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Horotachi/6day/mid",
-      "elevation": 258,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 37,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 15,
-          "snowfall": 8
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 5,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 5,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 10,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 40,
-          "snowfall": 10
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 20,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -8,
-          "wind": 15,
-          "snowfall": 29
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -7,
-        "wind": 10,
-        "snowfall": 3
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 13,
-          "min": -8,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 16,
-          "min": -10,
-          "max": -6,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 8,
-          "min": -11,
-          "max": -8,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 7,
-          "min": -10,
-          "max": -1,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 14,
-          "min": -8,
-          "max": -1,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 40,
-          "min": -11,
-          "max": -7,
-          "wind": 25,
-          "weather": "少量の雪"
-        }
-      ]
-    },
-    "KamuiSkiLinks": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/KamuiSkiLinks/6day/mid",
-      "elevation": 450,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": 140,
-        "bottom": 80,
-        "fresh": 27,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 6
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 8
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 15,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 15,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 45,
-          "snowfall": 9
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 35,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 3
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -11,
-          "wind": 20,
-          "snowfall": 2
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -7,
-        "minTemperature": -11,
-        "wind": 5,
-        "snowfall": 1
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 7,
-          "min": -12,
-          "max": -7,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 14,
-          "min": -11,
-          "max": -8,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 9,
-          "min": -13,
-          "max": -10,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -10,
-          "max": -2,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 13,
-          "min": -10,
-          "max": -1,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 11,
-          "min": -13,
-          "max": -9,
-          "wind": 35,
-          "weather": "少量の雪"
-        }
-      ]
-    },
-    "Pippu": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Pippu/6day/mid",
-      "elevation": 415,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 25,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 10,
-          "snowfall": 7
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 15,
-          "snowfall": 9
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 5,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 5,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 15,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 35,
-          "snowfall": 8
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 30,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 19
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -7,
-        "minTemperature": -9,
-        "wind": 10,
-        "snowfall": 2
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 9,
-          "min": -10,
-          "max": -7,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 13,
-          "min": -11,
-          "max": -8,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 9,
+          "date": "2027-01-03",
+          "snowfall": 10,
           "min": -12,
           "max": -10,
-          "wind": 15,
+          "wind": 20,
           "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 3,
-          "min": -9,
-          "max": -1,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 14,
-          "min": -9,
-          "max": -1,
-          "wind": 35,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 31,
-          "min": -11,
-          "max": -8,
-          "wind": 30,
-          "weather": "少量の雪"
         }
       ]
     },
     "Canmoa-Ski-Village": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Canmoa-Ski-Village/6day/mid",
       "elevation": 333,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 23,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 21,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 10,
-          "snowfall": 5
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -7,
           "wind": 5,
-          "snowfall": 2
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
@@ -4028,7 +4164,7 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -9,
           "wind": 10,
-          "snowfall": 5
+          "snowfall": 6
         },
         {
           "date": "2026-12-30",
@@ -4050,7 +4186,7 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -5,
+          "temperature": -6,
           "wind": 5,
           "snowfall": 0
         },
@@ -4058,8 +4194,8 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
-          "temperature": -2,
-          "wind": 20,
+          "temperature": -4,
+          "wind": 15,
           "snowfall": 2
         },
         {
@@ -4076,23 +4212,23 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -1,
           "wind": 5,
-          "snowfall": 1
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "小雪",
           "temperature": -2,
-          "wind": 20,
+          "wind": 10,
           "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 40,
-          "snowfall": 9
+          "temperature": -4,
+          "wind": 35,
+          "snowfall": 7
         },
         {
           "date": "2027-01-02",
@@ -4100,44 +4236,60 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -8,
           "wind": 30,
-          "snowfall": 7
+          "snowfall": 6
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
+          "weather": "にわか雪",
+          "temperature": -9,
           "wind": 25,
-          "snowfall": 4
+          "snowfall": 1
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "にわか雪",
-          "temperature": -10,
-          "wind": 15,
+          "temperature": -13,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 0,
           "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 5,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 7
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -6,
+        "temperature": -7,
         "minTemperature": -10,
         "wind": 5,
         "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 6,
-          "min": -11,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 14,
+          "snowfall": 13,
           "min": -10,
           "max": -7,
           "wind": 15,
@@ -4145,8 +4297,8 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-30",
-          "snowfall": 9,
-          "min": -13,
+          "snowfall": 10,
+          "min": -14,
           "max": -9,
           "wind": 20,
           "weather": "少量の雪"
@@ -4156,54 +4308,46 @@ export const snowForecasts = {
           "snowfall": 4,
           "min": -9,
           "max": -1,
-          "wind": 20,
+          "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 13,
-          "min": -9,
+          "snowfall": 12,
+          "min": -8,
           "max": -1,
-          "wind": 40,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 13,
-          "min": -12,
+          "snowfall": 11,
+          "min": -14,
           "max": -8,
           "wind": 30,
           "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -11,
+          "max": -9,
+          "wind": 15,
+          "weather": "小雪"
         }
       ]
     },
     "Asahidake": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Asahidake/6day/mid",
       "elevation": 1350,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 23,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 21,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -13,
-          "wind": 15,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 20,
-          "snowfall": 5
-        },
         {
           "date": "2026-12-29",
           "part": 0,
@@ -4218,15 +4362,15 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -15,
           "wind": 20,
-          "snowfall": 4
+          "snowfall": 5
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -15,
+          "temperature": -16,
           "wind": 35,
-          "snowfall": 14
+          "snowfall": 13
         },
         {
           "date": "2026-12-30",
@@ -4234,21 +4378,21 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -18,
           "wind": 25,
-          "snowfall": 5
+          "snowfall": 6
         },
         {
           "date": "2026-12-30",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -17,
+          "temperature": -18,
           "wind": 40,
-          "snowfall": 6
+          "snowfall": 5
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -15,
+          "temperature": -16,
           "wind": 25,
           "snowfall": 3
         },
@@ -4256,15 +4400,15 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 0
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
-          "temperature": -6,
+          "temperature": -5,
           "wind": 45,
           "snowfall": 2
         },
@@ -4272,9 +4416,9 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": -3,
-          "wind": 25,
-          "snowfall": 2
+          "temperature": -5,
+          "wind": 30,
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
@@ -4282,65 +4426,81 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -5,
           "wind": 5,
-          "snowfall": 1
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
           "part": 1,
-          "weather": "豪雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 11
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 15,
+          "snowfall": 8
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -13,
-          "wind": 55,
+          "temperature": -10,
+          "wind": 35,
           "snowfall": 21
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": -16,
           "wind": 50,
-          "snowfall": 11
+          "snowfall": 9
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "少量の雪",
-          "temperature": -16,
-          "wind": 45,
-          "snowfall": 10
+          "weather": "小雪",
+          "temperature": -17,
+          "wind": 40,
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -18,
-          "wind": 30,
+          "wind": 25,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -17,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -16,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -16,
+          "wind": 45,
           "snowfall": 7
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -13,
-        "minTemperature": -14,
+        "temperature": -15,
+        "minTemperature": -16,
         "wind": 15,
         "snowfall": 1
       },
       "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 6,
-          "min": -16,
-          "max": -13,
-          "wind": 20,
-          "weather": "小雪"
-        },
         {
           "date": "2026-12-29",
           "snowfall": 19,
@@ -4353,69 +4513,61 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "snowfall": 14,
           "min": -18,
-          "max": -15,
+          "max": -16,
           "wind": 40,
           "weather": "少量の雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 4,
+          "snowfall": 7,
           "min": -13,
-          "max": -3,
+          "max": -5,
           "wind": 45,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
           "snowfall": 33,
-          "min": -16,
+          "min": -17,
           "max": -5,
-          "wind": 55,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 28,
+          "snowfall": 18,
           "min": -18,
           "max": -16,
           "wind": 50,
-          "weather": "豪雪"
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -18,
+          "max": -16,
+          "wind": 45,
+          "weather": "小雪"
         }
       ]
     },
     "DaisetsuzanKurodake": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/DaisetsuzanKurodake/6day/mid",
       "elevation": 1110,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 280,
         "bottom": 260,
-        "fresh": 19,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 18,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -11,
-          "wind": 10,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -13,
-          "wind": 10,
-          "snowfall": 4
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -13,
-          "wind": 10,
+          "temperature": -14,
+          "wind": 15,
           "snowfall": 0
         },
         {
@@ -4424,14 +4576,14 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -13,
           "wind": 15,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
           "temperature": -14,
-          "wind": 25,
+          "wind": 30,
           "snowfall": 11
         },
         {
@@ -4439,32 +4591,32 @@ export const snowForecasts = {
           "part": 0,
           "weather": "小雪",
           "temperature": -16,
-          "wind": 20,
-          "snowfall": 4
+          "wind": 25,
+          "snowfall": 5
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -16,
-          "wind": 25,
-          "snowfall": 6
+          "wind": 35,
+          "snowfall": 4
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
-          "temperature": -14,
+          "temperature": -15,
           "wind": 20,
-          "snowfall": 3
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -9,
-          "wind": 15,
-          "snowfall": 0
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
@@ -4478,33 +4630,33 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": -2,
-          "wind": 15,
-          "snowfall": 2
+          "temperature": -4,
+          "wind": 20,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
           "temperature": -4,
-          "wind": 0,
-          "snowfall": 1
+          "wind": 5,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 8
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 6
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -12,
-          "wind": 45,
-          "snowfall": 17
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 16
         },
         {
           "date": "2027-01-02",
@@ -4512,181 +4664,189 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -14,
           "wind": 45,
-          "snowfall": 10
+          "snowfall": 7
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 40,
-          "snowfall": 9
+          "weather": "小雪",
+          "temperature": -15,
+          "wind": 35,
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -16,
-          "wind": 25,
-          "snowfall": 7
+          "wind": 20,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -15,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -15,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -14,
+          "wind": 35,
+          "snowfall": 6
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -11,
-        "minTemperature": -12,
-        "wind": 10,
-        "snowfall": 1
+        "temperature": -14,
+        "minTemperature": -14,
+        "wind": 15,
+        "snowfall": 0
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -14,
-          "max": -11,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 14,
+          "snowfall": 15,
           "min": -16,
           "max": -13,
-          "wind": 25,
+          "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 13,
-          "min": -16,
-          "max": -14,
-          "wind": 25,
+          "snowfall": 11,
+          "min": -17,
+          "max": -15,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 4,
+          "snowfall": 6,
           "min": -12,
-          "max": -2,
+          "max": -4,
           "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 26,
-          "min": -14,
+          "snowfall": 25,
+          "min": -15,
           "max": -4,
-          "wind": 45,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 26,
+          "snowfall": 15,
           "min": -16,
           "max": -14,
           "wind": 45,
           "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 8,
+          "min": -16,
+          "max": -14,
+          "wind": 35,
+          "weather": "小雪"
         }
       ]
     },
     "Furano": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Furano/6day/mid",
       "elevation": 727,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 110,
         "bottom": 70,
-        "fresh": 24,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 20,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -10,
           "wind": 10,
-          "snowfall": 0
+          "snowfall": 3
         },
         {
-          "date": "2026-12-28",
-          "part": 2,
+          "date": "2026-12-29",
+          "part": 1,
           "weather": "小雪",
           "temperature": -11,
-          "wind": 15,
+          "wind": 20,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 25,
+          "snowfall": 9
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 25,
           "snowfall": 5
         },
         {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 20,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -12,
-          "wind": 25,
-          "snowfall": 11
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -12,
-          "wind": 25,
-          "snowfall": 3
-        },
-        {
           "date": "2026-12-30",
           "part": 1,
           "weather": "小雪",
           "temperature": -12,
-          "wind": 35,
-          "snowfall": 2
+          "wind": 30,
+          "snowfall": 3
         },
         {
           "date": "2026-12-30",
           "part": 2,
           "weather": "小雪",
           "temperature": -13,
-          "wind": 15,
-          "snowfall": 1
+          "wind": 20,
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 0
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 35,
-          "snowfall": 3
+          "snowfall": 2
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -2,
           "wind": 20,
-          "snowfall": 3
+          "snowfall": 5
         },
         {
           "date": "2027-01-01",
@@ -4694,23 +4854,23 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -2,
           "wind": 5,
-          "snowfall": 2
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 1,
-          "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 5
+          "weather": "小雪",
+          "temperature": -3,
+          "wind": 15,
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -9,
-          "wind": 55,
-          "snowfall": 11
+          "temperature": -7,
+          "wind": 60,
+          "snowfall": 13
         },
         {
           "date": "2027-01-02",
@@ -4718,14 +4878,14 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -12,
           "wind": 45,
-          "snowfall": 5
+          "snowfall": 6
         },
         {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
           "temperature": -12,
-          "wind": 40,
+          "wind": 35,
           "snowfall": 3
         },
         {
@@ -4733,45 +4893,61 @@ export const snowForecasts = {
           "part": 2,
           "weather": "小雪",
           "temperature": -14,
+          "wind": 25,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 15,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -12,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 6
         }
       ],
       "current": {
-        "weather": "小雪",
-        "temperature": -9,
+        "weather": "にわか雪",
+        "temperature": -10,
         "minTemperature": -11,
         "wind": 10,
-        "snowfall": 0
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -12,
-          "max": -9,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 16,
+          "snowfall": 15,
           "min": -13,
           "max": -10,
           "wind": 25,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 6,
+          "snowfall": 10,
           "min": -15,
           "max": -12,
-          "wind": 35,
+          "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 8,
           "min": -10,
           "max": -2,
           "wind": 35,
@@ -4779,18 +4955,26 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 18,
-          "min": -13,
+          "snowfall": 20,
+          "min": -11,
           "max": -2,
-          "wind": 55,
+          "wind": 60,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 10,
+          "snowfall": 13,
           "min": -15,
           "max": -12,
           "wind": 45,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 17,
+          "min": -14,
+          "max": -11,
+          "wind": 30,
           "weather": "少量の雪"
         }
       ]
@@ -6046,53 +6230,37 @@ export const snowForecasts = {
     "Yamagata-Zao-Onsen": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Yamagata-Zao-Onsen/6day/mid",
       "elevation": 1220,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 25,
         "bottom": 10,
-        "fresh": null,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 9,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -3,
-          "wind": 55,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -5,
-          "wind": 20,
-          "snowfall": 5
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 5,
-          "snowfall": 1
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 10,
+          "snowfall": 0
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 15,
-          "snowfall": 2
+          "wind": 10,
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -8,
-          "wind": 40,
-          "snowfall": 7
+          "wind": 30,
+          "snowfall": 6
         },
         {
           "date": "2026-12-30",
@@ -6106,9 +6274,9 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 55,
-          "snowfall": 0
+          "temperature": -8,
+          "wind": 60,
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
@@ -6129,18 +6297,18 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "曇り",
-          "temperature": 1,
-          "wind": 25,
+          "weather": "小雪",
+          "temperature": 2,
+          "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "小雪",
-          "temperature": 2,
-          "wind": 30,
-          "snowfall": 3
+          "weather": "豪雨",
+          "temperature": 3,
+          "wind": 20,
+          "snowfall": 0
         },
         {
           "date": "2027-01-01",
@@ -6148,39 +6316,39 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -1,
           "wind": 80,
-          "snowfall": 4
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "豪雪",
           "temperature": -8,
-          "wind": 85,
-          "snowfall": 12
+          "wind": 80,
+          "snowfall": 14
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -12,
-          "wind": 90,
-          "snowfall": 6
+          "wind": 85,
+          "snowfall": 7
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 60,
-          "snowfall": 3
+          "temperature": -9,
+          "wind": 55,
+          "snowfall": 2
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 30,
-          "snowfall": 5
+          "weather": "少量の雪",
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 6
         },
         {
           "date": "2027-01-02",
@@ -6188,63 +6356,87 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -9,
           "wind": 20,
-          "snowfall": 11
+          "snowfall": 13
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 55,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -11,
+          "wind": 65,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 25,
+          "snowfall": 5
         }
       ],
       "current": {
-        "weather": "少量の雪",
-        "temperature": -3,
-        "minTemperature": -4,
-        "wind": 55,
-        "snowfall": 5
+        "weather": "にわか雪",
+        "temperature": -8,
+        "minTemperature": -8,
+        "wind": 10,
+        "snowfall": 0
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 10,
-          "min": -8,
-          "max": -3,
-          "wind": 55,
-          "weather": "少量の雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 10,
-          "min": -8,
+          "snowfall": 7,
+          "min": -10,
           "max": -7,
-          "wind": 40,
-          "weather": "小雪"
+          "wind": 30,
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 2,
+          "snowfall": 3,
           "min": -9,
           "max": -4,
-          "wind": 55,
+          "wind": 60,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 3,
+          "snowfall": 0,
           "min": -1,
-          "max": 2,
-          "wind": 30,
+          "max": 3,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 22,
+          "snowfall": 23,
           "min": -13,
           "max": -1,
-          "wind": 90,
+          "wind": 85,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 19,
+          "snowfall": 21,
           "min": -11,
-          "max": -9,
-          "wind": 60,
+          "max": -8,
+          "wind": 55,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -11,
+          "max": -6,
+          "wind": 65,
           "weather": "小雪"
         }
       ]
@@ -6252,59 +6444,43 @@ export const snowForecasts = {
     "Zao-Sarukura": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Zao-Sarukura/6day/mid",
       "elevation": 795,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 5,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 7,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 40,
-          "snowfall": 4
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 4
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "小雪",
+          "weather": "にわか雪",
           "temperature": -4,
-          "wind": 0,
-          "snowfall": 1
+          "wind": 5,
+          "snowfall": 0
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -4,
-          "wind": 10,
+          "wind": 5,
           "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -5,
-          "wind": 25,
+          "wind": 15,
           "snowfall": 5
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 35,
           "snowfall": 2
         },
@@ -6335,18 +6511,18 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": 2,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "小雪",
-          "temperature": 3,
-          "wind": 20,
-          "snowfall": 2
+          "weather": "豪雨",
+          "temperature": 4,
+          "wind": 15,
+          "snowfall": 0
         },
         {
           "date": "2027-01-01",
@@ -6354,15 +6530,15 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": 2,
           "wind": 60,
-          "snowfall": 3
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
-          "weather": "少量の雪",
-          "temperature": -4,
+          "weather": "豪雪",
+          "temperature": -5,
           "wind": 65,
-          "snowfall": 10
+          "snowfall": 12
         },
         {
           "date": "2027-01-01",
@@ -6370,22 +6546,22 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -8,
           "wind": 65,
-          "snowfall": 7
+          "snowfall": 8
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
           "temperature": -6,
-          "wind": 45,
+          "wind": 40,
           "snowfall": 2
         },
         {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -6,
-          "wind": 20,
+          "temperature": -5,
+          "wind": 10,
           "snowfall": 4
         },
         {
@@ -6394,32 +6570,48 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -6,
           "wind": 15,
-          "snowfall": 9
+          "snowfall": 10
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 45,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 50,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -4,
+          "wind": 15,
+          "snowfall": 4
         }
       ],
       "current": {
-        "weather": "小雪",
-        "temperature": 0,
-        "minTemperature": -1,
-        "wind": 40,
-        "snowfall": 4
+        "weather": "にわか雪",
+        "temperature": -4,
+        "minTemperature": -5,
+        "wind": 5,
+        "snowfall": 0
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 8,
-          "min": -6,
-          "max": 0,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 7,
-          "min": -5,
+          "snowfall": 6,
+          "min": -6,
           "max": -4,
-          "wind": 25,
-          "weather": "小雪"
+          "wind": 15,
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-30",
@@ -6431,26 +6623,34 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-31",
-          "snowfall": 2,
+          "snowfall": 0,
           "min": -1,
-          "max": 3,
-          "wind": 20,
+          "max": 4,
+          "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 20,
-          "min": -9,
+          "snowfall": 22,
+          "min": -10,
           "max": 2,
           "wind": 65,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 15,
-          "min": -7,
-          "max": -6,
-          "wind": 45,
+          "snowfall": 16,
+          "min": -8,
+          "max": -5,
+          "wind": 40,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -8,
+          "max": -4,
+          "wind": 50,
           "weather": "小雪"
         }
       ]
@@ -6666,37 +6866,21 @@ export const snowForecasts = {
     "Naeba": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Naeba/6day/mid",
       "elevation": 1344,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 40,
         "bottom": 20,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
+        "fresh": 6,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 6
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "にわか雪",
+          "weather": "小雪",
           "temperature": -3,
-          "wind": 10,
-          "snowfall": 1
+          "wind": 5,
+          "snowfall": 2
         },
         {
           "date": "2026-12-29",
@@ -6704,7 +6888,7 @@ export const snowForecasts = {
           "weather": "にわか雪",
           "temperature": -4,
           "wind": 20,
-          "snowfall": 4
+          "snowfall": 2
         },
         {
           "date": "2026-12-29",
@@ -6712,13 +6896,13 @@ export const snowForecasts = {
           "weather": "にわか雪",
           "temperature": -5,
           "wind": 25,
-          "snowfall": 12
+          "snowfall": 17
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "にわか雪",
-          "temperature": -5,
+          "temperature": -6,
           "wind": 20,
           "snowfall": 4
         },
@@ -6726,7 +6910,7 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -5,
+          "temperature": -6,
           "wind": 10,
           "snowfall": 0
         },
@@ -6734,15 +6918,15 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "part": 2,
           "weather": "曇り",
-          "temperature": -3,
+          "temperature": -4,
           "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
-          "temperature": -1,
+          "weather": "一部曇り",
+          "temperature": -2,
           "wind": 15,
           "snowfall": 0
         },
@@ -6751,31 +6935,31 @@ export const snowForecasts = {
           "part": 1,
           "weather": "一部曇り",
           "temperature": -1,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": 2,
-          "wind": 20,
-          "snowfall": 6
+          "wind": 15,
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "にわか雪",
           "temperature": 0,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 1
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 65,
+          "temperature": -8,
+          "wind": 60,
           "snowfall": 15
         },
         {
@@ -6783,15 +6967,15 @@ export const snowForecasts = {
           "part": 2,
           "weather": "にわか雪",
           "temperature": -11,
-          "wind": 40,
-          "snowfall": 10
+          "wind": 45,
+          "snowfall": 11
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -6,
-          "wind": 20,
+          "wind": 5,
           "snowfall": 0
         },
         {
@@ -6800,71 +6984,95 @@ export const snowForecasts = {
           "weather": "にわか雪",
           "temperature": -6,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -6,
+          "temperature": -7,
           "wind": 10,
-          "snowfall": 16
+          "snowfall": 21
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 10
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 0
         }
       ],
       "current": {
-        "weather": "にわか雪",
-        "temperature": -2,
-        "minTemperature": -3,
-        "wind": 10,
-        "snowfall": 0
+        "weather": "小雪",
+        "temperature": -3,
+        "minTemperature": -5,
+        "wind": 5,
+        "snowfall": 2
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 6,
-          "min": -5,
-          "max": -2,
-          "wind": 10,
-          "weather": "にわか雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 17,
-          "min": -6,
+          "snowfall": 21,
+          "min": -7,
           "max": -3,
           "wind": 25,
-          "weather": "にわか雪"
+          "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 4,
-          "min": -6,
-          "max": -3,
+          "min": -7,
+          "max": -4,
           "wind": 20,
           "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 2,
           "min": -3,
           "max": 2,
-          "wind": 20,
-          "weather": "少量の雪"
+          "wind": 15,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 26,
+          "snowfall": 27,
           "min": -11,
           "max": 0,
-          "wind": 65,
+          "wind": 60,
           "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 18,
-          "min": -8,
+          "snowfall": 25,
+          "min": -10,
           "max": -6,
           "wind": 30,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 14,
+          "min": -9,
+          "max": -5,
+          "wind": 25,
           "weather": "にわか雪"
         }
       ]
@@ -6872,74 +7080,58 @@ export const snowForecasts = {
     "TashiroKaguraMitsumata": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/TashiroKaguraMitsumata/6day/mid",
       "elevation": 1416,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 43,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 3,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 15,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 13
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
+          "temperature": -5,
+          "wind": 5,
           "snowfall": 2
         },
         {
           "date": "2026-12-29",
           "part": 1,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -5,
-          "wind": 25,
-          "snowfall": 8
+          "wind": 20,
+          "snowfall": 5
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
           "temperature": -6,
-          "wind": 30,
-          "snowfall": 18
+          "wind": 35,
+          "snowfall": 24
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "少量の雪",
-          "temperature": -6,
+          "temperature": -7,
           "wind": 25,
-          "snowfall": 7
+          "snowfall": 6
         },
         {
           "date": "2026-12-30",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -6,
+          "temperature": -7,
           "wind": 10,
-          "snowfall": 1
+          "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "曇り",
+          "weather": "一部曇り",
           "temperature": -3,
           "wind": 15,
           "snowfall": 0
@@ -6947,7 +7139,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
+          "weather": "一部曇り",
           "temperature": -1,
           "wind": 15,
           "snowfall": 0
@@ -6957,23 +7149,23 @@ export const snowForecasts = {
           "part": 1,
           "weather": "一部曇り",
           "temperature": 0,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 1,
-          "wind": 30,
-          "snowfall": 4
+          "temperature": 2,
+          "wind": 20,
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "にわか雪",
+          "weather": "小雪",
           "temperature": -1,
-          "wind": 20,
+          "wind": 15,
           "snowfall": 1
         },
         {
@@ -6981,23 +7173,23 @@ export const snowForecasts = {
           "part": 1,
           "weather": "豪雪",
           "temperature": -9,
-          "wind": 70,
-          "snowfall": 21
+          "wind": 65,
+          "snowfall": 20
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
           "temperature": -11,
-          "wind": 55,
+          "wind": 60,
           "snowfall": 14
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 30,
+          "temperature": -7,
+          "wind": 15,
           "snowfall": 0
         },
         {
@@ -7006,7 +7198,7 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -7,
           "wind": 30,
-          "snowfall": 6
+          "snowfall": 8
         },
         {
           "date": "2027-01-02",
@@ -7014,64 +7206,88 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -7,
           "wind": 15,
-          "snowfall": 27
+          "snowfall": 32
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 15
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 7
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 1
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -3,
-        "minTemperature": -4,
-        "wind": 15,
-        "snowfall": 1
+        "temperature": -5,
+        "minTemperature": -6,
+        "wind": 5,
+        "snowfall": 2
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 14,
-          "min": -6,
-          "max": -3,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 28,
-          "min": -7,
-          "max": -4,
-          "wind": 30,
+          "snowfall": 31,
+          "min": -8,
+          "max": -5,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 8,
-          "min": -7,
+          "snowfall": 6,
+          "min": -8,
           "max": -3,
           "wind": 25,
           "weather": "少量の雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 4,
+          "snowfall": 2,
           "min": -2,
-          "max": 1,
-          "wind": 30,
+          "max": 2,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 36,
+          "snowfall": 35,
           "min": -12,
           "max": -1,
-          "wind": 70,
-          "weather": "にわか雪"
+          "wind": 65,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 33,
-          "min": -9,
+          "snowfall": 40,
+          "min": -10,
           "max": -7,
           "wind": 30,
           "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 23,
+          "min": -9,
+          "max": -5,
+          "wind": 35,
+          "weather": "豪雪"
         }
       ]
     },
@@ -9134,45 +9350,29 @@ export const snowForecasts = {
     "Happo-One": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Happo-One/6day/mid",
       "elevation": 1296,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": 105,
         "bottom": 15,
-        "fresh": 31,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 12,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 5,
-          "snowfall": 15
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": -4,
           "wind": 5,
-          "snowfall": 12
+          "snowfall": 9
         },
         {
           "date": "2026-12-29",
           "part": 1,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": -4,
           "wind": 10,
-          "snowfall": 11
+          "snowfall": 8
         },
         {
           "date": "2026-12-29",
@@ -9180,15 +9380,15 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -5,
           "wind": 10,
-          "snowfall": 11
+          "snowfall": 20
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "にわか雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 5,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
@@ -9201,7 +9401,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -3,
           "wind": 10,
           "snowfall": 0
@@ -9218,17 +9418,17 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 1,
           "weather": "小雪",
-          "temperature": 2,
+          "temperature": 1,
           "wind": 10,
           "snowfall": 1
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "豪雪",
-          "temperature": 1,
+          "weather": "少量の雪",
+          "temperature": 2,
           "wind": 10,
-          "snowfall": 12
+          "snowfall": 8
         },
         {
           "date": "2027-01-01",
@@ -9236,13 +9436,227 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": 0,
           "wind": 10,
-          "snowfall": 7
+          "snowfall": 5
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "豪雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 29
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -11,
+          "wind": 10,
+          "snowfall": 15
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -6,
+          "wind": 15,
+          "snowfall": 16
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 43
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
           "temperature": -7,
+          "wind": 10,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -7,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 6
+        }
+      ],
+      "current": {
+        "weather": "少量の雪",
+        "temperature": -4,
+        "minTemperature": -4,
+        "wind": 5,
+        "snowfall": 9
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 37,
+          "min": -7,
+          "max": -4,
+          "wind": 10,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 1,
+          "min": -7,
+          "max": -3,
+          "wind": 10,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 9,
+          "min": -1,
+          "max": 2,
+          "wind": 10,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 49,
+          "min": -12,
+          "max": 0,
+          "wind": 25,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 65,
+          "min": -8,
+          "max": -6,
+          "wind": 15,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 16,
+          "min": -9,
+          "max": -6,
+          "wind": 10,
+          "weather": "少量の雪"
+        }
+      ]
+    },
+    "HakubaGoryu": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaGoryu/6day/mid",
+      "elevation": 1313,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 11,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -4,
+          "wind": 5,
+          "snowfall": 8
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -4,
+          "wind": 5,
+          "snowfall": 7
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 17
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 0,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -3,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "一部曇り",
+          "temperature": 1,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": 2,
+          "wind": 10,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": 0,
+          "wind": 10,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -8,
           "wind": 25,
           "snowfall": 25
         },
@@ -9250,16 +9664,16 @@ export const snowForecasts = {
           "date": "2027-01-01",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -10,
+          "temperature": -11,
           "wind": 10,
-          "snowfall": 14
+          "snowfall": 13
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -6,
-          "wind": 10,
+          "wind": 5,
           "snowfall": 5
         },
         {
@@ -9267,8 +9681,8 @@ export const snowForecasts = {
           "part": 1,
           "weather": "豪雪",
           "temperature": -6,
-          "wind": 10,
-          "snowfall": 11
+          "wind": 20,
+          "snowfall": 15
         },
         {
           "date": "2027-01-02",
@@ -9277,241 +9691,51 @@ export const snowForecasts = {
           "temperature": -6,
           "wind": 10,
           "snowfall": 39
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -2,
-        "minTemperature": -3,
-        "wind": 10,
-        "snowfall": 3
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 18,
-          "min": -4,
-          "max": -2,
-          "wind": 10,
-          "weather": "小雪"
         },
         {
-          "date": "2026-12-29",
-          "snowfall": 34,
-          "min": -7,
-          "max": -4,
-          "wind": 10,
-          "weather": "豪雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 0,
-          "min": -7,
-          "max": -3,
-          "wind": 10,
-          "weather": "にわか雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 13,
-          "min": -1,
-          "max": 2,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 46,
-          "min": -11,
-          "max": 0,
-          "wind": 25,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 55,
-          "min": -9,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "HakubaGoryu": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaGoryu/6day/mid",
-      "elevation": 1313,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 26,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 5,
-          "snowfall": 13
-        },
-        {
-          "date": "2026-12-29",
+          "date": "2027-01-03",
           "part": 0,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 5,
-          "snowfall": 11
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
           "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -5,
-          "wind": 10,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -4,
+          "temperature": -7,
           "wind": 5,
-          "snowfall": 0
+          "snowfall": 8
         },
         {
-          "date": "2026-12-30",
+          "date": "2027-01-03",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -4,
-          "wind": 0,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "一部曇り",
-          "temperature": -3,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": 1,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": 2,
-          "wind": 10,
+          "temperature": -7,
+          "wind": 5,
           "snowfall": 1
         },
         {
-          "date": "2026-12-31",
+          "date": "2027-01-03",
           "part": 2,
-          "weather": "豪雪",
-          "temperature": 1,
-          "wind": 10,
-          "snowfall": 12
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
           "weather": "少量の雪",
-          "temperature": 0,
+          "temperature": -6,
           "wind": 10,
           "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -7,
-          "wind": 20,
-          "snowfall": 21
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -11,
-          "wind": 10,
-          "snowfall": 12
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 10
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 36
         }
       ],
       "current": {
-        "weather": "小雪",
-        "temperature": -2,
-        "minTemperature": -3,
-        "wind": 10,
-        "snowfall": 3
+        "weather": "少量の雪",
+        "temperature": -4,
+        "minTemperature": -4,
+        "wind": 5,
+        "snowfall": 8
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 16,
-          "min": -5,
-          "max": -2,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 31,
+          "snowfall": 32,
           "min": -7,
           "max": -4,
           "wind": 10,
-          "weather": "豪雪"
+          "weather": "少量の雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 0,
+          "snowfall": 1,
           "min": -7,
           "max": -3,
           "wind": 10,
@@ -9519,7 +9743,7 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-31",
-          "snowfall": 13,
+          "snowfall": 9,
           "min": -1,
           "max": 2,
           "wind": 10,
@@ -9527,64 +9751,56 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 39,
-          "min": -11,
+          "snowfall": 43,
+          "min": -12,
           "max": 0,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 59,
+          "min": -8,
+          "max": -6,
           "wind": 20,
           "weather": "少量の雪"
         },
         {
-          "date": "2027-01-02",
-          "snowfall": 50,
+          "date": "2027-01-03",
+          "snowfall": 15,
           "min": -9,
           "max": -6,
           "wind": 10,
-          "weather": "小雪"
+          "weather": "少量の雪"
         }
       ]
     },
     "Hakuba47": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Hakuba47/6day/mid",
       "elevation": 1276,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 29,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 12,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -3,
-          "wind": 5,
-          "snowfall": 14
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": -3,
           "wind": 5,
-          "snowfall": 12
+          "snowfall": 9
         },
         {
           "date": "2026-12-29",
           "part": 1,
-          "weather": "豪雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 11
+          "weather": "少量の雪",
+          "temperature": -3,
+          "wind": 5,
+          "snowfall": 8
         },
         {
           "date": "2026-12-29",
@@ -9592,15 +9808,15 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -5,
           "wind": 10,
-          "snowfall": 10
+          "snowfall": 19
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "にわか雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 5,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
@@ -9613,7 +9829,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -3,
           "wind": 10,
           "snowfall": 0
@@ -9637,214 +9853,8 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": 2,
-          "wind": 10,
-          "snowfall": 12
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 10,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -7,
-          "wind": 20,
-          "snowfall": 23
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 10,
-          "snowfall": 13
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 5,
-          "snowfall": 4
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 11
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 38
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -2,
-        "minTemperature": -3,
-        "wind": 10,
-        "snowfall": 3
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 17,
-          "min": -4,
-          "max": -2,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 33,
-          "min": -7,
-          "max": -3,
-          "wind": 10,
-          "weather": "豪雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 0,
-          "min": -7,
-          "max": -3,
-          "wind": 10,
-          "weather": "にわか雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 13,
-          "min": -1,
-          "max": 2,
-          "wind": 10,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 42,
-          "min": -11,
-          "max": 0,
-          "wind": 20,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 53,
-          "min": -9,
-          "max": -6,
-          "wind": 10,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "HakubaIwatake": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaIwatake/6day/mid",
-      "elevation": 1020,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": 27,
-        "lastSnow": "27 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -2,
-          "wind": 5,
-          "snowfall": 12
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "少量の雪",
-          "temperature": -2,
-          "wind": 5,
-          "snowfall": 9
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "少量の雪",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 9
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -3,
-          "wind": 5,
-          "snowfall": 9
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "にわか雪",
-          "temperature": -2,
-          "wind": 5,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -2,
-          "wind": 0,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "一部曇り",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": 3,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "小雨",
-          "temperature": 3,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": 3,
           "wind": 10,
           "snowfall": 8
         },
@@ -9852,9 +9862,223 @@ export const snowForecasts = {
           "date": "2027-01-01",
           "part": 0,
           "weather": "少量の雪",
-          "temperature": 1,
+          "temperature": 0,
+          "wind": 5,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 28
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -11,
+          "wind": 10,
+          "snowfall": 14
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -6,
           "wind": 5,
           "snowfall": 6
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -5,
+          "wind": 15,
+          "snowfall": 16
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 42
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -7,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 6
+        }
+      ],
+      "current": {
+        "weather": "少量の雪",
+        "temperature": -3,
+        "minTemperature": -4,
+        "wind": 5,
+        "snowfall": 9
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 36,
+          "min": -7,
+          "max": -3,
+          "wind": 10,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 1,
+          "min": -7,
+          "max": -3,
+          "wind": 10,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 9,
+          "min": -1,
+          "max": 2,
+          "wind": 10,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 47,
+          "min": -11,
+          "max": 0,
+          "wind": 25,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 64,
+          "min": -8,
+          "max": -5,
+          "wind": 15,
+          "weather": "少量の雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 16,
+          "min": -9,
+          "max": -6,
+          "wind": 10,
+          "weather": "少量の雪"
+        }
+      ]
+    },
+    "HakubaIwatake": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/HakubaIwatake/6day/mid",
+      "elevation": 1020,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 10,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 7
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "少量の雪",
+          "temperature": -2,
+          "wind": 5,
+          "snowfall": 6
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -3,
+          "wind": 10,
+          "snowfall": 16
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -3,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -3,
+          "wind": 0,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "一部曇り",
+          "temperature": 3,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": 3,
+          "wind": 10,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 4,
+          "wind": 10,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": 2,
+          "wind": 5,
+          "snowfall": 4
         },
         {
           "date": "2027-01-01",
@@ -9862,7 +10086,7 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -6,
           "wind": 25,
-          "snowfall": 21
+          "snowfall": 25
         },
         {
           "date": "2027-01-01",
@@ -9870,7 +10094,7 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -9,
           "wind": 10,
-          "snowfall": 13
+          "snowfall": 14
         },
         {
           "date": "2027-01-02",
@@ -9878,133 +10102,141 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -4,
           "wind": 5,
-          "snowfall": 4
+          "snowfall": 5
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "少量の雪",
+          "weather": "豪雪",
           "temperature": -4,
-          "wind": 10,
-          "snowfall": 9
+          "wind": 15,
+          "snowfall": 13
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -4,
+          "temperature": -5,
           "wind": 10,
-          "snowfall": 32
+          "snowfall": 36
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 5
         }
       ],
       "current": {
-        "weather": "小雪",
-        "temperature": -1,
-        "minTemperature": -1,
+        "weather": "少量の雪",
+        "temperature": -2,
+        "minTemperature": -2,
         "wind": 5,
-        "snowfall": 2
+        "snowfall": 7
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 14,
-          "min": -3,
-          "max": -1,
-          "wind": 5,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 27,
-          "min": -6,
+          "snowfall": 29,
+          "min": -5,
           "max": -2,
           "wind": 10,
           "weather": "少量の雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 0,
-          "min": -5,
+          "snowfall": 1,
+          "min": -6,
           "max": -2,
           "wind": 10,
           "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 8,
+          "snowfall": 6,
           "min": 0,
-          "max": 3,
+          "max": 4,
           "wind": 10,
-          "weather": "少量の雪"
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 40,
+          "snowfall": 43,
           "min": -10,
-          "max": 1,
+          "max": 2,
           "wind": 25,
-          "weather": "少量の雪"
+          "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 45,
+          "snowfall": 54,
           "min": -7,
           "max": -4,
-          "wind": 10,
+          "wind": 15,
           "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 14,
+          "min": -8,
+          "max": -5,
+          "wind": 10,
+          "weather": "少量の雪"
         }
       ]
     },
     "SunAlpinaHakubaSanosaka": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/SunAlpinaHakubaSanosaka/6day/mid",
       "elevation": 970,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 18,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 8,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": 0,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 9
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "少量の雪",
           "temperature": -1,
           "wind": 5,
-          "snowfall": 7
+          "snowfall": 6
         },
         {
           "date": "2026-12-29",
           "part": 1,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -1,
-          "wind": 10,
-          "snowfall": 6
+          "wind": 5,
+          "snowfall": 5
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "にわか雪",
           "temperature": -3,
-          "wind": 5,
-          "snowfall": 7
+          "wind": 10,
+          "snowfall": 12
         },
         {
           "date": "2026-12-30",
@@ -10017,7 +10249,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "にわか雪",
+          "weather": "一部曇り",
           "temperature": -2,
           "wind": 0,
           "snowfall": 0
@@ -10025,9 +10257,9 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
-          "temperature": -1,
-          "wind": 10,
+          "weather": "にわか雪",
+          "temperature": -2,
+          "wind": 5,
           "snowfall": 0
         },
         {
@@ -10049,16 +10281,16 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
-          "temperature": 3,
+          "weather": "小雪",
+          "temperature": 4,
           "wind": 10,
-          "snowfall": 9
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
-          "temperature": 2,
+          "temperature": 3,
           "wind": 5,
           "snowfall": 2
         },
@@ -10067,8 +10299,8 @@ export const snowForecasts = {
           "part": 1,
           "weather": "豪雪",
           "temperature": -5,
-          "wind": 15,
-          "snowfall": 15
+          "wind": 20,
+          "snowfall": 18
         },
         {
           "date": "2027-01-01",
@@ -10076,23 +10308,23 @@ export const snowForecasts = {
           "weather": "にわか雪",
           "temperature": -9,
           "wind": 10,
-          "snowfall": 9
+          "snowfall": 10
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
-          "temperature": -3,
+          "temperature": -4,
           "wind": 5,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 1,
-          "weather": "少量の雪",
+          "weather": "豪雪",
           "temperature": -3,
-          "wind": 10,
-          "snowfall": 7
+          "wind": 15,
+          "snowfall": 10
         },
         {
           "date": "2027-01-02",
@@ -10100,29 +10332,45 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -4,
           "wind": 10,
-          "snowfall": 26
+          "snowfall": 29
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -5,
+          "wind": 5,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -4,
+          "wind": 5,
+          "snowfall": 4
         }
       ],
       "current": {
-        "weather": "小雪",
-        "temperature": 0,
-        "minTemperature": -1,
+        "weather": "少量の雪",
+        "temperature": -1,
+        "minTemperature": -2,
         "wind": 5,
-        "snowfall": 2
+        "snowfall": 6
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 11,
-          "min": -2,
-          "max": 0,
-          "wind": 5,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 20,
-          "min": -6,
+          "snowfall": 23,
+          "min": -5,
           "max": -1,
           "wind": 10,
           "weather": "少量の雪"
@@ -10131,33 +10379,41 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "snowfall": 0,
           "min": -5,
-          "max": -1,
-          "wind": 10,
+          "max": -2,
+          "wind": 5,
           "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 9,
+          "snowfall": 3,
           "min": 1,
           "max": 4,
           "wind": 10,
-          "weather": "少量の雪"
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 26,
+          "snowfall": 30,
           "min": -10,
-          "max": 2,
-          "wind": 15,
+          "max": 3,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 36,
-          "min": -7,
+          "snowfall": 43,
+          "min": -6,
           "max": -3,
-          "wind": 10,
+          "wind": 15,
           "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -8,
+          "max": -4,
+          "wind": 5,
+          "weather": "にわか雪"
         }
       ]
     },
@@ -10372,74 +10628,58 @@ export const snowForecasts = {
     "OkushigaKogen": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OkushigaKogen/6day/mid",
       "elevation": 1750,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 38,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 10,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 8
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 20,
-          "snowfall": 3
+          "wind": 15,
+          "snowfall": 4
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 25,
-          "snowfall": 5
+          "wind": 20,
+          "snowfall": 2
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -8,
+          "temperature": -9,
           "wind": 25,
-          "snowfall": 12
+          "snowfall": 18
         },
         {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
           "snowfall": 4
         },
         {
           "date": "2026-12-30",
           "part": 1,
           "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 10,
+          "temperature": -8,
+          "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": -5,
           "wind": 15,
           "snowfall": 0
@@ -10447,7 +10687,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
+          "weather": "一部曇り",
           "temperature": -1,
           "wind": 10,
           "snowfall": 0
@@ -10455,7 +10695,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "一部曇り",
+          "weather": "曇り",
           "temperature": -1,
           "wind": 15,
           "snowfall": 0
@@ -10463,16 +10703,16 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": 1,
           "wind": 35,
-          "snowfall": 6
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
+          "weather": "にわか雪",
+          "temperature": -2,
           "wind": 30,
           "snowfall": 2
         },
@@ -10482,7 +10722,7 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -11,
           "wind": 50,
-          "snowfall": 17
+          "snowfall": 18
         },
         {
           "date": "2027-01-01",
@@ -10490,14 +10730,14 @@ export const snowForecasts = {
           "weather": "少量の雪",
           "temperature": -14,
           "wind": 35,
-          "snowfall": 7
+          "snowfall": 9
         },
         {
           "date": "2027-01-02",
           "part": 0,
           "weather": "にわか雪",
           "temperature": -10,
-          "wind": 30,
+          "wind": 25,
           "snowfall": 0
         },
         {
@@ -10505,37 +10745,53 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 30,
-          "snowfall": 2
+          "wind": 35,
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "豪雪",
           "temperature": -10,
+          "wind": 20,
+          "snowfall": 26
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "豪雪",
+          "temperature": -11,
           "wind": 25,
-          "snowfall": 20
+          "snowfall": 10
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -5,
+        "temperature": -7,
         "minTemperature": -7,
-        "wind": 20,
-        "snowfall": 0
+        "wind": 15,
+        "snowfall": 4
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 8,
-          "min": -8,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 20,
+          "snowfall": 24,
           "min": -10,
           "max": -7,
           "wind": 25,
@@ -10544,108 +10800,100 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "snowfall": 4,
-          "min": -9,
+          "min": -10,
           "max": -5,
-          "wind": 20,
-          "weather": "小雪"
+          "wind": 25,
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 2,
           "min": -3,
           "max": 1,
           "wind": 35,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 26,
-          "min": -15,
-          "max": -3,
-          "wind": 50,
           "weather": "小雪"
         },
         {
+          "date": "2027-01-01",
+          "snowfall": 29,
+          "min": -15,
+          "max": -2,
+          "wind": 50,
+          "weather": "にわか雪"
+        },
+        {
           "date": "2027-01-02",
-          "snowfall": 22,
+          "snowfall": 30,
           "min": -12,
           "max": -9,
-          "wind": 30,
+          "wind": 35,
           "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 13,
+          "min": -12,
+          "max": -10,
+          "wind": 25,
+          "weather": "豪雪"
         }
       ]
     },
     "Shiga-Kogen-Yakebitaiyama": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Shiga-Kogen-Yakebitaiyama/6day/mid",
       "elevation": 1778,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 33,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 8,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 6
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 20,
-          "snowfall": 3
+          "wind": 15,
+          "snowfall": 4
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
-          "temperature": -7,
-          "wind": 25,
-          "snowfall": 4
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
           "temperature": -9,
-          "wind": 20,
-          "snowfall": 11
+          "wind": 25,
+          "snowfall": 16
         },
         {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
+          "weather": "にわか雪",
+          "temperature": -9,
           "wind": 20,
           "snowfall": 3
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 10,
+          "weather": "晴れる",
+          "temperature": -8,
+          "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": -5,
           "wind": 10,
           "snowfall": 0
@@ -10653,15 +10901,15 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
-          "temperature": -1,
+          "weather": "一部曇り",
+          "temperature": -2,
           "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "一部曇り",
+          "weather": "曇り",
           "temperature": -1,
           "wind": 15,
           "snowfall": 0
@@ -10669,16 +10917,16 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": 1,
-          "wind": 35,
-          "snowfall": 6
+          "wind": 30,
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
+          "weather": "にわか雪",
+          "temperature": -2,
           "wind": 30,
           "snowfall": 2
         },
@@ -10688,60 +10936,76 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -11,
           "wind": 45,
-          "snowfall": 15
+          "snowfall": 16
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -14,
-          "wind": 30,
-          "snowfall": 6
+          "wind": 35,
+          "snowfall": 8
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -10,
-          "wind": 25,
+          "wind": 20,
           "snowfall": 0
         },
         {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -10,
-          "wind": 30,
-          "snowfall": 1
+          "temperature": -9,
+          "wind": 35,
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "豪雪",
           "temperature": -10,
-          "wind": 25,
-          "snowfall": 16
+          "wind": 20,
+          "snowfall": 22
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 20,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -5,
+        "temperature": -7,
         "minTemperature": -7,
-        "wind": 20,
-        "snowfall": 0
+        "wind": 15,
+        "snowfall": 4
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 6,
-          "min": -9,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 18,
+          "snowfall": 21,
           "min": -10,
           "max": -7,
           "wind": 25,
@@ -10750,718 +11014,92 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "snowfall": 3,
-          "min": -9,
+          "min": -10,
           "max": -5,
           "wind": 20,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 2,
           "min": -3,
           "max": 1,
-          "wind": 35,
-          "weather": "少量の雪"
+          "wind": 30,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 23,
-          "min": -16,
-          "max": -3,
+          "snowfall": 26,
+          "min": -15,
+          "max": -2,
           "wind": 45,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 17,
+          "snowfall": 25,
           "min": -12,
-          "max": -10,
-          "wind": 30,
-          "weather": "小雪"
+          "max": -9,
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -13,
+          "max": -11,
+          "wind": 20,
+          "weather": "少量の雪"
         }
       ]
     },
     "ShigaKogen-IchinoseDiamond": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogen-IchinoseDiamond/6day/mid",
       "elevation": 1656,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
+        "fresh": 6,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
         {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 5
-        },
-        {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -6,
-          "wind": 15,
-          "snowfall": 3
+          "wind": 10,
+          "snowfall": 4
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -6,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
           "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -7,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "曇り",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "晴れる",
-          "temperature": -1,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "一部曇り",
-          "temperature": -1,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": 1,
-          "wind": 30,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
-          "wind": 25,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -10,
-          "wind": 40,
-          "snowfall": 15
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 25,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 25,
           "snowfall": 1
         },
         {
-          "date": "2027-01-02",
+          "date": "2026-12-29",
           "part": 2,
           "weather": "豪雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 15
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -4,
-        "minTemperature": -6,
-        "wind": 20,
-        "snowfall": 0
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -8,
-          "max": -4,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 16,
-          "min": -9,
-          "max": -6,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 2,
-          "min": -8,
-          "max": -4,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -3,
-          "max": 1,
-          "wind": 30,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 23,
-          "min": -15,
-          "max": -2,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 16,
-          "min": -11,
-          "max": -8,
-          "wind": 25,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "TakamagaharaMammoth": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/TakamagaharaMammoth/6day/mid",
-      "elevation": 1862,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 25,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 15,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
           "temperature": -8,
           "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 30,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
-          "temperature": -8,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-30",
-          "part": 2,
-          "weather": "曇り",
-          "temperature": -5,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "晴れる",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "一部曇り",
-          "temperature": -1,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 40,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 35,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -12,
-          "wind": 45,
           "snowfall": 14
         },
         {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -15,
-          "wind": 35,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 0
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 35,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 15
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -8,
-        "wind": 25,
-        "snowfall": 0
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -9,
-          "max": -6,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 16,
-          "min": -11,
-          "max": -8,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 2,
-          "min": -10,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -4,
-          "max": 0,
-          "wind": 40,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 21,
-          "min": -16,
-          "max": -3,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 16,
-          "min": -12,
-          "max": -10,
-          "wind": 35,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "Terakoya": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Terakoya/6day/mid",
-      "elevation": 1862,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 25,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -7,
-          "wind": 15,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 30,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 10
-        },
-        {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
           "weather": "にわか雪",
           "temperature": -8,
-          "wind": 15,
-          "snowfall": 0
+          "wind": 20,
+          "snowfall": 3
         },
         {
           "date": "2026-12-30",
-          "part": 2,
-          "weather": "曇り",
-          "temperature": -5,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
+          "part": 1,
           "weather": "晴れる",
-          "temperature": -2,
-          "wind": 10,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 1,
-          "weather": "一部曇り",
-          "temperature": -1,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 40,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-01",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 35,
-          "snowfall": 2
-        },
-        {
-          "date": "2027-01-01",
-          "part": 1,
-          "weather": "豪雪",
-          "temperature": -12,
-          "wind": 45,
-          "snowfall": 14
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -15,
-          "wind": 35,
-          "snowfall": 5
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 0
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -10,
-          "wind": 35,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -11,
-          "wind": 30,
-          "snowfall": 15
-        }
-      ],
-      "current": {
-        "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -8,
-        "wind": 25,
-        "snowfall": 0
-      },
-      "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -9,
-          "max": -6,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-29",
-          "snowfall": 16,
-          "min": -11,
-          "max": -8,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-30",
-          "snowfall": 2,
-          "min": -10,
-          "max": -5,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -4,
-          "max": 0,
-          "wind": 40,
-          "weather": "少量の雪"
-        },
-        {
-          "date": "2027-01-01",
-          "snowfall": 21,
-          "min": -16,
-          "max": -3,
-          "wind": 45,
-          "weather": "小雪"
-        },
-        {
-          "date": "2027-01-02",
-          "snowfall": 16,
-          "min": -12,
-          "max": -10,
-          "wind": 35,
-          "weather": "小雪"
-        }
-      ]
-    },
-    "Higashitateyama": {
-      "sourceUrl": "https://ja.snow-forecast.com/resorts/Higashitateyama/6day/mid",
-      "elevation": 1678,
-      "issuedAt": "2 pm 28 Dec 2026",
-      "snowDepth": {
-        "top": null,
-        "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
-      },
-      "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 20,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -6,
-          "wind": 10,
-          "snowfall": 5
-        },
-        {
-          "date": "2026-12-29",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 20,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-29",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -8,
-          "wind": 20,
-          "snowfall": 10
-        },
-        {
-          "date": "2026-12-30",
-          "part": 0,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 15,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-30",
-          "part": 1,
-          "weather": "にわか雪",
           "temperature": -7,
           "wind": 10,
           "snowfall": 0
@@ -11469,7 +11107,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": -5,
           "wind": 10,
           "snowfall": 0
@@ -11477,7 +11115,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
+          "weather": "一部曇り",
           "temperature": -1,
           "wind": 10,
           "snowfall": 0
@@ -11485,24 +11123,24 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "一部曇り",
+          "weather": "曇り",
           "temperature": -1,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": 1,
-          "wind": 30,
-          "snowfall": 6
+          "wind": 25,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -2,
+          "weather": "にわか雪",
+          "temperature": -1,
           "wind": 25,
           "snowfall": 2
         },
@@ -11511,61 +11149,77 @@ export const snowForecasts = {
           "part": 1,
           "weather": "豪雪",
           "temperature": -10,
-          "wind": 45,
-          "snowfall": 15
-        },
-        {
-          "date": "2027-01-01",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -14,
-          "wind": 25,
-          "snowfall": 6
-        },
-        {
-          "date": "2027-01-02",
-          "part": 0,
-          "weather": "一部曇り",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 0
-        },
-        {
-          "date": "2027-01-02",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 25,
-          "snowfall": 1
-        },
-        {
-          "date": "2027-01-02",
-          "part": 2,
-          "weather": "豪雪",
-          "temperature": -9,
-          "wind": 20,
+          "wind": 40,
           "snowfall": 16
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 30,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 21
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -10,
+          "wind": 15,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -4,
-        "minTemperature": -6,
-        "wind": 20,
-        "snowfall": 0
+        "temperature": -6,
+        "minTemperature": -7,
+        "wind": 10,
+        "snowfall": 4
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -8,
-          "max": -4,
-          "wind": 20,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 16,
+          "snowfall": 19,
           "min": -9,
           "max": -6,
           "wind": 20,
@@ -11574,70 +11228,704 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "snowfall": 3,
-          "min": -8,
+          "min": -9,
           "max": -5,
-          "wind": 15,
-          "weather": "小雪"
+          "wind": 20,
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
+          "snowfall": 3,
           "min": -3,
           "max": 1,
-          "wind": 30,
-          "weather": "少量の雪"
+          "wind": 25,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 23,
+          "snowfall": 26,
           "min": -15,
-          "max": -2,
-          "wind": 45,
-          "weather": "小雪"
+          "max": -1,
+          "wind": 40,
+          "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 17,
+          "snowfall": 24,
           "min": -11,
-          "max": -9,
+          "max": -8,
+          "wind": 30,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 10,
+          "min": -12,
+          "max": -10,
+          "wind": 15,
+          "weather": "少量の雪"
+        }
+      ]
+    },
+    "TakamagaharaMammoth": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/TakamagaharaMammoth/6day/mid",
+      "elevation": 1862,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 7,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 15
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "晴れる",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "一部曇り",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "曇り",
+          "temperature": -2,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -3,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -12,
+          "wind": 45,
+          "snowfall": 15
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -15,
+          "wind": 40,
+          "snowfall": 7
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 20
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 20,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -12,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -11,
+          "wind": 20,
+          "snowfall": 0
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -8,
+        "minTemperature": -8,
+        "wind": 15,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 20,
+          "min": -11,
+          "max": -8,
           "wind": 25,
           "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -10,
+          "max": -5,
+          "wind": 25,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 3,
+          "min": -4,
+          "max": 1,
+          "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 24,
+          "min": -16,
+          "max": -3,
+          "wind": 45,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 23,
+          "min": -13,
+          "max": -10,
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -13,
+          "max": -11,
+          "wind": 20,
+          "weather": "少量の雪"
+        }
+      ]
+    },
+    "Terakoya": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Terakoya/6day/mid",
+      "elevation": 1862,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 7,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 15
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "晴れる",
+          "temperature": -8,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "一部曇り",
+          "temperature": -2,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "曇り",
+          "temperature": -2,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -3,
+          "wind": 30,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -12,
+          "wind": 45,
+          "snowfall": 15
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -15,
+          "wind": 40,
+          "snowfall": 7
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 25,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -10,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 20
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 20,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -12,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -11,
+          "wind": 20,
+          "snowfall": 0
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -8,
+        "minTemperature": -8,
+        "wind": 15,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 20,
+          "min": -11,
+          "max": -8,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -10,
+          "max": -5,
+          "wind": 25,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 3,
+          "min": -4,
+          "max": 1,
+          "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 24,
+          "min": -16,
+          "max": -3,
+          "wind": 45,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 23,
+          "min": -13,
+          "max": -10,
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -13,
+          "max": -11,
+          "wind": 20,
+          "weather": "少量の雪"
+        }
+      ]
+    },
+    "Higashitateyama": {
+      "sourceUrl": "https://ja.snow-forecast.com/resorts/Higashitateyama/6day/mid",
+      "elevation": 1678,
+      "issuedAt": "2 am 29 Dec 2026",
+      "snowDepth": {
+        "top": null,
+        "bottom": null,
+        "fresh": 6,
+        "lastSnow": "28 Dec 2026"
+      },
+      "periods": [
+        {
+          "date": "2026-12-29",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -6,
+          "wind": 10,
+          "snowfall": 4
+        },
+        {
+          "date": "2026-12-29",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 20,
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 15
+        },
+        {
+          "date": "2026-12-30",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 3
+        },
+        {
+          "date": "2026-12-30",
+          "part": 1,
+          "weather": "晴れる",
+          "temperature": -7,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-30",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": -5,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 0,
+          "weather": "一部曇り",
+          "temperature": -1,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 1,
+          "weather": "曇り",
+          "temperature": -1,
+          "wind": 15,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
+          "part": 2,
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-01",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -1,
+          "wind": 25,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-01",
+          "part": 1,
+          "weather": "豪雪",
+          "temperature": -10,
+          "wind": 45,
+          "snowfall": 16
+        },
+        {
+          "date": "2027-01-01",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -14,
+          "wind": 30,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-02",
+          "part": 0,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 0
+        },
+        {
+          "date": "2027-01-02",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 30,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-02",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -9,
+          "wind": 20,
+          "snowfall": 22
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -11,
+          "wind": 20,
+          "snowfall": 9
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -10,
+          "wind": 10,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -10,
+          "wind": 15,
+          "snowfall": 0
+        }
+      ],
+      "current": {
+        "weather": "小雪",
+        "temperature": -6,
+        "minTemperature": -7,
+        "wind": 10,
+        "snowfall": 4
+      },
+      "days": [
+        {
+          "date": "2026-12-29",
+          "snowfall": 20,
+          "min": -10,
+          "max": -6,
+          "wind": 20,
+          "weather": "小雪"
+        },
+        {
+          "date": "2026-12-30",
+          "snowfall": 3,
+          "min": -9,
+          "max": -5,
+          "wind": 20,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 3,
+          "min": -3,
+          "max": 1,
+          "wind": 25,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-01",
+          "snowfall": 26,
+          "min": -15,
+          "max": -1,
+          "wind": 45,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-02",
+          "snowfall": 25,
+          "min": -11,
+          "max": -8,
+          "wind": 30,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -12,
+          "max": -10,
+          "wind": 20,
+          "weather": "少量の雪"
         }
       ]
     },
     "Yokoteyama": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Yokoteyama/6day/mid",
       "elevation": 2028,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
+        "fresh": 5,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 30,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -9,
-          "wind": 20,
-          "snowfall": 4
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 25,
+          "wind": 20,
           "snowfall": 3
         },
         {
@@ -11645,29 +11933,29 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 35,
-          "snowfall": 3
+          "wind": 30,
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "豪雪",
           "temperature": -10,
-          "wind": 30,
-          "snowfall": 7
+          "wind": 35,
+          "snowfall": 11
         },
         {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -9,
+          "weather": "にわか雪",
+          "temperature": -10,
           "wind": 30,
           "snowfall": 2
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "にわか雪",
+          "weather": "晴れる",
           "temperature": -8,
           "wind": 20,
           "snowfall": 0
@@ -11683,7 +11971,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
+          "weather": "一部曇り",
           "temperature": -3,
           "wind": 15,
           "snowfall": 0
@@ -11691,7 +11979,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "一部曇り",
+          "weather": "曇り",
           "temperature": -2,
           "wind": 20,
           "snowfall": 0
@@ -11699,15 +11987,15 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 50,
-          "snowfall": 6
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 45,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
+          "weather": "にわか雪",
           "temperature": -4,
           "wind": 40,
           "snowfall": 2
@@ -11718,7 +12006,7 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -13,
           "wind": 50,
-          "snowfall": 10
+          "snowfall": 12
         },
         {
           "date": "2027-01-01",
@@ -11726,14 +12014,14 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -15,
           "wind": 45,
-          "snowfall": 4
+          "snowfall": 5
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "一部曇り",
-          "temperature": -12,
-          "wind": 35,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 30,
           "snowfall": 0
         },
         {
@@ -11741,8 +12029,8 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -11,
-          "wind": 35,
-          "snowfall": 1
+          "wind": 40,
+          "snowfall": 2
         },
         {
           "date": "2027-01-02",
@@ -11750,28 +12038,44 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -12,
           "wind": 35,
-          "snowfall": 12
+          "snowfall": 16
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -13,
+          "wind": 25,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -13,
+          "wind": 25,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -11,
+          "wind": 25,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -7,
+        "temperature": -9,
         "minTemperature": -9,
-        "wind": 30,
-        "snowfall": 0
+        "wind": 20,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 4,
-          "min": -10,
-          "max": -7,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 13,
+          "snowfall": 15,
           "min": -12,
           "max": -9,
           "wind": 35,
@@ -11783,98 +12087,90 @@ export const snowForecasts = {
           "min": -11,
           "max": -6,
           "wind": 30,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -5,
-          "max": 0,
-          "wind": 50,
-          "weather": "少量の雪"
+          "snowfall": 3,
+          "min": -4,
+          "max": 1,
+          "wind": 45,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 16,
-          "min": -16,
+          "snowfall": 19,
+          "min": -17,
           "max": -4,
           "wind": 50,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 13,
+          "snowfall": 18,
           "min": -14,
           "max": -11,
-          "wind": 35,
-          "weather": "小雪"
+          "wind": 40,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 7,
+          "min": -14,
+          "max": -11,
+          "wind": 25,
+          "weather": "少量の雪"
         }
       ]
     },
     "ShigaKogenKumanoyu": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogenKumanoyu/6day/mid",
       "elevation": 1820,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
+        "fresh": 6,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 25,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -7,
-          "wind": 15,
-          "snowfall": 4
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 20,
+          "wind": 15,
           "snowfall": 3
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
-          "temperature": -7,
-          "wind": 30,
-          "snowfall": 3
+          "temperature": -8,
+          "wind": 20,
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "豪雪",
           "temperature": -9,
           "wind": 25,
-          "snowfall": 8
+          "snowfall": 12
         },
         {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -8,
-          "wind": 20,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 25,
           "snowfall": 2
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "にわか雪",
-          "temperature": -7,
+          "weather": "晴れる",
+          "temperature": -8,
           "wind": 15,
           "snowfall": 0
         },
@@ -11889,7 +12185,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 0,
-          "weather": "晴れる",
+          "weather": "一部曇り",
           "temperature": -2,
           "wind": 10,
           "snowfall": 0
@@ -11897,24 +12193,24 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "一部曇り",
-          "temperature": -1,
+          "weather": "曇り",
+          "temperature": -2,
           "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
-          "temperature": 0,
-          "wind": 40,
-          "snowfall": 6
+          "weather": "小雪",
+          "temperature": 1,
+          "wind": 35,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -3,
+          "weather": "にわか雪",
+          "temperature": -2,
           "wind": 30,
           "snowfall": 2
         },
@@ -11924,22 +12220,22 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -11,
           "wind": 45,
-          "snowfall": 12
+          "snowfall": 13
         },
         {
           "date": "2027-01-01",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -14,
           "wind": 35,
-          "snowfall": 4
+          "snowfall": 6
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -10,
-          "wind": 30,
+          "wind": 25,
           "snowfall": 0
         },
         {
@@ -11947,8 +12243,8 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -10,
-          "wind": 30,
-          "snowfall": 1
+          "wind": 35,
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
@@ -11956,153 +12252,153 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -10,
           "wind": 25,
-          "snowfall": 13
+          "snowfall": 18
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -12,
+          "wind": 20,
+          "snowfall": 7
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -11,
+          "wind": 15,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -10,
+          "wind": 20,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -5,
-        "minTemperature": -7,
-        "wind": 25,
-        "snowfall": 0
+        "temperature": -7,
+        "minTemperature": -8,
+        "wind": 15,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 4,
-          "min": -9,
-          "max": -5,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 14,
+          "snowfall": 16,
           "min": -10,
           "max": -7,
-          "wind": 30,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 2,
-          "min": -9,
+          "min": -10,
           "max": -5,
-          "wind": 20,
-          "weather": "小雪"
+          "wind": 25,
+          "weather": "にわか雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -4,
-          "max": 0,
-          "wind": 40,
-          "weather": "少量の雪"
+          "snowfall": 3,
+          "min": -3,
+          "max": 1,
+          "wind": 35,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 18,
+          "snowfall": 21,
           "min": -15,
-          "max": -3,
+          "max": -2,
           "wind": 45,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 14,
+          "snowfall": 21,
           "min": -12,
           "max": -10,
-          "wind": 30,
-          "weather": "小雪"
+          "wind": 35,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 8,
+          "min": -12,
+          "max": -10,
+          "wind": 20,
+          "weather": "少量の雪"
         }
       ]
     },
     "ShigaKogenSunValley": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/ShigaKogenSunValley/6day/mid",
       "elevation": 1475,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": null,
-        "lastSnow": "26 Dec 2026"
+        "fresh": 6,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 5,
-          "snowfall": 5
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-29",
-          "part": 1,
-          "weather": "小雪",
           "temperature": -5,
-          "wind": 20,
+          "wind": 10,
           "snowfall": 3
         },
         {
           "date": "2026-12-29",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -6,
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -5,
           "wind": 15,
-          "snowfall": 8
+          "snowfall": 1
+        },
+        {
+          "date": "2026-12-29",
+          "part": 2,
+          "weather": "豪雪",
+          "temperature": -7,
+          "wind": 15,
+          "snowfall": 12
         },
         {
           "date": "2026-12-30",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 10,
+          "weather": "にわか雪",
+          "temperature": -7,
+          "wind": 15,
           "snowfall": 2
         },
         {
           "date": "2026-12-30",
           "part": 1,
-          "weather": "にわか雪",
-          "temperature": -6,
+          "weather": "晴れる",
+          "temperature": -7,
           "wind": 5,
           "snowfall": 0
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": -4,
-          "wind": 15,
-          "snowfall": 0
-        },
-        {
-          "date": "2026-12-31",
-          "part": 0,
-          "weather": "晴れる",
-          "temperature": 0,
           "wind": 10,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
-          "part": 1,
+          "part": 0,
           "weather": "一部曇り",
           "temperature": 0,
           "wind": 10,
@@ -12110,42 +12406,50 @@ export const snowForecasts = {
         },
         {
           "date": "2026-12-31",
+          "part": 1,
+          "weather": "曇り",
+          "temperature": 0,
+          "wind": 10,
+          "snowfall": 0
+        },
+        {
+          "date": "2026-12-31",
           "part": 2,
-          "weather": "少量の雪",
-          "temperature": 1,
-          "wind": 20,
-          "snowfall": 6
+          "weather": "小雪",
+          "temperature": 2,
+          "wind": 15,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 20,
+          "weather": "にわか雪",
+          "temperature": 0,
+          "wind": 15,
           "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "豪雪",
-          "temperature": -8,
+          "temperature": -9,
           "wind": 40,
-          "snowfall": 13
+          "snowfall": 15
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -12,
-          "wind": 15,
-          "snowfall": 6
+          "wind": 20,
+          "snowfall": 7
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -8,
-          "wind": 15,
+          "wind": 10,
           "snowfall": 0
         },
         {
@@ -12153,8 +12457,8 @@ export const snowForecasts = {
           "part": 1,
           "weather": "小雪",
           "temperature": -7,
-          "wind": 20,
-          "snowfall": 1
+          "wind": 25,
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
@@ -12162,99 +12466,107 @@ export const snowForecasts = {
           "weather": "豪雪",
           "temperature": -8,
           "wind": 15,
-          "snowfall": 14
+          "snowfall": 20
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 15,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "にわか雪",
+          "temperature": -9,
+          "wind": 5,
+          "snowfall": 1
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "一部曇り",
+          "temperature": -9,
+          "wind": 10,
+          "snowfall": 0
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -3,
+        "temperature": -5,
         "minTemperature": -5,
-        "wind": 15,
-        "snowfall": 0
+        "wind": 10,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -7,
-          "max": -3,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 13,
+          "snowfall": 16,
           "min": -8,
-          "max": -4,
-          "wind": 20,
+          "max": -5,
+          "wind": 15,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 2,
-          "min": -7,
+          "min": -8,
           "max": -4,
+          "wind": 15,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2026-12-31",
+          "snowfall": 3,
+          "min": -2,
+          "max": 2,
           "wind": 15,
           "weather": "小雪"
         },
         {
-          "date": "2026-12-31",
-          "snowfall": 6,
-          "min": -2,
-          "max": 1,
-          "wind": 20,
-          "weather": "少量の雪"
-        },
-        {
           "date": "2027-01-01",
-          "snowfall": 21,
+          "snowfall": 24,
           "min": -14,
-          "max": -1,
+          "max": 0,
           "wind": 40,
-          "weather": "小雪"
+          "weather": "にわか雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 15,
+          "snowfall": 23,
           "min": -10,
           "max": -7,
-          "wind": 20,
-          "weather": "小雪"
+          "wind": 25,
+          "weather": "にわか雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 9,
+          "min": -11,
+          "max": -9,
+          "wind": 15,
+          "weather": "少量の雪"
         }
       ]
     },
     "Ajigasawa": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Ajigasawa/6day/mid",
       "elevation": 658,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 25,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 23,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 30,
-          "snowfall": 2
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -5,
+          "temperature": -6,
           "wind": 30,
           "snowfall": 1
         },
@@ -12262,7 +12574,7 @@ export const snowForecasts = {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
-          "temperature": -5,
+          "temperature": -6,
           "wind": 40,
           "snowfall": 1
         },
@@ -12272,7 +12584,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -6,
           "wind": 50,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2026-12-30",
@@ -12293,9 +12605,9 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
+          "weather": "曇り",
           "temperature": -5,
-          "wind": 15,
+          "wind": 20,
           "snowfall": 0
         },
         {
@@ -12309,33 +12621,33 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "part": 1,
-          "weather": "曇り",
+          "weather": "小雪",
           "temperature": 1,
-          "wind": 25,
+          "wind": 30,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 2,
-          "wind": 15,
+          "temperature": 1,
+          "wind": 20,
           "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -1,
           "wind": 35,
-          "snowfall": 5
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -5,
-          "wind": 70,
+          "temperature": -6,
+          "wind": 65,
           "snowfall": 6
         },
         {
@@ -12350,9 +12662,9 @@ export const snowForecasts = {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
-          "temperature": -10,
+          "temperature": -9,
           "wind": 55,
-          "snowfall": 4
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
@@ -12368,37 +12680,53 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -9,
           "wind": 55,
-          "snowfall": 4
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -9,
+          "wind": 45,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 45,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -6,
+          "wind": 30,
+          "snowfall": 6
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -4,
-        "minTemperature": -4,
-        "wind": 10,
-        "snowfall": 3
+        "temperature": -6,
+        "minTemperature": -6,
+        "wind": 30,
+        "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -7,
-          "max": -4,
-          "wind": 30,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 5,
+          "snowfall": 6,
           "min": -8,
-          "max": -5,
+          "max": -6,
           "wind": 50,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
           "snowfall": 1,
-          "min": -7,
+          "min": -8,
           "max": -5,
           "wind": 40,
           "weather": "小雪"
@@ -12406,18 +12734,18 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "snowfall": 2,
-          "min": -3,
-          "max": 2,
-          "wind": 25,
+          "min": -2,
+          "max": 1,
+          "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 19,
+          "snowfall": 17,
           "min": -11,
           "max": -1,
-          "wind": 70,
-          "weather": "少量の雪"
+          "wind": 65,
+          "weather": "小雪"
         },
         {
           "date": "2027-01-02",
@@ -12425,6 +12753,14 @@ export const snowForecasts = {
           "min": -10,
           "max": -9,
           "wind": 55,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -10,
+          "max": -6,
+          "wind": 45,
           "weather": "小雪"
         }
       ]
@@ -12432,30 +12768,14 @@ export const snowForecasts = {
     "IwakisanHyakuzawa": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/IwakisanHyakuzawa/6day/mid",
       "elevation": 565,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 24,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 21,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -3,
-          "wind": 10,
-          "snowfall": 3
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -5,
-          "wind": 25,
-          "snowfall": 2
-        },
         {
           "date": "2026-12-29",
           "part": 0,
@@ -12470,7 +12790,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -5,
           "wind": 35,
-          "snowfall": 1
+          "snowfall": 0
         },
         {
           "date": "2026-12-29",
@@ -12478,7 +12798,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -6,
           "wind": 45,
-          "snowfall": 3
+          "snowfall": 4
         },
         {
           "date": "2026-12-30",
@@ -12499,16 +12819,16 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
-          "temperature": -6,
-          "wind": 10,
+          "weather": "曇り",
+          "temperature": -5,
+          "wind": 15,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 0,
           "weather": "曇り",
-          "temperature": 1,
+          "temperature": 0,
           "wind": 20,
           "snowfall": 0
         },
@@ -12517,16 +12837,16 @@ export const snowForecasts = {
           "part": 1,
           "weather": "曇り",
           "temperature": 1,
-          "wind": 20,
+          "wind": 25,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 2,
-          "wind": 15,
-          "snowfall": 3
+          "temperature": 1,
+          "wind": 20,
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
@@ -12534,14 +12854,14 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": 0,
           "wind": 30,
-          "snowfall": 4
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 65,
+          "temperature": -5,
+          "wind": 60,
           "snowfall": 6
         },
         {
@@ -12556,7 +12876,7 @@ export const snowForecasts = {
           "date": "2027-01-02",
           "part": 0,
           "weather": "小雪",
-          "temperature": -9,
+          "temperature": -8,
           "wind": 50,
           "snowfall": 4
         },
@@ -12564,39 +12884,55 @@ export const snowForecasts = {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -9,
+          "temperature": -8,
           "wind": 50,
           "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 2,
+          "weather": "少量の雪",
+          "temperature": -8,
+          "wind": 50,
+          "snowfall": 5
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 45,
-          "snowfall": 4
+          "wind": 40,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -8,
+          "wind": 40,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -6,
+          "wind": 25,
+          "snowfall": 6
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -3,
-        "minTemperature": -3,
-        "wind": 10,
-        "snowfall": 3
+        "temperature": -5,
+        "minTemperature": -6,
+        "wind": 25,
+        "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -6,
-          "max": -3,
-          "wind": 25,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
           "snowfall": 5,
-          "min": -7,
+          "min": -8,
           "max": -5,
           "wind": 45,
           "weather": "小雪"
@@ -12605,32 +12941,40 @@ export const snowForecasts = {
           "date": "2026-12-30",
           "snowfall": 1,
           "min": -7,
-          "max": -6,
+          "max": -5,
           "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 3,
+          "snowfall": 2,
           "min": -2,
-          "max": 2,
-          "wind": 20,
+          "max": 1,
+          "wind": 25,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 19,
+          "snowfall": 18,
           "min": -10,
           "max": 0,
-          "wind": 65,
+          "wind": 60,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 11,
-          "min": -9,
-          "max": -9,
+          "snowfall": 12,
+          "min": -10,
+          "max": -8,
           "wind": 50,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 12,
+          "min": -9,
+          "max": -6,
+          "wind": 40,
           "weather": "小雪"
         }
       ]
@@ -12638,59 +12982,43 @@ export const snowForecasts = {
     "Hakkoda": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Hakkoda/6day/mid",
       "elevation": 997,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 28,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 21,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -6,
-          "wind": 15,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "少量の雪",
-          "temperature": -8,
-          "wind": 40,
-          "snowfall": 6
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 30,
-          "snowfall": 2
+          "wind": 35,
+          "snowfall": 3
         },
         {
           "date": "2026-12-29",
           "part": 1,
           "weather": "小雪",
           "temperature": -9,
-          "wind": 40,
-          "snowfall": 2
+          "wind": 45,
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "少量の雪",
+          "weather": "豪雪",
           "temperature": -10,
-          "wind": 60,
-          "snowfall": 9
+          "wind": 55,
+          "snowfall": 10
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
-          "temperature": -10,
+          "temperature": -11,
           "wind": 45,
           "snowfall": 3
         },
@@ -12705,7 +13033,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "にわか雪",
+          "weather": "小雪",
           "temperature": -7,
           "wind": 25,
           "snowfall": 0
@@ -12714,8 +13042,8 @@ export const snowForecasts = {
           "date": "2026-12-31",
           "part": 0,
           "weather": "曇り",
-          "temperature": -1,
-          "wind": 20,
+          "temperature": -2,
+          "wind": 35,
           "snowfall": 0
         },
         {
@@ -12723,15 +13051,15 @@ export const snowForecasts = {
           "part": 1,
           "weather": "曇り",
           "temperature": 0,
-          "wind": 35,
+          "wind": 45,
           "snowfall": 0
         },
         {
           "date": "2026-12-31",
           "part": 2,
           "weather": "小雪",
-          "temperature": 1,
-          "wind": 25,
+          "temperature": 0,
+          "wind": 30,
           "snowfall": 2
         },
         {
@@ -12739,29 +13067,29 @@ export const snowForecasts = {
           "part": 0,
           "weather": "小雪",
           "temperature": -2,
-          "wind": 40,
-          "snowfall": 5
+          "wind": 45,
+          "snowfall": 3
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "少量の雪",
-          "temperature": -5,
-          "wind": 75,
-          "snowfall": 7
+          "temperature": -7,
+          "wind": 80,
+          "snowfall": 8
         },
         {
           "date": "2027-01-01",
           "part": 2,
-          "weather": "豪雪",
+          "weather": "少量の雪",
           "temperature": -13,
-          "wind": 75,
+          "wind": 80,
           "snowfall": 10
         },
         {
           "date": "2027-01-02",
           "part": 0,
-          "weather": "少量の雪",
+          "weather": "小雪",
           "temperature": -13,
           "wind": 70,
           "snowfall": 5
@@ -12770,41 +13098,57 @@ export const snowForecasts = {
           "date": "2027-01-02",
           "part": 1,
           "weather": "小雪",
-          "temperature": -13,
+          "temperature": -12,
           "wind": 65,
-          "snowfall": 2
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
           "part": 2,
           "weather": "少量の雪",
           "temperature": -12,
-          "wind": 60,
-          "snowfall": 5
+          "wind": 65,
+          "snowfall": 8
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -13,
+          "wind": 50,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -12,
+          "wind": 55,
+          "snowfall": 4
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -9,
+          "wind": 40,
+          "snowfall": 9
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -6,
-        "minTemperature": -6,
-        "wind": 15,
-        "snowfall": 2
+        "temperature": -9,
+        "minTemperature": -10,
+        "wind": 35,
+        "snowfall": 3
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 8,
-          "min": -10,
-          "max": -6,
-          "wind": 40,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 13,
-          "min": -11,
+          "snowfall": 14,
+          "min": -12,
           "max": -9,
-          "wind": 60,
+          "wind": 55,
           "weather": "小雪"
         },
         {
@@ -12818,61 +13162,53 @@ export const snowForecasts = {
         {
           "date": "2026-12-31",
           "snowfall": 2,
-          "min": -4,
-          "max": 1,
-          "wind": 35,
+          "min": -3,
+          "max": 0,
+          "wind": 45,
           "weather": "小雪"
         },
         {
           "date": "2027-01-01",
-          "snowfall": 22,
+          "snowfall": 21,
           "min": -14,
           "max": -2,
-          "wind": 75,
+          "wind": 80,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 12,
+          "snowfall": 17,
           "min": -13,
           "max": -12,
           "wind": 70,
-          "weather": "少量の雪"
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 16,
+          "min": -13,
+          "max": -9,
+          "wind": 55,
+          "weather": "小雪"
         }
       ]
     },
     "Moya-Hills": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/Moya-Hills/6day/mid",
       "elevation": 380,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 27,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 17,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 1
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "小雪",
-          "temperature": -4,
-          "wind": 25,
-          "snowfall": 4
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -3,
+          "temperature": -4,
           "wind": 15,
           "snowfall": 2
         },
@@ -12882,15 +13218,15 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -3,
           "wind": 30,
-          "snowfall": 2
+          "snowfall": 1
         },
         {
           "date": "2026-12-29",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -4,
-          "wind": 40,
-          "snowfall": 6
+          "temperature": -5,
+          "wind": 35,
+          "snowfall": 7
         },
         {
           "date": "2026-12-30",
@@ -12906,12 +13242,12 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -5,
           "wind": 30,
-          "snowfall": 0
+          "snowfall": 1
         },
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "にわか雪",
+          "weather": "小雪",
           "temperature": -5,
           "wind": 10,
           "snowfall": 0
@@ -12921,7 +13257,7 @@ export const snowForecasts = {
           "part": 0,
           "weather": "曇り",
           "temperature": 2,
-          "wind": 5,
+          "wind": 10,
           "snowfall": 0
         },
         {
@@ -12937,7 +13273,7 @@ export const snowForecasts = {
           "part": 2,
           "weather": "小雪",
           "temperature": 3,
-          "wind": 10,
+          "wind": 15,
           "snowfall": 2
         },
         {
@@ -12945,24 +13281,24 @@ export const snowForecasts = {
           "part": 0,
           "weather": "小雪",
           "temperature": 1,
-          "wind": 20,
-          "snowfall": 3
+          "wind": 25,
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 50,
-          "snowfall": 5
+          "weather": "少量の雪",
+          "temperature": -3,
+          "wind": 55,
+          "snowfall": 6
         },
         {
           "date": "2027-01-01",
           "part": 2,
           "weather": "少量の雪",
-          "temperature": -8,
+          "temperature": -9,
           "wind": 50,
-          "snowfall": 9
+          "snowfall": 8
         },
         {
           "date": "2027-01-02",
@@ -12970,7 +13306,7 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -7,
           "wind": 45,
-          "snowfall": 5
+          "snowfall": 4
         },
         {
           "date": "2027-01-02",
@@ -12978,44 +13314,60 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -7,
           "wind": 40,
-          "snowfall": 2
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -7,
           "wind": 40,
-          "snowfall": 4
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 35,
+          "snowfall": 2
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 35,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 20,
+          "snowfall": 7
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -1,
-        "minTemperature": -2,
-        "wind": 5,
-        "snowfall": 1
+        "temperature": -4,
+        "minTemperature": -5,
+        "wind": 15,
+        "snowfall": 2
       },
       "days": [
-        {
-          "date": "2026-12-28",
-          "snowfall": 5,
-          "min": -6,
-          "max": -1,
-          "wind": 25,
-          "weather": "小雪"
-        },
         {
           "date": "2026-12-29",
           "snowfall": 10,
           "min": -6,
           "max": -3,
-          "wind": 40,
+          "wind": 35,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 2,
+          "snowfall": 3,
           "min": -6,
           "max": -5,
           "wind": 30,
@@ -13031,18 +13383,26 @@ export const snowForecasts = {
         },
         {
           "date": "2027-01-01",
-          "snowfall": 17,
+          "snowfall": 16,
           "min": -9,
           "max": 1,
-          "wind": 50,
+          "wind": 55,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 11,
+          "snowfall": 13,
           "min": -8,
           "max": -7,
           "wind": 45,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 12,
+          "min": -8,
+          "max": -5,
+          "wind": 35,
           "weather": "小雪"
         }
       ]
@@ -13050,36 +13410,20 @@ export const snowForecasts = {
     "OwaniOnsen": {
       "sourceUrl": "https://ja.snow-forecast.com/resorts/OwaniOnsen/6day/mid",
       "elevation": 404,
-      "issuedAt": "2 pm 28 Dec 2026",
+      "issuedAt": "2 am 29 Dec 2026",
       "snowDepth": {
         "top": null,
         "bottom": null,
-        "fresh": 16,
-        "lastSnow": "27 Dec 2026"
+        "fresh": 11,
+        "lastSnow": "28 Dec 2026"
       },
       "periods": [
-        {
-          "date": "2026-12-28",
-          "part": 1,
-          "weather": "小雪",
-          "temperature": -1,
-          "wind": 5,
-          "snowfall": 2
-        },
-        {
-          "date": "2026-12-28",
-          "part": 2,
-          "weather": "にわか雪",
-          "temperature": -4,
-          "wind": 15,
-          "snowfall": 2
-        },
         {
           "date": "2026-12-29",
           "part": 0,
           "weather": "小雪",
-          "temperature": -3,
-          "wind": 10,
+          "temperature": -4,
+          "wind": 15,
           "snowfall": 1
         },
         {
@@ -13088,23 +13432,23 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -4,
           "wind": 20,
-          "snowfall": 1
+          "snowfall": 0
         },
         {
           "date": "2026-12-29",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -5,
           "wind": 30,
-          "snowfall": 4
+          "snowfall": 6
         },
         {
           "date": "2026-12-30",
           "part": 0,
           "weather": "小雪",
           "temperature": -5,
-          "wind": 25,
-          "snowfall": 1
+          "wind": 20,
+          "snowfall": 2
         },
         {
           "date": "2026-12-30",
@@ -13117,7 +13461,7 @@ export const snowForecasts = {
         {
           "date": "2026-12-30",
           "part": 2,
-          "weather": "一部曇り",
+          "weather": "にわか雪",
           "temperature": -7,
           "wind": 5,
           "snowfall": 0
@@ -13127,7 +13471,7 @@ export const snowForecasts = {
           "part": 0,
           "weather": "曇り",
           "temperature": 1,
-          "wind": 10,
+          "wind": 15,
           "snowfall": 0
         },
         {
@@ -13135,7 +13479,7 @@ export const snowForecasts = {
           "part": 1,
           "weather": "曇り",
           "temperature": 2,
-          "wind": 15,
+          "wind": 20,
           "snowfall": 0
         },
         {
@@ -13144,22 +13488,22 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": 2,
           "wind": 15,
-          "snowfall": 3
+          "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 0,
           "weather": "小雪",
           "temperature": 1,
-          "wind": 20,
+          "wind": 25,
           "snowfall": 2
         },
         {
           "date": "2027-01-01",
           "part": 1,
           "weather": "小雪",
-          "temperature": -3,
-          "wind": 55,
+          "temperature": -4,
+          "wind": 50,
           "snowfall": 4
         },
         {
@@ -13184,55 +13528,71 @@ export const snowForecasts = {
           "weather": "小雪",
           "temperature": -7,
           "wind": 35,
-          "snowfall": 2
+          "snowfall": 3
         },
         {
           "date": "2027-01-02",
           "part": 2,
-          "weather": "小雪",
+          "weather": "少量の雪",
           "temperature": -8,
-          "wind": 30,
+          "wind": 35,
+          "snowfall": 6
+        },
+        {
+          "date": "2027-01-03",
+          "part": 0,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 1,
+          "weather": "小雪",
+          "temperature": -7,
+          "wind": 25,
+          "snowfall": 3
+        },
+        {
+          "date": "2027-01-03",
+          "part": 2,
+          "weather": "少量の雪",
+          "temperature": -5,
+          "wind": 15,
           "snowfall": 5
         }
       ],
       "current": {
         "weather": "小雪",
-        "temperature": -1,
-        "minTemperature": -2,
-        "wind": 5,
-        "snowfall": 2
+        "temperature": -4,
+        "minTemperature": -5,
+        "wind": 15,
+        "snowfall": 1
       },
       "days": [
         {
-          "date": "2026-12-28",
-          "snowfall": 4,
-          "min": -8,
-          "max": -1,
-          "wind": 15,
-          "weather": "小雪"
-        },
-        {
           "date": "2026-12-29",
-          "snowfall": 6,
-          "min": -6,
-          "max": -3,
+          "snowfall": 7,
+          "min": -7,
+          "max": -4,
           "wind": 30,
           "weather": "小雪"
         },
         {
           "date": "2026-12-30",
-          "snowfall": 1,
+          "snowfall": 2,
           "min": -8,
           "max": -5,
-          "wind": 25,
+          "wind": 20,
           "weather": "小雪"
         },
         {
           "date": "2026-12-31",
-          "snowfall": 3,
-          "min": -2,
+          "snowfall": 2,
+          "min": -3,
           "max": 2,
-          "wind": 15,
+          "wind": 20,
           "weather": "小雪"
         },
         {
@@ -13240,15 +13600,23 @@ export const snowForecasts = {
           "snowfall": 15,
           "min": -10,
           "max": 1,
-          "wind": 55,
+          "wind": 50,
           "weather": "小雪"
         },
         {
           "date": "2027-01-02",
-          "snowfall": 10,
-          "min": -8,
+          "snowfall": 12,
+          "min": -9,
           "max": -7,
           "wind": 35,
+          "weather": "小雪"
+        },
+        {
+          "date": "2027-01-03",
+          "snowfall": 11,
+          "min": -8,
+          "max": -5,
+          "wind": 25,
           "weather": "小雪"
         }
       ]
