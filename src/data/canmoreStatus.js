@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-canmore-status.mjs 自動產生，請勿手動修改。
 export const canmoreStatus = {
   "sourceUrl": "https://www.canmore-ski.jp/",
-  "updatedAt": "2026.12.27 08:40",
+  "updatedAt": "2026.12.28 17:51",
   "notes": [
     "12/26 よりナイター営業開始！ ナイターはメイプルコース＆ラビットコースです"
   ],
@@ -12,7 +12,7 @@ export const canmoreStatus = {
       "hours": "",
       "officialStatus": "",
       "status": "運行中",
-      "note": "依開放雪道推算（メイプルコース、ロッキーコース、バッファローコース、キャニオンコース、デスバレーコース）"
+      "note": "依開放雪道推算（メイプルコース、ロッキーコース、バッファローコース）"
     },
     {
       "officialName": "2人乗りリフト（ペア）",
@@ -76,16 +76,16 @@ export const canmoreStatus = {
       "id": 7,
       "officialName": "キャニオンコース",
       "level": "上級 · 240 m · 未壓雪",
-      "officialStatus": "◯滑走可",
-      "status": "開放",
+      "officialStatus": "✕整備中",
+      "status": "整備中",
       "note": ""
     },
     {
       "id": 8,
       "officialName": "デスバレーコース",
       "level": "超上級 · 103 m · 未壓雪",
-      "officialStatus": "◯滑走可",
-      "status": "開放",
+      "officialStatus": "✕整備中",
+      "status": "整備中",
       "note": ""
     }
   ],
