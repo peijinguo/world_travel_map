@@ -1,10 +1,10 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-29T22:17:06.055Z",
+  "fetchedAt": "2026-12-29T22:30:53.528Z",
   "depths": {
     "sapporo/0": {
-      "top": 200,
-      "bottom": 150,
+      "top": 205,
+      "bottom": 155,
       "updatedAt": null,
       "source": "Sapporo Teine",
       "url": "https://www.sapporo-teine.com/snow/"
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 35,
       "bottom": null,
-      "updatedAt": "12/30 07:03",
+      "updatedAt": "12/30 07:28",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
