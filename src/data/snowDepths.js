@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-29T02:16:07.394Z",
+  "fetchedAt": "2026-12-29T02:31:19.656Z",
   "depths": {
     "sapporo/0": {
       "top": 200,
@@ -24,7 +24,7 @@ export const snowDepths = {
       "url": "https://bankei.co.jp/"
     },
     "mori/0": {
-      "top": 45,
+      "top": 50,
       "bottom": null,
       "updatedAt": null,
       "source": "Greenpia Onuma",
