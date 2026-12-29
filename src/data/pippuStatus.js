@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。
 export const pippuStatus = {
   "sourceUrl": "https://pippu.ski/",
-  "updatedAt": "2026.12.26 9:00",
+  "updatedAt": "2026.12.30 8:30",
   "lifts": [
     {
       "id": "A",
@@ -23,8 +23,8 @@ export const pippuStatus = {
       "id": "C",
       "officialName": "ロープリフト",
       "name": "拉繩吊椅",
-      "officialStatus": "運休中",
-      "status": "停止運行",
+      "officialStatus": "運行中",
+      "status": "運行中",
       "note": "運行至 15:30"
     },
     {
@@ -33,7 +33,7 @@ export const pippuStatus = {
       "name": "第 6 吊椅",
       "officialStatus": "運行中",
       "status": "運行中",
-      "note": "12/23より運行開始"
+      "note": ""
     }
   ],
   "courses": [
@@ -91,7 +91,7 @@ export const pippuStatus = {
       "level": "中級",
       "officialStatus": "一部オープン",
       "status": "部分開放",
-      "note": "12/23より開放（下部のみ）"
+      "note": "（下部のみ）"
     },
     {
       "id": 8,
@@ -99,7 +99,7 @@ export const pippuStatus = {
       "level": "高級",
       "officialStatus": "一部オープン",
       "status": "部分開放",
-      "note": ""
+      "note": "（下部のみ）"
     },
     {
       "id": 9,

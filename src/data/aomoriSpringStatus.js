@@ -3,7 +3,7 @@ export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
   "updatedAt": "12/29 8:28",
   "temperature": "-6",
-  "snowDepth": "50",
+  "snowDepth": "80",
   "lifts": [
     {
       "id": 1,
