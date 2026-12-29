@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-forecasts.mjs 自動產生，請勿手動修改。
 export const snowForecasts = {
-  "fetchedAt": "2026-12-29T03:32:01.909Z",
+  "fetchedAt": "2026-12-29T06:47:01.655Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
     "hakodate/0": "HakodateNanae",
@@ -490,8 +490,8 @@ export const snowForecasts = {
       "elevation": 706,
       "issuedAt": "8 am 29 Dec 2026",
       "snowDepth": {
-        "top": 220,
-        "bottom": 80,
+        "top": 270,
+        "bottom": 110,
         "fresh": 35,
         "lastSnow": "28 Dec 2026"
       },
@@ -4556,7 +4556,7 @@ export const snowForecasts = {
       "elevation": 1110,
       "issuedAt": "8 am 29 Dec 2026",
       "snowDepth": {
-        "top": 280,
+        "top": 290,
         "bottom": 260,
         "fresh": 19,
         "lastSnow": "28 Dec 2026"
@@ -4770,8 +4770,8 @@ export const snowForecasts = {
       "elevation": 727,
       "issuedAt": "8 am 29 Dec 2026",
       "snowDepth": {
-        "top": 110,
-        "bottom": 70,
+        "top": 115,
+        "bottom": 75,
         "fresh": 16,
         "lastSnow": "28 Dec 2026"
       },
@@ -6232,8 +6232,8 @@ export const snowForecasts = {
       "elevation": 1220,
       "issuedAt": "8 am 29 Dec 2026",
       "snowDepth": {
-        "top": 25,
-        "bottom": 10,
+        "top": 40,
+        "bottom": 15,
         "fresh": 14,
         "lastSnow": "28 Dec 2026"
       },
@@ -9352,8 +9352,8 @@ export const snowForecasts = {
       "elevation": 1296,
       "issuedAt": "8 am 29 Dec 2026",
       "snowDepth": {
-        "top": 105,
-        "bottom": 15,
+        "top": 165,
+        "bottom": 95,
         "fresh": 24,
         "lastSnow": "28 Dec 2026"
       },
