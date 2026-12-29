@@ -3,7 +3,7 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
@@ -17,21 +17,21 @@ export const zaoLiftStatuses = [
   {
     "number": 3,
     "name": "蔵王中央ロープウェイ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 4,
     "name": "スカイケーブル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "21:00"
   },
@@ -186,6 +186,7 @@ export const zaoLiftStatuses = [
 
 export const zaoMapLayers = [
   "map02.png",
+  "course/cg_4082_03.png",
   "course/cg_4084_03.png",
   "course/cg_4087_03.png",
   "course/cg_4088_03.png",
@@ -198,11 +199,11 @@ export const zaoMapLayers = [
   "course/cg_4105_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
-  "lift/lg_4054_02.gif",
+  "lift/lg_4054_03.gif",
   "lift/lg_4055_02.gif",
-  "lift/lg_4056_02.gif",
-  "lift/lg_4057_02.gif",
-  "lift/lg_4058_02.gif",
+  "lift/lg_4056_03.gif",
+  "lift/lg_4057_03.gif",
+  "lift/lg_4058_03.gif",
   "lift/lg_4059_02.gif",
   "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
@@ -245,8 +246,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "高鳥コース",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "上の台ゲレンデ",

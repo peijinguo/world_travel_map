@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-moiwa-lift-status.mjs 自動產生，請勿手動修改。
 export const moiwaLiftStatus = {
-  "updatedAt": "2026/12/29 19:56",
+  "updatedAt": "2026/12/30 08:29",
   "sourceUrl": "https://sapporo-moiwa.jp/skiareainformation/#course-guide",
   "lifts": [
     {
@@ -37,11 +37,11 @@ export const moiwaLiftStatus = {
     },
     {
       "officialName": "第4トリプルリフト",
-      "mark": "○",
-      "status": "運行中",
-      "officialStatus": "運行中",
+      "mark": "×",
+      "status": "停止運行",
+      "officialStatus": "一時運休中",
       "hours": "9:00〜20:30",
-      "note": ""
+      "note": "強風のため朝一より一時運休"
     }
   ],
   "courses": [
@@ -159,7 +159,7 @@ export const moiwaLiftStatus = {
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift1a_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift2_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift3_active.gif",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift4_active.gif"
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/pc/lift4_suspension.png"
       ]
     },
     "sp": {
@@ -184,7 +184,7 @@ export const moiwaLiftStatus = {
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift1a_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift2_active.gif",
         "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift3_active.gif",
-        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift4_active.gif"
+        "https://sapporo-moiwa.jp/wp/wp-content/themes/wp_moiwa_new/img/lift-active-image2526/sp/lift4_suspension.png"
       ]
     }
   }
