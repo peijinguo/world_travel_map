@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-29T04:16:16.390Z",
+  "fetchedAt": "2026-12-29T05:16:11.947Z",
   "depths": {
     "sapporo/0": {
       "top": 200,
@@ -61,7 +61,7 @@ export const snowDepths = {
     "hakuba/4": {
       "top": 40,
       "bottom": null,
-      "updatedAt": "12/29 13:08",
+      "updatedAt": "12/29 14:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -80,7 +80,7 @@ export const snowDepths = {
       "url": "https://www.kamui-skilinks.com/today/"
     },
     "higashikawa/1": {
-      "top": 160,
+      "top": 170,
       "bottom": null,
       "updatedAt": null,
       "source": "Asahidake Ropeway",
