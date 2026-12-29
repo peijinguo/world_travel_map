@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-29T23:01:22.381Z",
+  "fetchedAt": "2026-12-29T23:16:16.601Z",
   "depths": {
     "sapporo/0": {
       "top": 205,
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 270,
-      "bottom": 120,
-      "updatedAt": "12/29 7:25",
+      "top": 260,
+      "bottom": 130,
+      "updatedAt": "12/30 8:07",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -61,7 +61,7 @@ export const snowDepths = {
     "hakuba/4": {
       "top": 30,
       "bottom": null,
-      "updatedAt": "12/30 07:42",
+      "updatedAt": "12/30 08:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -80,7 +80,7 @@ export const snowDepths = {
       "url": "https://www.kamui-skilinks.com/today/"
     },
     "higashikawa/1": {
-      "top": 170,
+      "top": 175,
       "bottom": null,
       "updatedAt": null,
       "source": "Asahidake Ropeway",
@@ -108,65 +108,65 @@ export const snowDepths = {
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
     "yamanouchi/0": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/1": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/2": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/3": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/4": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/5": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/6": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/7": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
     "yamanouchi/8": {
-      "top": 40,
+      "top": 70,
       "bottom": null,
-      "updatedAt": "12/29",
+      "updatedAt": "12/30",
       "source": "志賀高原（蓮池觀測）",
       "url": "https://www.shigakogen.gr.jp/"
     },
@@ -185,9 +185,9 @@ export const snowDepths = {
       "url": "https://www.takinopark.com/"
     },
     "hakuba/3": {
-      "top": 60,
+      "top": 80,
       "bottom": null,
-      "updatedAt": "12/29 07:45",
+      "updatedAt": "12/30 07:56",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
