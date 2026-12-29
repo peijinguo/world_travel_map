@@ -66,7 +66,7 @@ export const zaoLiftStatuses = [
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
@@ -208,7 +208,7 @@ export const zaoMapLayers = [
   "lift/lg_4061_01.gif",
   "lift/lg_4062_01.gif",
   "lift/lg_4063_01.gif",
-  "lift/lg_4064_03.gif",
+  "lift/lg_4064_01.gif",
   "lift/lg_4065_01.gif",
   "lift/lg_4066_01.gif",
   "lift/lg_4067_01.gif",
