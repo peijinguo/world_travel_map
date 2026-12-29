@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2026.12.29 08:54",
+  "updatedAt": "2026.12.29 09:13",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -131,7 +131,7 @@ export const kamuiStatus = {
       "level": "中級 · Gold 3",
       "officialStatus": "OPEN",
       "status": "開放",
-      "note": "已整備，但部分區段雪量較少"
+      "note": ""
     },
     {
       "id": 11,
