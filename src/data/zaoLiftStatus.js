@@ -73,28 +73,28 @@ export const zaoLiftStatuses = [
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
@@ -150,14 +150,14 @@ export const zaoLiftStatuses = [
   {
     "number": 33,
     "name": "見返りペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 35,
     "name": "ダイヤモンド第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:15"
   },
@@ -205,13 +205,13 @@ export const zaoMapLayers = [
   "lift/lg_4059_01.gif",
   "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
-  "lift/lg_4062_02.gif",
+  "lift/lg_4062_03.gif",
   "lift/lg_4063_03.gif",
   "lift/lg_4064_03.gif",
-  "lift/lg_4065_02.gif",
-  "lift/lg_4066_02.gif",
-  "lift/lg_4067_02.gif",
-  "lift/lg_4068_02.gif",
+  "lift/lg_4065_03.gif",
+  "lift/lg_4066_03.gif",
+  "lift/lg_4067_03.gif",
+  "lift/lg_4068_03.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
   "lift/lg_4073_01.gif",
@@ -219,7 +219,7 @@ export const zaoMapLayers = [
   "lift/lg_4075_01.gif",
   "lift/lg_4076_01.gif",
   "lift/lg_4077_01.gif",
-  "lift/lg_4078_02.gif",
+  "lift/lg_4078_03.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
   "lift/lg_4081_02.gif",
