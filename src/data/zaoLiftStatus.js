@@ -178,9 +178,9 @@ export const zaoLiftStatuses = [
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "準備中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "12:45",
+    "closeTime": "16:00"
   }
 ];
 
@@ -223,7 +223,7 @@ export const zaoMapLayers = [
   "lift/lg_4078_03.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
-  "lift/lg_4081_02.gif",
+  "lift/lg_4081_03.gif",
   "map_info01.png"
 ];
 
