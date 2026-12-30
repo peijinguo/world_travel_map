@@ -7,6 +7,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // whole lift costs a handful of draws.
 const CABLE_UP = 14.6; // metres above the snow
 const GAUGE = 3.8; // half the distance between the two cables
+// How high the cable comes in at the two stations, so people can step on.
+const STATION = { pair: 7.6, four: 7.6, quad: 7.6, gondola: 8.3 };
 
 const solid = (color) => new THREE.MeshLambertMaterial({ color });
 
@@ -193,6 +195,14 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   towers.forEach(({ at, turn }, i) => {
     const foot = place(at.x, at.y);
     const end = i === 0 || i === spans;
+    const low = end && STATION[kind];
+    if (low) {
+      // A station: a short post and the bullwheel that turns the cable round.
+      put(parts.steel, new THREE.CylinderGeometry(0.55, 0.85, low + 2, 10).translate(0, low / 2 - 1, 0), foot, turn);
+      put(parts.pad, new THREE.CylinderGeometry(1.25, 1.25, 3.6, 12).translate(0, 1.6, 0), foot, turn);
+      put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, low, 0), foot, turn);
+      return;
+    }
     put(parts.steel, new THREE.CylinderGeometry(0.55, 0.85, 17, 10).translate(0, 6.5, 0), foot, turn);
     put(parts.pad, new THREE.CylinderGeometry(1.25, 1.25, 3.6, 12).translate(0, 1.6, 0), foot, turn);
     put(parts.steel, new THREE.BoxGeometry(GAUGE * 2 + 1.6, 0.8, 0.9).translate(0, 15.6, 0), foot, turn);
@@ -214,7 +224,8 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   const speed = kind === "gondola" ? 9 : kind === "quad" ? 8 : 6;
   const riders = [];
   for (const offset of [-GAUGE, GAUGE]) {
-    const cable = towers.map(({ at, side }) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset, CABLE_UP, side.y * offset)));
+    const cable = towers.map(({ at, side }, i) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset,
+      ((i === 0 || i === spans) && STATION[kind]) || CABLE_UP, side.y * offset)));
     line(cable, "#2b3440", 1.8, 3);
     // The cable's shadow on the snow.
     const fallen = Array.from({ length: Math.ceil(total / 8) + 1 }, (_, i) => {
@@ -312,7 +323,26 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     for (const { mesh } of groups) mesh.instanceMatrix.needsUpdate = true;
   } : null;
   tick?.(0);
-  // Cars people can be seen in (the big ropeway's are solid).
-  const cars = tick && kind !== "tram" ? up.stops.length : 0;
-  return { middle: along(total / 2).at, tick, cars };
+  // Where people get on and off, for the lifts whose cars they can be seen in.
+  let ride = null;
+  if (tick && kind !== "tram" && up.stops.length) {
+    const station = (distance) => {
+      const { at, side } = along(distance);
+      const foot = place(at.x + side.x * up.offset, at.y + side.y * up.offset);
+      return new THREE.Vector2(foot.x, foot.z);
+    };
+    const bottom = station(climbing > 0 ? 0 : total);
+    const top = station(climbing > 0 ? total : 0);
+    // The way up, as the line runs at its foot.
+    const first = along(climbing > 0 ? 0 : total);
+    ride = {
+      starts: up.stops.map((d) => (climbing > 0 ? d : total - d)),
+      speed,
+      total,
+      bottom,
+      top,
+      way: new THREE.Vector2(first.side.y, -first.side.x).multiplyScalar(climbing),
+    };
+  }
+  return { middle: along(total / 2).at, tick, ride };
 }

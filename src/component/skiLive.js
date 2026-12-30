@@ -79,7 +79,7 @@ const FEEDS = {
 };
 
 const RUNNING = /^(運行中|観光運行|觀光運行|全場營業|減速運行|減速中|開放)/;
-const OPEN = /^(開放|営業中|OPEN|◯|○|滑走可|オープン|一部オープン|全場營業|部分開放)/;
+const OPEN = /^(開放|営業中|OPEN|◯|○|〇|滑走可|オープン|一部オープン|全場營業|部分開放)/;
 
 const japanTime = (now) => new Date(now.getTime() + 9 * 3600 * 1000);
 const hour = (jst) => jst.getUTCHours() + jst.getUTCMinutes() / 60;
@@ -183,7 +183,7 @@ export function liveHill(resort, lifts, now = new Date()) {
     running.add(name);
     carrying ||= on.some((lift) => !feed.sightseeing || lift.status !== feed.sightseeing);
   }
-  const courses = (data.courses ?? []).map((course) => ({ name: plain(course.officialName ?? course.name), open: OPEN.test(course.officialStatus ?? course.status) }));
+  const courses = (data.courses ?? []).map((course) => ({ name: plain(course.officialName ?? course.name), open: [course.status, course.officialStatus].some((status) => OPEN.test(status) && !/予定/.test(status)) }));
   const skiable = (run) => {
     if (!carrying) return false;
     if (!courses.length) return true;

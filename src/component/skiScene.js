@@ -416,19 +416,23 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   const busy = crowd();
   const carriers = [];
   for (const lift of data.lifts) {
-    const { middle, tick, cars } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
-    if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", cars });
+    const { middle, tick, ride } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", ride });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
-  const riders = addRiders(scene, carriers, { busy: busy.level, next: random(9) });
+  const moveLifts = addRiders(scene, carriers, {
+    busy: busy.level,
+    // Scene coordinates are measured from the middle of the hill.
+    ground: (x, z) => ground(x + width / 2, z + depth / 2),
+  });
   onLive?.({
     state: live.state,
     updatedAt: live.updatedAt,
     opens: live.opens,
     running: live.running.size,
     lifts: data.lifts.length,
-    crowd: skiers ? busy.word : null,
+    crowd: live.state === "open" ? busy.word : null,
   });
 
   for (const { at: [x, z], name, up, priority } of data.places) {
@@ -494,7 +498,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // they would vanish.
   let seconds = 0;
   const animate = () => {
-    carriers.forEach(({ tick }, i) => tick(seconds, riders[i]));
+    moveLifts(seconds);
     skiers?.(seconds, THREE.MathUtils.clamp(state.distance / 270, 1, 8));
   };
   function draw() {
