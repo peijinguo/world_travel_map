@@ -2112,11 +2112,13 @@ const PRESET_MENUS = [
     // (892983ajisenma.jimdofree.com/メニュー, which lists only part of the
     // menu) and drinks from the drink menu photo there; the remaining dishes
     // are from 楽天ぐるなび (r.gnavi.co.jp/99v2drub0000).
+    // 👍 marks the 白老あべ牛 cuts the shop itself pushes; there are too few
+    // reviews to rank dishes.
     pattern: /味千磨|ajisenma/iu,
     menu: makePresetMenu("ajisenma", [
       "白老「あべ牛」",
-      ["特上里肌", "白老あべ牛 特上ロース", "3300"],
-      ["特上牛五花", "白老あべ牛 特上カルビ", "2200"],
+      ["👍 特上里肌", "白老あべ牛 特上ロース", "3300"],
+      ["👍 特上牛五花", "白老あべ牛 特上カルビ", "2200"],
       "牛肉",
       ["上等牛五花（國產牛）", "国産牛上カルビ", "1680"],
       ["牛五花（國產牛）", "国産牛カルビ", "1380"],
