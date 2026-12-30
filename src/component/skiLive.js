@@ -52,7 +52,8 @@ const FEEDS = {
     "黃線吊椅": "イエローリフト", "紅線吊椅": "レッドリフト", "綠線吊椅": "グリーンリフト", "紫線吊椅": "パープルリフト" } },
   aomori: { data: aomoriSpringStatus, hours: [8.5, 16.5], lifts: {
     "纜車 Gondola": "ゴンドラ", "第 1 四人吊椅": "クワッド1", "第 2 四人吊椅": "クワッド2", "Diamond 雙人吊椅": "ダイアモンド・ペアリフト" } },
-  canmore: { data: canmoreStatus, hours: [9, 20.5], lifts: {
+  // The time is the official page's own: it is rewritten only when the runs change.
+  canmore: { data: canmoreStatus, hours: [9, 20.5], keeps: true, lifts: {
     "4 人吊椅": "4人乗りリフト（クワッド）", "2 人吊椅": "2人乗りリフト（ペア）" } },
   kurodake: { data: kurodakeStatus, hours: [8, 16], lifts: { "雙人吊椅": "黒岳リフト（5 合目 ⇄ 7 合目）" } },
   onze: { data: onzeStatus, hours: [9, 23], ownHours: false, lifts: {
