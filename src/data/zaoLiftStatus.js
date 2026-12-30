@@ -117,7 +117,7 @@ export const zaoLiftStatuses = [
     "name": "アストリア第３ペア",
     "officialStatus": "運行中",
     "openTime": "09:00",
-    "closeTime": "15:30"
+    "closeTime": "15:00"
   },
   {
     "number": 29,
