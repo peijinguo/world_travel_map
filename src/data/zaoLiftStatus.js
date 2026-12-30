@@ -10,7 +10,7 @@ export const zaoLiftStatuses = [
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "15:15"
   },
@@ -59,14 +59,14 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "15:45"
   },
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
@@ -136,7 +136,7 @@ export const zaoLiftStatuses = [
   {
     "number": 31,
     "name": "中森第１トリプル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "16:15"
   },
@@ -178,7 +178,7 @@ export const zaoLiftStatuses = [
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:45",
     "closeTime": "16:00"
   }
@@ -201,7 +201,7 @@ export const zaoMapLayers = [
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
   "lift/lg_4054_03.gif",
-  "lift/lg_4055_02.gif",
+  "lift/lg_4055_03.gif",
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
   "lift/lg_4058_03.gif",
@@ -209,8 +209,8 @@ export const zaoMapLayers = [
   "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_02.gif",
-  "lift/lg_4063_02.gif",
-  "lift/lg_4064_02.gif",
+  "lift/lg_4063_03.gif",
+  "lift/lg_4064_03.gif",
   "lift/lg_4065_02.gif",
   "lift/lg_4066_02.gif",
   "lift/lg_4067_02.gif",
@@ -220,12 +220,12 @@ export const zaoMapLayers = [
   "lift/lg_4073_02.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
-  "lift/lg_4076_02.gif",
+  "lift/lg_4076_03.gif",
   "lift/lg_4077_01.gif",
   "lift/lg_4078_02.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
-  "lift/lg_4081_02.gif",
+  "lift/lg_4081_03.gif",
   "map_info01.png"
 ];
 
