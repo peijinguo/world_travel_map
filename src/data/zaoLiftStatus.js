@@ -123,8 +123,8 @@ export const zaoLiftStatuses = [
     "number": 29,
     "name": "サンライズペア",
     "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "openTime": "08:30",
+    "closeTime": "16:00"
   },
   {
     "number": 30,
