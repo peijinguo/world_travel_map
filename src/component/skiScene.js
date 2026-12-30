@@ -612,15 +612,24 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   const setFull = (full) => hands.setEmbedded(!full);
   setFull(false);
 
-  // Only a hill with something moving keeps drawing, at a pace a phone can
-  // hold, and only while it is on screen. Names are placed when the view moves.
+  // Only a hill with something moving keeps drawing, and only while it is on
+  // screen. Every frame the screen offers, unless the phone cannot keep up:
+  // then every other one. Names are placed when the view moves.
   let playing = 0;
   let last = 0;
+  let previous = 0;
+  let pace = 16;
+  let halved = false;
   let onScreen = true;
   const play = (now) => {
     playing = requestAnimationFrame(play);
+    const gap = Math.min(50, now - previous);
+    previous = now;
     if (!onScreen) { last = now; return; }
-    if (now - last < 40) return;
+    if (!halved) {
+      pace += (gap - pace) * 0.02;
+      halved = pace > 24;
+    } else if (now - last < 30) return;
     seconds += Math.min(0.1, (now - last) / 1000);
     last = now;
     if (queued) return;

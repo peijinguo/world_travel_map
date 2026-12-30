@@ -7,6 +7,7 @@ import { bake } from "./brickSkiers";
 const OUTFITS = [["#d92b2b", "#1f4fc4", "#f4f6f9"], ["#1f6fd1", "#232a36", "#14161c"], ["#19975c", "#4a3b5c", "#e23b3f"],
   ["#f2a81d", "#232a36", "#f4f6f9"], ["#e5127d", "#f4f6f9", "#7a4a24"]];
 const ROW = 4.2; // metres between the rows of a queue
+const HIPS = 1.55; // a standing figure's hips above its feet
 const LEAVING = 7; // seconds someone is followed after getting off
 const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
@@ -20,7 +21,7 @@ const figure = ([shirt, legs, hat], sitting, skis) => () => {
     return mesh;
   };
   const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
-  const hips = sitting ? 0 : 1.55;
+  const hips = sitting ? 0 : HIPS;
   for (const x of [-0.45, 0.45]) {
     if (sitting) {
       add(box(0.75, 0.55, 1.5), legs, x, 0.28, 0.5);
@@ -161,15 +162,18 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
             const [x, y, z, turn] = seats[person.seat];
             // The chair takes them up off the snow as it arrives, and they
             // stand up from it as it reaches the top station.
-            const sat = smooth((far - load) / (speed * 0.6)) * smooth((unload - far) / (speed * 0.6));
+            const sat = smooth((far - load) / (speed * 0.9)) * smooth((unload - far) / (speed * 0.9));
             const sitting = sat > 0.4;
+            // A standing figure is measured from its feet and a sitting one
+            // from its hips: blend the hips, so changing pose does not jump.
+            const hips = HIPS * size * person.size;
             seated.set(x, y, z).applyMatrix4(at);
             const atTop = far > total / 2;
             const station = atTop ? top : bottom;
             const facing = atTop ? topUp : up;
             const gone = atTop ? far - unload : far - load;
             const [gx, gz] = gondola ? ready(station, facing, x, z) : spot([station.at.x, station.at.y], x, gone, facing);
-            put(`${person.outfit}${sitting}${skis}`, local(mix(gx, seated.x, sat), mix(ground(gx, gz), seated.y, sat), mix(gz, seated.z, sat),
+            put(`${person.outfit}${sitting}${skis}`, local(mix(gx, seated.x, sat), mix(ground(gx, gz) + hips, seated.y, sat) - (sitting ? 0 : hips), mix(gz, seated.z, sat),
               facing + turn * sat, size * person.size));
           }
         }
@@ -180,6 +184,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
         const next = far < load ? trip : trip + 1;
         const wait = ahead / step;
         if (wait < rows + 1) {
+          const come = smooth(rows + 1 - wait);
           for (const person of aboard(n, car, next, seats)) {
             const { a, b, c } = person;
             const [x, , z] = seats[person.seat];
@@ -193,7 +198,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
             const moved = smooth((0.85 - wait - a * 0.08) / 0.55);
             const [rx, rz] = ready(bottom, up, x, z);
             const [px, pz] = [mix(qx, rx, moved), mix(qz, rz, moved)];
-            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, up, smooth((moved - 0.5) * 2)), size * person.size));
+            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, up, smooth((moved - 0.5) * 2)), size * person.size * come));
           }
         }
 
