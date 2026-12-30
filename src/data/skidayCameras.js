@@ -573,6 +573,10 @@ export const skidayCameras = {
       {
         "time": 1798599436,
         "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261230115716.jpg"
+      },
+      {
+        "time": 1798600336,
+        "url": "https://images.skiday.app/skiday-livecam-prod.appspot.com/camera_images/869223047442502/20261230121216.jpg"
       }
     ]
   }
