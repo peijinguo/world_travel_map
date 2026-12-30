@@ -113,6 +113,11 @@ def build(key):
         label, kind, *cabin = known if known else (p["name"] or "吊椅", kind)
         lifts.append({"name": label, "kind": kind, "points": line, **({"cabin": cabin[0]} if cabin else {})})
 
+    # A lift nowhere near any run is a neighbour's (盤溪 had one 2 km off): it would
+    # pull the base, the centre house and the opening view away from the hill.
+    spots = [q for r in runs for q in r["points"]]
+    lifts = [l for l in lifts if any(math.dist(p, q) < 800 for p in l["points"] for q in spots)]
+
     buildings, parking, roads = [], [], []
     bottoms = [l["points"][0] for l in lifts]
     ends = bottoms + [l["points"][-1] for l in lifts]
