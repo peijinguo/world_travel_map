@@ -38,7 +38,7 @@ export const zaoLiftStatuses = [
   {
     "number": 6,
     "name": "温泉第２クワット",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:30",
     "closeTime": "16:00"
   },
@@ -204,7 +204,7 @@ export const zaoMapLayers = [
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
   "lift/lg_4058_03.gif",
-  "lift/lg_4059_02.gif",
+  "lift/lg_4059_03.gif",
   "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_02.gif",
