@@ -115,7 +115,7 @@ export const zaoLiftStatuses = [
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "15:00"
   },
@@ -217,7 +217,7 @@ export const zaoMapLayers = [
   "lift/lg_4068_03.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
-  "lift/lg_4073_03.gif",
+  "lift/lg_4073_01.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
