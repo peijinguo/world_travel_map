@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-30T22:30:51.599Z",
+  "fetchedAt": "2026-12-30T22:45:49.378Z",
   "depths": {
     "sapporo/0": {
       "top": 205,
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 260,
-      "bottom": 130,
-      "updatedAt": "12/30 8:07",
+      "top": 265,
+      "bottom": 110,
+      "updatedAt": "12/31 7:31",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -75,7 +75,7 @@ export const snowDepths = {
     "asahikawa/0": {
       "top": 150,
       "bottom": null,
-      "updatedAt": "12/31 07:21",
+      "updatedAt": "12/31 07:42",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -103,7 +103,7 @@ export const snowDepths = {
     "yuzawa/1": {
       "top": 90,
       "bottom": 50,
-      "updatedAt": "12/31 7:00",
+      "updatedAt": "12/30 7:00",
       "source": "Kagura",
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
