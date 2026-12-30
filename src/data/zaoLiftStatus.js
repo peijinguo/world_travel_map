@@ -136,9 +136,9 @@ export const zaoLiftStatuses = [
   {
     "number": 31,
     "name": "中森第１トリプル",
-    "officialStatus": "運休中",
-    "openTime": "",
-    "closeTime": ""
+    "officialStatus": "運行中",
+    "openTime": "08:45",
+    "closeTime": "16:15"
   },
   {
     "number": 32,
@@ -197,6 +197,7 @@ export const zaoMapLayers = [
   "course/cg_4103_03.png",
   "course/cg_4104_03.png",
   "course/cg_4105_03.png",
+  "course/cg_4106_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
   "lift/lg_4054_03.gif",
@@ -219,7 +220,7 @@ export const zaoMapLayers = [
   "lift/lg_4073_03.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
-  "lift/lg_4076_01.gif",
+  "lift/lg_4076_03.gif",
   "lift/lg_4077_01.gif",
   "lift/lg_4078_03.gif",
   "lift/lg_4079_01.gif",
@@ -276,8 +277,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "中森ゲレンデ",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "ユートピアゲレンデ",
