@@ -73,7 +73,9 @@ export function addSkiers(scene, runs, { busy, next }) {
       dummy.position.set(here.x, here.y - 2.2, here.z);
       dummy.rotation.set(0, Math.atan2(ahead.x - here.x, ahead.z - here.z), -Math.cos(distance / person.turn + person.phase) * 0.3);
       // The block figures stand a little taller than a skier should.
-      dummy.scale.setScalar(scale * 0.9);
+      // They come and go smoothly at the two ends of a run.
+      const ends = Math.min(1, distance / 14, (person.path.length - distance) / 14);
+      dummy.scale.setScalar(scale * 0.9 * Math.max(0.01, ends));
       dummy.updateMatrix();
       for (const mesh of meshes[i % OUTFITS.length]) mesh.setMatrixAt(Math.floor(i / OUTFITS.length), dummy.matrix);
     });

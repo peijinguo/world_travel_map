@@ -421,10 +421,21 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
+  const footprints = [
+    ...data.huts.map(({ at, width: w, depth: d }) => [...at, Math.max(w, d) / 2 + 2]),
+    ...data.buildings.map(({ points }) => {
+      const [cx, cz] = [0, 1].map((i) => points.reduce((sum, point) => sum + point[i], 0) / points.length);
+      return [cx, cz, Math.max(...points.map(([x, z]) => Math.hypot(x - cx, z - cz)))];
+    }),
+    ...data.carpets.flatMap(([[ax, az], [bx, bz]]) => Array.from({ length: 9 }, (_, i) =>
+      [ax + ((bx - ax) * i) / 8, az + ((bz - az) * i) / 8, 4])),
+  ];
   const moveLifts = addRiders(scene, carriers, {
     busy: busy.level,
     // Scene coordinates are measured from the middle of the hill.
     ground: (x, z) => ground(x + width / 2, z + depth / 2),
+    // Huts and buildings, which a queue must not run through.
+    blocked: (x, z) => footprints.some(([cx, cz, radius]) => Math.hypot(x + width / 2 - cx, z + depth / 2 - cz) < radius),
   });
   onLive?.({
     state: live.state,

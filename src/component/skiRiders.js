@@ -7,7 +7,9 @@ import { bake } from "./brickSkiers";
 const OUTFITS = [["#d92b2b", "#1f4fc4", "#f4f6f9"], ["#1f6fd1", "#232a36", "#14161c"], ["#19975c", "#4a3b5c", "#e23b3f"],
   ["#f2a81d", "#232a36", "#f4f6f9"], ["#e5127d", "#f4f6f9", "#7a4a24"]];
 const ROW = 4.2; // metres between the rows of a queue
-const LEAVING = 5; // seconds someone is followed after getting off
+const LEAVING = 7; // seconds someone is followed after getting off
+const STEP_ON = 1.4; // seconds to settle onto a seat, or to stand up from it
+const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
 // Sitting (origin on the seat) or standing (origin at the feet), facing +z.
 const figure = ([shirt, legs, hat], sitting, skis) => () => {
@@ -32,6 +34,8 @@ const figure = ([shirt, legs, hat], sitting, skis) => () => {
   add(new THREE.CylinderGeometry(0.68, 0.68, 0.95, 10), "#ffcf1f", 0, hips + 2.3);
   for (const x of [-0.24, 0.24]) add(box(0.16, 0.16, 0.08), "#14161c", x, hips + 2.4, 0.68);
   add(new THREE.SphereGeometry(0.76, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, hips + 2.6);
+  // Poles, planted while standing.
+  if (skis && !sitting) for (const x of [-1.35, 1.35]) add(box(0.12, 2.5, 0.12), "#3a414d", x, 1.25, 0.65).rotation.x = -0.12;
   return group;
 };
 
@@ -52,7 +56,7 @@ const chance = (...parts) => {
 // lifts: the running ones, { kind, tick, ride } as buildLift gives them.
 // busy: 0 to 1. ground(x, z): the height of the snow, in scene units. Returns a function that
 // moves the lifts and everyone on them to a moment.
-export function addRiders(scene, lifts, { busy, ground }) {
+export function addRiders(scene, lifts, { busy, ground, blocked }) {
   const share = 0.2 + busy * 0.65;
   const carried = lifts.filter((lift) => lift.ride);
   const room = carried.reduce((sum, { kind, ride }) => sum + ride.starts.length * places(kind).length * 2, 0);
@@ -74,7 +78,6 @@ export function addRiders(scene, lifts, { busy, ground }) {
     });
   }
   const dummy = new THREE.Object3D();
-  const matrix = new THREE.Matrix4();
   const put = (look, world) => {
     const mesh = meshes.get(look);
     const slot = used.get(look) ?? 0;
@@ -89,9 +92,28 @@ export function addRiders(scene, lifts, { busy, ground }) {
     dummy.updateMatrix();
     return dummy.matrix;
   };
-  // Who is in car i on its trip up: [seat, outfit] for each taken seat.
-  const aboard = (lift, car, trip, seats) => seats.flatMap((_, seat) =>
-    chance(lift, car, trip, seat) < share ? [[seat, Math.floor(chance(seat, lift, car, trip) * OUTFITS.length)]] : []);
+  // Who is in car i on its trip up, seat by seat. Each has their own outfit,
+  // height (a few are children), stance and habits.
+  const aboard = (lift, car, trip, seats) => seats.flatMap((_, seat) => {
+    if (chance(lift, car, trip, seat) >= share) return [];
+    const own = (salt) => chance(seat + salt * 7, lift, car, trip);
+    const child = own(1) < 0.14;
+    return [{ seat, outfit: Math.floor(own(0) * OUTFITS.length), size: (child ? 0.74 : 0.93 + own(2) * 0.14), a: own(3), b: own(4), c: own(5) }];
+  });
+  const seated = new THREE.Vector3();
+  const stood = new THREE.Vector3();
+
+  // Which way each queue stretches from the boarding point: straight back down
+  // the hill where that is clear, otherwise swung round whatever is there.
+  const lanes = carried.map(({ ride: { bottom, way } }) => {
+    const heading = Math.atan2(way.x, way.y);
+    const inTheWay = (turn) => Array.from({ length: 32 }, (_, i) => {
+      const far = 2 + i * 1.6;
+      return blocked(bottom.x - Math.sin(heading + turn) * far, bottom.y - Math.cos(heading + turn) * far) ? 1 : 0;
+    }).reduce((sum, hit) => sum + hit, 0);
+    return [0, 0.6, -0.6, 1.2, -1.2, 1.7, -1.7].map((turn) => [turn, inTheWay(turn)])
+      .reduce((best, next) => (next[1] < best[1] ? next : best))[0];
+  });
 
   return (seconds) => {
     used.clear();
@@ -102,44 +124,72 @@ export function addRiders(scene, lifts, { busy, ground }) {
       const size = SIZE[kind] ?? 0.72;
       const skis = kind !== "gondola";
       const heading = Math.atan2(way.x, way.y);
-      // x across the lift and z along it, turned to face up the hill.
-      const spot = (from, x, along) => [from.x + Math.cos(heading) * x + way.x * along, from.y - Math.sin(heading) * x + way.y * along];
+      const lane = heading + lanes[carried.indexOf(lifts[n])];
+      // x across and z along a way of facing, from a point on the ground.
+      const spot = (from, x, along, facing = heading) => [from.x + Math.cos(facing) * x + Math.sin(facing) * along,
+        from.y - Math.sin(facing) * x + Math.cos(facing) * along];
       const travelled = starts.map((start) => start + speed * seconds);
+      const stepOn = STEP_ON * speed;
 
       tick(seconds, (car, at) => {
         const trip = Math.floor(travelled[car] / total);
-        for (const [seat, outfit] of aboard(n, car, trip, seats)) {
-          const [x, y, z, turn] = seats[seat];
-          put(`${outfit}true${skis}`, matrix.multiplyMatrices(at, local(x, y, z, turn, size)));
+        const far = travelled[car] % total;
+        for (const person of aboard(n, car, trip, seats)) {
+          const [x, y, z, turn] = seats[person.seat];
+          // 0 on the snow, 1 in the seat: eased on at the bottom, off at the top.
+          const settled = smooth(Math.min(far, total - far) / stepOn);
+          seated.set(x, y, z).applyMatrix4(at);
+          const end = far < total / 2 ? bottom : top;
+          const [gx, gz] = far < total / 2 ? spot(end, x, z, lane) : spot(end, x, -z);
+          stood.set(gx, ground(gx, gz), gz).lerp(seated, settled);
+          // From the way the queue faced round to the way the car does.
+          const from = far < total / 2 ? lane : heading;
+          const yaw = from + (heading + turn - from) * settled;
+          put(`${person.outfit}${settled > 0.5}${skis}`, local(stood.x, stood.y, stood.z, yaw, size * person.size));
         }
       });
 
-      // The queue: whoever takes the next cars, shuffling up as they come in.
-      const coming = travelled.map((far, car) => ({ car, trip: Math.floor(far / total), wait: total - (far % total) }))
-        .sort((a, b) => a.wait - b.wait);
+      // The queue: whoever takes the next cars. It stands a while, then steps
+      // forward, each in their own time, facing not quite the same way.
       const step = total / starts.length;
-      const rows = Math.min(coming.length, Math.round(2 + busy * 9));
-      for (let row = 0; row < rows; row += 1) {
-        const { car, trip, wait } = coming[row];
-        // One row per car still to come, so the line moves at the lift's pace.
-        const back = (wait / step) * ROW;
-        for (const [seat, outfit] of aboard(n, car, trip + 1, seats)) {
-          const [x, , z] = seats[seat];
-          const [px, pz] = spot(bottom, x, z - back);
-          put(`${outfit}false${skis}`, local(px, ground(px, pz), pz, heading, size));
+      const rows = Math.min(starts.length, Math.round(2 + busy * 9));
+      travelled.forEach((far, car) => {
+        const trip = Math.floor(far / total);
+        const wait = (total - (far % total)) / step;
+        const ahead = Math.floor(wait);
+        if (ahead >= rows) return;
+        for (const person of aboard(n, car, trip + 1, seats)) {
+          const { a, b, c } = person;
+          const [x, , z] = seats[person.seat];
+          // How much of this row's wait is left before shuffling up one.
+          const rest = wait - ahead;
+          const back = (ahead + smooth((rest - a * 0.2) / 0.55)) * ROW;
+          // The front row steps straight onto its marks; further back, people drift.
+          const loose = Math.min(1, back / ROW);
+          const [px, pz] = spot(bottom, x + (b - 0.5) * 0.7 * loose, z - back + (c - 0.5) * 1.6 * loose, lane);
+          const sway = Math.sin(seconds * (0.5 + a) + b * 9);
+          put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, lane + ((c - 0.5) * 0.9 + sway * 0.18) * loose, size * person.size));
         }
-      }
+      });
 
-      // Getting off: away from the top station, off to the side.
+      // Getting off: a slow push away from the station, gathering speed, each
+      // peeling off their own way and dwindling into the distance.
       travelled.forEach((far, car) => {
         const since = (far % total) / speed;
         if (since > LEAVING) return;
         const trip = Math.floor(far / total) - 1;
-        for (const [seat, outfit] of aboard(n, car, trip, seats)) {
-          const [x] = seats[seat];
-          const [px, pz] = spot(top, x + since * since * 0.9, since * 5);
-          const shrink = Math.min(1, (LEAVING - since) / 1.2);
-          put(`${outfit}false${skis}`, local(px, ground(px, pz), pz, heading + since * 0.25, size * shrink));
+        for (const person of aboard(n, car, trip, seats)) {
+          const { a, b, c } = person;
+          const [x, , z] = seats[person.seat];
+          const t = Math.max(0, since - b * 0.7);
+          const side = x === 0 ? 1 : Math.sign(x);
+          const bend = side * (0.25 + a * 0.9);
+          const gone = t * t * (0.35 + c * 0.2) + t * 0.8;
+          // A gentle curve from straight ahead toward their side.
+          const turned = bend * smooth(t / 4);
+          const [px, pz] = spot(top, x + Math.sin(turned * 0.7) * gone, -z + Math.cos(turned * 0.7) * gone);
+          const shrink = Math.min(1, (LEAVING - since) / 1.5);
+          put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, heading + turned, size * person.size * shrink));
         }
       });
     });
