@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-30T11:17:14.718Z",
+  "fetchedAt": "2026-12-30T11:31:20.670Z",
   "depths": {
     "sapporo/0": {
       "top": 205,
@@ -101,9 +101,9 @@ export const snowDepths = {
       "url": "https://www.princehotels.co.jp/ski/naeba/winter/"
     },
     "yuzawa/1": {
-      "top": 80,
-      "bottom": 40,
-      "updatedAt": "12/29 7:00",
+      "top": 90,
+      "bottom": 50,
+      "updatedAt": "12/30 7:00",
       "source": "Kagura",
       "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
     },
