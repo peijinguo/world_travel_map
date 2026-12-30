@@ -3,9 +3,9 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:30",
-    "closeTime": "17:00"
+    "closeTime": "15:15"
   },
   {
     "number": 2,
@@ -178,7 +178,7 @@ export const zaoLiftStatuses = [
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:45",
     "closeTime": "16:00"
   }
@@ -200,7 +200,7 @@ export const zaoMapLayers = [
   "course/cg_4106_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
-  "lift/lg_4054_03.gif",
+  "lift/lg_4054_01.gif",
   "lift/lg_4055_01.gif",
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
@@ -225,7 +225,7 @@ export const zaoMapLayers = [
   "lift/lg_4078_01.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
-  "lift/lg_4081_03.gif",
+  "lift/lg_4081_01.gif",
   "map_info01.png"
 ];
 
