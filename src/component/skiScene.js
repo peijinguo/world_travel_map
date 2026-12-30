@@ -3,7 +3,7 @@ import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
-import { buildLift } from "./skiLift";
+import { buildLift, GAUGE } from "./skiLift";
 import { addSkiers } from "./skiers";
 import { addRiders } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
@@ -323,7 +323,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   const timber = new THREE.MeshLambertMaterial({ color: "#8a5a37" });
   const doorWood = new THREE.MeshLambertMaterial({ color: "#3f2a1d" });
   const glass = new THREE.MeshBasicMaterial({ color: "#ffd577" });
-  for (const hut of data.huts) {
+  const cabins = data.huts.map((hut) => {
     const { width: w, depth: d } = hut;
     const cabin = new THREE.Group();
     const add = (geometry, material) => cabin.add(new THREE.Mesh(geometry, material));
@@ -350,7 +350,8 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     // Door toward the viewer of the opening picture.
     cabin.rotation.y = THREE.MathUtils.degToRad(24);
     scene.add(cabin);
-  }
+    return { cabin, at: hut.at, radius: Math.max(w, d) / 2 + 2 };
+  });
   // Snow escalators: rubber belts lying on the snow.
   for (const ends of data.carpets) snowBelt(scene, ends, { place });
 
@@ -421,8 +422,31 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
+  // A station hut standing where people board is moved behind the station, as
+  // seen in the opening picture, and clear of the cables.
+  const boarding = carriers.flatMap(({ ride }) => (ride ? [ride.bottom, ride.top] : []));
+  const facing = THREE.MathUtils.degToRad(view.heading);
+  for (const hut of cabins) {
+    const x = hut.at[0] - width / 2;
+    const z = hut.at[1] - depth / 2;
+    const near = boarding.find((station) => Math.hypot(x - station.at.x, z - station.at.y) <= hut.radius + 9);
+    if (!near) continue;
+    const spots = [0, -0.5, 0.5, -1, 1, -1.5, 1.5].map((turn) => {
+      const far = hut.radius + 16;
+      return [near.at.x - Math.sin(facing + turn) * far, near.at.y - Math.cos(facing + turn) * far];
+    });
+    // How far a spot is from a station's two cables.
+    const room = ([px, pz]) => Math.min(...boarding.map(({ at, way, out }) => {
+      if (Math.abs((px - at.x) * way.x + (pz - at.y) * way.y) > 40) return Infinity;
+      const side = (px - at.x) * out.x + (pz - at.y) * out.y;
+      return side > 0 ? side : Math.max(0, -side - 2 * GAUGE);
+    }));
+    const spot = spots.find((s) => room(s) > hut.radius + 1) ?? spots[0];
+    hut.at = [spot[0] + width / 2, spot[1] + depth / 2];
+    hut.cabin.position.copy(place(...hut.at));
+  }
   const footprints = [
-    ...data.huts.map(({ at, width: w, depth: d }) => [...at, Math.max(w, d) / 2 + 2]),
+    ...cabins.map(({ at, radius }) => [...at, radius]),
     ...data.buildings.map(({ points }) => {
       const [cx, cz] = [0, 1].map((i) => points.reduce((sum, point) => sum + point[i], 0) / points.length);
       return [cx, cz, Math.max(...points.map(([x, z]) => Math.hypot(x - cx, z - cz)))];

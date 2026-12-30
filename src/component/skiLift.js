@@ -6,9 +6,10 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // seat, a back and a safety bar. Everything of one colour is merged, so a
 // whole lift costs a handful of draws.
 const CABLE_UP = 14.6; // metres above the snow
-const GAUGE = 3.8; // half the distance between the two cables
+export const GAUGE = 3.8; // half the distance between the two cables
 // How high the cable comes in at the two stations, so people can step on.
 const STATION = { pair: 7.6, four: 7.6, quad: 7.6, gondola: 8.3 };
+const LOAD = 5; // metres up from the bottom bullwheel where people step on
 
 const solid = (color) => new THREE.MeshLambertMaterial({ color });
 
@@ -223,9 +224,11 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   // Metres a second: a touch quicker than life, to be seen from across the hill.
   const speed = kind === "gondola" ? 9 : kind === "quad" ? 8 : 6;
   const riders = [];
+  const cables = {};
   for (const offset of [-GAUGE, GAUGE]) {
     const cable = towers.map(({ at, side }, i) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset,
       ((i === 0 || i === spans) && STATION[kind]) || CABLE_UP, side.y * offset)));
+    cables[offset] = cable;
     line(cable, "#2b3440", 1.8, 3);
     // The cable's shadow on the snow.
     const fallen = Array.from({ length: Math.ceil(total / 8) + 1 }, (_, i) => {
@@ -249,7 +252,8 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
       for (let d = offset > 0 ? 12 : 28; d < (moving ? total : total - 8); d += step) stops.push(d % total);
     }
     if (moving) {
-      riders.push({ offset, back, stops, hung });
+      // Chairs and cabins circle the whole loop, built below.
+      if (kind === "tram") riders.push({ offset, back, stops, hung });
       continue;
     }
     for (const [i, d] of stops.entries()) {
@@ -274,15 +278,25 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     parts[name].forEach((geometry) => geometry.dispose());
   }
 
-  // A running lift's cars: one instanced mesh for each colour of each side.
+  // The side on its way up is the one people ride.
+  const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
+  // A running chairlift or gondola is one loop: up one cable, round the top
+  // bullwheel, down the other and round the bottom one.
+  const looped = moving && kind !== "tram" && kind !== "cable" && total > LOAD * 4;
+  const turnLength = Math.PI * GAUGE;
+  const length = 2 * total + 2 * turnLength;
+  const loopCars = looped ? Math.max(2, Math.round(length / gap)) : 0;
+  const starts = Array.from({ length: loopCars }, (_, i) => (length * i) / loopCars + 12);
+
+  // A running lift's cars: one instanced mesh for each colour.
   const groups = [];
-  for (const rider of riders) {
-    const count = kind === "tram" ? 1 : rider.stops.length;
+  const sets = looped ? [{ rider: null, count: loopCars }] : riders.map((rider) => ({ rider, count: rider.stops.length }));
+  for (const { rider, count } of sets) {
     if (!count || !chair.length) continue;
     for (const [part, geometry] of chair) {
       // Every other car in the second colour, where a gondola has two.
-      const sets = part === "rim" && cabin.other ? [["rim", 0, 2], ["other", 1, 2]] : [[part, 0, 1]];
-      for (const [name, first, every] of sets) {
+      const colours = part === "rim" && cabin.other ? [["rim", 0, 2], ["other", 1, 2]] : [[part, 0, 1]];
+      for (const [name, first, every] of colours) {
         const mesh = new THREE.InstancedMesh(geometry.clone(), paint(name), Math.ceil((count - first) / every));
         mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         mesh.frustumCulled = false;
@@ -293,31 +307,72 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   }
   chair.forEach(([, geometry]) => geometry.dispose());
 
-  // The side on its way up is the one people ride.
-  const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
-  const up = riders.find((rider) => Math.sign(rider.offset) === climbing);
+  // The way up at a distance from the bottom station: a unit [x, z].
+  const uphill = (p) => {
+    const { turn } = along(climbing > 0 ? p : total - p);
+    return new THREE.Vector2(Math.sin(turn), Math.cos(turn)).multiplyScalar(climbing);
+  };
+  // Outward of the climbing cable, seen from the middle of the lift.
+  const outward = (p) => {
+    const { side } = along(climbing > 0 ? p : total - p);
+    return side.clone().multiplyScalar(climbing);
+  };
   const car = new THREE.Object3D();
-  // onCar(i, matrix): where each climbing car is, to seat its passengers.
+  const set = (i) => {
+    car.updateMatrix();
+    for (const { mesh, first, every } of groups) if (i % every === first) mesh.setMatrixAt((i - first) / every, car.matrix);
+  };
+  // Where a car is, q metres round the loop from the bottom of the climb.
+  const loop = (q) => {
+    const up = cables[climbing * GAUGE];
+    const down = cables[-climbing * GAUGE];
+    const span = total / spans;
+    const on = (cable, p) => {
+      const distance = climbing > 0 ? p : total - p;
+      const i = Math.max(0, Math.min(spans - 1, Math.floor(distance / span)));
+      return car.position.lerpVectors(cable[i], cable[i + 1], distance / span - i);
+    };
+    let way;
+    if (q < total) {
+      on(up, q);
+      way = uphill(q);
+    } else if (q >= total + turnLength && q < 2 * total + turnLength) {
+      const p = total - (q - total - turnLength);
+      on(down, p);
+      way = uphill(p).negate();
+    } else {
+      // Round a bullwheel: half a circle about the middle of the station.
+      const atTop = q < total + turnLength;
+      const angle = (atTop ? q - total : q - 2 * total - turnLength) / GAUGE;
+      const p = atTop ? total : 0;
+      const ahead = uphill(p);
+      const out = outward(p).multiplyScalar(atTop ? 1 : -1);
+      const onward = atTop ? ahead : ahead.clone().negate();
+      const end = (cable) => cable[(climbing > 0) === atTop ? spans : 0];
+      car.position.addVectors(end(up), end(down)).multiplyScalar(0.5);
+      car.position.x += (out.x * Math.cos(angle) + onward.x * Math.sin(angle)) * GAUGE;
+      car.position.z += (out.y * Math.cos(angle) + onward.y * Math.sin(angle)) * GAUGE;
+      way = out.multiplyScalar(-Math.sin(angle)).addScaledVector(onward, Math.cos(angle));
+    }
+    car.rotation.y = Math.atan2(way.x, way.y);
+  };
+  // onCar(i, matrix): where each car is, to seat its passengers.
   const tick = groups.length ? (seconds, onCar) => {
-    for (const rider of riders) {
-      const { offset, back, stops, hung } = rider;
-      const count = kind === "tram" ? 1 : stops.length;
-      const own = groups.filter((group) => group.rider === rider);
-      for (let i = 0; i < count; i += 1) {
-        let d;
-        if (kind === "tram") {
-          // The two cars shuttle, passing each other half way.
-          const climb = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
-          d = total * (offset > 0 ? climb : 1 - climb);
-        } else {
-          // One side climbs while the other comes down.
-          d = (((stops[i] + Math.sign(offset) * speed * seconds) % total) + total) % total;
-        }
+    if (looped) {
+      for (let i = 0; i < loopCars; i += 1) {
+        loop((starts[i] + speed * seconds) % length);
+        set(i);
+        onCar?.(i, car.matrix);
+      }
+    } else {
+      // The big ropeway's two cars shuttle, passing each other half way.
+      for (const { offset, back, hung } of riders) {
+        const climb = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
+        const d = total * (offset > 0 ? climb : 1 - climb);
         car.position.copy(hung(d));
         car.rotation.y = along(d).turn + back;
         car.updateMatrix();
-        for (const { mesh, first, every } of own) if (i % every === first) mesh.setMatrixAt((i - first) / every, car.matrix);
-        if (rider === up) onCar?.(i, car.matrix);
+        for (const { mesh, rider } of groups) if (rider.offset === offset) mesh.setMatrixAt(0, car.matrix);
       }
     }
     for (const { mesh } of groups) mesh.instanceMatrix.needsUpdate = true;
@@ -325,24 +380,14 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   tick?.(0);
   // Where people get on and off, for the lifts whose cars they can be seen in.
   let ride = null;
-  if (tick && kind !== "tram" && up.stops.length) {
-    const station = (distance) => {
-      const { at, side } = along(distance);
-      const foot = place(at.x + side.x * up.offset, at.y + side.y * up.offset);
-      return new THREE.Vector2(foot.x, foot.z);
+  if (tick && looped) {
+    // The spot on the snow p metres up the climbing cable, and which way is what.
+    const station = (p) => {
+      const { at, side } = along(climbing > 0 ? p : total - p);
+      const foot = place(at.x + side.x * climbing * GAUGE, at.y + side.y * climbing * GAUGE);
+      return { at: new THREE.Vector2(foot.x, foot.z), way: uphill(p), out: outward(p) };
     };
-    const bottom = station(climbing > 0 ? 0 : total);
-    const top = station(climbing > 0 ? total : 0);
-    // The way up, as the line runs at its foot.
-    const first = along(climbing > 0 ? 0 : total);
-    ride = {
-      starts: up.stops.map((d) => (climbing > 0 ? d : total - d)),
-      speed,
-      total,
-      bottom,
-      top,
-      way: new THREE.Vector2(first.side.y, -first.side.x).multiplyScalar(climbing),
-    };
+    ride = { starts, speed, total, length, load: LOAD, bottom: station(LOAD), top: station(total - LOAD) };
   }
   return { middle: along(total / 2).at, tick, ride };
 }
