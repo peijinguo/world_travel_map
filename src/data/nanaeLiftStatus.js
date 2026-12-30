@@ -2,10 +2,10 @@
 export const nanaeLiftStatus = {
   "sourceUrl": "https://hakodate-nanae.jp/gelande/",
   "photo": {
-    "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/20261230_071042-scaled.jpg",
-    "takenAt": "12/30 07:10"
+    "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/261230100423485-scaled.jpg",
+    "takenAt": ""
   },
-  "updatedAt": "2026.12.30 07:20",
+  "updatedAt": "2026.12.30 12:20",
   "lifts": [
     {
       "officialName": "ゴンドラ",
