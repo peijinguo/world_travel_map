@@ -253,7 +253,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     const material = solid(paints.find(([part]) => part === name)[1]);
     if (name === "number") Object.assign(material, { color: new THREE.Color("#ffffff"), map: numberPaint(cabin), alphaTest: 0.5 });
     // Light and a little clear, so the far side shows through.
-    if (name === "pane") Object.assign(material, { transparent: true, opacity: 0.72 });
+    if (name === "pane") Object.assign(material, { transparent: true, opacity: moving ? 0.45 : 0.72 });
     if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
     return material;
   };
@@ -282,28 +282,37 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   }
   chair.forEach(([, geometry]) => geometry.dispose());
 
+  // The side on its way up is the one people ride.
+  const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
+  const up = riders.find((rider) => Math.sign(rider.offset) === climbing);
   const car = new THREE.Object3D();
-  const tick = groups.length ? (seconds) => {
-    for (const { mesh, rider, first, every } of groups) {
+  // onCar(i, matrix): where each climbing car is, to seat its passengers.
+  const tick = groups.length ? (seconds, onCar) => {
+    for (const rider of riders) {
       const { offset, back, stops, hung } = rider;
-      for (let i = 0; i < mesh.count; i += 1) {
+      const count = kind === "tram" ? 1 : stops.length;
+      const own = groups.filter((group) => group.rider === rider);
+      for (let i = 0; i < count; i += 1) {
         let d;
         if (kind === "tram") {
           // The two cars shuttle, passing each other half way.
-          const up = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
-          d = total * (offset > 0 ? up : 1 - up);
+          const climb = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
+          d = total * (offset > 0 ? climb : 1 - climb);
         } else {
           // One side climbs while the other comes down.
-          d = (((stops[first + i * every] + Math.sign(offset) * speed * seconds) % total) + total) % total;
+          d = (((stops[i] + Math.sign(offset) * speed * seconds) % total) + total) % total;
         }
         car.position.copy(hung(d));
         car.rotation.y = along(d).turn + back;
         car.updateMatrix();
-        mesh.setMatrixAt(i, car.matrix);
+        for (const { mesh, first, every } of own) if (i % every === first) mesh.setMatrixAt((i - first) / every, car.matrix);
+        if (rider === up) onCar?.(i, car.matrix);
       }
-      mesh.instanceMatrix.needsUpdate = true;
     }
+    for (const { mesh } of groups) mesh.instanceMatrix.needsUpdate = true;
   } : null;
   tick?.(0);
-  return { middle: along(total / 2).at, tick };
+  // Cars people can be seen in (the big ropeway's are solid).
+  const cars = tick && kind !== "tram" ? up.stops.length : 0;
+  return { middle: along(total / 2).at, tick, cars };
 }

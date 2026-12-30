@@ -5,6 +5,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift } from "./skiLift";
 import { addSkiers } from "./skiers";
+import { addRiders } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
@@ -415,11 +416,12 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   const busy = crowd();
   const carriers = [];
   for (const lift of data.lifts) {
-    const { middle, tick } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
-    if (tick) carriers.push(tick);
+    const { middle, tick, cars } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", cars });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
+  const riders = addRiders(scene, carriers, { busy: busy.level, next: random(9) });
   onLive?.({
     state: live.state,
     updatedAt: live.updatedAt,
@@ -492,7 +494,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // they would vanish.
   let seconds = 0;
   const animate = () => {
-    for (const tick of carriers) tick(seconds);
+    carriers.forEach(({ tick }, i) => tick(seconds, riders[i]));
     skiers?.(seconds, THREE.MathUtils.clamp(state.distance / 270, 1, 8));
   };
   function draw() {
