@@ -125,7 +125,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
     used.clear();
     lifts.forEach(({ kind, tick, ride }) => {
       if (!ride) { tick(seconds); return; }
-      const { starts, speed, total, length, load, bottom, top } = ride;
+      const { starts, speed, length, load, unload, dwell, bottom, top } = ride;
       const seats = places(kind);
       const size = SIZE[kind] ?? 0.72;
       const gondola = kind === "gondola";
@@ -144,7 +144,9 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
       const travelled = starts.map((start) => start + speed * seconds);
       const step = length / starts.length;
       const rows = Math.min(starts.length, Math.round(2 + busy * 9));
-      const unload = total - load;
+      // Seconds into a gondola's stop by which everyone is in, or out.
+      const through = dwell * 0.75;
+      const last = unload + through * speed;
       // Where one of a group stands, waiting for the car to come.
       const ready = (station, facing, x, z) => {
         // Gondola passengers stand beside the line, clear of the cabin.
@@ -157,24 +159,39 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
         const far = travelled[car] % length;
 
         // Aboard: from the loading spot to the top station.
-        if (far >= load && far < unload) {
+        if (gondola && far >= load && far < last) {
+          // In through the open doors at the bottom, out through them at the top.
+          const atTop = far >= unload;
+          const station = atTop ? top : bottom;
+          const facing = atTop ? topUp : up;
+          const since = (far - (atTop ? unload : load)) / speed;
+          const toDoor = facing - outSide(station) * (Math.PI / 2);
           for (const person of aboard(n, car, trip, seats)) {
             const [x, y, z, turn] = seats[person.seat];
-            // The chair takes them up off the snow as it arrives, and they
-            // stand up from it as it reaches the top station.
-            const sat = smooth((far - load) / (speed * 0.9)) * smooth((unload - far) / (speed * 0.9));
-            const sitting = sat > 0.4;
+            const walked = smooth((since - 0.5 - person.a * 0.5) / (through - 1.1));
+            const inside = atTop ? (far < unload ? 1 : 1 - walked) : (since < through ? walked : 1);
+            const sitting = inside > 0.97;
+            const hips = HIPS * size * person.size;
+            seated.set(x, y, z).applyMatrix4(at);
+            const [gx, gz] = ready(station, facing, x, z);
+            const walking = atTop ? toDoor + Math.PI : toDoor;
+            put(`${person.outfit}${sitting}${skis}`, local(mix(gx, seated.x, inside), mix(ground(gx, gz) + hips, seated.y, inside) - (sitting ? 0 : hips),
+              mix(gz, seated.z, inside), sitting ? facing + turn : walking, size * person.size));
+          }
+        } else if (!gondola && far >= load && far < unload) {
+          for (const person of aboard(n, car, trip, seats)) {
+            const [x, y, z, turn] = seats[person.seat];
+            // They sit down on to the chair as it reaches them, ride wherever
+            // it goes, and stand up off it at the top.
+            const sat = smooth((far - load) / (speed * 0.45)) * smooth((unload - far) / (speed * 0.45));
+            const sitting = sat > 0.25;
             // A standing figure is measured from its feet and a sitting one
             // from its hips: blend the hips, so changing pose does not jump.
             const hips = HIPS * size * person.size;
             seated.set(x, y, z).applyMatrix4(at);
-            const atTop = far > total / 2;
-            const station = atTop ? top : bottom;
-            const facing = atTop ? topUp : up;
-            const gone = atTop ? far - unload : far - load;
-            const [gx, gz] = gondola ? ready(station, facing, x, z) : spot([station.at.x, station.at.y], x, gone, facing);
-            put(`${person.outfit}${sitting}${skis}`, local(mix(gx, seated.x, sat), mix(ground(gx, gz) + hips, seated.y, sat) - (sitting ? 0 : hips), mix(gz, seated.z, sat),
-              facing + turn * sat, size * person.size));
+            const facing = far > (load + unload) / 2 ? topUp : up;
+            put(`${person.outfit}${sitting}${skis}`, local(seated.x, mix(ground(seated.x, seated.z) + hips, seated.y, sat) - (sitting ? 0 : hips),
+              seated.z, facing + turn * sat, size * person.size));
           }
         }
 
@@ -195,16 +212,17 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
             const [qx, qz] = spot([bottom.at.x, bottom.at.y], x + (b - 0.5) * 0.7 * loose, -(gate + back) + (c - 0.5) * 1.6 * loose, toSpot);
             const facing = toSpot + ((c - 0.5) * 0.9 + Math.sin(seconds * (0.5 + a) + b * 9) * 0.18) * loose;
             // 0 in the queue, 1 on the spot, there before the car is.
-            const moved = smooth((0.85 - wait - a * 0.08) / 0.55);
+            // A cabin's passengers wait until the last lot are aboard.
+            const moved = smooth(((gondola ? 0.5 : 0.85) - wait - a * 0.08) / (gondola ? 0.42 : 0.55));
             const [rx, rz] = ready(bottom, up, x, z);
             const [px, pz] = [mix(qx, rx, moved), mix(qz, rz, moved)];
-            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, up, smooth((moved - 0.5) * 2)), size * person.size * come));
+            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, gondola ? up - outSide(bottom) * (Math.PI / 2) : up, smooth((moved - 0.5) * 2)), size * person.size * come));
           }
         }
 
         // Off at the top: pushing ahead and out from under the line, each their
         // own way, dwindling into the distance.
-        const since = (far - unload) / speed;
+        const since = (far - unload) / speed - (gondola ? through : 0);
         if (since >= 0 && since <= LEAVING) {
           for (const person of aboard(n, car, trip, seats)) {
             const { a, b, c } = person;
