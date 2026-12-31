@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/31 11:30",
+  "syncedAt": "2026/12/31 13:30",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -111,7 +111,7 @@ export const kokusaiLiftStatus = {
       "type": "2 人座",
       "distance": "810 m",
       "hours": "11:10～13:30",
-      "status": "運行中"
+      "status": "停止運行"
     },
     {
       "id": 5,
