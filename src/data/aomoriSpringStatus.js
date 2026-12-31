@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-aomori-spring-status.mjs 自動產生，請勿手動修改。
 export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
-  "updatedAt": "12/31 11:59",
+  "updatedAt": "1/1 8:40",
   "temperature": "1",
   "snowDepth": "80",
   "lifts": [
@@ -17,7 +17,7 @@ export const aomoriSpringStatus = {
       "id": 2,
       "officialName": "クワッド1",
       "name": "第 1 四人座吊椅",
-      "hours": "-15：45",
+      "hours": "9：00-15：45",
       "note": "1,700 m",
       "status": "運行中"
     },
@@ -25,7 +25,7 @@ export const aomoriSpringStatus = {
       "id": 3,
       "officialName": "クワッド2",
       "name": "第 2 四人座吊椅",
-      "hours": "9:15-15:30",
+      "hours": "8：30-15:30",
       "note": "1,449 m",
       "status": "運行中"
     },
