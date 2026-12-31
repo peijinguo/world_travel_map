@@ -2,10 +2,10 @@
 export const nanaeLiftStatus = {
   "sourceUrl": "https://hakodate-nanae.jp/gelande/",
   "photo": {
-    "url": "https://hakodate-nanae.jp/wp-content/uploads/2026/12/1798683586070.jpg",
-    "takenAt": "12/31 11:19"
+    "url": "https://hakodate-nanae.jp/wp-content/uploads/2027/01/20270101_072047-scaled.jpg",
+    "takenAt": "1/1 07:20"
   },
-  "updatedAt": "2026.12.31 11:45",
+  "updatedAt": "2027.01.01 07:30",
   "lifts": [
     {
       "officialName": "ゴンドラ",
@@ -18,7 +18,7 @@ export const nanaeLiftStatus = {
     {
       "officialName": "第１ペアリフト",
       "name": "第 1 雙人吊椅",
-      "hours": "9:00〜16:00",
+      "hours": "9:00〜16:30",
       "officialStatus": "○",
       "status": "運行中",
       "note": ""
