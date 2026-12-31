@@ -187,6 +187,7 @@ export const zaoLiftStatuses = [
 export const zaoMapLayers = [
   "map02.png",
   "course/cg_4082_03.png",
+  "course/cg_4083_03.png",
   "course/cg_4084_03.png",
   "course/cg_4087_03.png",
   "course/cg_4088_03.png",
@@ -338,7 +339,7 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "大平コース",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
