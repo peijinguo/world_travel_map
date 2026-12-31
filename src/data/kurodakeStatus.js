@@ -1,8 +1,8 @@
 // 此檔案由 scripts/sync-kurodake-status.mjs 自動產生，請勿手動修改。
 export const kurodakeStatus = {
   "sourceUrl": "https://www.rinyu.co.jp/kurodake/",
-  "updatedAt": "2026.12.31 12:00",
-  "snow": "積雪 305 cm · 雪質 粉雪 · 昨日起降雪 0 cm",
+  "updatedAt": "2027.01.01 5:30",
+  "snow": "積雪 300 cm · 雪質 粉雪 · 昨日起降雪 0 cm",
   "lifts": [
     {
       "officialName": "黒岳ロープウェイ（山麓 ⇄ 5 合目）",

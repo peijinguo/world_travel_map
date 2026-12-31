@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2026-12-31T22:45:45.019Z",
+  "fetchedAt": "2026-12-31T23:01:22.496Z",
   "depths": {
     "sapporo/0": {
       "top": 205,
@@ -38,9 +38,9 @@ export const snowDepths = {
       "url": "https://www.grand-hirafu.jp/winter/"
     },
     "hakuba/0": {
-      "top": 200,
+      "top": 180,
       "bottom": null,
-      "updatedAt": "12/31 12:43",
+      "updatedAt": "1/1 07:25",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -68,7 +68,7 @@ export const snowDepths = {
     "sapporo/3": {
       "top": 70,
       "bottom": null,
-      "updatedAt": "12/31 12:55",
+      "updatedAt": "1/1 07:52",
       "source": "Sapporo Moiwayama",
       "url": "https://sapporo-moiwa.jp/"
     },
@@ -96,7 +96,7 @@ export const snowDepths = {
     "yuzawa/0": {
       "top": 60,
       "bottom": 30,
-      "updatedAt": "12/31 11:55",
+      "updatedAt": "1/1 8:00",
       "source": "Naeba",
       "url": "https://www.princehotels.co.jp/ski/naeba/winter/"
     },
@@ -192,9 +192,9 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "aomori/1": {
-      "top": 25,
+      "top": 20,
       "bottom": null,
-      "updatedAt": "12/31 8:00",
+      "updatedAt": "1/1 8:00",
       "source": "Moya Hills",
       "url": "https://www.moyahills.jp/"
     }

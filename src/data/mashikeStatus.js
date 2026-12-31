@@ -1,14 +1,10 @@
 // 此檔案由 scripts/sync-mashike-status.mjs 自動產生，請勿手動修改。
 export const mashikeStatus = {
   "sourceUrl": "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html",
-  "updatedAt": "2026.12.24",
+  "updatedAt": "2027.01.01",
   "status": "全場營業",
-  "reason": "",
-  "notice": {
-    "date": "2026-12-24",
-    "url": "https://www.town.mashike.hokkaido.jp/division/shokokanko/newsroom/detail_1798080646.html",
-    "title": "暑寒別岳スキー場 オープン日決定!!"
-  },
+  "reason": "增毛町官網最近沒有滑雪場公告",
+  "notice": null,
   "lifts": [
     {
       "id": 1,

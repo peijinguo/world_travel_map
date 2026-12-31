@@ -3,49 +3,49 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:30",
     "closeTime": "15:45"
   },
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:45",
     "closeTime": "15:30"
   },
   {
     "number": 3,
     "name": "蔵王中央ロープウェイ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 4,
     "name": "スカイケーブル",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:30",
     "closeTime": "21:00"
   },
   {
     "number": 6,
     "name": "温泉第２クワット",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 7,
     "name": "温泉第３パラレルＡＢ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -59,70 +59,70 @@ export const zaoLiftStatuses = [
   {
     "number": 12,
     "name": "中央第２ペアＡＢ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:45",
     "closeTime": "15:45"
   },
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 23,
     "name": "横倉ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
     "number": 27,
     "name": "アストリア第２ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
     "number": 29,
     "name": "サンライズペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:30",
     "closeTime": "16:00"
   },
@@ -136,7 +136,7 @@ export const zaoLiftStatuses = [
   {
     "number": 31,
     "name": "中森第１トリプル",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "08:45",
     "closeTime": "16:15"
   },
@@ -150,14 +150,14 @@ export const zaoLiftStatuses = [
   {
     "number": 33,
     "name": "見返りペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 35,
     "name": "ダイヤモンド第２ペア",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:15"
   },
@@ -178,7 +178,7 @@ export const zaoLiftStatuses = [
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "本日営業終了",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "16:00"
   }
@@ -202,32 +202,32 @@ export const zaoMapLayers = [
   "course/cg_4106_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
-  "lift/lg_4054_01.gif",
-  "lift/lg_4055_01.gif",
-  "lift/lg_4056_01.gif",
-  "lift/lg_4057_01.gif",
-  "lift/lg_4058_01.gif",
-  "lift/lg_4059_01.gif",
-  "lift/lg_4060_01.gif",
+  "lift/lg_4054_02.gif",
+  "lift/lg_4055_02.gif",
+  "lift/lg_4056_02.gif",
+  "lift/lg_4057_02.gif",
+  "lift/lg_4058_02.gif",
+  "lift/lg_4059_02.gif",
+  "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
-  "lift/lg_4062_01.gif",
-  "lift/lg_4063_01.gif",
-  "lift/lg_4064_01.gif",
-  "lift/lg_4065_01.gif",
-  "lift/lg_4066_01.gif",
-  "lift/lg_4067_01.gif",
-  "lift/lg_4068_01.gif",
-  "lift/lg_4069_01.gif",
-  "lift/lg_4072_01.gif",
-  "lift/lg_4073_01.gif",
-  "lift/lg_4074_01.gif",
+  "lift/lg_4062_02.gif",
+  "lift/lg_4063_02.gif",
+  "lift/lg_4064_02.gif",
+  "lift/lg_4065_02.gif",
+  "lift/lg_4066_02.gif",
+  "lift/lg_4067_02.gif",
+  "lift/lg_4068_02.gif",
+  "lift/lg_4069_02.gif",
+  "lift/lg_4072_02.gif",
+  "lift/lg_4073_02.gif",
+  "lift/lg_4074_02.gif",
   "lift/lg_4075_01.gif",
-  "lift/lg_4076_01.gif",
+  "lift/lg_4076_02.gif",
   "lift/lg_4077_01.gif",
-  "lift/lg_4078_01.gif",
+  "lift/lg_4078_02.gif",
   "lift/lg_4079_01.gif",
   "lift/lg_4080_01.gif",
-  "lift/lg_4081_01.gif",
+  "lift/lg_4081_02.gif",
   "map_info01.png"
 ];
 

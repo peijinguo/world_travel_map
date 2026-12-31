@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-kokusai-lift-status.mjs 自動產生，請勿手動修改。
 export const kokusaiLiftStatus = {
-  "syncedAt": "2026/12/31 15:00",
+  "syncedAt": "2027/01/01 08:00",
   "sourceUrl": "https://www.sapporo-kokusai.jp/slopes/",
   "courses": [
     {
@@ -84,7 +84,7 @@ export const kokusaiLiftStatus = {
       "type": "8 人座",
       "distance": "2,000 m",
       "hours": "9:00～15:00",
-      "status": "停止運行"
+      "status": "運行予定"
     },
     {
       "id": 2,
@@ -93,7 +93,7 @@ export const kokusaiLiftStatus = {
       "type": "4 人座",
       "distance": "1,300 m",
       "hours": "9:00～15:00",
-      "status": "停止運行"
+      "status": "運行予定"
     },
     {
       "id": 3,
@@ -101,8 +101,8 @@ export const kokusaiLiftStatus = {
       "name": "Echo Quad Lift",
       "type": "4 人座",
       "distance": "1,005 m",
-      "hours": "",
-      "status": "停止運行"
+      "hours": "9:10～15:00",
+      "status": "運行予定"
     },
     {
       "id": 4,
@@ -110,7 +110,7 @@ export const kokusaiLiftStatus = {
       "name": "Woody Pair Lift",
       "type": "2 人座",
       "distance": "810 m",
-      "hours": "11:10～13:30",
+      "hours": "",
       "status": "停止運行"
     },
     {

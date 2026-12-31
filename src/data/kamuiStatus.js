@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2026.12.31 07:42",
+  "updatedAt": "2027.01.01 07:21",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -153,9 +153,9 @@ export const kamuiStatus = {
       "id": 13,
       "officialName": "白樺2",
       "level": "中級 · Shirakaba 2",
-      "officialStatus": "CLOSED",
-      "status": "關閉",
-      "note": "本日合宿専用"
+      "officialStatus": "CAUTION",
+      "status": "CAUTION",
+      "note": "一部合宿使用"
     },
     {
       "id": 14,
@@ -179,7 +179,7 @@ export const kamuiStatus = {
       "level": "中級 · Slalom",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 17,
@@ -187,7 +187,7 @@ export const kamuiStatus = {
       "level": "中級 · Logging Road",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 18,
@@ -211,7 +211,7 @@ export const kamuiStatus = {
       "level": "高級 · Dynamic",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 21,
@@ -219,7 +219,7 @@ export const kamuiStatus = {
       "level": "高級 · Deep Powder",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 22,
@@ -227,7 +227,7 @@ export const kamuiStatus = {
       "level": "高級 · Fresh Powder",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 23,
@@ -235,7 +235,7 @@ export const kamuiStatus = {
       "level": "高級 · Treerun",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 24,
@@ -243,7 +243,7 @@ export const kamuiStatus = {
       "level": "高級 · Bumps",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 25,
@@ -251,7 +251,7 @@ export const kamuiStatus = {
       "level": "高級 · Todomatsu",
       "officialStatus": "CLOSED",
       "status": "關閉",
-      "note": "積雪不足"
+      "note": "安全確認中"
     },
     {
       "id": 26,
@@ -480,8 +480,8 @@ export const kamuiStatus = {
         {
           "d": "M1238.77 256.39C1238.77 256.39 1305.93 301.79 1315.2 413.93C1321.29 487.66 1264.04 554.94 1264.04 554.94",
           "fill": "none",
-          "stroke": "#CCCBCA",
-          "stroke-width": "4",
+          "stroke": "#C9961A",
+          "stroke-width": "5",
           "stroke-linecap": "round"
         }
       ],
@@ -490,8 +490,8 @@ export const kamuiStatus = {
         {
           "d": "M1262.99 521.17C1271.33 521.42 1290.76 513.39 1305.63 480.47",
           "fill": "none",
-          "stroke": "#CCCBCA",
-          "stroke-width": "4",
+          "stroke": "#C9961A",
+          "stroke-width": "5",
           "stroke-linecap": "round"
         }
       ],
@@ -1010,58 +1010,6 @@ export const kamuiStatus = {
           "width": "4.32",
           "height": "1.4400000000000002",
           "rx": "0.36000000000000004",
-          "fill": "#FFFFFF"
-        }
-      ],
-      [
-        "path",
-        {
-          "d": "M1336.6 415.9C1336.6 419.9 1333.3 423.1 1329.3 423.1C1325.3 423.1 1322.1 419.9 1322.1 415.9C1322.1 411.9 1325.3 408.7 1329.3 408.7C1333.3 408.7 1336.6 411.9 1336.6 415.9",
-          "fill": "none",
-          "stroke": "#FFFFFF",
-          "stroke-width": "3"
-        }
-      ],
-      [
-        "path",
-        {
-          "d": "M1336.6 415.9C1336.6 419.9 1333.3 423.1 1329.3 423.1C1325.3 423.1 1322.1 419.9 1322.1 415.9C1322.1 411.9 1325.3 408.7 1329.3 408.7C1333.3 408.7 1336.6 411.9 1336.6 415.9",
-          "fill": "#B1B0B0"
-        }
-      ],
-      [
-        "path",
-        {
-          "d": "M1325.4 418.2L1326.7 418.2L1326.7 413.1L1325.6 413.1L1325.6 412.3C1326.2 412.2 1326.6 412 1326.9 411.7L1327.7 411.7L1327.7 418.2L1328.9 418.2L1328.9 419.2L1325.4 419.2L1325.4 418.2",
-          "fill": "#FFFFFF"
-        }
-      ],
-      [
-        "path",
-        {
-          "d": "M1329.6 418.3L1330.1 417.5C1330.5 418 1330.9 418.4 1331.6 418.4C1332.3 418.4 1332.7 417.9 1332.7 417.1C1332.7 416.3 1332.3 415.8 1330.9 415.8L1330.9 414.9C1332.1 414.9 1332.5 414.3 1332.5 413.6C1332.5 413 1332.2 412.6 1331.6 412.6C1331.1 412.6 1330.7 412.8 1330.4 413.3L1329.9 412.5C1330.3 412 1330.9 411.6 1331.6 411.6C1332.7 411.6 1333.5 412.3 1333.5 413.5C1333.5 414.4 1333.1 415 1332.4 415.3L1332.4 415.3C1333.1 415.5 1333.7 416.2 1333.7 417.2C1333.7 418.6 1332.8 419.3 1331.7 419.3C1330.7 419.3 1330.1 418.9 1329.6 418.3",
-          "fill": "#FFFFFF"
-        }
-      ],
-      [
-        "circle",
-        {
-          "cx": "1334.43",
-          "cy": "420.98",
-          "r": "3.63",
-          "fill": "#E60012",
-          "stroke": "#FFFFFF",
-          "stroke-width": "1.5"
-        }
-      ],
-      [
-        "rect",
-        {
-          "x": "1332.252",
-          "y": "420.254",
-          "width": "4.356",
-          "height": "1.452",
-          "rx": "0.363",
           "fill": "#FFFFFF"
         }
       ],
@@ -1635,6 +1583,35 @@ export const kamuiStatus = {
           "height": "1.452",
           "rx": "0.363",
           "fill": "#FFFFFF"
+        }
+      ],
+      [
+        "path",
+        {
+          "d": "M1334.43 415.35L1339.33 425.15H1329.53Z",
+          "fill": "#FFCC00",
+          "stroke": "#FFFFFF",
+          "stroke-width": "1.5"
+        }
+      ],
+      [
+        "rect",
+        {
+          "x": "1333.81",
+          "y": "418.8",
+          "width": "1.23",
+          "height": "3.45",
+          "rx": "0.615",
+          "fill": "#000000"
+        }
+      ],
+      [
+        "circle",
+        {
+          "cx": "1334.43",
+          "cy": "423.52",
+          "r": "0.69",
+          "fill": "#000000"
         }
       ]
     ]
