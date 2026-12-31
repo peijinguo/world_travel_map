@@ -3224,6 +3224,27 @@ function Planner() {
     );
   }, [days, searchParams]);
 
+  // During a trip the page opens on today's DAY. It jumps once for each date,
+  // so picking another DAY afterwards stays put; a phone left on this page
+  // overnight moves on when it is picked up again.
+  const [todayKey, setTodayKey] = useState(() => getLocalDateKey());
+  const jumpedToRef = useRef("");
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") setTodayKey(getLocalDateKey());
+    };
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, []);
+  useEffect(() => {
+    // A link to one DAY wins over today.
+    if (searchParams.get("day")) return;
+    const today = days.find((day) => day.date === todayKey);
+    if (!today || jumpedToRef.current === `${todayKey}:${today.id}`) return;
+    jumpedToRef.current = `${todayKey}:${today.id}`;
+    setActiveDayId(today.id);
+  }, [days, todayKey, searchParams]);
+
   useEffect(() => {
     let cancelled = false;
     setCloudLoadedFor(null);
