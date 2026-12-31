@@ -3,7 +3,7 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "15:45"
   },
@@ -17,21 +17,21 @@ export const zaoLiftStatuses = [
   {
     "number": 3,
     "name": "蔵王中央ロープウェイ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 4,
     "name": "スカイケーブル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "21:00"
   },
@@ -122,7 +122,7 @@ export const zaoLiftStatuses = [
   {
     "number": 29,
     "name": "サンライズペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "16:00"
   },
@@ -193,6 +193,7 @@ export const zaoMapLayers = [
   "course/cg_4088_03.png",
   "course/cg_4089_03.png",
   "course/cg_4097_03.png",
+  "course/cg_4098_03.png",
   "course/cg_4099_03.png",
   "course/cg_4101_03.png",
   "course/cg_4102_03.png",
@@ -202,11 +203,11 @@ export const zaoMapLayers = [
   "course/cg_4106_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
-  "lift/lg_4054_02.gif",
+  "lift/lg_4054_03.gif",
   "lift/lg_4055_02.gif",
-  "lift/lg_4056_02.gif",
-  "lift/lg_4057_02.gif",
-  "lift/lg_4058_02.gif",
+  "lift/lg_4056_03.gif",
+  "lift/lg_4057_03.gif",
+  "lift/lg_4058_03.gif",
   "lift/lg_4059_02.gif",
   "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
@@ -220,7 +221,7 @@ export const zaoMapLayers = [
   "lift/lg_4069_02.gif",
   "lift/lg_4072_02.gif",
   "lift/lg_4073_02.gif",
-  "lift/lg_4074_02.gif",
+  "lift/lg_4074_03.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_02.gif",
   "lift/lg_4077_01.gif",
@@ -274,8 +275,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "サンライズゲレンデ",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "中森ゲレンデ",
