@@ -115,8 +115,8 @@ export const zaoLiftStatuses = [
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "準備中",
-    "openTime": "09:00",
+    "officialStatus": "運行中",
+    "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
@@ -192,6 +192,7 @@ export const zaoMapLayers = [
   "course/cg_4088_03.png",
   "course/cg_4089_03.png",
   "course/cg_4097_03.png",
+  "course/cg_4099_03.png",
   "course/cg_4101_03.png",
   "course/cg_4102_03.png",
   "course/cg_4103_03.png",
@@ -217,7 +218,7 @@ export const zaoMapLayers = [
   "lift/lg_4068_03.gif",
   "lift/lg_4069_03.gif",
   "lift/lg_4072_03.gif",
-  "lift/lg_4073_02.gif",
+  "lift/lg_4073_03.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
@@ -232,7 +233,7 @@ export const zaoMapLayers = [
 export const zaoCourseStatuses = [
   {
     "name": "横倉ゲレンデ",
-    "officialStatus": "閉鎖中",
+    "officialStatus": "営業中",
     "comment": ""
   },
   {
