@@ -5,14 +5,14 @@ export const zaoLiftStatuses = [
     "name": "蔵王ロープウェイ山麓線",
     "officialStatus": "運行中",
     "openTime": "08:30",
-    "closeTime": "15:15"
+    "closeTime": "15:45"
   },
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
     "officialStatus": "運行中",
     "openTime": "08:45",
-    "closeTime": "15:15"
+    "closeTime": "15:30"
   },
   {
     "number": 3,
@@ -96,7 +96,7 @@ export const zaoLiftStatuses = [
     "name": "ユートピア第２ペア",
     "officialStatus": "運行中",
     "openTime": "09:00",
-    "closeTime": "15:30"
+    "closeTime": "16:00"
   },
   {
     "number": 23,
