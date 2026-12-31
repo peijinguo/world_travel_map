@@ -1,22 +1,22 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "12/31 8:45",
+  "updatedAt": "12/31 9:00",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
       "officialName": "センタートリプル",
       "status": "運行中",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "オレンジペア",
       "status": "運行中",
-      "hours": "9:00-20:50"
+      "hours": "9:00-14:50"
     },
     {
       "officialName": "ウエストペア",
       "status": "運行中",
-      "hours": "9:00-16:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "イーストペア",
@@ -28,22 +28,22 @@ export const bankeiStatus = {
     {
       "officialName": "センターAコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "センターBコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "センターCコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "オレンジコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "くるみコース",
@@ -53,22 +53,22 @@ export const bankeiStatus = {
     {
       "officialName": "どんぐりコース",
       "status": "開放",
-      "hours": "9:00~15:30"
+      "hours": "9:00~15:00"
     },
     {
       "officialName": "きのこコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "グリーンAコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "グリーンBコース",
       "status": "開放",
-      "hours": "9:00-21:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "イーストAコース",
@@ -108,7 +108,7 @@ export const bankeiStatus = {
     {
       "officialName": "ウエストAコース",
       "status": "開放",
-      "hours": "9:00-16:00"
+      "hours": "9:00-15:00"
     },
     {
       "officialName": "ウエスト林間コース",

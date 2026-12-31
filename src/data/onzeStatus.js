@@ -19,7 +19,7 @@ export const onzeStatus = {
       "id": 1,
       "officialName": "４人乗りクワッドリフト",
       "name": "Panorama 四人座吊椅",
-      "hours": "9時–22:45",
+      "hours": "9時–18:45",
       "status": "運行中"
     },
     {
