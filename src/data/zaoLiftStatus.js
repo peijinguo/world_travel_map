@@ -122,7 +122,7 @@ export const zaoLiftStatuses = [
   {
     "number": 29,
     "name": "サンライズペア",
-    "officialStatus": "運休中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "16:00"
   },
@@ -219,7 +219,7 @@ export const zaoMapLayers = [
   "lift/lg_4069_03.gif",
   "lift/lg_4072_03.gif",
   "lift/lg_4073_03.gif",
-  "lift/lg_4074_01.gif",
+  "lift/lg_4074_03.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
   "lift/lg_4077_01.gif",
