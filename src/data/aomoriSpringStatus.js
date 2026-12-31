@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-aomori-spring-status.mjs 自動產生，請勿手動修改。
 export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
-  "updatedAt": "12/31 10:26",
+  "updatedAt": "12/31 11:59",
   "temperature": "-4",
   "snowDepth": "80",
   "lifts": [
