@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-asari-lift-status.mjs 自動產生，請勿手動修改。
 export const asariLiftStatus = {
-  "updatedAt": "2027.01.01 12:00",
+  "updatedAt": "2027.01.01 17:00",
   "lifts": [
     {
       "officialName": "パープルリフト",

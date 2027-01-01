@@ -129,7 +129,7 @@ export default function SkiScene3D({ resort, courses }) {
         <summary aria-label="資料來源">i</summary>
         <p>
           地形・空照 國土地理院 · 雪道 © OpenStreetMap
-          <br />纜車依官網狀態{live?.updatedAt ? `（${live.updatedAt} 日本時間）` : ""}；滑雪客人數依平假日與時段推估，非實際人數。
+          <br />纜車依官網狀態{live?.updatedAt ? `（${live.updatedAt}${live.checkedAt ? `，最後檢查 ${live.checkedAt}` : ""} 日本時間）` : ""}；滑雪客人數依平假日與時段推估，非實際人數。
         </p>
       </details>
     </div>

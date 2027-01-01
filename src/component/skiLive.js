@@ -14,6 +14,7 @@ import { nanaeLiftStatus } from "../data/nanaeLiftStatus";
 import { onzeStatus } from "../data/onzeStatus";
 import { owaniStatus } from "../data/owaniStatus";
 import { pippuStatus } from "../data/pippuStatus";
+import { syncChecks } from "../data/syncChecks";
 import { teineLiftStatus } from "../data/teineLiftStatus";
 import { usujiriStatus } from "../data/usujiriStatus";
 import { zaoCourseStatuses, zaoLiftStatuses } from "../data/zaoLiftStatus";
@@ -89,14 +90,14 @@ const OPEN = /^(開放|営業中|OPEN|◯|○|〇|滑走可|オープン|一部�
 const japanTime = (now) => new Date(now.getTime() + 9 * 3600 * 1000);
 const hour = (jst) => jst.getUTCHours() + jst.getUTCMinutes() / 60;
 
-// Whether the feed was read in the last day or so (an unchanged page is not rewritten).
-const fresh = (updatedAt, now) => {
+// Whether a date is no more than `days` days before today (JST).
+const fresh = (updatedAt, now, days = 1) => {
   const found = /(?:(\d{4})[./-])?(\d{1,2})[./-](\d{1,2})/.exec(updatedAt ?? "");
   if (!found) return false;
   const jst = japanTime(now);
   const day = Date.UTC(Number(found[1] ?? jst.getUTCFullYear()), found[2] - 1, Number(found[3]));
   const today = Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate());
-  return today - day >= 0 && today - day <= 86400000;
+  return today - day >= 0 && today - day <= days * 86400000;
 };
 
 // A lift's listed hours, such as "13:00~20:30" or Asari's "10:00-16:45".
@@ -164,7 +165,11 @@ export function liveHill(resort, lifts, now = new Date()) {
   const closed = { running: new Set(), skiable: () => false };
   if (!feed) return { ...closed, state: "unknown" };
   const { data } = feed;
-  if (!feed.keeps && !fresh(data.updatedAt, now)) return { ...closed, state: "stale", updatedAt: data.updatedAt };
+  // Some resorts leave their page's date alone for days while nothing changes,
+  // so a page we read today still counts, unless its date is weeks old.
+  const checkedAt = syncChecks[resort];
+  const current = fresh(data.updatedAt, now) || (fresh(checkedAt, now) && fresh(data.updatedAt, now, 14));
+  if (!feed.keeps && !current) return { ...closed, state: "stale", updatedAt: data.updatedAt, checkedAt };
   const jst = japanTime(now);
   const time = hour(jst);
   const running = new Set();
@@ -197,5 +202,5 @@ export function liveHill(resort, lifts, now = new Date()) {
       || (Math.min(course.name.length, wanted.length) >= 3 && (course.name.includes(wanted) || wanted.includes(course.name)))));
   };
   const state = running.size ? "open" : opens !== null ? "early" : ended ? "over" : "closed";
-  return { running, skiable, state, opens: opens === null ? null : clock(opens), updatedAt: data.updatedAt };
+  return { running, skiable, state, opens: opens === null ? null : clock(opens), updatedAt: data.updatedAt, checkedAt };
 }
