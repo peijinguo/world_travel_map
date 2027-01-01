@@ -3,7 +3,7 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "15:45"
   },
@@ -17,21 +17,21 @@ export const zaoLiftStatuses = [
   {
     "number": 3,
     "name": "蔵王中央ロープウェイ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 4,
     "name": "スカイケーブル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "17:00"
   },
   {
     "number": 5,
     "name": "温泉第１ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "21:00"
   },
@@ -80,14 +80,14 @@ export const zaoLiftStatuses = [
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "運休中",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "運休中",
+    "officialStatus": "準備中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
@@ -122,7 +122,7 @@ export const zaoLiftStatuses = [
   {
     "number": 29,
     "name": "サンライズペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "08:30",
     "closeTime": "16:00"
   },
@@ -206,11 +206,11 @@ export const zaoMapLayers = [
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
   "course/cg_4109_03.png",
-  "lift/lg_4054_02.gif",
+  "lift/lg_4054_03.gif",
   "lift/lg_4055_02.gif",
-  "lift/lg_4056_02.gif",
-  "lift/lg_4057_02.gif",
-  "lift/lg_4058_02.gif",
+  "lift/lg_4056_03.gif",
+  "lift/lg_4057_03.gif",
+  "lift/lg_4058_03.gif",
   "lift/lg_4059_02.gif",
   "lift/lg_4060_02.gif",
   "lift/lg_4061_01.gif",
@@ -218,13 +218,13 @@ export const zaoMapLayers = [
   "lift/lg_4063_02.gif",
   "lift/lg_4064_02.gif",
   "lift/lg_4065_02.gif",
-  "lift/lg_4066_01.gif",
-  "lift/lg_4067_01.gif",
+  "lift/lg_4066_02.gif",
+  "lift/lg_4067_02.gif",
   "lift/lg_4068_02.gif",
   "lift/lg_4069_02.gif",
   "lift/lg_4072_02.gif",
   "lift/lg_4073_02.gif",
-  "lift/lg_4074_02.gif",
+  "lift/lg_4074_03.gif",
   "lift/lg_4075_02.gif",
   "lift/lg_4076_02.gif",
   "lift/lg_4077_01.gif",
