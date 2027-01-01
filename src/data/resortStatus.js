@@ -1880,7 +1880,7 @@ export const resortStatus = {
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.01 18:08",
+  "updatedAt": "2027.01.01 19:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 18:15"
+  "checkedAt": "2027-01-01 19:16"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
