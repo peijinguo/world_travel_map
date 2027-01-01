@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2027.01.02 08:12",
+  "updatedAt": "2027.01.02 08:44",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -22,7 +22,7 @@ export const kamuiStatus = {
     {
       "officialName": "第2リフト",
       "name": "第 2 吊椅",
-      "hours": "9:00～15:15",
+      "hours": "9:30～15:15",
       "officialStatus": "運行中",
       "status": "運行中",
       "note": ""
@@ -30,10 +30,10 @@ export const kamuiStatus = {
     {
       "officialName": "第3リフト",
       "name": "第 3 吊椅",
-      "hours": "9:15～15:00",
-      "officialStatus": "運行中",
-      "status": "運行中",
-      "note": ""
+      "hours": "",
+      "officialStatus": "一時見合わせ",
+      "status": "暫停運行",
+      "note": "強風の為運転見合せ"
     },
     {
       "officialName": "第4リフト",
@@ -46,10 +46,10 @@ export const kamuiStatus = {
     {
       "officialName": "第5リフト",
       "name": "第 5 吊椅",
-      "hours": "9:15～14:30",
-      "officialStatus": "運行中",
-      "status": "運行中",
-      "note": ""
+      "hours": "",
+      "officialStatus": "一時見合わせ",
+      "status": "暫停運行",
+      "note": "強風の為運転見合せ"
     }
   ],
   "courses": [
@@ -769,7 +769,8 @@ export const kamuiStatus = {
           "d": "M1015.52 79.59L1154.72 231.85",
           "fill": "none",
           "stroke": "#FFFFFF",
-          "stroke-width": "15"
+          "stroke-width": "15",
+          "stroke-dasharray": "18 7"
         }
       ],
       [
@@ -777,19 +778,9 @@ export const kamuiStatus = {
         {
           "d": "M1015.52 79.59L1154.72 231.85",
           "fill": "none",
-          "stroke": "#CE4F6D",
-          "stroke-width": "10"
-        }
-      ],
-      [
-        "path",
-        {
-          "class": "kamui-course-map-flow-running",
-          "d": "M1015.52 79.59L1154.72 231.85",
-          "fill": "none",
-          "stroke": "#F87FA0",
+          "stroke": "#7C5844",
           "stroke-width": "10",
-          "stroke-dasharray": "5.5 5.5"
+          "stroke-dasharray": "18 7"
         }
       ],
       [
@@ -827,7 +818,8 @@ export const kamuiStatus = {
           "d": "M325.38 189.48L274.68 555.19",
           "fill": "none",
           "stroke": "#FFFFFF",
-          "stroke-width": "15"
+          "stroke-width": "15",
+          "stroke-dasharray": "18 7"
         }
       ],
       [
@@ -835,19 +827,9 @@ export const kamuiStatus = {
         {
           "d": "M325.38 189.48L274.68 555.19",
           "fill": "none",
-          "stroke": "#CE4F6D",
-          "stroke-width": "10"
-        }
-      ],
-      [
-        "path",
-        {
-          "class": "kamui-course-map-flow-running",
-          "d": "M325.38 189.48L274.68 555.19",
-          "fill": "none",
-          "stroke": "#F87FA0",
+          "stroke": "#7C5844",
           "stroke-width": "10",
-          "stroke-dasharray": "5.5 5.5"
+          "stroke-dasharray": "18 7"
         }
       ],
       [

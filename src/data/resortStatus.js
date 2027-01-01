@@ -3,7 +3,7 @@ export const resortStatus = {
  "hirafu": {
   "resort": "Niseko Tokyu Grand HIRAFU",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.02 08:30",
+  "updatedAt": "2027.01.02 08:41",
   "lifts": [
    {
     "officialName": "エースゴンドラ(10人乗り)",
@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 08:46"
  },
  "village": {
   "resort": "Niseko Village",
@@ -232,8 +232,8 @@ export const resortStatus = {
    {
     "officialName": "花園第2クワッド",
     "name": "花園第2クワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    },
@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 08:46"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -631,16 +631,16 @@ export const resortStatus = {
    {
     "officialName": "一の瀬第2ペアA線",
     "name": "一の瀬第2ペアA線",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
    {
     "officialName": "一の瀬第2ペアB線",
     "name": "一の瀬第2ペアB線",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
@@ -663,8 +663,8 @@ export const resortStatus = {
    {
     "officialName": "一の瀬ダイヤモンドクワッド",
     "name": "一の瀬ダイヤモンドクワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "停止運行",
+    "status": "停止運行",
     "hours": "08:30～16:30",
     "note": "一の瀬ダイヤモンド"
    },
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 08:15"
+  "checkedAt": "2027-01-02 08:46"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -781,16 +781,16 @@ export const resortStatus = {
    {
     "officialName": "高天ヶ原第2トリプル",
     "name": "高天ヶ原第2トリプル",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:20",
     "note": "高天ヶ原マンモス"
    },
    {
     "officialName": "高天ヶ原クワッド",
     "name": "高天ヶ原クワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:40～16:20",
     "note": "高天ヶ原マンモス"
    }
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 08:46"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1031,16 +1031,16 @@ export const resortStatus = {
    {
     "officialName": "横手山第1スカイＢ線",
     "name": "横手山第1スカイＢ線",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:10",
     "note": "横手山"
    },
    {
     "officialName": "横手山第2スカイ",
     "name": "横手山第2スカイ",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:45～16:10",
     "note": "横手山"
    },
@@ -1063,16 +1063,16 @@ export const resortStatus = {
    {
     "officialName": "横手山第5",
     "name": "横手山第5",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "停止運行",
+    "status": "停止運行",
     "hours": "08:45～15:40",
     "note": "横手山"
    },
    {
     "officialName": "横手山第6",
     "name": "横手山第6",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "停止運行",
+    "status": "停止運行",
     "hours": "09:00～15:30",
     "note": "横手山"
    },
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 08:46"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1364,16 +1364,16 @@ export const resortStatus = {
    {
     "officialName": "法坂第1クワッド",
     "name": "法坂第1クワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:30",
     "note": "サンバレー"
    },
    {
     "officialName": "丸池第1トリプルリフト",
     "name": "丸池第1トリプルリフト",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:30",
     "note": "丸池"
    },
@@ -1404,8 +1404,8 @@ export const resortStatus = {
    {
     "officialName": "志賀高原リゾートゴンドラ",
     "name": "志賀高原リゾートゴンドラ",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:40",
     "note": "ジャイアント"
    }
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 08:46"
  },
  "happo": {
   "resort": "白馬八方尾根",
