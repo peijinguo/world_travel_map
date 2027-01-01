@@ -607,8 +607,8 @@ main:has(.home-page) { flex: 1; display: flex; flex-direction: column; }
   strong { display: block; color: #123653; font-size: 16px; line-height: 1.3; }
   small { display: block; color: #8ba2b2; font-size: 12px; font-weight: 600; }
   button, a { flex: none; padding: 9px 13px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; }
-  button { background: #123653; color: #fff; }
-  a { background: #eef4f8; color: #123653; }
+  button, a { background: #eef4f8; color: #123653; }
+  .is-chosen { background: #123653; color: #fff; }
 }
 // Room for the scale bar above the card.
 .ski-zoom .maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale { margin-bottom: calc(10px + env(safe-area-inset-bottom)); }

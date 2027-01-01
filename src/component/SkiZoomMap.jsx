@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import maplibregl from "maplibre-gl";
 import mlcontour from "maplibre-contour";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -348,7 +348,23 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
     setPicked(null);
     onClose();
   };
+  // The dark style follows whichever of the card's two buttons was tapped.
+  // 「雪場資訊」 leaves the page, so it waits a moment for the colour to show.
+  const navigate = useNavigate();
+  const [chosen, setChosen] = useState({ spot: null, button: "runs" });
+  const chosenButton = chosen.spot === picked ? chosen.button : "runs";
+  const leaving = useRef(0);
+  useEffect(() => () => window.clearTimeout(leaving.current), [picked]);
+  const showInfo = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    setChosen({ spot: picked, button: "info" });
+    window.clearTimeout(leaving.current);
+    leaving.current = window.setTimeout(() => navigate(picked.to, { state: { mapSearch: search } }), 220);
+  };
   const showRuns = () => {
+    window.clearTimeout(leaving.current);
+    setChosen({ spot: picked, button: "runs" });
     mapRef.current?.flyTo({ center: picked.center, zoom: 13.3, duration: 1400 });
     callbacks.current.onViewChange({ center: picked.center, zoom: 13.3 });
   };
@@ -371,8 +387,8 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
             <strong>{picked.name}</strong>
             {picked.place && <small>{picked.place}</small>}
           </div>
-          <button type="button" onClick={showRuns}>看雪道</button>
-          {picked.to && <Link to={picked.to} state={{ mapSearch: search }}>雪場資訊</Link>}
+          <button type="button" className={chosenButton === "runs" ? "is-chosen" : undefined} onClick={showRuns}>看雪道</button>
+          {picked.to && <Link to={picked.to} state={{ mapSearch: search }} className={chosenButton === "info" ? "is-chosen" : undefined} onClick={showInfo}>雪場資訊</Link>}
         </div>
       )}
     </div>
