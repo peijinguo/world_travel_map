@@ -15,6 +15,7 @@ import { onzeStatus } from "../data/onzeStatus";
 import { owaniStatus } from "../data/owaniStatus";
 import { pippuStatus } from "../data/pippuStatus";
 import { teineLiftStatus } from "../data/teineLiftStatus";
+import { usujiriStatus } from "../data/usujiriStatus";
 import { zaoCourseStatuses, zaoLiftStatuses } from "../data/zaoLiftStatus";
 
 // Mashike lights up to 21:00 on Fridays and Saturdays in January and February,
@@ -28,6 +29,9 @@ const mashikeNight = (jst) => {
 // Per resort: its feed, its hours (JST, used where a lift lists none) and which
 // lift of the feed each lift of the 3D map is. A lift not listed stays still.
 const FEEDS = {
+  // Only a notice is posted, and only when something changes.
+  usujiri: { data: { ...usujiriStatus, updatedAt: usujiriStatus.checkedAt }, hours: [13, 21], keeps: true, lifts: {
+    "第 1 拖繩": "第1リフト（ロープ塔）", "第 2 拖繩": "第2リフト（ロープ塔）" } },
   teine: { data: teineLiftStatus, hours: [9, 20], lifts: {
     "パノラマ1号リフト": "パノラマ1号", "パノラマ2号リフト": "パノラマ2号", "Summit 四人吊椅": "サミットエクスプレス", "パラダイスリフト": "パラダイスリフト",
     "8 人纜車": "エイトゴンドラ", "白樺第1リフトA線": "白樺第1リフト", "白樺第1リフトB線": "白樺第1リフト", "白樺第2リフト": "白樺第2リフト",

@@ -5,6 +5,7 @@ import resorts from "../../scripts/ski3d-resorts.json";
 
 // The colours of each resort's own map.
 const LEGENDS = {
+  usujiri: [["blue", "ゲレンデ（官網沒分難度）"]],
   kurodake: [["easy", "初級"], ["hard", "中級"]],
   ...Object.fromEntries(Object.entries(resorts).map(([key, resort]) => [key, resort.legend])),
   greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
@@ -119,7 +120,7 @@ export default function SkiScene3D({ resort, courses }) {
             <ul className="ski3d-legend" aria-label="雪道難度">
               {LEGENDS[resort].map(([level, label]) => <li key={level} style={{ "--dot": LEVEL_COLORS[level] }}>{label}</li>)}
               <li className="is-lift">纜車</li>
-              <li className="is-slope">° 最大坡度</li>
+              {courses.some((course) => course.maximum) && <li className="is-slope">° 最大坡度</li>}
             </ul>
           )}
         </>

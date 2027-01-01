@@ -565,6 +565,8 @@ const usujiriTows = [
   { id: "1", name: "第 1 拖繩", level: "第 1 ゲレンデ · 單板只能用這條", length: "170 m", area: "13,000 m²" },
   { id: "2", name: "第 2 拖繩", level: "第 2 ゲレンデ · 僅限雙板", length: "206 m", area: "12,000 m²" },
 ];
+// The slopes of the 3D view, from the aerial photo: the operator grades neither.
+const usujiriRuns = [{ name: "第 1 ゲレンデ" }, { name: "第 2 ゲレンデ" }];
 const usujiriFacts = [
   ["費用", "免費（ロープ塔不收費）"],
   ["開放時段", "拖繩 13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00（其餘時段整理雪道）"],
@@ -2236,11 +2238,14 @@ function ResortDetail() {
             </>
           ) : isUsujiri ? (
             <>
-              <figure className="official-trail-map usujiri-photo">
-                <a href={usujiriGelandeImage} target="_blank" rel="noreferrer">
-                  <img src={usujiriGelandeImage} alt="函館市臼尻スキー場 官網ゲレンデ照片" />
-                </a>
-              </figure>
+              <Trail3DMap
+                resort="usujiri"
+                name="臼尻滑雪場"
+                courses={usujiriRuns}
+                officialLabel="官網照片"
+                officialMapUrl={usujiriGelandeImage}
+                officialMapImage={usujiriGelandeImage}
+              />
               <section className="sapporo-moiwa-course-guide greenpia-course-guide" aria-label="雪道資訊">
                 <div className="sapporo-moiwa-course-guide-heading">
                   <div>
@@ -2264,7 +2269,7 @@ function ResortDetail() {
                     <div key={term}><dt>{term}</dt><dd>{value}</dd></div>
                   ))}
                 </dl>
-                <p className="zao-sarukura-course-note">官方沒有雪道圖，上圖為官網ゲレンデ照片。沒有吊椅，只有拉著繩子上坡的ロープ塔，第一次搭工作人員會教。</p>
+                <p className="zao-sarukura-course-note">官方沒有雪道圖：3D 圖依國土地理院空拍圖與官網照片描繪，拖繩位置是照片推測；「官網照片」分頁是官網的ゲレンデ照片。沒有吊椅，只有拉著繩子上坡的ロープ塔，第一次搭工作人員會教。</p>
                 <details className="weather-source">
                   <summary aria-label="資料來源">i</summary>
                   <p>

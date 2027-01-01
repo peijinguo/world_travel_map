@@ -519,7 +519,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     Object.assign(state, { polar: POLAR, heading: HEADING });
     const away = new THREE.Vector3(-Math.sin(HEADING), 0, -Math.cos(HEADING));
     const seen = new THREE.Vector3();
-    for (state.distance = 800; state.distance < farthest; state.distance += 60) {
+    for (state.distance = view.near ?? 800; state.distance < farthest; state.distance += 60) {
       state.target.copy(middle);
       let across = 0;
       let top = 0;
