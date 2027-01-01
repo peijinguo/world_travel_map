@@ -1453,6 +1453,29 @@ function StatusSourceToggle({ children }) {
   );
 }
 
+// Notices from the resort's own site, each gone once its last day has passed.
+function Announcements({ items }) {
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const current = (items ?? []).filter((item) => item.until >= today);
+  if (!current.length) return null;
+  return (
+    <div className="teine-lift-zones nanae-status-list live-status-notices">
+      <p className="live-status-note">官網公告</p>
+      <ul aria-label="官網公告">
+        {current.map((item) => (
+          <li key={item.url}>
+            <b>{item.date.slice(5).replace(".", "/")}</b>
+            <div>
+              <strong><a href={item.url} target="_blank" rel="noreferrer">{item.title}</a></strong>
+              {item.lines.map((line) => <small key={line}>{line}</small>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", updatedAt, liftNote, liftTabLabel = "纜車運行狀況", liftLegend, renderLiftStatus, tab, onTabChange }) {
   const [ownTab, setOwnTab] = useState("lifts");
   const activeTab = tab ?? ownTab;
@@ -1541,6 +1564,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           </ul>
         </div>
       )}
+      <Announcements items={data.announcements} />
       <StatusSourceToggle>
         {updatedAt ? <>{updatedLabel} · {updatedAt}（日本時間）<br /></> : null}
         {updatedLabel === "最後檢查" ? null : <CheckedAt resort={resort} />}

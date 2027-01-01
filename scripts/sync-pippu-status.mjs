@@ -7,6 +7,7 @@ const officialUrl = "https://pippu.ski/";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = resolve(projectRoot, "src/data/pippuStatus.js");
 
+const headers = { "user-agent": "TravelMap-PippuStatusSync/1.0" };
 const liftNames = {
   第2リフトA: "第 2 吊椅 A",
   第2リフトB: "第 2 吊椅 B",
@@ -80,6 +81,44 @@ function extractStatus(html) {
   return { sourceUrl: officialUrl, updatedAt: `${year}.${month.padStart(2, "0")}.${day.padStart(2, "0")} ${time}`, lifts, courses };
 }
 
+// 首頁 Information 的營業相關公告（年末年始、夜滑優惠券、休止等）。官網撤下或過期就不再列出。
+const noticeWanted = /営業|ナイター|クーポン|年末年始|運休|休止|料金|割引|無料/;
+const noticeSkipped = /募集|登録|カメラ/;
+
+// 公告提到的最後一天（如「1/1～3」「1月2日」）；沒寫日期就保留 14 天。
+function lastDay(words, published) {
+  const [year, month] = published.split("-").map(Number);
+  const days = [];
+  const add = (m, d) => days.push(new Date(Date.UTC(m < month - 6 ? year + 1 : year, m - 1, d)).toISOString().slice(0, 10));
+  for (const [, m, d] of words.matchAll(/(\d{1,2})月(\d{1,2})日/g)) add(Number(m), Number(d));
+  for (const [, m, d, endMonth, endDay] of words.matchAll(/(\d{1,2})\/(\d{1,2})(?:\s*[～〜~－-]\s*(?:(\d{1,2})\/)?(\d{1,2}))?/g)) {
+    add(Number(m), Number(d));
+    if (endDay) add(Number(endMonth ?? m), Number(endDay));
+  }
+  return days.sort().at(-1) ?? new Date(Date.parse(published) + 14 * 86400000).toISOString().slice(0, 10);
+}
+
+async function extractAnnouncements(html) {
+  const list = html.match(/<ul class="entrys">([\s\S]*?)<\/ul>/)?.[1];
+  if (!list) throw new Error("找不到官網公告列表");
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const found = [];
+  for (const [, url, published, title] of list.matchAll(/<a href="([^"]+)"[\s\S]*?<time datetime="(\d{4}-\d\d-\d\d)[^"]*">[\s\S]*?<p class="title">([\s\S]*?)<\/p>/g)) {
+    const name = decodeHtml(title);
+    if (!noticeWanted.test(name) || noticeSkipped.test(name)) continue;
+    if (Date.parse(today) - Date.parse(published) > 60 * 86400000) continue;
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error(`公告回應 HTTP ${response.status}`);
+    const article = (await response.text()).match(/<div class="entryContent[^"]*">([\s\S]*?)<footer/)?.[1];
+    if (article === undefined) throw new Error("找不到公告內文");
+    const lines = article.split(/<\/p>|<br\s*\/?>|<\/li>|<\/h\d>|<\/tr>/).map(decodeHtml).filter(Boolean);
+    const until = lastDay(`${name} ${lines.join(" ")}`, published);
+    if (until < today) continue;
+    found.push({ date: published.replace(/-/g, "."), title: name, url, until, lines: lines.slice(0, 8) });
+  }
+  return found;
+}
+
 async function hasCachedData() {
   try {
     await access(outputPath);
@@ -90,14 +129,19 @@ async function hasCachedData() {
 }
 
 try {
-  const response = await fetch(officialUrl, {
-    headers: { "user-agent": "TravelMap-PippuStatusSync/1.0" },
-    signal: AbortSignal.timeout(20000),
-  });
+  const response = await fetch(officialUrl, { headers, signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error(`官網回應 HTTP ${response.status}`);
-  const status = extractStatus(await response.text());
-  const source = `// 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。\nexport const pippuStatus = ${JSON.stringify(status, null, 2)};\n`;
+  const html = await response.text();
+  const status = extractStatus(html);
   const previous = await readFile(outputPath, "utf8").catch(() => "");
+  try {
+    status.announcements = await extractAnnouncements(html);
+  } catch (error) {
+    // 公告讀不到時沿用上次的，不影響雪道與纜車。
+    console.warn(`ぴっぷ公告讀取失敗：${error.message}`);
+    status.announcements = JSON.parse(previous.match(/= (\{[\s\S]*\});/)?.[1] ?? "{}").announcements ?? [];
+  }
+  const source = `// 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。\nexport const pippuStatus = ${JSON.stringify(status, null, 2)};\n`;
   if (previous !== source) {
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, source, "utf8");
