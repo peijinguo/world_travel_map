@@ -2567,7 +2567,7 @@ function ResortDetail() {
                   liftTabLabel="拖繩運行狀況"
                   updatedLabel="最後檢查"
                   updatedAt={usujiriStatus.checkedAt}
-                  liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請洽官方。`}
+                  liftNote={`${usujiriStatus.reason}。官網只貼一則開放／休止公告，當天是否開放請洽官方。${usujiriStatus.pageModifiedAt ? `官網這一頁最後修改：${usujiriStatus.pageModifiedAt}。` : ""}`}
                 />
               </>
             ) : isTohma ? (

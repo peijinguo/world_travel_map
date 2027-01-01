@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 // 當天能不能滑要問 LINE 官方帳號或打電話。這裡取那則公告推算全場狀態，套用到
 // 2 條ロープ塔。
 const pageUrl = "https://minamikayabe-sks.com/usujiriskiarea";
+const pageApiUrl = "https://minamikayabe-sks.com/wp-json/wp/v2/pages/99?_fields=modified";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = resolve(projectRoot, "src/data/usujiriStatus.js");
 
@@ -104,11 +105,19 @@ async function hasCachedData() {
 
 try {
   const status = extractStatus(await fetchText(pageUrl));
+  // When the official page itself was last edited, so an old notice shows as old.
+  status.pageModifiedAt = await fetchText(pageApiUrl)
+    .then((json) => JSON.parse(json).modified.slice(0, 10).replaceAll("-", "/"))
+    .catch(() => null);
   const previous = await readFile(outputPath, "utf8").catch(() => "");
-  // Only the check time changed: keep the file so the sync makes no commit.
+  // Nothing but the check time changed: still rewrite once an hour so the
+  // page's 「最後檢查」 does not look stuck, without a commit every 15 minutes.
   const withoutTime = (source) => source.replace(/"checkedAt": "[^"]*",?\n/, "");
   const source = `// 此檔案由 scripts/sync-usujiri-status.mjs 自動產生，請勿手動修改。\nexport const usujiriStatus = ${JSON.stringify(status, null, 2)};\n`;
-  if (withoutTime(previous) !== withoutTime(source)) {
+  const checked = previous.match(/"checkedAt": "([\d-]+) ([\d:]+)"/);
+  const recentlyChecked = checked
+    && Date.now() - Date.parse(`${checked[1]}T${checked[2]}:00+09:00`) < 55 * 60 * 1000;
+  if (withoutTime(previous) !== withoutTime(source) || !recentlyChecked) {
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, source, "utf8");
   }
