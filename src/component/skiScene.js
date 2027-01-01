@@ -4,6 +4,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift, GAUGE } from "./skiLift";
+import { clearOf } from "./skiPosts";
 import { addSkiers } from "./skiers";
 import { addRiders, LONGEST } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
@@ -416,11 +417,17 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   const live = liveHill(resort, data.lifts.map((lift) => lift.name));
   const busy = crowd();
   const carriers = [];
+  const posts = (data.lamps ?? []).map(([x, z]) => {
+    const foot = place(x, z);
+    return [foot.x, foot.z, 0.35];
+  });
   for (const lift of data.lifts) {
-    const { middle, tick, ride } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    const { middle, tick, ride, posts: towers } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
     if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", ride });
+    posts.push(...towers);
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
+  const clear = clearOf(posts);
   // A station hut standing where people board is moved behind the station, as
   // seen in the opening picture, and clear of the cables.
   const boarding = carriers.flatMap(({ ride }) => (ride ? [ride.bottom, ride.top] : []));
@@ -455,6 +462,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   ];
   const { move: moveLifts, queues } = addRiders(scene, carriers, {
     busy: busy.level,
+    clear,
     // Scene coordinates are measured from the middle of the hill.
     ground: (x, z) => ground(x + width / 2, z + depth / 2),
     // Huts and buildings, which a queue must not run through.
@@ -464,6 +472,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     busy: busy.level,
     next: random(5),
     queues,
+    clear,
     ground: (x, z) => ground(x + width / 2, z + depth / 2),
   });
   onLive?.({
