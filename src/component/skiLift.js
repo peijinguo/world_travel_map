@@ -189,79 +189,8 @@ export const leafAt = (open) => ({
   turn: 0.3 * ease((open - 0.3) / 0.7),
 });
 
-// A rope tow (ロープ塔): a rope at hand height on short posts, up one side and back
-// the other, a drive wheel at each end and red T-shaped grips hanging from it.
-// Drawn over size, like the chairs, so it reads from across the hill.
-const ROPE_UP = 3.2;
-const ROPE_GAUGE = 1.6;
-function buildRopeTow(scene, points, { place, line, moving }) {
-  const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
-  const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
-  const total = lengths.reduce((sum, n) => sum + n, 0);
-  const along = (distance) => {
-    let i = 0;
-    while (i < lengths.length - 1 && distance > lengths[i]) distance -= lengths[i++];
-    const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
-    return { at: vertices[i].clone().lerp(vertices[i + 1], Math.min(1, distance / lengths[i])), side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
-  };
-  const spans = Math.max(2, Math.round(total / 22));
-  const spot = (distance, offset, up) => {
-    const { at, side } = along(distance);
-    return place(at.x + side.x * offset, at.y + side.y * offset, up);
-  };
-  const steel = [];
-  const posts = [];
-  for (let i = 0; i <= spans; i += 1) {
-    const d = (total * i) / spans;
-    const { turn } = along(d);
-    const foot = spot(d, 0, 0);
-    const end = i === 0 || i === spans;
-    const put = (geometry) => steel.push(geometry.rotateY(turn).translate(foot.x, foot.y, foot.z));
-    put(new THREE.CylinderGeometry(0.22, 0.3, ROPE_UP + 1, 8).translate(0, ROPE_UP / 2 - 0.5, 0));
-    if (end) {
-      put(new THREE.TorusGeometry(ROPE_GAUGE, 0.22, 6, 22).rotateX(Math.PI / 2).translate(0, ROPE_UP, 0));
-      for (const x of [-1.5, 1.5]) put(new THREE.BoxGeometry(0.25, ROPE_UP + 1.4, 0.25).rotateZ(x * 0.25).translate(x, ROPE_UP / 2 - 0.3, 0));
-    } else {
-      put(new THREE.BoxGeometry(ROPE_GAUGE * 2 + 0.6, 0.25, 0.25).translate(0, ROPE_UP + 0.2, 0));
-    }
-    posts.push([foot.x, foot.z, end ? 1.6 : 0.4]);
-  }
-  scene.add(new THREE.Mesh(mergeGeometries(steel), solid("#5b6777")));
-  steel.forEach((geometry) => geometry.dispose());
-  const steps = Math.ceil(total / 6);
-  for (const offset of [-ROPE_GAUGE, ROPE_GAUGE]) {
-    line(Array.from({ length: steps + 1 }, (_, i) => spot((total * i) / steps, offset, ROPE_UP)), "#2b3440", 1.8, 3);
-  }
-  // The grips: a stem and a cross bar, hanging from the rope.
-  const grip = mergeGeometries([
-    new THREE.BoxGeometry(0.3, 2, 0.3).translate(0, -1, 0),
-    new THREE.BoxGeometry(2, 0.35, 0.35).translate(0, -2.1, 0),
-  ]);
-  const count = Math.max(3, Math.round(total / 24));
-  const grips = new THREE.InstancedMesh(grip, solid("#b3362e"), count * 2);
-  grips.frustumCulled = false;
-  scene.add(grips);
-  const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
-  const dummy = new THREE.Object3D();
-  const tick = (seconds) => {
-    for (let i = 0; i < count * 2; i += 1) {
-      const up = i < count;
-      // 2.5 m a second; one side goes up the hill, the other comes back down.
-      const d = ((((i % count) * total) / count + (up ? climbing : -climbing) * seconds * 2.5) % total + total) % total;
-      dummy.position.copy(spot(d, (up ? climbing : -climbing) * ROPE_GAUGE, ROPE_UP));
-      dummy.rotation.y = along(d).turn;
-      dummy.updateMatrix();
-      grips.setMatrixAt(i, dummy.matrix);
-    }
-    grips.instanceMatrix.needsUpdate = true;
-  };
-  tick(0);
-  return { middle: along(total / 2).at, tick: moving ? tick : null, ride: null, posts };
-}
-
 // moving: the lift is running, and the returned tick(seconds) carries its cars.
 export function buildLift(scene, points, { place, line, kind = "pair", cabin: livery, moving = false }) {
-  if (kind === "rope") return buildRopeTow(scene, points, { place, line, moving });
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
   const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
   const total = lengths.reduce((sum, n) => sum + n, 0);

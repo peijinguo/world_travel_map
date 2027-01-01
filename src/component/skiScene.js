@@ -3,6 +3,7 @@ import { Line2 } from "three/addons/lines/Line2.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
+import { buildRopeTow } from "./skiTow";
 import { buildLift, GAUGE } from "./skiLift";
 import { clearOf, spaceOut } from "./skiPosts";
 import { addSkiers } from "./skiers";
@@ -422,7 +423,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     return [foot.x, foot.z, 0.35];
   });
   for (const lift of data.lifts) {
-    const { middle, tick, ride, posts: towers } = buildLift(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    const { middle, tick, ride, posts: towers } = (lift.kind === "rope" ? buildRopeTow : buildLift)(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
     if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", ride });
     posts.push(...towers);
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});

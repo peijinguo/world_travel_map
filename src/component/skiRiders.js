@@ -6,7 +6,7 @@ import { reachOf } from "./skiPosts";
 // Toy-block skiers using the running lifts: they queue at the bottom, board the
 // car as it comes in, ride up (chairs with skis on, or inside a gondola cabin)
 // and glide off at the top. One instanced mesh per outfit and pose.
-const OUTFITS = [["#d92b2b", "#1f4fc4", "#f4f6f9"], ["#1f6fd1", "#232a36", "#14161c"], ["#19975c", "#4a3b5c", "#e23b3f"],
+export const OUTFITS = [["#d92b2b", "#1f4fc4", "#f4f6f9"], ["#1f6fd1", "#232a36", "#14161c"], ["#19975c", "#4a3b5c", "#e23b3f"],
   ["#f2a81d", "#232a36", "#f4f6f9"], ["#e5127d", "#f4f6f9", "#7a4a24"]];
 const ROW = 4.2; // metres between the rows of a queue
 const HIPS = 1.55; // a standing figure's hips above its feet
@@ -15,7 +15,7 @@ const LEAVING = 7; // seconds someone is followed after getting off
 const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
 // Sitting (origin on the seat) or standing (origin at the feet), facing +z.
-const figure = ([shirt, legs, hat], sitting, skis) => () => {
+export const figure = ([shirt, legs, hat], sitting, skis) => () => {
   const group = new THREE.Group();
   const add = (geometry, color, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }));

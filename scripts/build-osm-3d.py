@@ -110,7 +110,11 @@ def build(key):
         known = resort["lifts"].get(p["name"]) or resort["lifts"].get(f"@{f['geometry']['coordinates'][0][0]:.5f},{f['geometry']['coordinates'][0][1]:.5f}")
         kind = "gondola" if p["type"] in ("gondola", "cable_car") else "four" if "クワッド" in p["name"] else "pair"
         # A third item names the cabin livery in skiLift.js, where a resort has more than one.
-        label, kind, *cabin = known if known else (p["name"] or "吊椅", kind)
+        # Ski tows are ridden standing on the snow, not hung in the air.
+        drag = p["type"] in ("rope_tow", "t-bar", "j-bar", "platter", "drag_lift")
+        label, kind, *cabin = known if known else (p["name"] or ("拖繩" if drag else "吊椅"), "rope" if drag else kind)
+        if drag:
+            kind = "rope"
         lifts.append({"name": label, "kind": kind, "points": line, **({"cabin": cabin[0]} if cabin else {})})
 
     # A lift nowhere near any run is a neighbour's (盤溪 had one 2 km off): it would
