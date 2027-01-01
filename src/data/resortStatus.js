@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 19:00"
+  "checkedAt": "2027-01-01 20:00"
  },
  "village": {
   "resort": "Niseko Village",
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 19:00"
+  "checkedAt": "2027-01-01 20:00"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 19:00"
+  "checkedAt": "2027-01-01 20:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
