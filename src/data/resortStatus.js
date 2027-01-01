@@ -1721,11 +1721,11 @@ export const resortStatus = {
    {
     "officialName": "LAND ROVER コスモフォーリフト",
     "name": "LAND ROVER コスモフォーリフト",
-    "officialStatus": "停止運行",
-    "status": "停止運行"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 17:25"
+  "checkedAt": "2027-01-01 17:45"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
