@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。
 export const pippuStatus = {
   "sourceUrl": "https://pippu.ski/",
-  "updatedAt": "2026.12.30 8:30",
+  "updatedAt": "2027.01.02 7:30",
   "lifts": [
     {
       "id": "A",
@@ -15,25 +15,25 @@ export const pippuStatus = {
       "id": "B",
       "officialName": "第2リフトB",
       "name": "第 2 吊椅 B",
-      "officialStatus": "運行中",
-      "status": "運行中",
-      "note": ""
+      "officialStatus": "運休中",
+      "status": "停止運行",
+      "note": "終日運休"
     },
     {
       "id": "C",
       "officialName": "ロープリフト",
       "name": "拉繩吊椅",
-      "officialStatus": "運行中",
-      "status": "運行中",
-      "note": "運行至 15:30"
+      "officialStatus": "運休中",
+      "status": "停止運行",
+      "note": "終日運休"
     },
     {
       "id": "D",
       "officialName": "第6リフト",
       "name": "第 6 吊椅",
-      "officialStatus": "運行中",
-      "status": "運行中",
-      "note": ""
+      "officialStatus": "運休中",
+      "status": "停止運行",
+      "note": "大雪、強風のため運休"
     }
   ],
   "courses": [
@@ -49,25 +49,25 @@ export const pippuStatus = {
       "id": 2,
       "officialName": "ビギナーコース",
       "level": "初級",
-      "officialStatus": "オープン",
-      "status": "開放",
-      "note": ""
+      "officialStatus": "クローズ",
+      "status": "關閉",
+      "note": "第6リフト運休のため"
     },
     {
       "id": 3,
       "officialName": "ファミリーコース",
       "level": "初級",
-      "officialStatus": "オープン",
-      "status": "開放",
-      "note": ""
+      "officialStatus": "クローズ",
+      "status": "關閉",
+      "note": "第6リフト運休のため"
     },
     {
       "id": 4,
       "officialName": "ストロベリーコース",
       "level": "初級",
-      "officialStatus": "オープン",
-      "status": "開放",
-      "note": "12/23より開放"
+      "officialStatus": "クローズ",
+      "status": "關閉",
+      "note": "第6リフト運休のため"
     },
     {
       "id": 5,
@@ -81,9 +81,9 @@ export const pippuStatus = {
       "id": 6,
       "officialName": "ダイナミックコース",
       "level": "中級",
-      "officialStatus": "オープン",
-      "status": "開放",
-      "note": ""
+      "officialStatus": "クローズ",
+      "status": "關閉",
+      "note": "第6リフト運休のため"
     },
     {
       "id": 7,

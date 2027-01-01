@@ -8,32 +8,32 @@ export const resortStatus = {
    {
     "officialName": "エースゴンドラ(10人乗り)",
     "name": "エースゴンドラ(10人乗り)",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "キングゴンドラ(8人乗り)",
     "name": "キングゴンドラ(8人乗り)",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "エースファミリークワッド",
     "name": "エースファミリークワッド",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "エース第3クワッド",
     "name": "エース第3クワッド",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:15",
     "note": ""
    },
@@ -48,8 +48,8 @@ export const resortStatus = {
    {
     "officialName": "キング第３シックス",
     "name": "キング第３シックス",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:15",
     "note": ""
    },
@@ -64,80 +64,80 @@ export const resortStatus = {
    {
     "officialName": "キングホリデーペア",
     "name": "キングホリデーペア",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "スインギングモンキー",
     "name": "スインギングモンキー",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:15",
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 21:00"
+  "checkedAt": "2027-01-02 08:00"
  },
  "village": {
   "resort": "Niseko Village",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.01 16:41",
+  "updatedAt": "2027.01.02 07:50",
   "lifts": [
    {
     "officialName": "ニセコゴンドラ",
     "name": "ニセコゴンドラ",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30～15:15",
     "note": ""
    },
    {
     "officialName": "アッパービレッジゴンドラ",
     "name": "アッパービレッジゴンドラ",
-    "officialStatus": "暫停運行",
-    "status": "暫停運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "ビレッジエクスプレス",
     "name": "ビレッジエクスプレス",
-    "officialStatus": "暫停運行",
-    "status": "暫停運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "9:00～19:00",
     "note": ""
    },
    {
     "officialName": "コミュニティーチェア",
     "name": "コミュニティーチェア",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "バンザイチェア",
     "name": "バンザイチェア",
-    "officialStatus": "已收班",
-    "status": "已收班",
-    "hours": "8:30～19:00",
+    "officialStatus": "準備中",
+    "status": "準備中",
+    "hours": "8:30～16:15",
     "note": ""
    },
    {
     "officialName": "新森のゴンドラ",
     "name": "新森のゴンドラ",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～15:45",
     "note": "Shinmori no Gondola"
    },
    {
     "officialName": "カントリーロードチェア",
     "name": "カントリーロードチェア",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:00",
     "note": ""
    },
@@ -150,50 +150,50 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 21:00"
+  "checkedAt": "2027-01-02 08:00"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.01 20:28",
+  "updatedAt": "2027.01.02 07:46",
   "lifts": [
    {
     "officialName": "アンヌプリゴンドラ",
     "name": "アンヌプリゴンドラ",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30～15:15",
     "note": ""
    },
    {
     "officialName": "ドリーム第1クワッド",
     "name": "ドリーム第1クワッド",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～17:30",
     "note": ""
    },
    {
     "officialName": "ジャンボ第1クワッド",
     "name": "ジャンボ第1クワッド",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30～19:30",
     "note": ""
    },
    {
     "officialName": "ジャンボ第2ペア",
     "name": "ジャンボ第2ペア",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:40～15:15",
     "note": ""
    },
    {
     "officialName": "ジャンボ第3ペア",
     "name": "ジャンボ第3ペア",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:45～15:15",
     "note": ""
    },
@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -224,29 +224,29 @@ export const resortStatus = {
    {
     "officialName": "HANAZONO第1リフト フード付",
     "name": "HANAZONO第1リフト フード付",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:30～14:45",
     "note": "8:30～14:45"
    },
    {
     "officialName": "花園第2クワッド",
     "name": "花園第2クワッド",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    },
    {
     "officialName": "花園第3クワッド フード付",
     "name": "花園第3クワッド フード付",
-    "officialStatus": "已收班",
-    "status": "已收班",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -256,26 +256,26 @@ export const resortStatus = {
    {
     "officialName": "クワッドリフト",
     "name": "四人吊椅",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "9:00-15:00"
    },
    {
     "officialName": "第1ペアリフト",
     "name": "第 1 雙人吊椅",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30-15:30"
    },
    {
     "officialName": "第2ペアリフト",
     "name": "第 2 雙人吊椅",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -285,40 +285,40 @@ export const resortStatus = {
    {
     "officialName": "奥志賀高原ゴンドラ",
     "name": "奥志賀高原ゴンドラ",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:00～16:00",
     "note": "奥志賀高原"
    },
    {
     "officialName": "奥志賀高原第1ペア",
     "name": "奥志賀高原第1ペア",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:00",
     "note": "奥志賀高原"
    },
    {
     "officialName": "奥志賀高原第2高速ペア",
     "name": "奥志賀高原第2高速ペア",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:00～16:00",
     "note": "奥志賀高原"
    },
    {
     "officialName": "奥志賀高原第3高速ペア",
     "name": "奥志賀高原第3高速ペア",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:00～16:00",
     "note": "奥志賀高原"
    },
    {
     "officialName": "奥志賀高原第4ペア",
     "name": "奥志賀高原第4ペア",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:00",
     "note": "奥志賀高原"
    }
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-01 21:15"
+  "checkedAt": "2027-01-02 08:00"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -781,16 +781,16 @@ export const resortStatus = {
    {
     "officialName": "高天ヶ原第2トリプル",
     "name": "高天ヶ原第2トリプル",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "高天ヶ原マンモス"
    },
    {
     "officialName": "高天ヶ原クワッド",
     "name": "高天ヶ原クワッド",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:40～16:20",
     "note": "高天ヶ原マンモス"
    }
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -865,7 +865,7 @@ export const resortStatus = {
     "note": "寺小屋"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "higashidate": {
   "resort": "志賀高原－東館山／發哺溫泉",
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1202,24 +1202,24 @@ export const resortStatus = {
    {
     "officialName": "熊の湯第1ペア",
     "name": "熊の湯第1ペア",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "熊の湯"
    },
    {
     "officialName": "熊の湯第2ペアＡ線",
     "name": "熊の湯第2ペアＡ線",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "熊の湯"
    },
    {
     "officialName": "熊の湯第2ペアB線",
     "name": "熊の湯第2ペアB線",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "熊の湯"
    },
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1514,44 +1514,44 @@ export const resortStatus = {
    {
     "officialName": "八方尾根ゴンドラリフト「アダム」",
     "name": "八方尾根ゴンドラリフト「アダム」",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "パノラマペア",
     "name": "パノラマペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "国際第3ペア",
     "name": "国際第3ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "アルペンクワッド",
     "name": "アルペンクワッド",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "黒菱第2クワッド",
     "name": "黒菱第2クワッド",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "黒菱第3ペア",
     "name": "黒菱第3ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "スカイライン第2ペア",
     "name": "スカイライン第2ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "八方リーゼンクワッド",
@@ -1568,20 +1568,20 @@ export const resortStatus = {
    {
     "officialName": "兎平ペア",
     "name": "兎平ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "国際第1ペア",
     "name": "国際第1ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "名木山第3トリプル",
     "name": "名木山第3トリプル",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "名木山第2ペア",
@@ -1592,8 +1592,8 @@ export const resortStatus = {
    {
     "officialName": "白樺第1ペア",
     "name": "白樺第1ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "白樺第2ペア",
@@ -1604,8 +1604,8 @@ export const resortStatus = {
    {
     "officialName": "咲花北尾根クワッド",
     "name": "咲花北尾根クワッド",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "北尾根第3ペア",
@@ -1616,59 +1616,59 @@ export const resortStatus = {
    {
     "officialName": "咲花第3トリプル",
     "name": "咲花第3トリプル",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "咲花第2ペア",
     "name": "咲花第2ペア",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "バニーエリア マジックカーペット",
     "name": "バニーエリア マジックカーペット",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.01 09:51",
+  "updatedAt": "2027.01.02 07:22",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
     "officialName": "五竜テレキャビン",
     "name": "五竜テレキャビン",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "アルプス第1ペアリフト",
     "name": "アルプス第1ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "アルプス第3ペアリフト",
     "name": "アルプス第3ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "アルプス第2・第4ペアリフト",
     "name": "アルプス第2・第4ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "とおみスカイフォーリフト",
     "name": "とおみスカイフォーリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "とおみスカイフォーリフト（早朝営業時）",
@@ -1679,20 +1679,20 @@ export const resortStatus = {
    {
     "officialName": "とおみスカイフォーリフト（ナイター営業時）",
     "name": "とおみスカイフォーリフト（ナイター営業時）",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "とおみ第1ペアリフト",
     "name": "とおみ第1ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "とおみ第2ペアリフト",
     "name": "とおみ第2ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "とおみ第2ペアリフト（ナイター営業時）",
@@ -1703,29 +1703,29 @@ export const resortStatus = {
    {
     "officialName": "ミルキーフォーリフト",
     "name": "ミルキーフォーリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "いいもり第1高速ペアリフト",
     "name": "いいもり第1高速ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    },
    {
     "officialName": "いいもり第6ペアリフト",
     "name": "いいもり第6ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "LAND ROVER コスモフォーリフト",
     "name": "LAND ROVER コスモフォーリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-01 21:00"
+  "checkedAt": "2027-01-02 08:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1736,35 +1736,35 @@ export const resortStatus = {
    {
     "officialName": "ゴンドラLine-8",
     "name": "ゴンドラLine-8",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "ペアリフトLine-A.B",
     "name": "ペアリフトLine-A.B",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "クワットリフトLine-C",
     "name": "クワットリフトLine-C",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "ペアリフトLine-D",
     "name": "ペアリフトLine-D",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "高速ペアリフトLine-E",
     "name": "高速ペアリフトLine-E",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "iwatake": {
   "resort": "白馬岩岳 Snow Field",
@@ -1775,32 +1775,32 @@ export const resortStatus = {
    {
     "officialName": "ゴンドラリフト",
     "name": "ゴンドラリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "５線サウス",
     "name": "５線サウス",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "３線ノース",
     "name": "３線ノース",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "４線イースト",
     "name": "４線イースト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "ビュー2",
     "name": "ビュー2",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "沢",
@@ -1875,62 +1875,62 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.01 20:08",
+  "updatedAt": "2027.01.02 07:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
     "officialName": "第2クワッドリフト",
     "name": "第2クワッドリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "第3クワッドリフト",
     "name": "第3クワッドリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "第5ペアリフト",
     "name": "第5ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    },
    {
     "officialName": "第6ペアリフト",
     "name": "第6ペアリフト",
-    "officialStatus": "非營運時間",
-    "status": "非營運時間"
+    "officialStatus": "準備中",
+    "status": "準備中"
    }
   ],
-  "checkedAt": "2027-01-01 21:15"
+  "checkedAt": "2027-01-02 08:00"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
   "sourceUrl": "https://tenguyama.ckk.chuo-bus.co.jp/",
-  "updatedAt": "2027.01.01",
+  "updatedAt": "2027.01.02",
   "lifts": [
    {
     "officialName": "ロープウエイ",
     "name": "觀光纜車",
-    "officialStatus": "準備中",
-    "status": "準備中",
-    "hours": "9:00～17:00"
+    "officialStatus": "停止運行",
+    "status": "停止運行",
+    "hours": "終日運休"
    },
    {
     "officialName": "ペアリフト",
     "name": "雙人吊椅",
-    "officialStatus": "準備中",
-    "status": "準備中",
-    "hours": "9:00～16:00"
+    "officialStatus": "停止運行",
+    "status": "停止運行",
+    "hours": "終日運休"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -1940,12 +1940,12 @@ export const resortStatus = {
    {
     "officialName": "大雪山旭岳ロープウェイ",
     "name": "旭岳空中纜車",
-    "officialStatus": "已收班",
-    "status": "已收班",
-    "note": "官網：本日の運行は終了しました。"
+    "officialStatus": "請洽官方",
+    "status": "請洽官方",
+    "note": "官網：運行開始前です。本日の運行時間は 以下 をご確認下さい。"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
@@ -1960,25 +1960,25 @@ export const resortStatus = {
     "status": "開放"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "fus": {
   "resort": "Fu's Snow Area",
   "sourceUrl": "https://www.fujino-yagai-sports.jp/",
-  "updatedAt": "2027.01.01 15:00",
-  "note": "官網目前標示：営業終了",
+  "updatedAt": "2027.01.02 07:30",
+  "note": "官網目前標示：準備中",
   "lifts": [
    {
     "officialName": "第１ペアリフト",
     "name": "第１ペアリフト",
-    "officialStatus": "停止運行",
-    "status": "停止運行"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "第1ロマンスリフト",
     "name": "第1ロマンスリフト",
-    "officialStatus": "停止運行",
-    "status": "停止運行"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "第2ロマンスリフト",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "santa": {
   "resort": "Santa Present Park",
@@ -2035,27 +2035,27 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:00"
  },
  "hakkoda": {
   "resort": "八甲田滑雪場",
   "sourceUrl": "https://hakkoda-ropeway.jp/",
-  "updatedAt": "2027.01.01 12:00",
+  "updatedAt": "2027.01.02 8:00",
   "lifts": [
    {
     "officialName": "八甲田ロープウェー",
     "name": "八甲田空中纜車",
     "officialStatus": "停止運行",
     "status": "停止運行",
-    "note": "官網：山頂駅付近強風の為、終日運休となっております。"
+    "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:01"
  },
  "moya": {
   "resort": "Moya Hills",
   "sourceUrl": "https://www.moyahills.jp/",
-  "updatedAt": "2027.01.01 8:00",
+  "updatedAt": "2027.01.02 8:00",
   "lifts": [
    {
     "officialName": "コスモスクワッド",
@@ -2122,7 +2122,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-02 08:01"
  },
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-01 20:31"
+  "checkedAt": "2027-01-02 08:01"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
@@ -2153,6 +2153,6 @@ export const resortStatus = {
     "status": "請洽官方"
    }
   ],
-  "checkedAt": "2027-01-01 20:31"
+  "checkedAt": "2027-01-02 08:01"
  }
 };

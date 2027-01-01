@@ -1,33 +1,33 @@
 // 此檔案由 scripts/sync-onze-status.mjs 自動產生，請勿手動修改。
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
-  "date": "1月1日",
-  "updatedAt": "1/1 7:45",
+  "date": "1月2日",
+  "updatedAt": "1/2 7:45",
   "open": true,
   "weather": {
-    "kind": "cloud",
-    "label": "",
-    "temperature": "0℃",
-    "wind": "0m",
+    "kind": "snow",
+    "label": "雪",
+    "temperature": "-9℃",
+    "wind": "8m",
     "snowDepth": "65cm",
-    "snowQuality": "湿雪"
+    "snowQuality": "乾燥雪"
   },
-  "summary": "氣溫 0℃ · 風速 0m · 積雪 65cm · 雪質 湿雪",
-  "comment": "",
+  "summary": "氣溫 -9℃ · 風速 8m · 積雪 65cm · 雪質 乾燥雪",
+  "comment": "本日山頂付近強風のためペアリフトのみの運行となります。 天候回復次第、クワッドリフト運航開始いたしいます。",
   "lifts": [
     {
       "id": 1,
       "officialName": "４人乗りクワッドリフト",
       "name": "Panorama 四人座吊椅",
       "hours": "9:00–22:45",
-      "status": "運行中"
+      "status": "停止"
     },
     {
       "id": 2,
       "officialName": "２人乗りペアリフト",
       "name": "Sunshine 雙人座吊椅",
-      "hours": "10:00–15:45",
-      "status": "停止"
+      "hours": "9:00–22:45",
+      "status": "運行中"
     }
   ],
   "courses": [
