@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import maplibregl from "maplibre-gl";
 import mlcontour from "maplibre-contour";
@@ -259,88 +259,135 @@ const gestureControl = (map) => {
   };
 };
 
+// The built map outlives the page. Building a new one on the way back from a
+// resort page takes a moment, and the small drawn map showed through meanwhile.
+let kept = null;
+
+const buildMap = (view, resorts) => {
+  const node = document.createElement("div");
+  node.className = "ski-zoom-map";
+  // `page` is whichever mount of the component is showing the map now.
+  return { node, view, resorts, map: null, page: null, ready: false, failed: false };
+};
+
+const createMap = (entry) => {
+  const map = new maplibregl.Map({
+    container: entry.node,
+    style: BASE_STYLE,
+    center: entry.view.center,
+    zoom: entry.view.zoom,
+    localIdeographFontFamily: '"Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif',
+    minZoom: 3.8,
+    maxZoom: 16.5,
+    dragRotate: false,
+    pitchWithRotate: false,
+    attributionControl: { compact: true },
+  });
+  entry.map = map;
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-left");
+  map.on("zoom", () => entry.page?.setZoomed(map.getZoom() >= NAMES_ZOOM));
+  map.on("load", () => {
+    // Start with the credits folded behind ⓘ, so they cover nothing.
+    entry.node.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
+    addSkiLayers(map, entry.resorts);
+    entry.ready = true;
+    entry.page?.onReady();
+  });
+  map.on("error", () => { if (!map.isStyleLoaded() && !map.getSource("ski")) { entry.failed = true; entry.page?.setFailed(true); } });
+  const spots = ["ski-resorts", "ski-resort-names", "ski-clusters", "ski-areas", "ski-area-names"];
+  map.on("click", async (event) => {
+    if (!map.getLayer("ski-clusters")) return;
+    // A finger is wider than a ring, so look around the tap.
+    const { x, y } = event.point;
+    const [hit] = map.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], { layers: spots });
+    if (!hit) {
+      entry.page?.setPicked(null);
+    } else if (hit.properties.cluster) {
+      entry.page?.setPicked(null);
+      const zoom = await map.getSource("ski-resorts").getClusterExpansionZoom(hit.properties.cluster_id);
+      const [lng, lat] = hit.geometry.coordinates;
+      map.easeTo({ center: [lng, lat], zoom: Math.max(zoom, NAMES_ZOOM + 0.4) });
+      entry.page?.callbacks.onViewChange({ center: [lng, lat], zoom: Math.max(zoom, NAMES_ZOOM + 0.4) });
+    } else {
+      const ours = entry.resorts.find((resort) => resort.key === hit.properties.key);
+      entry.page?.setPicked(ours
+        ? { ...ours, center: resortLocations[ours.name] }
+        : { name: hit.properties.name, center: hit.geometry.coordinates.slice() });
+    }
+  });
+  map.on("moveend", (event) => {
+    if (!event.originalEvent) return;
+    if (map.getZoom() < EXIT_ZOOM) {
+      entry.page?.setPicked(null);
+      entry.page?.callbacks.onClose();
+      return;
+    }
+    const { lng, lat } = map.getCenter();
+    entry.page?.callbacks.onViewChange({ center: [lng, lat], zoom: map.getZoom() });
+  });
+};
+
 // resorts: [{ key, name, place, to }]. view: { center: [lng, lat], zoom }.
 // The map is built ahead of time and kept hidden until open, so that a pinch
 // shows it at once.
 export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChange, onClose }) {
   const { search } = useLocation();
-  const containerRef = useRef(null);
+  const hostRef = useRef(null);
   const mapRef = useRef(null);
   const callbacks = useRef({});
   const [picked, setPicked] = useState(null);
   const [failed, setFailed] = useState(false);
   const latest = useRef({ open, view });
   // Until the first tiles are in, the drawn map shows through.
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(() => Boolean(kept?.ready));
   const [zoomed, setZoomed] = useState(view.zoom >= NAMES_ZOOM);
   useEffect(() => {
     callbacks.current = { onViewChange, onClose };
     latest.current = { open, view };
   });
 
-  useEffect(() => {
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: BASE_STYLE,
-      center: view.center,
-      zoom: view.zoom,
-      localIdeographFontFamily: '"Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif',
-      minZoom: 3.8,
-      maxZoom: 16.5,
-      dragRotate: false,
-      pitchWithRotate: false,
-      attributionControl: { compact: true },
-    });
-    mapRef.current = map;
-    map.touchZoomRotate.disableRotation();
-    map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 90 }), "bottom-left");
-    map.on("zoom", () => setZoomed(map.getZoom() >= NAMES_ZOOM));
-    map.on("load", () => {
-      // Start with the credits folded behind ⓘ, so they cover nothing.
-      containerRef.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
-      addSkiLayers(map, resorts);
+  // Before the first paint, so a map already built is on screen at once.
+  useLayoutEffect(() => {
+    if (kept?.failed) {
+      kept.map.remove();
+      kept = null;
+    }
+    const entry = kept ?? (kept = buildMap(view, resorts));
+    entry.resorts = resorts;
+    const showControl = () => {
       // Opened before the map was ready: go where the pinch asked.
-      if (latest.current.open) map.jumpTo(latest.current.view);
-      controlRef.current = gestureControl(map);
+      if (latest.current.open) entry.map.jumpTo(latest.current.view);
+      controlRef.current = gestureControl(entry.map);
       setReady(true);
-    });
-    map.on("error", () => { if (!map.isStyleLoaded() && !map.getSource("ski")) setFailed(true); });
-    const spots = ["ski-resorts", "ski-resort-names", "ski-clusters", "ski-areas", "ski-area-names"];
-    map.on("click", async (event) => {
-      if (!map.getLayer("ski-clusters")) return;
-      // A finger is wider than a ring, so look around the tap.
-      const { x, y } = event.point;
-      const [hit] = map.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], { layers: spots });
-      if (!hit) {
-        setPicked(null);
-      } else if (hit.properties.cluster) {
-        setPicked(null);
-        const zoom = await map.getSource("ski-resorts").getClusterExpansionZoom(hit.properties.cluster_id);
-        const [lng, lat] = hit.geometry.coordinates;
-        map.easeTo({ center: [lng, lat], zoom: Math.max(zoom, NAMES_ZOOM + 0.4) });
-        callbacks.current.onViewChange({ center: [lng, lat], zoom: Math.max(zoom, NAMES_ZOOM + 0.4) });
-      } else {
-        const ours = resorts.find((resort) => resort.key === hit.properties.key);
-        setPicked(ours
-          ? { ...ours, center: resortLocations[ours.name] }
-          : { name: hit.properties.name, center: hit.geometry.coordinates.slice() });
-      }
-    });
-    map.on("moveend", (event) => {
-      if (!event.originalEvent) return;
-      if (map.getZoom() < EXIT_ZOOM) {
-        setPicked(null);
-        callbacks.current.onClose();
-        return;
-      }
-      const { lng, lat } = map.getCenter();
-      callbacks.current.onViewChange({ center: [lng, lat], zoom: map.getZoom() });
-    });
-    // The map is built once; later view changes come from the map itself.
+    };
+    entry.page = {
+      setPicked,
+      setFailed,
+      setZoomed,
+      onReady: showControl,
+      callbacks: {
+        onViewChange: (next) => callbacks.current.onViewChange(next),
+        onClose: () => callbacks.current.onClose(),
+      },
+    };
+    hostRef.current.prepend(entry.node);
+    if (!entry.map) createMap(entry);
+    mapRef.current = entry.map;
+    if (entry.ready) {
+      entry.map.resize();
+      showControl();
+      setZoomed(entry.map.getZoom() >= NAMES_ZOOM);
+      entry.map.redraw();
+    }
+    // Leaving the page only takes the map off screen.
     return () => {
       controlRef.current = null;
-      map.remove();
+      entry.page = null;
+      entry.map.stop();
+      entry.node.remove();
     };
+    // Attached once; later view changes come from the map itself.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -371,7 +418,7 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
 
   return (
     <div className={`ski-zoom ${open && (ready || failed) ? "is-open" : ""}`} role="dialog" aria-label="雪場地圖">
-      <div className="ski-zoom-map" ref={containerRef} />
+      <div className="ski-zoom-host" ref={hostRef} />
       <button type="button" className="ski-zoom-back" onClick={close}>‹ 日本全圖</button>
       {zoomed && <ul className="ski-zoom-legend" aria-label="雪道難度">
         <li className="is-easy">初級</li>
