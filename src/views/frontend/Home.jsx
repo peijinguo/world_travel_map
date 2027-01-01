@@ -294,6 +294,9 @@ function Home() {
   // drop its :hover and pointer state, so it stays put and the copy shows.
   const [hoverId, setHoverId] = useState(null);
   const zoomView = readZoomView(searchParams.get("map"));
+  // Opened straight on the zoomed map (back from a resort page, or a reload):
+  // the drawn map must not show first while the zoomed one is still loading.
+  const [arrivedZoomed] = useState(() => Boolean(zoomView));
   const saveZoomView = (view) => setSearchParams((params) => {
     if (view) params.set("map", [...view.center, view.zoom].map((n) => n.toFixed(4)).join(","));
     else params.delete("map");
@@ -760,9 +763,10 @@ function Home() {
       </section>
 
       {(zoomView || warmView) && (
-        <Suspense fallback={null}>
+        <Suspense fallback={zoomView ? <div className="ski-zoom is-open" /> : null}>
           <SkiZoomMap
             open={Boolean(zoomView)}
+            coverAtOnce={arrivedZoomed}
             resorts={zoomResorts}
             view={zoomView ?? warmView}
             controlRef={zoomControl}

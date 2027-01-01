@@ -331,7 +331,7 @@ const createMap = (entry) => {
 // resorts: [{ key, name, place, to }]. view: { center: [lng, lat], zoom }.
 // The map is built ahead of time and kept hidden until open, so that a pinch
 // shows it at once.
-export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChange, onClose }) {
+export default function SkiZoomMap({ open, coverAtOnce, resorts, view, controlRef, onViewChange, onClose }) {
   const { search } = useLocation();
   const hostRef = useRef(null);
   const mapRef = useRef(null);
@@ -339,7 +339,8 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
   const [picked, setPicked] = useState(null);
   const [failed, setFailed] = useState(false);
   const latest = useRef({ open, view });
-  // Until the first tiles are in, the drawn map shows through.
+  // Until the first tiles are in, the drawn map shows through, unless the page
+  // opened straight on this map.
   const [ready, setReady] = useState(() => Boolean(kept?.ready));
   const [zoomed, setZoomed] = useState(view.zoom >= NAMES_ZOOM);
   useEffect(() => {
@@ -417,7 +418,7 @@ export default function SkiZoomMap({ open, resorts, view, controlRef, onViewChan
   };
 
   return (
-    <div className={`ski-zoom ${open && (ready || failed) ? "is-open" : ""}`} role="dialog" aria-label="雪場地圖">
+    <div className={`ski-zoom ${open && (coverAtOnce || ready || failed) ? "is-open" : ""}`} role="dialog" aria-label="雪場地圖">
       <div className="ski-zoom-host" ref={hostRef} />
       <button type="button" className="ski-zoom-back" onClick={close}>‹ 日本全圖</button>
       {zoomed && <ul className="ski-zoom-legend" aria-label="雪道難度">
