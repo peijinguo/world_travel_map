@@ -101,21 +101,21 @@ export const zaoLiftStatuses = [
   {
     "number": 23,
     "name": "横倉ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
     "number": 27,
     "name": "アストリア第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
@@ -221,9 +221,9 @@ export const zaoMapLayers = [
   "lift/lg_4066_03.gif",
   "lift/lg_4067_03.gif",
   "lift/lg_4068_03.gif",
-  "lift/lg_4069_02.gif",
-  "lift/lg_4072_02.gif",
-  "lift/lg_4073_02.gif",
+  "lift/lg_4069_03.gif",
+  "lift/lg_4072_03.gif",
+  "lift/lg_4073_03.gif",
   "lift/lg_4074_03.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
