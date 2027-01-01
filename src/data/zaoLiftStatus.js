@@ -3,14 +3,14 @@ export const zaoLiftStatuses = [
   {
     "number": 1,
     "name": "蔵王ロープウェイ山麓線",
-    "officialStatus": "運休中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:30",
     "closeTime": "15:45"
   },
   {
     "number": 2,
     "name": "蔵王ロープウェイ山頂線",
-    "officialStatus": "運休中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:45",
     "closeTime": "15:30"
   },
@@ -94,14 +94,14 @@ export const zaoLiftStatuses = [
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "運休中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 23,
     "name": "横倉ペア",
-    "officialStatus": "運休中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -115,7 +115,7 @@ export const zaoLiftStatuses = [
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "減速運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -178,7 +178,7 @@ export const zaoLiftStatuses = [
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "運休中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   }
@@ -223,7 +223,7 @@ export const zaoMapLayers = [
   "lift/lg_4068_01.gif",
   "lift/lg_4069_01.gif",
   "lift/lg_4072_01.gif",
-  "lift/lg_4073_02.gif",
+  "lift/lg_4073_01.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
   "lift/lg_4076_01.gif",
