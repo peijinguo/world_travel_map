@@ -3,29 +3,29 @@ export const resortStatus = {
  "hirafu": {
   "resort": "Niseko Tokyu Grand HIRAFU",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.01 15:37",
+  "updatedAt": "2027.01.01 18:59",
   "lifts": [
    {
     "officialName": "エースゴンドラ(10人乗り)",
     "name": "エースゴンドラ(10人乗り)",
-    "officialStatus": "暫停運行",
-    "status": "暫停運行",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "キングゴンドラ(8人乗り)",
     "name": "キングゴンドラ(8人乗り)",
-    "officialStatus": "暫停運行",
-    "status": "暫停運行",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "エースファミリークワッド",
     "name": "エースファミリークワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
@@ -64,8 +64,8 @@ export const resortStatus = {
    {
     "officialName": "キングホリデーペア",
     "name": "キングホリデーペア",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 18:30"
+  "checkedAt": "2027-01-01 19:00"
  },
  "village": {
   "resort": "Niseko Village",
@@ -112,16 +112,16 @@ export const resortStatus = {
    {
     "officialName": "コミュニティーチェア",
     "name": "コミュニティーチェア",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
    {
     "officialName": "バンザイチェア",
     "name": "バンザイチェア",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:00",
     "note": ""
    },
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 18:30"
+  "checkedAt": "2027-01-01 19:00"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 18:00"
+  "checkedAt": "2027-01-01 19:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
