@@ -1679,8 +1679,8 @@ export const resortStatus = {
    {
     "officialName": "とおみスカイフォーリフト（ナイター営業時）",
     "name": "とおみスカイフォーリフト（ナイター営業時）",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "とおみ第1ペアリフト",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 17:45"
+  "checkedAt": "2027-01-01 18:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
