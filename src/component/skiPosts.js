@@ -52,7 +52,7 @@ export const reachOf = (size) => Math.min(18, size * 2.9);
 // [[mesh, …twins]] of upright figures placed by instance matrices (twins share
 // theirs), give is how readily that group steps aside, and widest caps the room
 // one of them takes however large they are drawn.
-export const spaceOut = (groups, clear) => {
+export const spaceOut = (groups, clear, surface) => {
   const everyone = [];
   for (const { feet, give, widest } of groups) {
     for (const meshes of feet) {
@@ -101,8 +101,11 @@ export const spaceOut = (groups, clear) => {
     }
   }
   for (const { meshes, o, x, z } of everyone) {
+    // Up on to a road or car park, or their feet would be under it.
+    const y = meshes[0].instanceMatrix.array[o + 13] + surface(x, z);
     for (const mesh of meshes) {
       mesh.instanceMatrix.array[o + 12] = x;
+      mesh.instanceMatrix.array[o + 13] = y;
       mesh.instanceMatrix.array[o + 14] = z;
       mesh.instanceMatrix.needsUpdate = true;
     }

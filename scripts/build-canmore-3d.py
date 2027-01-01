@@ -55,7 +55,9 @@ huts = [{"at": m(p), "width": 9, "depth": 8, "roof": "#b5372b"} for p in cabins]
 huts += [{"at": [x + 10, z + 4], "width": 11, "depth": 9, "roof": "#f7fafd"} for x, z in (lifts[0]["points"][-1], lifts[1]["points"][-1])]
 
 traced = lambda pts: [hill.traced(*p) for p in pts]
-parking = [traced([(100, 752), (155, 678), (228, 728), (172, 803)]), traced([(200, 815), (232, 780), (282, 815), (255, 858)]),
+# The two car parks by the lift feet are drawn west of where OpenStreetMap has
+# them, which ran over the stations and the ground people queue on.
+parking = [traced([(13, 752), (68, 678), (141, 728), (85, 803)]), traced([(152, 815), (184, 780), (234, 815), (207, 858)]),
            traced([(172, 1010), (200, 978), (262, 1030), (292, 995), (310, 1012), (262, 1070)])]
 # ちびっこ広場, south of the pair lift's foot as the map draws it.
 areas = [{"points": traced([(262, 690), (330, 678), (345, 735), (275, 748)]), "color": "#ffe39a"}]
@@ -66,7 +68,7 @@ places = [{"at": at, "name": name, "up": up, "priority": priority} for at, name,
     (centre(buildings[3]["points"]), "きとろん溫泉", 18, 3),
     (m([142.53655, 43.72760]), "小木屋", 12, 4),
     (hill.traced(303, 712), "兒童廣場", 5, 4),
-    (hill.traced(165, 742), "停車場", 8, 4),
+    (hill.traced(78, 742), "停車場", 8, 4),
 ]]
 # Night lights where the map marks them: along メイプル, ラビット A and the quad's foot.
 lamps = (beside(hill.path([maple]), 75, -24) + beside(hill.path([rabbit_a]), 80, 22)

@@ -1,6 +1,36 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
+// How high each is laid above the snow.
+const PARKING = 0.6;
+const ROAD = 1.1;
+
+// How far the ground people stand on is above the snow at (x, z), metres from
+// the north-west corner: on a road or a car park it is the top of that shape.
+export function surfaceOf({ parking, roads }) {
+  const inside = (outline, x, z) => outline.reduce((within, [ax, az], i) => {
+    const [bx, bz] = outline[(i + 1) % outline.length];
+    return (az > z) !== (bz > z) && x < ax + ((bx - ax) * (z - az)) / (bz - az) ? !within : within;
+  }, false);
+  const beside = (line, x, z, reach) => line.slice(1).some(([bx, bz], i) => {
+    const [ax, az] = line[i];
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) ** 2 + (bz - az) ** 2 || 1)));
+    return Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t) < reach;
+  });
+  const boxed = (points, margin) => {
+    const xs = points.map(([x]) => x);
+    const zs = points.map(([, z]) => z);
+    const [west, east, north, south] = [Math.min(...xs) - margin, Math.max(...xs) + margin, Math.min(...zs) - margin, Math.max(...zs) + margin];
+    return (x, z) => x > west && x < east && z > north && z < south;
+  };
+  const streets = roads.map(({ points, width }) => ({ points, reach: width / 2 + 0.6, box: boxed(points, width / 2 + 0.6) }));
+  const parks = parking.map((points) => ({ points, box: boxed(points, 0) }));
+  return (x, z) => {
+    if (streets.some(({ points, reach, box }) => box(x, z) && beside(points, x, z, reach))) return ROAD;
+    return parks.some(({ points, box }) => box(x, z) && inside(points, x, z)) ? PARKING : 0;
+  };
+}
+
 // Things that lie flat on the snow. Each follows the ground a little above it,
 // with its own crisp outline. Points are metres from the north-west corner.
 export function flatShapes(scene, data, { width, depth, ground }) {
@@ -55,12 +85,12 @@ export function flatShapes(scene, data, { width, depth, ground }) {
 
   // Ploughed snow: only a little greyer than the snow around it.
   for (const outline of data.parking) {
-    lay(fill(outline), "#b3bfd2", 0.6);
+    lay(fill(outline), "#b3bfd2", PARKING);
     lay(band(closed(outline), 0.5), "#8e9db6", 0.9);
   }
   // Both kerbs first, then every road surface, so junctions join cleanly.
   for (const { points, width: across } of data.roads) lay(band(points, across / 2 + 0.6), "#93a2ba", 0.8);
-  for (const { points, width: across } of data.roads) lay(band(points, across / 2), "#bac6d8", 1.1);
+  for (const { points, width: across } of data.roads) lay(band(points, across / 2), "#bac6d8", ROAD);
   // Play areas: a faint wash with a fine edge, not a painted slab.
   for (const { points, color } of data.areas) {
     lay(fill(points), color, 1.2, 0.34);

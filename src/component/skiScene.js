@@ -12,7 +12,7 @@ import { crowd, liveHill } from "./skiLive";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
 import { floodlights, lookout, peakBell } from "./skiExtras";
-import { flatShapes, snowBelt } from "./skiGround";
+import { flatShapes, snowBelt, surfaceOf } from "./skiGround";
 import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
 
@@ -280,6 +280,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // Roads, parking and the play areas are shapes of their own laid on the
   // snow, not paint on the ground picture, so their edges stay sharp close up.
   flatShapes(scene, data, { width, depth, ground });
+  const surface = surfaceOf(data);
 
   const pictures = paintTrees(next);
   pictures.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
@@ -558,7 +559,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     const queue = Math.min(LONGEST, far);
     moveLifts(seconds, queue);
     skiers?.move(seconds, far, queue);
-    spaceOut([{ feet, give: 0.001, widest: 2 }, { feet: skiers?.feet ?? [], give: 1, widest: 3.5 }], clearSkiers);
+    spaceOut([{ feet, give: 0.001, widest: 2 }, { feet: skiers?.feet ?? [], give: 1, widest: 3.5 }], clearSkiers, (x, z) => surface(x + width / 2, z + depth / 2));
   };
   function draw() {
     queued = 0;
