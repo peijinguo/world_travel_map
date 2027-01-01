@@ -468,8 +468,9 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     // Huts and buildings, which a queue must not run through.
     blocked: (x, z) => footprints.some(([cx, cz, radius]) => Math.hypot(x + width / 2 - cx, z + depth / 2 - cz) < radius),
   });
-  // Skiers coming down also go round where gondolas are boarded and left.
-  const boardings = carriers.flatMap(({ kind, ride }) => (kind === "gondola" && ride ? [ride.bottom, ride.top] : []))
+  // Skiers coming down also go round where gondolas are left at the top. (Their
+  // routes already keep out of where lifts are boarded.)
+  const boardings = carriers.flatMap(({ kind, ride }) => (kind === "gondola" && ride ? [ride.top] : []))
     .map(({ at, out }) => [at.x + out.x * 2, at.y + out.y * 2, 6]);
   const clearSkiers = clearOf([...posts, ...boardings]);
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), {

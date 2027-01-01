@@ -163,7 +163,19 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
     const lean = lanes[n];
     // Square to the queue, on its downhill side: the way round to its back.
     const turn = lean[1] * bottom.way.x - lean[0] * bottom.way.y > 0 ? -1 : 1;
+    // Where nobody skis: the loading spot and the whole queue with room about it.
+    const seats = places(kind);
+    const wide = Math.max(...seats.map(([x]) => Math.abs(x))) * 1.6 * LONGEST;
+    const end = gateOf(kind) + rowsOf(starts) * ROW * LONGEST;
     return {
+      zone: {
+        ax: bottom.at.x,
+        az: bottom.at.y,
+        bx: bottom.at.x + lean[0] * end,
+        bz: bottom.at.y + lean[1] * end,
+        // (A gondola's passengers also wait to one side of the line.)
+        r: Math.max(wide, kind === "gondola" ? 5 : 0) + 6,
+      },
       side: [lean[1] * turn, -lean[0] * turn],
       at: bottom.at,
       lean,

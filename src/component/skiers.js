@@ -1,46 +1,63 @@
 import * as THREE from "three";
 import { bake, OUTFITS } from "./brickSkiers";
-import { LONGEST } from "./skiRiders";
 import { reachOf } from "./skiPosts";
+import { outside, route } from "./skiRoute";
 
 // Little skiers carving down the open runs. Each outfit is one instanced mesh,
 // so a crowd costs about ten draws.
 const MOST = 260;
 const NEAR = 90; // metres from a run's foot to a lift it leads to
-const BRAKE = 14; // metres in which someone pulls up behind a queue
+const BRAKE = 24; // metres in which someone pulls up behind a queue
 
 // runs: [[Vector3, …], …] laid on the snow. busy: 0 to 1. queues: the running
 // lifts' queues, as addRiders gives them. ground(x, z): the height of the snow.
 // Returns a function that puts everyone where they are at a moment.
 export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear }) {
-  const paths = runs.map((points) => {
+  const laid = runs.map((points) => {
     // Every path runs downhill.
     const down = points[0].y >= points.at(-1).y ? points : [...points].reverse();
     const marks = [0];
     for (let i = 1; i < down.length; i += 1) marks.push(marks[i - 1] + down[i].distanceTo(down[i - 1]));
     return { points: down, marks, length: marks.at(-1) };
   }).filter((path) => path.length > 30);
-  // From the foot of a run, past the side of its queue and in at the back.
-  function round(path, enlarge) {
-    const end = path.points.at(-1);
-    const { at, lean, side, tail } = path.queue;
-    const back = tail(enlarge);
-    const beside = (x, z, off) => [x + side[0] * off, z + side[1] * off];
-    return [[end.x, end.z], beside(at.x + lean[0] * 5, at.y + lean[1] * 5, 7), beside(back.x, back.y, 6), [back.x, back.y]];
-  }
-  const lengthOf = (legs) => legs.slice(1).reduce((sum, [x, z], i) => sum + Math.hypot(x - legs[i][0], z - legs[i][1]), 0);
-  const total = paths.reduce((sum, path) => sum + path.length, 0);
-  if (!total) return null;
-  // A run ending by a running lift carries on to the back of its queue.
-  for (const path of paths) {
+  // Every run goes round the queues. One ending by a running lift leads round
+  // to behind its queue and joins it from there.
+  const zones = queues.map((queue) => queue.zone);
+  const height = (x, z) => ground(x, z) + 2.2;
+  for (const path of laid) {
     const end = path.points.at(-1);
     const away = (queue) => Math.hypot(queue.at.x - end.x, queue.at.y - end.z);
-    const queue = queues.reduce((best, next) => (!best || away(next) < away(best) ? next : best), null);
-    if (!queue || away(queue) > NEAR) continue;
-    path.queue = queue;
-    // Measured for the longest the queue is drawn.
-    path.extra = lengthOf(round(path, LONGEST));
+    const nearest = queues.reduce((best, next) => (!best || away(next) < away(best) ? next : best), null);
+    const queue = nearest && away(nearest) <= NEAR ? nearest : null;
+    let points = path.points;
+    let behind = null;
+    if (queue) {
+      const { bx, bz, r } = queue.zone;
+      const [x, z] = [bx + queue.lean[0] * r, bz + queue.lean[1] * r];
+      behind = { x, z };
+      points = [...points, { x, y: height(x, z), z }];
+    }
+    path.points = route(points, zones, height);
+    path.marks = [0];
+    for (let i = 1; i < path.points.length; i += 1) {
+      const [a, b] = [path.points[i - 1], path.points[i]];
+      path.marks.push(path.marks[i - 1] + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z));
+    }
+    path.length = path.marks.at(-1) ?? 0;
+    // How far each point of it may be swung about without entering a queue.
+    path.room = path.points.map(({ x, z }) => Math.max(0, Math.min(99, ...zones.map((zone) => outside(zone, x, z)))));
+    const last = path.points.at(-1);
+    // Only from behind: where another queue is in the way, they stop short.
+    if (queue && last && Math.hypot(last.x - behind.x, last.z - behind.z) < 4) {
+      path.queue = queue;
+      const tail = queue.tail(1);
+      path.extra = Math.hypot(tail.x - last.x, tail.y - last.z) || 1;
+    }
   }
+  // (A run lying wholly inside a queue's zone is not skied at all.)
+  const paths = laid.filter((path) => path.points.length > 1);
+  const total = paths.reduce((sum, path) => sum + path.length, 0);
+  if (!total) return null;
   const count = Math.min(MOST, Math.max(4, Math.round((total / 45) * busy)));
 
   const people = Array.from({ length: count }, () => {
@@ -70,21 +87,13 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
   const spot = (path, distance, person, out, queue) => {
     const { points, marks, length } = path;
     if (distance > length) {
-      // Off the run, on the way to the queue.
-      const legs = round(path, queue);
-      let gone = Math.min(1, (distance - length) / path.extra) * lengthOf(legs);
-      let i = 0;
-      while (i < legs.length - 2) {
-        const leg = Math.hypot(legs[i + 1][0] - legs[i][0], legs[i + 1][1] - legs[i][1]);
-        if (gone <= leg) break;
-        gone -= leg;
-        i += 1;
-      }
-      const [[ax, az], [bx, bz]] = [legs[i], legs[i + 1]];
-      const t = Math.min(1, gone / (Math.hypot(bx - ax, bz - az) || 1));
+      // The last steps, from behind, up to the queue's last row.
+      const last = points.at(-1);
+      const tail = path.queue.tail(queue);
+      const t = Math.min(1, (distance - length) / path.extra);
       // Not everyone stops on the same spot.
-      const apart = Math.sin(person.phase * 5) * 1.6 * (i === legs.length - 2 ? t : 0);
-      out.set(ax + (bx - ax) * t + path.queue.side[0] * apart, 0, az + (bz - az) * t + path.queue.side[1] * apart);
+      const apart = Math.sin(person.phase * 5) * 1.6 * t;
+      out.set(last.x + (tail.x - last.x) * t + path.queue.side[0] * apart, 0, last.z + (tail.y - last.z) * t + path.queue.side[1] * apart);
       out.y = ground(out.x, out.z) + 2.2;
       return out;
     }
@@ -99,8 +108,10 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
     const b = points[high];
     out.lerpVectors(a, b, (distance - marks[low]) / (marks[high] - marks[low] || 1));
     // S-turns across the fall line.
-    const settle = path.queue ? Math.min(1, (length - distance) / 40) : 1;
-    const across = Math.sin(distance / person.turn + person.phase) * person.swing * settle;
+    const t = (distance - marks[low]) / (marks[high] - marks[low] || 1);
+    const settle = path.queue ? Math.min(1, (length - distance) / 20) : 1;
+    const swing = Math.min(person.swing * settle, path.room[low] + (path.room[high] - path.room[low]) * t);
+    const across = Math.sin(distance / person.turn + person.phase) * swing;
     const flat = Math.hypot(b.x - a.x, b.z - a.z) || 1;
     out.x += (-(b.z - a.z) / flat) * across;
     out.z += ((b.x - a.x) / flat) * across;
@@ -155,5 +166,6 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
     });
     for (const mesh of meshes.flat()) mesh.instanceMatrix.needsUpdate = true;
   };
-  return { move, feet: meshes };
+  // (With only a few skiers out, some outfits are worn by nobody.)
+  return { move, feet: meshes.filter((twins) => twins.length) };
 }
