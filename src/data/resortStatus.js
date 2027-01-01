@@ -155,7 +155,7 @@ export const resortStatus = {
  "annupuri": {
   "resort": "Niseko Annupuri",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.01 18:45",
+  "updatedAt": "2027.01.01 19:34",
   "lifts": [
    {
     "officialName": "アンヌプリゴンドラ",
@@ -170,15 +170,15 @@ export const resortStatus = {
     "name": "ドリーム第1クワッド",
     "officialStatus": "已收班",
     "status": "已收班",
-    "hours": "9:00～19:30",
+    "hours": "9:00～17:30",
     "note": ""
    },
    {
     "officialName": "ジャンボ第1クワッド",
     "name": "ジャンボ第1クワッド",
-    "officialStatus": "暫停運行",
-    "status": "暫停運行",
-    "hours": "8:30～16:30",
+    "officialStatus": "已收班",
+    "status": "已收班",
+    "hours": "8:30～19:30",
     "note": ""
    },
    {
@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-01 19:30"
+  "checkedAt": "2027-01-01 19:45"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
