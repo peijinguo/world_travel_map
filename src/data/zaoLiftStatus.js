@@ -102,21 +102,21 @@ export const zaoLiftStatuses = [
     "number": 23,
     "name": "横倉ペア",
     "officialStatus": "運行中",
-    "openTime": "09:15",
+    "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 27,
     "name": "アストリア第２ペア",
     "officialStatus": "運行中",
-    "openTime": "09:15",
+    "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 28,
     "name": "アストリア第３ペア",
     "officialStatus": "運行中",
-    "openTime": "09:15",
+    "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
