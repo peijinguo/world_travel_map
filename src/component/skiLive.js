@@ -14,6 +14,7 @@ import { nanaeLiftStatus } from "../data/nanaeLiftStatus";
 import { onzeStatus } from "../data/onzeStatus";
 import { owaniStatus } from "../data/owaniStatus";
 import { pippuStatus } from "../data/pippuStatus";
+import { resortStatus } from "../data/resortStatus";
 import { syncChecks } from "../data/syncChecks";
 import { teineLiftStatus } from "../data/teineLiftStatus";
 import { usujiriStatus } from "../data/usujiriStatus";
@@ -82,6 +83,41 @@ const FEEDS = {
     "Astoria 第３雙人吊椅": "アストリア第３ペア", "Sunrise 雙人吊椅": "サンライズペア", "中森第２雙人吊椅": "中森第２ペア",
     "中森第１三人吊椅": "中森第１トリプル", "國体雙人吊椅": "蔵王国体ペア", "見返り雙人吊椅": "見返りペア", "Diamond 第２雙人吊椅": "ダイヤモンド第２ペア",
     "溫泉第４四人吊椅": "温泉第４クワット", "大森四人吊椅": "大森クワトロ", "黑姫第１四人吊椅": "黒姫第１クワトロ" } },
+};
+
+// The resorts of scripts/sync-resort-status.mjs: their lifts are found on the
+// 3D map by name. Hours apply where a lift lists none.
+const SYNCED_HOURS = { asahidake: [9, 16], hakkoda: [9, 16.5], takino: [9.25, 15.75], fus: [9, 21], santa: [9.5, 21] };
+// Lifts the map and the official page call differently.
+const GORYU = {
+  "ゴンドラリフトLine8": "ゴンドラLine-8", "ペアリフト Line A,B": "ペアリフトLine-A.B", "クワッドリフト Line C": "クワットリフトLine-C",
+  "ペアリフト Line D": "ペアリフトLine-D", "高速ペアリフト Line E": "高速ペアリフトLine-E", "とうみ第１ペア": "とおみ第1ペアリフト",
+  "とうみ第２ペア": "とおみ第2ペアリフト", "とうみスカイフォー": "とおみスカイフォーリフト",
+  "アルプス第２ペア": "アルプス第2・第4ペアリフト", "アルプス第４ペア": "アルプス第2・第4ペアリフト" };
+const SYNCED_NAMES = {
+  hirafu: { "King Gondola": "キングゴンドラ(8人乗り)", "キングホリデー第1ペア": "キングホリデーペア", "エース第3ペアリフト": "エース第3クワッド",
+    "キング第３リフト": "キング第３シックス", "キング第4リフト": "キング第４シングル" },
+  village: { "ワンダーランドチェアB線": "ワンダーランドチェアA・B" },
+  okushiga: { "第1ペア": "奥志賀高原第1ペア", "第４ペア": "奥志賀高原第4ペア", "奥志賀ゴンドラ": "奥志賀高原ゴンドラ" },
+  yakebitai: { "第2高速リフト": "焼額山第2高速", "第3高速リフト": "焼額山第3高速" },
+  happo: { "八方ゴンドラリフト「アダム」": "八方尾根ゴンドラリフト「アダム」", "八方リーセンクワッド": "八方リーゼンクワッド" },
+  iwatake: { "ノア": "ゴンドラリフト" },
+  tenguyama: { "パノラマペアリフト": "ペアリフト", "山頂ファミリーリフト": "ペアリフト", "観光ロープウェイ": "ロープウエイ" },
+  goryu: GORYU, hakuba47: GORYU,
+};
+for (const [key, entry] of Object.entries(resortStatus)) {
+  // Goryu and 47 are one hill on one map.
+  const lifts = key === "goryu" || key === "hakuba47"
+    ? [...(resortStatus.goryu?.lifts ?? []), ...(resortStatus.hakuba47?.lifts ?? [])] : entry.lifts;
+  FEEDS[key] = { data: { ...entry, lifts, updatedAt: entry.updatedAt || entry.checkedAt },
+    hours: SYNCED_HOURS[key] ?? [8, 21], keeps: entry.keeps, byName: true, names: SYNCED_NAMES[key] };
+}
+// 「エースゴンドラ(10人乗り)」 and 「エースゴンドラ」 are the same lift.
+const liftKey = (name) => name.normalize("NFKC").replace(/\(.*?\)/g, "").replace(/[\s・·「」]/g, "")
+  .replace(/リフト|線$/g, "").replace(/クワット/g, "クワッド").replace(/ウェー|ウェイ|ウエイ/g, "ウエ").replace(/第/g, "");
+const sameLift = (a, b) => {
+  const [x, y] = [liftKey(a), liftKey(b)];
+  return x === y || (Math.min(x.length, y.length) >= 5 && (x.includes(y) || y.includes(x)));
 };
 
 const RUNNING = /^(運行中|観光運行|觀光運行|全場營業|減速運行|減速中|開放)/;
@@ -167,7 +203,7 @@ export function liveHill(resort, lifts, now = new Date()) {
   const { data } = feed;
   // Some resorts leave their page's date alone for days while nothing changes,
   // so a page we read today still counts, unless its date is weeks old.
-  const checkedAt = syncChecks[resort];
+  const checkedAt = syncChecks[resort] ?? data.checkedAt;
   const current = fresh(data.updatedAt, now) || (fresh(checkedAt, now) && fresh(data.updatedAt, now, 14));
   if (!feed.keeps && !current) return { ...closed, state: "stale", updatedAt: data.updatedAt, checkedAt };
   const jst = japanTime(now);
@@ -178,9 +214,10 @@ export function liveHill(resort, lifts, now = new Date()) {
   let opens = null;
   let ended = false;
   for (const name of lifts) {
-    const wanted = [feed.lifts[name]].flat();
+    const wanted = [feed.lifts?.[name]].flat();
     const on = data.lifts.filter((lift) => {
-      if (!wanted.includes(lift.officialName)) return false;
+      const alias = feed.names?.[name];
+      if (feed.byName ? !(alias ? alias === lift.officialName : sameLift(name, lift.officialName)) : !wanted.includes(lift.officialName)) return false;
       if (!counted(resort, lift)) return false;
       const [from, to] = spanOf(resort, feed, lift, jst);
       // Asari writes "10:00-10:00" for a lift that will not turn.

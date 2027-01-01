@@ -71,6 +71,7 @@ jobs:
           if node scripts/resort-hours.mjs usujiri; then node scripts/run-sync.mjs usujiri-status || echo "::warning::Usujiri status sync failed."; fi
           if node scripts/resort-hours.mjs pippu || node scripts/resort-hours.mjs canmore; then node scripts/sync-skiday-cameras.mjs || echo "::warning::Skiday camera sync failed."; fi
           if node scripts/resort-hours.mjs canmore; then node scripts/run-sync.mjs canmore-status || echo "::warning::Canmore status sync failed."; fi
+          if node scripts/resort-hours.mjs others; then node scripts/sync-resort-status.mjs || echo "::warning::Resort status sync failed."; fi
           if node scripts/resort-hours.mjs greenpia; then node scripts/run-sync.mjs greenpia-status || echo "::warning::Greenpia status sync failed."; fi
           # Snow-Forecast's mountain forecasts for the resort pages (each kept
           # for 3 hours, so most runs skip it).
@@ -86,7 +87,7 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data/syncChecks.js src/data/asariLiftStatus.js src/data/teineLiftStatus.js src/data/zaoLiftStatus.js src/data/bankeiStatus.js src/data/kokusaiLiftStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/aomoriSpringStatus.js src/data/mashikeStatus.js src/data/usujiriStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js; then
+          if git diff --quiet -- src/data/syncChecks.js src/data/resortStatus.js src/data/asariLiftStatus.js src/data/teineLiftStatus.js src/data/zaoLiftStatus.js src/data/bankeiStatus.js src/data/kokusaiLiftStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/aomoriSpringStatus.js src/data/mashikeStatus.js src/data/usujiriStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Official status has not changed."
           else
@@ -98,7 +99,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/syncChecks.js src/data/asariLiftStatus.js src/data/teineLiftStatus.js src/data/zaoLiftStatus.js src/data/bankeiStatus.js src/data/kokusaiLiftStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/aomoriSpringStatus.js src/data/mashikeStatus.js src/data/usujiriStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js
+          git add src/data/syncChecks.js src/data/resortStatus.js src/data/asariLiftStatus.js src/data/teineLiftStatus.js src/data/zaoLiftStatus.js src/data/bankeiStatus.js src/data/kokusaiLiftStatus.js src/data/moiwaLiftStatus.js src/data/nanaeLiftStatus.js src/data/greenpiaStatus.js src/data/canmoreStatus.js src/data/kamuiStatus.js src/data/pippuStatus.js src/data/owaniStatus.js src/data/onzeStatus.js src/data/aomoriSpringStatus.js src/data/mashikeStatus.js src/data/usujiriStatus.js src/data/skidayCameras.js src/data/kurodakeStatus.js src/data/flightStatus.js src/data/teineSnowForecast.js src/data/snowForecasts.js src/data/snowDepths.js
           git commit -m "chore: sync ski resort live status"
           git pull --rebase origin main
           git push

@@ -20,6 +20,7 @@ import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
 import { pippuStatus } from "../../data/pippuStatus";
 import { syncChecks } from "../../data/syncChecks";
+import { resortStatus } from "../../data/resortStatus";
 import { skidayCameras } from "../../data/skidayCameras";
 import { owaniStatus } from "../../data/owaniStatus";
 import { onzeStatus } from "../../data/onzeStatus";
@@ -1437,7 +1438,8 @@ function TeineLiftStatus() {
 
 // When we last read the resort's official page, whether or not it had changed.
 function CheckedAt({ resort }) {
-  return syncChecks[resort] ? <>最後檢查 · {syncChecks[resort]}（日本時間）<br /></> : null;
+  const checkedAt = syncChecks[resort] ?? resortStatus[resort]?.checkedAt;
+  return checkedAt ? <>最後檢查 · {checkedAt}（日本時間）<br /></> : null;
 }
 
 function StatusSourceToggle({ children }) {
@@ -1510,7 +1512,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
           {liftLegend}
           <ul aria-label={`${label}官方纜車運行狀況`}>
             {lifts.map((lift, index) => (
-              <li key={lift.officialName}>
+              <li key={`${lift.officialName}-${index}`}>
                 <b>{lift.id ?? index + 1}</b>
                 <div>
                   <strong>{lift.name}</strong>
@@ -1526,9 +1528,9 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
         <div className="teine-lift-zones teine-course-zones nanae-status-list" id={`${idPrefix}-course-panel`} role="tabpanel">
           {data.notes?.length > 0 && <p className="live-status-note">{data.notes.join(" · ")}</p>}
           <ul aria-label={`${label}官方雪道開放狀況`}>
-            {data.courses.map((course) => (
-              <li className="is-course" key={course.officialName}>
-                <b>{course.id}</b>
+            {data.courses.map((course, index) => (
+              <li className="is-course" key={`${course.officialName}-${index}`}>
+                <b>{course.id ?? index + 1}</b>
                 <div>
                   <strong>{course.officialName}</strong>
                   {(course.level || course.note) && <small>{[course.level, course.note].filter(Boolean).join(" · ")}</small>}
@@ -1550,18 +1552,6 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
 
 // 富良野官網有反爬蟲防護，無法同步狀態，改成直接開官方即時頁面的分頁。
 // 旭川 Santa Present Park 官網沒有即時的纜車／雪道狀態（運行公告以圖片貼在最新消息和 Facebook），改放連結。
-function SantaPresentStatusLinks() {
-  return (
-    <div className="teine-live-status nanae-live-status furano-status-links">
-      <div className="teine-status-tabs">
-        <a href="https://www.asahikawasantapresentpark.com/" target="_blank" rel="noreferrer">官網最新消息 ↗</a>
-        <a href="https://www.facebook.com/profile.php?id=100063480522814" target="_blank" rel="noreferrer">官方 Facebook ↗</a>
-      </div>
-      <p>官網沒有逐條纜車與雪道的即時狀態，纜車運行和開放公告都貼在官網最新消息與官方 Facebook。</p>
-    </div>
-  );
-}
-
 function KamoidakeStatusLinks() {
   return (
     <div className="teine-live-status nanae-live-status furano-status-links">
@@ -1850,7 +1840,10 @@ function ResortDetail() {
   const isHakodateNanae = resort === "Hakodate Nanae Snow Park";
   const isGreenpiaOnuma = resort === "グリーンピア大沼スキー場";
   const liveCamera = liveCameras[resort];
-  const hasStatusTabs = isZaoOnsen || isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isTohma || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
+  // Resorts read by scripts/sync-resort-status.mjs.
+  const syncedKey = Object.keys(resortStatus).find((key) => resortStatus[key].resort === resort);
+  const synced = resortStatus[syncedKey];
+  const hasStatusTabs = Boolean(synced) || isZaoOnsen || isAomoriSpring || isOfficialOnze || isKamoidake || isUsujiri || isTohma || isShokanbetsu || isOwani || isPippu || isKurodake || isSantaPresent || isKamuiSkiLinks || isCanmore || isFurano || isHakodateNanae || isGreenpiaOnuma || isTeine || isBankei || isSapporoMoiwa || isSapporoKokusai;
   const snowSapporoConfig = snowSapporoResorts[resort];
   const usesSnowSapporo = Boolean(snowSapporoConfig);
   // Current weather and snowfall come from Snow-Forecast's 6day/mid page for
@@ -2544,7 +2537,16 @@ function ResortDetail() {
           )}
           <div className="lift-route-section">
             {!hasStatusTabs && <div className="lift-route-heading"><h3><span className="brush-title">纜車運行狀況</span></h3></div>}
-            {isCanmore ? (
+            {synced ? (
+              <LiveStatusTabs
+                key={syncedKey}
+                data={synced}
+                label={resort}
+                idPrefix={syncedKey}
+                updatedAt={synced.updatedAt}
+                liftNote={synced.note}
+              />
+            ) : isCanmore ? (
               <LiveStatusTabs
                 data={canmoreStatus}
                 label="キャンモアスキービレッジ"
@@ -2600,8 +2602,6 @@ function ResortDetail() {
               </>
             ) : isFurano ? (
               <FuranoStatusLinks />
-            ) : isSantaPresent ? (
-              <SantaPresentStatusLinks />
             ) : isGreenpiaOnuma ? (
               <LiveStatusTabs
                 data={greenpiaStatus}

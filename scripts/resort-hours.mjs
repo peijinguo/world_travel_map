@@ -4,6 +4,7 @@
 // 營業時間來源（2026-27 季）：
 //   teine   官網 gelande-report：Highland 9:00–16:00、Olympia 含夜滑 9:00–20:00
 //   zao     官網運行状況表：8:30–17:00（另有夜滑）
+//   others  sync-resort-status.mjs 的各雪場（二世古夜滑最晚到 20:30 左右）
 //   asari   官網纜車時間最晚約 16:45
 //   bankei  官網：9:00–21:00
 //   kokusai 官網：9:00–17:00
@@ -25,6 +26,7 @@ const EARLY_STARTS = { nanae: "07:00" };
 const GRACE_MINUTES = 15;
 
 const resorts = {
+  others: () => "21:00",
   asari: () => "17:00",
   teine: () => "20:00",
   zao: () => "21:00",
