@@ -33,7 +33,7 @@ export const zaoLiftStatuses = [
     "name": "温泉第１ペア",
     "officialStatus": "運行中",
     "openTime": "08:30",
-    "closeTime": "21:00"
+    "closeTime": "17:00"
   },
   {
     "number": 6,
@@ -259,7 +259,7 @@ export const zaoCourseStatuses = [
   {
     "name": "上の台ゲレンデ",
     "officialStatus": "営業中",
-    "comment": "一部滑走不可"
+    "comment": "本日ナイター中止"
   },
   {
     "name": "ハーネンカムCコース",
