@@ -2,7 +2,7 @@
 export const onzeStatus = {
   "sourceUrl": "https://onze.jp/",
   "date": "1月1日",
-  "updatedAt": "1/1 7:35",
+  "updatedAt": "1/1 7:45",
   "open": true,
   "weather": {
     "kind": "cloud",
