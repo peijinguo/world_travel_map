@@ -11,7 +11,7 @@ const BRAKE = 14; // metres in which someone pulls up behind a queue
 // runs: [[Vector3, …], …] laid on the snow. busy: 0 to 1. queues: the running
 // lifts' queues, as addRiders gives them. ground(x, z): the height of the snow.
 // Returns a function that puts everyone where they are at a moment.
-export function addSkiers(scene, runs, { busy, next, queues = [], ground }) {
+export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear }) {
   const paths = runs.map((points) => {
     // Every path runs downhill.
     const down = points[0].y >= points.at(-1).y ? points : [...points].reverse();
@@ -135,6 +135,12 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground }) {
       }
       spot(path, distance, person, here, queue);
       spot(path, Math.min(full, distance + 3), person, ahead, queue);
+      const going = Math.hypot(ahead.x - here.x, ahead.z - here.z);
+      const way = going > 0.01 ? [(ahead.x - here.x) / going, (ahead.z - here.z) / going] : undefined;
+      // Wider round a post the larger they are drawn.
+      const reach = Math.min(3.5, size * 1.3);
+      clear(here, reach, way);
+      clear(ahead, reach, way);
       // The runs are drawn a little above the snow; skiers stand on it.
       dummy.position.set(here.x, here.y - 2.2, here.z);
       const carving = distance < path.length;

@@ -9,6 +9,7 @@ const CABLE_UP = 14.6; // metres above the snow
 export const GAUGE = 3.8; // half the distance between the two cables
 // How high the cable comes in at the two stations, so people can step on.
 const STATION = { pair: 7.1, four: 7.1, quad: 7.1, gondola: 8.3 };
+const STATION_PAD = 0.8; // radius of the padded post under a bullwheel
 const LOAD = 5; // metres up from the bottom bullwheel where people step on
 const DWELL = 3.2; // seconds a gondola stands at a station with its doors open
 const BRAKE = 5; // metres it takes to slow down, and to get going again
@@ -205,7 +206,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     if (low) {
       // A station: a short post and the bullwheel that turns the cable round.
       put(parts.steel, new THREE.CylinderGeometry(0.55, 0.85, low + 2, 10).translate(0, low / 2 - 1, 0), foot, turn);
-      put(parts.pad, new THREE.CylinderGeometry(1.25, 1.25, 3.6, 12).translate(0, 1.6, 0), foot, turn);
+      put(parts.pad, new THREE.CylinderGeometry(STATION_PAD, STATION_PAD, 3.6, 12).translate(0, 1.6, 0), foot, turn);
       put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, low, 0), foot, turn);
       return;
     }
@@ -475,5 +476,10 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     const [load, unload] = stops.map((q, i) => q - BRAKE + braking + i * extra);
     ride = { starts, speed, total, length: round, load, unload, dwell, bottom: station(LOAD), top: station(total - LOAD) };
   }
-  return { middle: along(total / 2).at, tick, ride };
+  // The posts on the snow, [x, z, radius], for people to keep clear of.
+  const posts = towers.map(({ at }, i) => {
+    const foot = place(at.x, at.y);
+    return [foot.x, foot.z, (i === 0 || i === spans) && STATION[kind] ? STATION_PAD : 1.25];
+  });
+  return { middle: along(total / 2).at, tick, ride, posts };
 }
