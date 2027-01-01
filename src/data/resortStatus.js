@@ -426,40 +426,40 @@ export const resortStatus = {
    {
     "officialName": "焼額山第1ゴンドラ",
     "name": "焼額山第1ゴンドラ",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～15:45",
     "note": "焼額山"
    },
    {
     "officialName": "焼額山第2ゴンドラ",
     "name": "焼額山第2ゴンドラ",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～15:45",
     "note": "焼額山"
    },
    {
     "officialName": "焼額山第2高速",
     "name": "焼額山第2高速",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:00",
     "note": "焼額山"
    },
    {
     "officialName": "焼額山第3高速",
     "name": "焼額山第3高速",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:45～16:00",
     "note": "焼額山"
    },
    {
     "officialName": "焼額山第4ロマンス",
     "name": "焼額山第4ロマンス",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:00",
     "note": "焼額山"
    }
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-01 20:30"
+  "checkedAt": "2027-01-01 21:15"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-01 20:15"
+  "checkedAt": "2027-01-01 21:15"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
