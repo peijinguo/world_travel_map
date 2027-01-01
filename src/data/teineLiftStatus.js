@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2027.01.01 11:15",
+  "updatedAt": "2027.01.01 12:34",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -72,8 +72,8 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Olympic Cauldron No. 1 Lift",
       "officialName": "聖火台第1リフト",
-      "status": "運行中",
-      "detail": "9:00〜16:00 運行中"
+      "status": "暫停運行",
+      "detail": "9:00〜16:00 一時運休中"
     },
     {
       "id": 10,
@@ -161,19 +161,19 @@ export const teineLiftStatus = {
       "id": "OZ-6",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンダイブ",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-7",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンクルーズ",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": "OZ-8",
       "zone": "Olympia Zone",
       "officialName": "聖火台オーシャンストリーム",
-      "status": "開放"
+      "status": "關閉"
     }
   ]
 };
