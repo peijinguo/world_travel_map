@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { bake, OUTFITS } from "./brickSkiers";
 import { LONGEST } from "./skiRiders";
+import { reachOf } from "./skiPosts";
 
 // Little skiers carving down the open runs. Each outfit is one instanced mesh,
 // so a crowd costs about ten draws.
@@ -138,7 +139,7 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
       const going = Math.hypot(ahead.x - here.x, ahead.z - here.z);
       const way = going > 0.01 ? [(ahead.x - here.x) / going, (ahead.z - here.z) / going] : undefined;
       // Wider round a post the larger they are drawn.
-      const reach = Math.min(3.5, size * 1.3);
+      const reach = reachOf(size);
       clear(here, reach, way);
       clear(ahead, reach, way);
       // The runs are drawn a little above the snow; skiers stand on it.

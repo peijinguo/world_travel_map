@@ -3,25 +3,50 @@
 // far from it is clear of every post. Going along way (a unit [x, z]) they
 // swerve past to the side; standing, they are just set apart.
 export const clearOf = (posts) => (point, reach, way) => {
-  for (const [x, z, radius] of posts) {
-    const least = radius + reach;
-    const dx = point.x - x;
-    const dz = point.z - z;
-    const away = Math.hypot(dx, dz);
-    if (away >= least) continue;
-    if (way) {
-      const along = dx * way[0] + dz * way[1];
-      const across = dz * way[0] - dx * way[1];
-      const wide = Math.sqrt(least * least - along * along) * (across < 0 ? -1 : 1);
-      point.x = x + way[0] * along - way[1] * wide;
-      point.z = z + way[1] * along + way[0] * wide;
-    } else {
-      point.x = x + (away ? dx / away : 1) * least;
-      point.z = z + (away ? dz / away : 0) * least;
+  // Stepping clear of one post can put someone into the next: look again.
+  for (let pass = 0, moved = true; moved && pass < 12; pass += 1) {
+    moved = false;
+    for (const [x, z, radius] of posts) {
+      const least = radius + reach;
+      const dx = point.x - x;
+      const dz = point.z - z;
+      const away = Math.hypot(dx, dz);
+      if (away >= least - 0.01) continue;
+      moved = true;
+      // After a first swerve that was not enough, straight out.
+      if (way && !pass) {
+        const along = dx * way[0] + dz * way[1];
+        const across = dz * way[0] - dx * way[1];
+        const wide = Math.sqrt(least * least - along * along) * (across < 0 ? -1 : 1);
+        point.x = x + way[0] * along - way[1] * wide;
+        point.z = z + way[1] * along + way[0] * wide;
+      } else {
+        point.x = x + (away ? dx / away : 1) * least;
+        point.z = z + (away ? dz / away : 0) * least;
+      }
+    }
+  }
+  // Caught between posts standing close together: the nearest open ground.
+  const free = (x, z) => posts.every(([px, pz, radius]) => Math.hypot(x - px, z - pz) >= radius + reach - 0.05);
+  if (!free(point.x, point.z)) {
+    const { x, z } = point;
+    for (let far = 1.5; far <= reach * 3; far += 1.5) {
+      for (let turn = 0; turn < 16; turn += 1) {
+        const px = x + Math.cos((turn * Math.PI) / 8) * far;
+        const pz = z + Math.sin((turn * Math.PI) / 8) * far;
+        if (!free(px, pz)) continue;
+        point.x = px;
+        point.z = pz;
+        return point;
+      }
     }
   }
   return point;
 };
+
+// How far a figure drawn this large reaches from where it stands: skis, board
+// and poles included.
+export const reachOf = (size) => Math.min(18, size * 2.9);
 
 // Nobody stands in anybody else. groups: { feet, give, widest }, where feet is
 // [[mesh, …twins]] of upright figures placed by instance matrices (twins share
@@ -37,7 +62,7 @@ export const spaceOut = (groups, clear) => {
         const o = i * 16;
         const size = Math.hypot(array[o], array[o + 1], array[o + 2]);
         if (size < 0.2) continue;
-        everyone.push({ meshes, o, x: array[o + 12], z: array[o + 14], r: Math.min(widest, size * 1.15), give });
+        everyone.push({ meshes, o, x: array[o + 12], z: array[o + 14], x0: array[o + 12], z0: array[o + 14], size, r: Math.min(widest, size * 1.15), give });
       }
     }
   }
@@ -69,7 +94,11 @@ export const spaceOut = (groups, clear) => {
       if (cells.has(key)) cells.get(key).push(one);
       else cells.set(key, [one]);
     }
-    for (const one of everyone) if (one.give === 1) clear(one, one.r);
+    for (const one of everyone) {
+      if (one.give === 1) clear(one, reachOf(one.size));
+      // The queues hardly give way; anyone who has still keeps off the posts.
+      else if (Math.abs(one.x - one.x0) + Math.abs(one.z - one.z0) > 0.05) clear(one, one.size * 0.9);
+    }
   }
   for (const { meshes, o, x, z } of everyone) {
     for (const mesh of meshes) {

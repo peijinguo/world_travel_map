@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { bake } from "./brickSkiers";
 import { leafAt } from "./skiLift";
+import { reachOf } from "./skiPosts";
 
 // Toy-block skiers using the running lifts: they queue at the bottom, board the
 // car as it comes in, ride up (chairs with skis on, or inside a gondola cabin)
@@ -153,7 +154,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
   const around = (x, z, size, by = 1) => {
     shifted.x = x;
     shifted.z = z;
-    clear(shifted, size * 0.9);
+    clear(shifted, reachOf(size));
     return [mix(x, shifted.x, by), mix(z, shifted.z, by)];
   };
   const rowsOf = (starts) => Math.min(starts.length, Math.round(2 + busy * 9));
@@ -297,7 +298,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
             const start = ready(top, topUp, x, gondola ? z : 0);
             const [px, pz] = spot(start, side * smooth(t / 2) * 3, gone * Math.cos(turned * 0.6), topUp);
             const [nx, nz] = spot([px, pz], Math.sin(turned) * gone * 0.7, 0, topUp);
-            const [ox, oz] = around(nx, nz, size, smooth(t));
+            const [ox, oz] = around(nx, nz, size * person.size, smooth(t * 2));
             const shrink = Math.min(1, (LEAVING - since) / 1.5);
             // Aboard until this moment; drawn walking from here on.
             put(`${person.outfit}false${skis}`, local(ox, ground(ox, oz), oz, topUp + turned, size * person.size * shrink));

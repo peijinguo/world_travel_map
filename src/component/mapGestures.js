@@ -105,11 +105,16 @@ export function mapGestures(element, camera, { ground, bounds, onChange, onActiv
 
   const down = (event) => {
     stopGlide();
+    // A first finger means any still listed lifted without saying so.
+    if (event.isPrimary) fingers.clear();
     if (!fingers.size) dragged = false;
     fingers.set(event.pointerId, { x: event.clientX, y: event.clientY, button: event.button, mouse: event.pointerType === "mouse" });
     begin();
     onActive(true);
   };
+
+  // The second finger of a pinch may land on a button or the legend.
+  const second = (event) => { if (fingers.size === 1 && !element.contains(event.target)) down(event); };
 
   const move = (event) => {
     const finger = fingers.get(event.pointerId);
@@ -247,7 +252,7 @@ export function mapGestures(element, camera, { ground, bounds, onChange, onActiv
   const holdCard = (event) => { if (event.cancelable && event.touches.length > 1) event.preventDefault(); };
 
   const listeners = [
-    [element, "pointerdown", down], [element, "pointermove", move],
+    [element, "pointerdown", down], [card, "pointerdown", second], [card, "pointermove", move],
     [window, "pointerup", up], [window, "pointercancel", up],
     [element, "wheel", wheel, { passive: false }], [element, "click", click, true],
     [element, "touchstart", hold, { passive: false }], [element, "touchmove", hold, { passive: false }],
