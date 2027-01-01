@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2027-01-01T18:41:53.920Z",
+  "fetchedAt": "2027-01-01T22:16:38.218Z",
   "depths": {
     "sapporo/0": {
       "top": 205,
@@ -45,9 +45,9 @@ export const snowDepths = {
       "url": "https://www.hakubavalley.com/"
     },
     "hakuba/1": {
-      "top": 130,
+      "top": 170,
       "bottom": null,
-      "updatedAt": "1/1 09:51",
+      "updatedAt": "1/2 06:18",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -61,7 +61,7 @@ export const snowDepths = {
     "hakuba/4": {
       "top": 60,
       "bottom": null,
-      "updatedAt": "1/2 03:08",
+      "updatedAt": "1/2 07:08",
       "source": "Hakuba Valley",
       "url": "https://www.hakubavalley.com/"
     },
@@ -75,7 +75,7 @@ export const snowDepths = {
     "asahikawa/0": {
       "top": 150,
       "bottom": null,
-      "updatedAt": "1/1 07:21",
+      "updatedAt": "1/2 07:14",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
@@ -89,7 +89,7 @@ export const snowDepths = {
     "zao/0": {
       "top": 35,
       "bottom": null,
-      "updatedAt": "1/1 14:40",
+      "updatedAt": "1/2 07:08",
       "source": "Zao Onsen",
       "url": "https://zaomountainresort.com/ski/"
     },
