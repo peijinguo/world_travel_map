@@ -1,9 +1,9 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2027-01-01T22:16:38.218Z",
+  "fetchedAt": "2027-01-01T22:30:47.981Z",
   "depths": {
     "sapporo/0": {
-      "top": 205,
+      "top": 210,
       "bottom": 155,
       "updatedAt": null,
       "source": "Sapporo Teine",
@@ -31,9 +31,9 @@ export const snowDepths = {
       "url": "https://www.gp-onuma.com/ski/"
     },
     "niseko/0": {
-      "top": 275,
-      "bottom": 100,
-      "updatedAt": "1/1 7:41",
+      "top": 270,
+      "bottom": 90,
+      "updatedAt": "1/2 7:27",
       "source": "Niseko Grand Hirafu",
       "url": "https://www.grand-hirafu.jp/winter/"
     },
@@ -75,7 +75,7 @@ export const snowDepths = {
     "asahikawa/0": {
       "top": 150,
       "bottom": null,
-      "updatedAt": "1/2 07:14",
+      "updatedAt": "1/2 07:16",
       "source": "Kamui Ski Links",
       "url": "https://www.kamui-skilinks.com/today/"
     },
