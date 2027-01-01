@@ -1,47 +1,54 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-// A soft warm halo, drawn once and shared by every lamp.
+// A soft white halo, drawn once and shared by every lamp.
 const glowPicture = () => {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 64;
   const pen = canvas.getContext("2d");
   const fade = pen.createRadialGradient(32, 32, 2, 32, 32, 32);
-  fade.addColorStop(0, "rgba(255,226,140,0.85)");
-  fade.addColorStop(0.35, "rgba(255,196,80,0.35)");
-  fade.addColorStop(1, "rgba(255,180,60,0)");
+  fade.addColorStop(0, "rgba(255,255,255,0.8)");
+  fade.addColorStop(0.35, "rgba(222,238,255,0.3)");
+  fade.addColorStop(1, "rgba(200,225,255,0)");
   pen.fillStyle = fade;
   pen.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(canvas);
 };
 
-// Night-skiing lamps, old lanterns on black posts: a six-sided lit glass in an
-// iron cage under a pointed cap. Everything of one colour is merged.
+// Night-skiing lamps as real hills have them: a tall galvanised pole with an
+// eight-sided top carrying four floodlights, each facing its own way and tipped
+// down at the snow. Everything of one colour is merged.
 export function floodlights(scene, spots, { place }) {
   if (!spots.length) return;
-  const iron = [];
-  const glass = [];
+  const steel = [];
+  const dark = [];
+  const lit = [];
   const halos = [];
   for (const [x, z] of spots) {
     const foot = place(x, z);
     const put = (list, geometry) => list.push(geometry.toNonIndexed().translate(foot.x, foot.y, foot.z));
-    put(iron, new THREE.CylinderGeometry(0.24, 0.32, 9.6, 6).translate(0, 4.8, 0));
-    put(iron, new THREE.CylinderGeometry(0.7, 0.45, 0.3, 6).translate(0, 9.6, 0));
-    put(glass, new THREE.CylinderGeometry(0.95, 0.65, 1.8, 6).translate(0, 10.6, 0));
-    for (let i = 0; i < 6; i += 1) {
-      const turn = (i * Math.PI) / 3;
-      put(iron, new THREE.BoxGeometry(0.13, 1.85, 0.13).translate(0, 10.6, 0.83).rotateY(turn));
+    put(steel, new THREE.CylinderGeometry(0.2, 0.32, 12, 8).translate(0, 6, 0));
+    put(dark, new THREE.BoxGeometry(0.9, 0.5, 0.9).translate(0, 0.2, 0));
+    put(dark, new THREE.CylinderGeometry(1.35, 1.35, 0.22, 8).translate(0, 12, 0));
+    for (let i = 0; i < 4; i += 1) {
+      const turn = (i * Math.PI) / 2 + 0.55;
+      const head = (geometry) => geometry.rotateX(0.5).translate(0, 12.7, 1.5).rotateY(turn);
+      put(dark, head(new THREE.BoxGeometry(1.5, 1.15, 0.6)));
+      put(lit, head(new THREE.PlaneGeometry(1.28, 0.93).translate(0, 0, 0.31)));
+      put(steel, head(new THREE.BoxGeometry(1.6, 0.12, 0.7).translate(0, 0.64, 0.08)));
     }
-    put(iron, new THREE.ConeGeometry(1.45, 1.1, 6).translate(0, 12.05, 0));
-    put(iron, new THREE.SphereGeometry(0.24, 8, 6).translate(0, 12.75, 0));
-    halos.push(foot.x, foot.y + 10.7, foot.z);
+    halos.push(foot.x, foot.y + 12.8, foot.z);
   }
-  scene.add(new THREE.Mesh(mergeGeometries(iron), new THREE.MeshLambertMaterial({ color: "#232830" })));
-  scene.add(new THREE.Mesh(mergeGeometries(glass), new THREE.MeshBasicMaterial({ color: "#ffe9a8" })));
-  [...iron, ...glass].forEach((geometry) => geometry.dispose());
+  const parts = [[steel, new THREE.MeshLambertMaterial({ color: "#8f9bab" })],
+    [dark, new THREE.MeshLambertMaterial({ color: "#39424f" })],
+    [lit, new THREE.MeshBasicMaterial({ color: "#f1f7ff" })]];
+  for (const [list, material] of parts) {
+    scene.add(new THREE.Mesh(mergeGeometries(list), material));
+    list.forEach((geometry) => geometry.dispose());
+  }
   const points = new THREE.BufferGeometry();
   points.setAttribute("position", new THREE.Float32BufferAttribute(halos, 3));
-  scene.add(new THREE.Points(points, new THREE.PointsMaterial({ map: glowPicture(), size: 11, transparent: true, depthWrite: false })));
+  scene.add(new THREE.Points(points, new THREE.PointsMaterial({ map: glowPicture(), size: 15, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
 }
 
 // A summit bell hung from a curved post.
