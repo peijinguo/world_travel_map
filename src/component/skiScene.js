@@ -4,7 +4,7 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift, GAUGE } from "./skiLift";
-import { clearOf } from "./skiPosts";
+import { clearOf, spaceOut } from "./skiPosts";
 import { addSkiers } from "./skiers";
 import { addRiders, LONGEST } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
@@ -460,7 +460,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     ...data.carpets.flatMap(([[ax, az], [bx, bz]]) => Array.from({ length: 9 }, (_, i) =>
       [ax + ((bx - ax) * i) / 8, az + ((bz - az) * i) / 8, 4])),
   ];
-  const { move: moveLifts, queues } = addRiders(scene, carriers, {
+  const { move: moveLifts, queues, feet } = addRiders(scene, carriers, {
     busy: busy.level,
     clear,
     // Scene coordinates are measured from the middle of the hill.
@@ -468,11 +468,15 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     // Huts and buildings, which a queue must not run through.
     blocked: (x, z) => footprints.some(([cx, cz, radius]) => Math.hypot(x + width / 2 - cx, z + depth / 2 - cz) < radius),
   });
+  // Skiers coming down also go round where gondolas are boarded and left.
+  const boardings = carriers.flatMap(({ kind, ride }) => (kind === "gondola" && ride ? [ride.bottom, ride.top] : []))
+    .map(({ at, out }) => [at.x + out.x * 2, at.y + out.y * 2, 6]);
+  const clearSkiers = clearOf([...posts, ...boardings]);
   const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), {
     busy: busy.level,
     next: random(5),
     queues,
-    clear,
+    clear: clearSkiers,
     ground: (x, z) => ground(x + width / 2, z + depth / 2),
   });
   onLive?.({
@@ -551,7 +555,8 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     const far = THREE.MathUtils.clamp(state.distance / 270, 1, 8);
     const queue = Math.min(LONGEST, far);
     moveLifts(seconds, queue);
-    skiers?.(seconds, far, queue);
+    skiers?.move(seconds, far, queue);
+    spaceOut([{ feet, give: 0.001, widest: 2 }, { feet: skiers?.feet ?? [], give: 1, widest: 3.5 }], clearSkiers);
   };
   function draw() {
     queued = 0;

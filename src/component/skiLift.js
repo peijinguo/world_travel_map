@@ -181,6 +181,14 @@ const numberPaint = ({ number, ink }) => {
   return map;
 };
 
+// Where a door leaf is when the doors are this far open: like the real cabins,
+// it first comes out from the wall, then moves aside, turning its back edge in.
+export const leafAt = (open) => ({
+  x: 2.3 + 0.75 * ease(open / 0.4),
+  z: 0.62 + 1.25 * ease((open - 0.3) / 0.7),
+  turn: 0.3 * ease((open - 0.3) / 0.7),
+});
+
 // moving: the lift is running, and the returned tick(seconds) carries its cars.
 export function buildLift(scene, points, { place, line, kind = "pair", cabin: livery, moving = false }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
@@ -349,26 +357,30 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   }
   chair.forEach(([, geometry]) => geometry.dispose());
 
-  // Sliding doors, drawn over the side of a standing cabin that people use: the
-  // dim doorway and the two leaves parting.
+  // The doors on the side people use: the dim doorway, and two whole leaves
+  // (frame and glass) swinging out and apart, each with its ski pocket.
   const doors = [];
   if (dwell) {
-    const panel = (h, d, y) => new THREE.BoxGeometry(0.1, h, d).translate(0, y, 0);
+    const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
     const see = paint("tram").clone();
-    Object.assign(see, { transparent: true, opacity: 0.55, depthWrite: false });
-    for (const [geometry, material, x, slide] of [
-      [panel(3.5, 2.4, -6.15), see, 2.34, 0],
-      ...[-1, 1].flatMap((leaf) => [
-        [panel(1.7, 1.2, -7.05), paint("shell"), 2.44, leaf],
-        [panel(1.8, 1.2, -5.3), paint("pane"), 2.44, leaf],
-      ]),
-    ]) {
-      const mesh = new THREE.InstancedMesh(geometry, material, loopCars);
+    Object.assign(see, { transparent: true, opacity: 0.6, depthWrite: false });
+    const leaf = [
+      [[box(0.14, 1.35, 1.2, 0, -7.2, 0)], paint("shell")],
+      [[box(0.06, 2.2, 1.04, 0, -5.4, 0)], paint("pane")],
+      [[box(0.18, 0.18, 1.2, 0, -4.25, 0), box(0.18, 0.18, 1.2, 0, -6.5, 0),
+        box(0.18, 2.4, 0.16, 0, -5.4, -0.54), box(0.18, 2.4, 0.16, 0, -5.4, 0.54)], paint("rim")],
+    ];
+    const add = (geometry, material, count, part) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, count);
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.frustumCulled = false;
       scene.add(mesh);
-      doors.push({ mesh, x, slide });
-    }
+      doors.push({ mesh, part });
+    };
+    add(box(0.1, 3.75, 2.3, 0, -6.05, 0), see, loopCars, "hole");
+    for (const [geometries, material] of leaf) add(mergeGeometries(geometries), material, loopCars * 2, "leaf");
+    // Always there, shut or open: a black pocket for skis and boards.
+    add(box(0.34, 0.75, 0.95, 0.2, -7.45, 0), paint("frame"), loopCars * 2, "pocket");
   }
 
   // The way up at a distance from the bottom station: a unit [x, z].
@@ -430,14 +442,24 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   }
   const hinge = new THREE.Object3D();
   const panelAt = new THREE.Matrix4();
+  const put3 = (mesh, slot, x, z, turn, size, deep = size) => {
+    hinge.position.set(x * doorSide, 0, z);
+    hinge.rotation.y = turn;
+    hinge.scale.set(size, size, deep);
+    hinge.updateMatrix();
+    mesh.setMatrixAt(slot, panelAt.multiplyMatrices(car.matrix, hinge.matrix));
+    mesh.instanceMatrix.needsUpdate = true;
+  };
   const setDoors = (i, open) => {
-    for (const { mesh, x, slide } of doors) {
-      hinge.position.set(x * doorSide, 0, slide * (0.6 + 1.15 * open));
-      // Shut doors are the cabin's own sides: nothing to draw over them.
-      hinge.scale.set(open > 0 ? 1 : 0, open > 0 ? 1 : 0, slide ? (open > 0 ? 1 : 0) : open);
-      hinge.updateMatrix();
-      mesh.setMatrixAt(i, panelAt.multiplyMatrices(car.matrix, hinge.matrix));
-      mesh.instanceMatrix.needsUpdate = true;
+    const at = leafAt(open);
+    const shown = open > 0 ? 1 : 0;
+    for (const { mesh, part } of doors) {
+      if (part === "hole") put3(mesh, i, 2.3, 0, 0, shown, Math.min(1, open * 1.4));
+      else {
+        for (const [k, end] of [-1, 1].entries()) {
+          put3(mesh, i * 2 + k, at.x, end * at.z, -end * at.turn * doorSide, part === "leaf" ? shown : 1);
+        }
+      }
     }
   };
   const tick = groups.length ? (seconds, onCar) => {
@@ -447,7 +469,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
         loop(q);
         set(i);
         if (doors.length) setDoors(i, door);
-        onCar?.(i, car.matrix);
+        onCar?.(i, car.matrix, door, doorSide);
       }
     } else {
       // The big ropeway's two cars shuttle, passing each other half way.

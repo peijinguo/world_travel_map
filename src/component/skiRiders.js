@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { bake } from "./brickSkiers";
+import { leafAt } from "./skiLift";
 
 // Toy-block skiers using the running lifts: they queue at the bottom, board the
 // car as it comes in, ride up (chairs with skis on, or inside a gondola cabin)
@@ -46,7 +47,19 @@ const places = (kind) => {
   const across = kind === "pair" ? [-0.82, 0.82] : [-2.25, -0.75, 0.75, 2.25];
   return across.map((x) => [x, -5.9, -0.15, 0]);
 };
-const SIZE = { pair: 0.85, four: 0.72, quad: 0.72, gondola: 0.7 };
+const SIZE = { pair: 0.66, four: 0.6, quad: 0.6, gondola: 0.62 }; // so that neighbours do not touch
+
+// Skis (a pair) or a board, stood on end: what hangs outside a cabin.
+const gear = (color, board) => () => {
+  const group = new THREE.Group();
+  const material = new THREE.MeshLambertMaterial({ color });
+  for (const z of board ? [0] : [-0.16, 0.16]) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, board ? 2.7 : 3.2, board ? 0.65 : 0.2), material);
+    mesh.position.set(0, board ? 1.35 : 1.6, z);
+    group.add(mesh);
+  }
+  return group;
+};
 
 // The same person in the same seat on the same trip, every time it is asked.
 const chance = (...parts) => {
@@ -79,7 +92,20 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
       }
     });
   }
+  if (carried.some(({ kind }) => kind === "gondola")) {
+    OUTFITS.forEach(([color], i) => {
+      for (const board of [true, false]) {
+        const mesh = new THREE.InstancedMesh(bake(gear(color, board)).solid, material, Math.ceil(room / 3) + 8);
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        mesh.frustumCulled = false;
+        mesh.count = 0;
+        scene.add(mesh);
+        meshes.set(`gear${i}${board}`, mesh);
+      }
+    });
+  }
   const dummy = new THREE.Object3D();
+  const racked = new THREE.Matrix4();
   const put = (look, world) => {
     const mesh = meshes.get(look);
     const slot = used.get(look) ?? 0;
@@ -181,7 +207,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
         return spot([station.at.x, station.at.y], x + aside, z, facing);
       };
 
-      tick(seconds, (car, at) => {
+      tick(seconds, (car, at, door, doorSide) => {
         const trip = Math.floor(travelled[car] / length);
         const far = travelled[car] % length;
 
@@ -204,6 +230,14 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
             const walking = atTop ? toDoor + Math.PI : toDoor;
             put(`${person.outfit}${sitting}${skis}`, local(mix(gx, seated.x, inside), mix(ground(gx, gz) + hips, seated.y, inside) - (sitting ? 0 : hips),
               mix(gz, seated.z, inside), sitting ? facing + turn : walking, size * person.size));
+            // Aboard, their skis or board stand in the pocket on a door; not everyone's.
+            if (sitting && person.b < 0.65) {
+              const leaf = leafAt(door);
+              const end = person.seat % 2 ? 1 : -1;
+              const beside = person.seat < 2 ? -0.22 : 0.22;
+              racked.multiplyMatrices(at, local((leaf.x + 0.32) * doorSide, -7.75, end * leaf.z + beside, 0, 1));
+              put(`gear${person.outfit}${person.c > 0.7}`, racked);
+            }
           }
         } else if (!gondola && far >= load && far < unload) {
           for (const person of aboard(n, car, trip, seats)) {
@@ -236,7 +270,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
             const row = Math.floor(rest);
             const back = (row + smooth((rest - row - a * 0.2) / 0.55)) * ROW;
             const loose = Math.min(1, back / ROW);
-            const [qx, qz] = spot([bottom.at.x, bottom.at.y], (x + (b - 0.5) * 0.7 * loose) * enlarge,
+            const [qx, qz] = spot([bottom.at.x, bottom.at.y], (x * (1 + 0.6 * loose) + (b - 0.5) * 0.4 * loose) * enlarge,
               -(gate + back * enlarge) + (c - 0.5) * 1.6 * loose, toSpot);
             const facing = toSpot + ((c - 0.5) * 0.9 + Math.sin(seconds * (0.5 + a) + b * 9) * 0.18) * loose;
             // 0 in the queue, 1 on the spot, there before the car is.
@@ -276,5 +310,7 @@ export function addRiders(scene, lifts, { busy, ground, blocked, clear }) {
       mesh.instanceMatrix.needsUpdate = true;
     }
   };
-  return { move, queues };
+  // Those on their feet, who must not stand in one another.
+  const feet = [...meshes].filter(([look]) => /^\dfalse/.test(look)).map(([, mesh]) => [mesh]);
+  return { move, queues, feet };
 }

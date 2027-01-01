@@ -110,7 +110,7 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
 
   // seconds: the clock. scale: how much to enlarge them so they show from afar.
   // queue: how much the queues are enlarged.
-  return (seconds, scale, queue = 1) => {
+  const move = (seconds, scale, queue = 1) => {
     people.forEach((person, i) => {
       const { path } = person;
       const full = path.length + (path.queue ? path.extra : 0);
@@ -154,4 +154,5 @@ export function addSkiers(scene, runs, { busy, next, queues = [], ground, clear 
     });
     for (const mesh of meshes.flat()) mesh.instanceMatrix.needsUpdate = true;
   };
+  return { move, feet: meshes };
 }
