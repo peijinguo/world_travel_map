@@ -20,6 +20,7 @@ import { canmoreStatus } from "../../data/canmoreStatus";
 import { kamuiStatus } from "../../data/kamuiStatus";
 import { pippuStatus } from "../../data/pippuStatus";
 import { syncChecks } from "../../data/syncChecks";
+import SourceTimes from "../../component/SourceTimes";
 import { resortStatus } from "../../data/resortStatus";
 import { skidayCameras } from "../../data/skidayCameras";
 import { owaniStatus } from "../../data/owaniStatus";
@@ -1054,8 +1055,7 @@ function AsariLiftStatus() {
       </ul>
       <StatusSourceToggle>
         資料由朝里川溫泉滑雪場官方頁面同步；實際運行可能因天候臨時調整。<br />
-        官方更新 · {asariLiftStatus.updatedAt}（日本時間）<br />
-        <CheckedAt resort="asari" />
+        <SourceTimes rows={[["官方更新", asariLiftStatus.updatedAt], ["最後檢查", checkedAt("asari")]]} />
         <a href={asariLiftStatusUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1128,8 +1128,7 @@ function MoiwaLiftStatus({ tab, onTabChange }) {
       </ul>
       </div>
       <StatusSourceToggle>
-        官方更新 · {moiwaLiftStatus.updatedAt}（日本時間）<br />
-        <CheckedAt resort="sapporomoiwa" />
+        <SourceTimes rows={[["官方更新", moiwaLiftStatus.updatedAt], ["最後檢查", checkedAt("sapporomoiwa")]]} />
         <a href={moiwaLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1271,7 +1270,7 @@ function SapporoKokusaiLiftStatus({ tab, onTabChange }) {
         </div>
       )}
       <StatusSourceToggle>
-        最後檢查 · {kokusaiLiftStatus.syncedAt}（日本時間）<br />
+        <SourceTimes rows={[["最後檢查", kokusaiLiftStatus.syncedAt]]} />
         <a href={kokusaiLiftStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1428,8 +1427,7 @@ function TeineLiftStatus() {
         </div>
       )}
       <StatusSourceToggle>
-        官方更新 · {teineLiftStatus.updatedAt}（日本時間）<br />
-        <CheckedAt resort="teine" />
+        <SourceTimes rows={[["官方更新", teineLiftStatus.updatedAt], ["最後檢查", checkedAt("teine")]]} />
         <a href={reportUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1437,10 +1435,7 @@ function TeineLiftStatus() {
 }
 
 // When we last read the resort's official page, whether or not it had changed.
-function CheckedAt({ resort }) {
-  const checkedAt = syncChecks[resort] ?? resortStatus[resort]?.checkedAt;
-  return checkedAt ? <>最後檢查 · {checkedAt}（日本時間）<br /></> : null;
-}
+const checkedAt = (resort) => syncChecks[resort] ?? resortStatus[resort]?.checkedAt;
 
 function StatusSourceToggle({ children }) {
   return (
@@ -1566,8 +1561,7 @@ function LiveStatusTabs({ data, label, idPrefix, updatedLabel = "官方更新", 
       )}
       <Announcements items={data.announcements} />
       <StatusSourceToggle>
-        {updatedAt ? <>{updatedLabel} · {updatedAt}（日本時間）<br /></> : null}
-        {updatedLabel === "最後檢查" ? null : <CheckedAt resort={resort} />}
+        <SourceTimes rows={[[updatedLabel, updatedAt], ...(updatedLabel === "最後檢查" ? [] : [["最後檢查", checkedAt(resort)]])]} />
         <a href={data.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
@@ -1654,8 +1648,7 @@ function BankeiStatusTabs() {
         </ul>
       </div>
       <StatusSourceToggle>
-        官方更新 · {bankeiStatus.updatedAt}（日本時間）<br />
-        <CheckedAt resort="bankei" />
+        <SourceTimes rows={[["官方更新", bankeiStatus.updatedAt], ["最後檢查", checkedAt("bankei")]]} />
         <a href={bankeiStatus.sourceUrl} target="_blank" rel="noreferrer">查看官方即時資訊 ↗</a>
       </StatusSourceToggle>
     </div>
