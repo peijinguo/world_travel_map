@@ -8,6 +8,7 @@ const OUTFITS = [["#d92b2b", "#1f4fc4", "#f4f6f9"], ["#1f6fd1", "#232a36", "#141
   ["#f2a81d", "#232a36", "#f4f6f9"], ["#e5127d", "#f4f6f9", "#7a4a24"]];
 const ROW = 4.2; // metres between the rows of a queue
 const HIPS = 1.55; // a standing figure's hips above its feet
+export const LONGEST = 1.8; // how much a queue is enlarged, seen from far off
 const LEAVING = 7; // seconds someone is followed after getting off
 const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
@@ -54,8 +55,9 @@ const chance = (...parts) => {
 };
 
 // lifts: the running ones, { kind, tick, ride } as buildLift gives them.
-// busy: 0 to 1. ground(x, z): the height of the snow, in scene units. Returns a function that
-// moves the lifts and everyone on them to a moment.
+// busy: 0 to 1. ground(x, z): the height of the snow, in scene units. Returns
+// move(seconds, enlarge), which takes the lifts and everyone on them to a
+// moment, and the queues, for skiers to join.
 export function addRiders(scene, lifts, { busy, ground, blocked }) {
   const share = 0.2 + busy * 0.65;
   const carried = lifts.filter((lift) => lift.ride);
@@ -120,8 +122,25 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
   // Turning the shorter way round.
   const swivel = (a, b, t) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * t;
   const seated = new THREE.Vector3();
+  const rowsOf = (starts) => Math.min(starts.length, Math.round(2 + busy * 9));
+  const gateOf = (kind) => (kind === "pair" || kind === "gondola" ? 5 : 6.5);
+  const queues = carried.map(({ kind, ride: { bottom, starts } }, n) => {
+    const lean = lanes[n];
+    // Square to the queue, on its downhill side: the way round to its back.
+    const turn = lean[1] * bottom.way.x - lean[0] * bottom.way.y > 0 ? -1 : 1;
+    return {
+      side: [lean[1] * turn, -lean[0] * turn],
+      at: bottom.at,
+      lean,
+      // Where the last row stands, on a queue enlarged so many times.
+      tail: (enlarge) => {
+        const back = gateOf(kind) + (rowsOf(starts) - 0.5) * ROW * enlarge;
+        return new THREE.Vector2(bottom.at.x + lean[0] * back, bottom.at.y + lean[1] * back);
+      },
+    };
+  });
 
-  return (seconds) => {
+  const move = (seconds, enlarge = 1) => {
     used.clear();
     lifts.forEach(({ kind, tick, ride }) => {
       if (!ride) { tick(seconds); return; }
@@ -140,10 +159,10 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
       const lean = lanes[n];
       // Facing from the queue toward the loading spot.
       const toSpot = Math.atan2(-lean[0], -lean[1]);
-      const gate = kind === "pair" || gondola ? 5 : 6.5;
+      const gate = gateOf(kind);
       const travelled = starts.map((start) => start + speed * seconds);
       const step = length / starts.length;
-      const rows = Math.min(starts.length, Math.round(2 + busy * 9));
+      const rows = rowsOf(starts);
       // Seconds into a gondola's stop by which everyone is in, or out.
       const through = dwell * 0.75;
       const last = unload + through * speed;
@@ -209,14 +228,15 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
             const row = Math.floor(rest);
             const back = (row + smooth((rest - row - a * 0.2) / 0.55)) * ROW;
             const loose = Math.min(1, back / ROW);
-            const [qx, qz] = spot([bottom.at.x, bottom.at.y], x + (b - 0.5) * 0.7 * loose, -(gate + back) + (c - 0.5) * 1.6 * loose, toSpot);
+            const [qx, qz] = spot([bottom.at.x, bottom.at.y], (x + (b - 0.5) * 0.7 * loose) * enlarge,
+              -(gate + back * enlarge) + (c - 0.5) * 1.6 * loose, toSpot);
             const facing = toSpot + ((c - 0.5) * 0.9 + Math.sin(seconds * (0.5 + a) + b * 9) * 0.18) * loose;
             // 0 in the queue, 1 on the spot, there before the car is.
             // A cabin's passengers wait until the last lot are aboard.
             const moved = smooth(((gondola ? 0.5 : 0.85) - wait - a * 0.08) / (gondola ? 0.42 : 0.55));
             const [rx, rz] = ready(bottom, up, x, z);
             const [px, pz] = [mix(qx, rx, moved), mix(qz, rz, moved)];
-            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, gondola ? up - outSide(bottom) * (Math.PI / 2) : up, smooth((moved - 0.5) * 2)), size * person.size * come));
+            put(`${person.outfit}false${skis}`, local(px, ground(px, pz), pz, swivel(facing, gondola ? up - outSide(bottom) * (Math.PI / 2) : up, smooth((moved - 0.5) * 2)), size * person.size * come * mix(enlarge, 1, moved)));
           }
         }
 
@@ -246,4 +266,5 @@ export function addRiders(scene, lifts, { busy, ground, blocked }) {
       mesh.instanceMatrix.needsUpdate = true;
     }
   };
+  return { move, queues };
 }

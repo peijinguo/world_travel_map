@@ -5,7 +5,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { paintTrees, shadowMaterial, shadowPatch, treeCell, treeMaterial, treePatch } from "./frostTrees";
 import { buildLift, GAUGE } from "./skiLift";
 import { addSkiers } from "./skiers";
-import { addRiders } from "./skiRiders";
+import { addRiders, LONGEST } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
@@ -421,7 +421,6 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", ride });
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
   }
-  const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), { busy: busy.level, next: random(5) });
   // A station hut standing where people board is moved behind the station, as
   // seen in the opening picture, and clear of the cables.
   const boarding = carriers.flatMap(({ ride }) => (ride ? [ride.bottom, ride.top] : []));
@@ -454,12 +453,18 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     ...data.carpets.flatMap(([[ax, az], [bx, bz]]) => Array.from({ length: 9 }, (_, i) =>
       [ax + ((bx - ax) * i) / 8, az + ((bz - az) * i) / 8, 4])),
   ];
-  const moveLifts = addRiders(scene, carriers, {
+  const { move: moveLifts, queues } = addRiders(scene, carriers, {
     busy: busy.level,
     // Scene coordinates are measured from the middle of the hill.
     ground: (x, z) => ground(x + width / 2, z + depth / 2),
     // Huts and buildings, which a queue must not run through.
     blocked: (x, z) => footprints.some(([cx, cz, radius]) => Math.hypot(x + width / 2 - cx, z + depth / 2 - cz) < radius),
+  });
+  const skiers = addSkiers(scene, data.runs.flatMap((run, i) => (live.skiable(run.course) ? [runs[i].path] : [])), {
+    busy: busy.level,
+    next: random(5),
+    queues,
+    ground: (x, z) => ground(x + width / 2, z + depth / 2),
   });
   onLive?.({
     state: live.state,
@@ -533,8 +538,11 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // they would vanish.
   let seconds = 0;
   const animate = () => {
-    moveLifts(seconds);
-    skiers?.(seconds, THREE.MathUtils.clamp(state.distance / 270, 1, 8));
+    // Queues are enlarged less than the skiers, to stay in proportion with the chairs.
+    const far = THREE.MathUtils.clamp(state.distance / 270, 1, 8);
+    const queue = Math.min(LONGEST, far);
+    moveLifts(seconds, queue);
+    skiers?.(seconds, far, queue);
   };
   function draw() {
     queued = 0;
