@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-aomori-spring-status.mjs 自動產生，請勿手動修改。
 export const aomoriSpringStatus = {
   "sourceUrl": "https://aomorispring.com/ja/ski/lift-course-status",
-  "updatedAt": "1/1 8:40",
+  "updatedAt": "1/1 8:48",
   "temperature": "1",
   "snowDepth": "80",
   "lifts": [
@@ -49,7 +49,7 @@ export const aomoriSpringStatus = {
       "id": 2,
       "officialName": "メインライン",
       "level": "初級",
-      "status": "開放"
+      "status": "關閉"
     },
     {
       "id": 3,
@@ -103,7 +103,7 @@ export const aomoriSpringStatus = {
       "id": 11,
       "officialName": "パラダイス",
       "level": "中級",
-      "status": "關閉"
+      "status": "開放"
     },
     {
       "id": 12,

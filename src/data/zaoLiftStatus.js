@@ -38,14 +38,14 @@ export const zaoLiftStatuses = [
   {
     "number": 6,
     "name": "温泉第２クワット",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 7,
     "name": "温泉第３パラレルＡＢ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -73,28 +73,28 @@ export const zaoLiftStatuses = [
   {
     "number": 16,
     "name": "片貝トリプル",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:45"
   },
   {
     "number": 17,
     "name": "蔵王パラダイスペアＡ・Ｂ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 20,
     "name": "菖蒲沼第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -150,14 +150,14 @@ export const zaoLiftStatuses = [
   {
     "number": 33,
     "name": "見返りペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:30"
   },
   {
     "number": 35,
     "name": "ダイヤモンド第２ペア",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "15:15"
   },
@@ -171,14 +171,14 @@ export const zaoLiftStatuses = [
   {
     "number": 38,
     "name": "大森クワトロ",
-    "officialStatus": "運休中",
+    "officialStatus": "準備中",
     "openTime": "",
     "closeTime": ""
   },
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:00",
     "closeTime": "16:00"
   }
@@ -192,6 +192,8 @@ export const zaoMapLayers = [
   "course/cg_4087_03.png",
   "course/cg_4088_03.png",
   "course/cg_4089_03.png",
+  "course/cg_4090_03.png",
+  "course/cg_4091_03.png",
   "course/cg_4097_03.png",
   "course/cg_4098_03.png",
   "course/cg_4099_03.png",
@@ -203,21 +205,22 @@ export const zaoMapLayers = [
   "course/cg_4106_03.png",
   "course/cg_4107_03.png",
   "course/cg_4108_03.png",
+  "course/cg_4109_03.png",
   "lift/lg_4054_03.gif",
   "lift/lg_4055_03.gif",
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
   "lift/lg_4058_03.gif",
-  "lift/lg_4059_02.gif",
-  "lift/lg_4060_02.gif",
+  "lift/lg_4059_03.gif",
+  "lift/lg_4060_03.gif",
   "lift/lg_4061_01.gif",
-  "lift/lg_4062_02.gif",
+  "lift/lg_4062_03.gif",
   "lift/lg_4063_03.gif",
   "lift/lg_4064_03.gif",
-  "lift/lg_4065_02.gif",
-  "lift/lg_4066_02.gif",
-  "lift/lg_4067_02.gif",
-  "lift/lg_4068_02.gif",
+  "lift/lg_4065_03.gif",
+  "lift/lg_4066_03.gif",
+  "lift/lg_4067_03.gif",
+  "lift/lg_4068_03.gif",
   "lift/lg_4069_02.gif",
   "lift/lg_4072_02.gif",
   "lift/lg_4073_02.gif",
@@ -225,10 +228,10 @@ export const zaoMapLayers = [
   "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
   "lift/lg_4077_01.gif",
-  "lift/lg_4078_02.gif",
+  "lift/lg_4078_03.gif",
   "lift/lg_4079_01.gif",
-  "lift/lg_4080_01.gif",
-  "lift/lg_4081_02.gif",
+  "lift/lg_4080_02.gif",
+  "lift/lg_4081_03.gif",
   "map_info01.png"
 ];
 
@@ -240,13 +243,13 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "大森ゲレンデ",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "大森ジャイアントコース",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "高鳥コース",
@@ -300,8 +303,8 @@ export const zaoCourseStatuses = [
   },
   {
     "name": "黒姫スーパージャイアントコース",
-    "officialStatus": "閉鎖中",
-    "comment": ""
+    "officialStatus": "営業中",
+    "comment": "一部滑走不可"
   },
   {
     "name": "黒姫コネクションコース",
