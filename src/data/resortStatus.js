@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1760,11 +1760,11 @@ export const resortStatus = {
    {
     "officialName": "高速ペアリフトLine-E",
     "name": "高速ペアリフトLine-E",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "待機調査中",
+    "status": "待機調査中"
    }
   ],
-  "checkedAt": "2027-01-02 12:00"
+  "checkedAt": "2027-01-02 12:31"
  },
  "iwatake": {
   "resort": "白馬岩岳 Snow Field",
@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：運行中 ※天候により、運行が止まる可能性があります。弊社ウェブサイトで最新の情報をご確認ください。"
    }
   ],
-  "checkedAt": "2027-01-02 11:30"
+  "checkedAt": "2027-01-02 12:31"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 11:31"
+  "checkedAt": "2027-01-02 12:31"
  },
  "santa": {
   "resort": "Santa Present Park",

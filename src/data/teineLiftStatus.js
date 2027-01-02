@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2027.01.02 9:36",
+  "updatedAt": "2027.01.02 12:25",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -40,8 +40,8 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Eight Gondola",
       "officialName": "エイトゴンドラ",
-      "status": "運行中",
-      "detail": "9:00〜15:30 運行中"
+      "status": "天候調查中",
+      "detail": "9:00〜15:30 天候調査中"
     },
     {
       "id": 6,
