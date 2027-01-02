@@ -593,7 +593,6 @@ const tohmaFacts = [
   ["雪季", "12 月下旬至 3 月上旬"],
   ["設施", "休息小屋（免費 Wi-Fi）、AED、雪橇（bobsleigh）專用道，舉辦活動時可能無法使用"],
   ["地址", "北海道上川郡当麻町市街6区"],
-  ["電話", <a href="tel:0166-84-2698">0166-84-2698</a>],
 ];
 // 取自増毛町官網 暑寒別岳スキー場（https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html）的コース案内図。
 const shokanbetsuGuideUrl = "https://www.town.mashike.hokkaido.jp/tourism/place/ski/index.html";
@@ -2635,7 +2634,7 @@ function ResortDetail() {
                   liftTabLabel="纜車資訊"
                   updatedLabel="資料查閱"
                   updatedAt="2026-12-24"
-                  liftNote="共 1 條繩索纜車。官網沒有公布當天是否運行，出發前請打電話確認。"
+                  liftNote="共 1 條繩索纜車。官網沒有公布當天是否運行，出發前請向官方確認。"
                 />
                 <dl className="usujiri-facts">
                   {tohmaFacts.map(([term, value]) => (
