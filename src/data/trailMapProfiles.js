@@ -24,7 +24,6 @@ export const trailMapProfiles = {
   "暑寒別岳滑雪場": p(6, 2, "dual", { zones: 2, summit: 0.5 }),
   "Kamui Ski Links": p(25, 6, "wide", { zones: 3, summit: 0.48 }),
   "Santa Present Park": p(6, 3, "santa", { zones: 2, summit: 0.41 }),
-  "伊ノ沢市民スキー場": p(1, 1, "single", { zones: 1, summit: 0.5 }),
   "比布滑雪場": p(9, 3, "wide", { zones: 2, summit: 0.48 }),
   "當麻山滑雪場": p(1, 1, "compact", { zones: 1, summit: 0.47 }),
   "Canmore Ski Village": p(6, 2, "fan", { zones: 2, summit: 0.53 }),

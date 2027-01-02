@@ -143,7 +143,7 @@ export const snowTowns = [
     visualY: -7,
     pinVisual: true,
     note: "旭山動物園",
-    resorts: ["Kamui Ski Links", "Santa Present Park", "伊ノ沢市民スキー場"],
+    resorts: ["Kamui Ski Links", "Santa Present Park"],
   },
   {
     id: "pippu",

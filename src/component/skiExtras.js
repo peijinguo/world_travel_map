@@ -70,35 +70,6 @@ export function floodlights(scene, spots, { place, runs, heading }) {
   scene.add(new THREE.Points(points, new THREE.PointsMaterial({ map: glowPicture(), size: 15, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
 }
 
-// Orange safety netting on thin poles, along each of the given lines.
-export function nets(scene, lines, { place }) {
-  const mesh = [];
-  const poles = [];
-  for (const line of lines) {
-    for (let i = 1; i < line.length; i += 1) {
-      const [ax, az] = line[i - 1];
-      const [bx, bz] = line[i];
-      const steps = Math.max(1, Math.round(Math.hypot(bx - ax, bz - az) / 9));
-      let last = null;
-      for (let s = 0; s <= steps; s += 1) {
-        const foot = place(ax + ((bx - ax) * s) / steps, az + ((bz - az) * s) / steps);
-        poles.push(new THREE.CylinderGeometry(0.12, 0.12, 2.6, 5).translate(foot.x, foot.y + 1.1, foot.z));
-        if (last) {
-          mesh.push(last.x, last.y + 0.6, last.z, foot.x, foot.y + 0.6, foot.z, last.x, last.y + 2, last.z,
-            last.x, last.y + 2, last.z, foot.x, foot.y + 0.6, foot.z, foot.x, foot.y + 2, foot.z);
-        }
-        last = foot;
-      }
-    }
-  }
-  if (!poles.length) return;
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(mesh, 3));
-  scene.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color: "#f0702c", transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false })));
-  scene.add(new THREE.Mesh(mergeGeometries(poles), new THREE.MeshLambertMaterial({ color: "#d9541e" })));
-  poles.forEach((pole) => pole.dispose());
-}
-
 // A summit bell hung from a curved post.
 export function peakBell(at) {
   const bell = new THREE.Group();

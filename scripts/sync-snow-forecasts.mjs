@@ -36,7 +36,6 @@ const resortSlugs = {
   "horokanai/0": "Horotachi",
   "asahikawa/0": "KamuiSkiLinks",
   "asahikawa/1": "KamuiSkiLinks",
-  "asahikawa/2": "KamuiSkiLinks",
   "pippu/0": "Pippu",
   "toma/0": "Pippu",
   "higashikawa/0": "Canmoa-Ski-Village",

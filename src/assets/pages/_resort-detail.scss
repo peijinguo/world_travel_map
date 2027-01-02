@@ -854,7 +854,6 @@
 .kamui-course-index .kamui-index-title { fill: #d4262d; font-size: 14px; font-weight: 900; letter-spacing: .08em; }
 .kamui-course-index .kamui-index-divider { stroke: #b8ccd5; stroke-width: 1; }
 .kamui-course-index .kamui-index-stats { fill: #607f8f; font-size: 9px; font-weight: 900; }
-.inosawa-trail-map { font-family: "DM Sans", "Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif; }
 .canmore-trail-map { font-family: "DM Sans", "Noto Sans TC", "Noto Sans JP", "Microsoft JhengHei", sans-serif; }
 .canmore-back-ridge { fill: #bfd9e3; stroke: #83a8b7; stroke-width: 2; }
 .canmore-forest { fill: url(#canmore-trees); opacity: .96; }
@@ -994,24 +993,6 @@
 .tohma-title .tohma-title-sub { fill: #688694; font-size: 11px; letter-spacing: .03em; }
 .tohma-info-title { fill: #397e7c; font-size: 12px; font-weight: 900; letter-spacing: .08em; }
 .tohma-info text:not(.tohma-info-title) { fill: #486b7b; font-size: 11px; font-weight: 800; }
-.inosawa-back-hill { fill: #d3e7ed; stroke: #91b1bf; stroke-width: 2; }
-.inosawa-forest { fill: url(#inosawa-trees); opacity: .95; }
-.inosawa-slope { fill: url(#inosawa-snow); stroke: #739baa; stroke-width: 2.5; }
-.inosawa-left-zone { fill: rgba(145, 196, 220, .18); stroke: #5688a0; stroke-width: 2; stroke-dasharray: 9 7; }
-.inosawa-right-zone { fill: rgba(255, 215, 99, .12); stroke: #d3a62e; stroke-width: 2; stroke-dasharray: 9 7; }
-.inosawa-course-edge { fill: none; stroke: #7598a7; stroke-width: 2.2; stroke-dasharray: 7 7; }
-.inosawa-rope-tow > line { stroke: #d94842; stroke-width: 4; }
-.inosawa-rope-tow line:not(:first-child), .inosawa-rope-tow path { fill: none; stroke: #374d58; stroke-width: 2; stroke-linecap: round; }
-.inosawa-rope-tow circle { fill: #e96b3d; stroke: #374d58; stroke-width: 2; }
-.inosawa-zone-label rect, .inosawa-rope-label rect, .inosawa-title rect { fill: rgba(255, 255, 255, .95); stroke: #354d59; stroke-width: 2; }
-.inosawa-zone-label text { fill: #244d62; font-size: 13px; font-weight: 900; }
-.inosawa-zone-label .zone-slope { fill: #6b8795; font-size: 11px; font-weight: 800; }
-.inosawa-rope-label text { fill: #d23b36; font-size: 11px; font-weight: 900; letter-spacing: .1em; }
-.inosawa-lodge path, .inosawa-lodge rect { fill: #a9693d; stroke: #354d59; stroke-width: 3; stroke-linejoin: round; }
-.inosawa-lodge text, .inosawa-city text { fill: #405e6b; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
-.inosawa-city rect { fill: #9eb2bb; stroke: #526e7c; stroke-width: 1.5; }
-.inosawa-title text { fill: #123653; font-size: 18px; font-weight: 900; }
-.inosawa-title .inosawa-stats { fill: #64808f; font-size: 12px; font-weight: 800; }
 
 /* Keep course information boxes consistent across every dedicated resort map. */
 .real-map-legend text:not(.legend-title):not(.legend-number),

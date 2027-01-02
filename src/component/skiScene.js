@@ -9,10 +9,9 @@ import { clearOf, spaceOut } from "./skiPosts";
 import { addSkiers } from "./skiers";
 import { addRiders, LONGEST } from "./skiRiders";
 import { crowd, liveHill } from "./skiLive";
-import { builtUp, townHouses } from "./skiTown";
 import { snowGrain } from "./snowGrain";
 import { LIMITS, mapGestures } from "./mapGestures";
-import { floodlights, lookout, peakBell, nets } from "./skiExtras";
+import { floodlights, lookout, peakBell } from "./skiExtras";
 import { flatShapes, snowBelt, surfaceOf } from "./skiGround";
 import { house } from "./skiHouse";
 import { farMountains, HAZE, sample, skyDome, woodsPicture } from "./skiCountry";
@@ -144,8 +143,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   scene.add(sky);
   scene.add(sun);
 
-  // Trees everywhere the ground is not cleared or built on.
-  const built = builtUp(data.town ?? []);
+  // Trees everywhere the ground is not cleared.
   const next = random(20261225);
   const trees = [];
   const SPACING = view.spacing;
@@ -159,7 +157,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
       // The woods' edge wanders in and out, not along the ruled line of the cut.
       const wx = tx + Math.sin(tz / 23) * 6 + Math.sin(tz / 61) * 7;
       const wz = tz + Math.cos(tx / 19) * 6 + Math.cos(tx / 53) * 7;
-      if (built(tx, tz) || (masked(tx, tz) && masked(wx, wz))) continue;
+      if (masked(tx, tz) && masked(wx, wz)) continue;
       if ([[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4]].filter(([dx, dz]) => masked(wx + dx, wz + dz)).length > 1) continue;
       if (data.runs.some((run) => run.points.some(([px, pz]) => Math.hypot(tx - px, tz - pz) < 9))) continue;
       trees.push({ x: tx, z: tz, size, kind: fir ? "fir" : "broadleaf" });
@@ -176,7 +174,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
       const tx = x + (next() - 0.5) * WIDE;
       const tz = z + (next() - 0.5) * WIDE;
       if (tx > SPACING && tx < width - SPACING && tz > SPACING && tz < depth - SPACING) continue;
-      if (built(tx, tz) || Math.sin(tx / 210) + Math.cos(tz / 170) + next() * 1.6 < -0.5) continue;
+      if (Math.sin(tx / 210) + Math.cos(tz / 170) + next() * 1.6 < -0.5) continue;
       const fir = Math.sin(tx / 130) + Math.cos(tz / 95) + next() * 1.4 > 1.35;
       trees.push({ x: tx, z: tz, size: 18 + next() * 11, kind: fir ? "fir" : "broadleaf", outer: true });
     }
@@ -277,7 +275,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // The hill's picture covers only the hill's part of the sheet.
   snow.map.repeat.set(country.width / width, country.depth / depth);
   snow.map.offset.set(country.x / width, 1 - (country.z + country.depth) / depth);
-  const woods = painted(woodsPicture(country, { width, depth, built, floor: FLOOR, next: random(11), size: Math.min(2048, renderer.capabilities.maxTextureSize) }));
+  const woods = painted(woodsPicture(country, { width, depth, floor: FLOOR, next: random(11), size: Math.min(2048, renderer.capabilities.maxTextureSize) }));
   scene.add(new THREE.Mesh(terrain, [snow, woods]));
   scene.add(farMountains(data.far, country, { width, depth, base, rise: RISE, next: random(3) }));
 
@@ -322,8 +320,6 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     scene.add(treePatch(list, frost));
   }
 
-  townHouses(scene, data.town ?? [], { width, depth, ground });
-  nets(scene, data.nets ?? [], { place });
   floodlights(scene, data.lamps ?? [], { place, runs: data.runs.map((run) => run.points), heading: view.heading });
   for (const [x, z] of data.bells ?? []) scene.add(peakBell(place(x, z)));
   for (const [x, z] of data.towers ?? []) scene.add(lookout(place(x, z)));

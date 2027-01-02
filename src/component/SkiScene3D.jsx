@@ -7,7 +7,6 @@ import { formatTime } from "./formatTime";
 // The colours of each resort's own map.
 const LEGENDS = {
   usujiri: [["blue", "ゲレンデ（官網沒分難度）"]],
-  inosawa: [["blue", "ゲレンデ（官網沒分難度）"]],
   kurodake: [["easy", "初級"], ["hard", "中級"]],
   ...Object.fromEntries(Object.entries(resorts).map(([key, resort]) => [key, resort.legend])),
   greenpia: [["easy", "初級・初中級"], ["hard", "中上級"], ["expert", "上級"]],
