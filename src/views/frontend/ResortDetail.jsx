@@ -573,7 +573,8 @@ const usujiriRuns = [{ name: "第 1 ゲレンデ" }, { name: "第 2 ゲレンデ
 // 町營中山 has no trail map: its one course.
 const nakayamaRuns = [{ name: "中山ゲレンデ" }];
 // 当麻山 has no trail map: its one slope.
-const tohmaRuns = [{ name: "當麻山ゲレンデ" }];
+// Its length and steepest pitch are from the ski area map the user sent.
+const tohmaRuns = [{ name: "當麻山ゲレンデ", length: 240, maximum: 17 }];
 const usujiriFacts = [
   ["費用", "免費（ロープ塔不收費）"],
   ["開放時段", "拖繩 13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00（其餘時段整理雪道）"],
@@ -590,6 +591,7 @@ const tohmaLiftInfo = {
 const tohmaFacts = [
   ["費用", "免費"],
   ["營業時間", "10:00–16:00"],
+  ["雪道", "1 條，全長 240 m，最大坡度 17°"],
   ["雪季", "12 月下旬至 3 月上旬"],
   ["設施", "休息小屋（免費 Wi-Fi）、AED、雪橇（bobsleigh）專用道，舉辦活動時可能無法使用"],
   ["地址", "北海道上川郡当麻町市街6区"],
