@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2027.01.02 12:25",
+  "updatedAt": "2027.01.02 12:48",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -56,8 +56,8 @@ export const teineLiftStatus = {
       "zone": "Olympia Zone",
       "name": "Shirakaba No. 2 Lift",
       "officialName": "白樺第2リフト",
-      "status": "運行中",
-      "detail": "9:00〜16:00 運行中"
+      "status": "天候調查中",
+      "detail": "9:00〜16:00 天候調査中"
     },
     {
       "id": 8,
