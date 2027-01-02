@@ -168,8 +168,8 @@ export const resortStatus = {
    {
     "officialName": "ドリーム第1クワッド",
     "name": "ドリーム第1クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～19:30",
     "note": ""
    },
@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 19:00"
+  "checkedAt": "2027-01-02 19:30"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1880,7 +1880,7 @@ export const resortStatus = {
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 18:08",
+  "updatedAt": "2027.01.02 19:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 18:30"
+  "checkedAt": "2027-01-02 19:30"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
