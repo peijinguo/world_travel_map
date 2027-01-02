@@ -30,4 +30,6 @@ places = [{"at": centre(lodge["points"]), "name": "中心屋・休息小屋", "u
           {"at": centre(parking[0]), "name": "停車場", "up": 8, "priority": 4}]
 finish(hill, "usujiri", runs, lifts, clearings=[clearing], buildings=[lodge], parking=parking, roads=roads,
        lamps=lamps, places=places, # A hill this small is framed from much closer than the big ones.
-       view={**view(hill, lifts, centre(lodge["points"]), 220), "near": 260, "polar": 50})
+       view={**view(hill, lifts, centre(lodge["points"]), 220), "near": 260, "polar": 50,
+             # The runs face east: lit from there, or the whole hill lies in shade.
+             "sun": [0.8, 0.55, 0.35]})

@@ -24,8 +24,9 @@ const SHADING = 1.9;
 // Snow under the woods, and groomed snow in the open.
 const FLOOR = "#9ba8bd";
 const PISTE = [235, 240, 248];
-// Where the sun stands: west-south-west, not high.
-const SUN = new THREE.Vector3(-0.8, 0.55, 0.35).normalize();
+// Where the sun stands: west-south-west, not high. A hill whose runs face away
+// from there, and would lie in shade, names its own with view.sun.
+const WEST_SUN = new THREE.Vector3(-0.8, 0.55, 0.35).normalize();
 // How far down the picture the view is pushed, to leave room for the sky.
 const SKY = 0.17;
 
@@ -58,6 +59,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
   // hill gets wider spacing, so a phone draws about as much of it.
   const view = { heading: 24, spacing: 13, mesh: 13, ...data.view };
   const coarse = view.spacing / 13;
+  const SUN = view.sun ? new THREE.Vector3(...view.sun).normalize() : WEST_SUN;
   const big = Math.max(1, Math.hypot(width, depth) / 2600);
   // (A big hill has more heights than can be passed as arguments.)
   const base = data.heights.reduce((low, h) => Math.min(low, h), Infinity);
@@ -299,8 +301,8 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     patches[row * PATCHES + column]
       .push({ x: at.x, y: at.y, z: at.z, size: tree.kind === "broadleaf" ? tree.size * 1.12 : tree.size, cell: treeCell(tree.kind, next), tone, outer: tree.outer });
   }
-  // The sun's side is west-south-west: shade falls the other way.
-  const SHADE = new THREE.Vector2(0.87, -0.48).normalize();
+  // Shade falls away from the sun.
+  const SHADE = (view.sun ? new THREE.Vector2(-SUN.x, -SUN.z) : new THREE.Vector2(0.87, -0.48)).normalize();
   const shade = shadowMaterial(pictures);
   const shadows = new THREE.Group();
   scene.add(shadows);
