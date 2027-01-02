@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "village": {
   "resort": "Niseko Village",
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -256,8 +256,8 @@ export const resortStatus = {
    {
     "officialName": "クワッドリフト",
     "name": "四人吊椅",
-    "officialStatus": "減速運行",
-    "status": "減速運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "9:00-15:00"
    },
    {
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 14:45"
+  "checkedAt": "2027-01-02 15:01"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -865,7 +865,7 @@ export const resortStatus = {
     "note": "寺小屋"
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "higashidate": {
   "resort": "志賀高原－東館山／發哺溫泉",
@@ -951,8 +951,8 @@ export const resortStatus = {
    },
    {
     "officialName": "東館山・寺小屋連絡コース",
-    "status": "關閉",
-    "officialStatus": "關閉",
+    "status": "部分開放",
+    "officialStatus": "部分開放",
     "level": "初級",
     "note": "東館山"
    },
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 14:45"
+  "checkedAt": "2027-01-02 15:01"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1514,8 +1514,8 @@ export const resortStatus = {
    {
     "officialName": "八方尾根ゴンドラリフト「アダム」",
     "name": "八方尾根ゴンドラリフト「アダム」",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "パノラマペア",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 14:00"
+  "checkedAt": "2027-01-02 15:01"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1960,7 +1960,7 @@ export const resortStatus = {
     "status": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 14:01"
+  "checkedAt": "2027-01-02 15:01"
  },
  "fus": {
   "resort": "Fu's Snow Area",
@@ -2035,7 +2035,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 14:01"
+  "checkedAt": "2027-01-02 15:01"
  },
  "hakkoda": {
   "resort": "八甲田滑雪場",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 14:01"
+  "checkedAt": "2027-01-02 15:01"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2122,7 +2122,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 14:01"
+  "checkedAt": "2027-01-02 15:01"
  },
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
@@ -2153,6 +2153,6 @@ export const resortStatus = {
     "status": "請洽官方"
    }
   ],
-  "checkedAt": "2027-01-02 14:01"
+  "checkedAt": "2027-01-02 15:01"
  }
 };
