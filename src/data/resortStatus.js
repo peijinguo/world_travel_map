@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 09:45"
+  "checkedAt": "2027-01-02 10:45"
  },
  "village": {
   "resort": "Niseko Village",
@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 09:45"
+  "checkedAt": "2027-01-02 10:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -263,8 +263,8 @@ export const resortStatus = {
    {
     "officialName": "第1ペアリフト",
     "name": "第 1 雙人吊椅",
-    "officialStatus": "減速運行",
-    "status": "減速運行",
+    "officialStatus": "暫停運行",
+    "status": "暫停運行",
     "hours": "8:30-15:30"
    },
    {
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 10:45"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 09:45"
+  "checkedAt": "2027-01-02 10:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1538,14 +1538,14 @@ export const resortStatus = {
    {
     "officialName": "黒菱第2クワッド",
     "name": "黒菱第2クワッド",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "黒菱第3ペア",
     "name": "黒菱第3ペア",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "スカイライン第2ペア",
@@ -1568,8 +1568,8 @@ export const resortStatus = {
    {
     "officialName": "兎平ペア",
     "name": "兎平ペア",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "国際第1ペア",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 10:00"
+  "checkedAt": "2027-01-02 10:45"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 09:45"
+  "checkedAt": "2027-01-02 10:45"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
