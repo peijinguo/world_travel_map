@@ -172,7 +172,7 @@ export const zaoLiftStatuses = [
     "number": 38,
     "name": "大森クワトロ",
     "officialStatus": "運行中",
-    "openTime": "09:15",
+    "openTime": "09:00",
     "closeTime": "16:00"
   },
   {

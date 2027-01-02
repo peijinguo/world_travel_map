@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-pippu-status.mjs 自動產生，請勿手動修改。
 export const pippuStatus = {
   "sourceUrl": "https://pippu.ski/",
-  "updatedAt": "2027.01.02 7:30",
+  "updatedAt": "2027.01.02 9:00",
   "lifts": [
     {
       "id": "A",
@@ -9,7 +9,7 @@ export const pippuStatus = {
       "name": "第 2 吊椅 A",
       "officialStatus": "運行中",
       "status": "運行中",
-      "note": "12/23営業開始"
+      "note": "9：30運行開始"
     },
     {
       "id": "B",

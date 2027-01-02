@@ -3,13 +3,13 @@ export const resortStatus = {
  "hirafu": {
   "resort": "Niseko Tokyu Grand HIRAFU",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.02 08:41",
+  "updatedAt": "2027.01.02 09:30",
   "lifts": [
    {
     "officialName": "エースゴンドラ(10人乗り)",
     "name": "エースゴンドラ(10人乗り)",
-    "officialStatus": "減速運行",
-    "status": "減速運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "8:30～19:00",
     "note": ""
    },
@@ -72,13 +72,13 @@ export const resortStatus = {
    {
     "officialName": "スインギングモンキー",
     "name": "スインギングモンキー",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "8:40～15:15",
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:30"
  },
  "village": {
   "resort": "Niseko Village",
@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1388,8 +1388,8 @@ export const resortStatus = {
    {
     "officialName": "蓮池トリプル",
     "name": "蓮池トリプル",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:20",
     "note": "蓮池"
    },
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 09:00"
+  "checkedAt": "2027-01-02 09:30"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1875,7 +1875,7 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:30"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
@@ -1940,12 +1940,12 @@ export const resortStatus = {
    {
     "officialName": "大雪山旭岳ロープウェイ",
     "name": "旭岳空中纜車",
-    "officialStatus": "停止運行",
-    "status": "停止運行",
-    "note": "官網：現在、気象状況により運行を停止しております。"
+    "officialStatus": "運行中",
+    "status": "運行中",
+    "note": "官網：運行中 ※天候により、運行が止まる可能性があります。弊社ウェブサイトで最新の情報をご確認ください。"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:31"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
