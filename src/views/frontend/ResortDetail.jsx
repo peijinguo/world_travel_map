@@ -572,6 +572,8 @@ const usujiriTows = [
 const usujiriRuns = [{ name: "第 1 ゲレンデ" }, { name: "第 2 ゲレンデ" }];
 // 町營中山 has no trail map: its one course.
 const nakayamaRuns = [{ name: "中山ゲレンデ" }];
+// 当麻山 has no trail map: its one slope.
+const tohmaRuns = [{ name: "當麻山ゲレンデ" }];
 const usujiriFacts = [
   ["費用", "免費（ロープ塔不收費）"],
   ["開放時段", "拖繩 13:00–16:00、夜滑 18:00–21:00；週日與假日另有 9:00–12:00（其餘時段整理雪道）"],
@@ -2557,6 +2559,17 @@ function ResortDetail() {
                   officialLabel="手繪示意圖"
                   sketch
                   officialNote={<p className="zao-sarukura-course-note">官方沒有雪道圖：這張是本站手繪的示意圖。3D 圖依國土地理院空拍圖、OpenStreetMap 拖繩路線與雪場影片描繪。</p>}
+                >
+                  <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
+                </Trail3DMap>
+              ) : isTohma ? (
+                <Trail3DMap
+                  resort="tohma"
+                  name={resort}
+                  courses={tohmaRuns}
+                  officialLabel="手繪示意圖"
+                  sketch
+                  officialNote={<p className="zao-sarukura-course-note">官方沒有雪道圖：這張是本站手繪的示意圖。3D 圖依國土地理院空拍圖、OpenStreetMap 拖繩路線、町公所照片與雪場影片描繪。</p>}
                 >
                   <div className="trail-sketch"><CartoonTrailMap resort={resort} /></div>
                 </Trail3DMap>
