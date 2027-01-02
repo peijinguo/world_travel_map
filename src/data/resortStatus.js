@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1764,7 +1764,7 @@ export const resortStatus = {
     "status": "待機調査中"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "iwatake": {
   "resort": "白馬岩岳 Snow Field",
@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：運行中 ※天候により、運行が止まる可能性があります。弊社ウェブサイトで最新の情報をご確認ください。"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 13:30"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
