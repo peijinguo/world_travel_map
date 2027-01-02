@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1875,12 +1875,12 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 10:08",
+  "updatedAt": "2027.01.02 11:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：運行中 ※天候により、運行が止まる可能性があります。弊社ウェブサイトで最新の情報をご確認ください。"
    }
   ],
-  "checkedAt": "2027-01-02 10:30"
+  "checkedAt": "2027-01-02 11:30"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
@@ -1965,7 +1965,7 @@ export const resortStatus = {
  "fus": {
   "resort": "Fu's Snow Area",
   "sourceUrl": "https://www.fujino-yagai-sports.jp/",
-  "updatedAt": "2027.01.02 07:30",
+  "updatedAt": "2027.01.02 11:00",
   "note": "官網目前標示：営業中09:00～16:00",
   "lifts": [
    {
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 11:01"
+  "checkedAt": "2027-01-02 11:31"
  },
  "santa": {
   "resort": "Santa Present Park",
