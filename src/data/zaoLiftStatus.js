@@ -136,7 +136,7 @@ export const zaoLiftStatuses = [
   {
     "number": 31,
     "name": "中森第１トリプル",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:45",
     "closeTime": "16:15"
   },
@@ -227,7 +227,7 @@ export const zaoMapLayers = [
   "lift/lg_4073_01.gif",
   "lift/lg_4074_01.gif",
   "lift/lg_4075_01.gif",
-  "lift/lg_4076_03.gif",
+  "lift/lg_4076_01.gif",
   "lift/lg_4077_01.gif",
   "lift/lg_4078_01.gif",
   "lift/lg_4079_03.gif",
