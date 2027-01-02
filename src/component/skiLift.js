@@ -76,6 +76,7 @@ const CABINS = {
   furano: { body: "#e4e8ea", frame: "#b4bcc3", glass: "#9fd0e8", number: "24", ink: "#2b9fdd" },
   kamui: { body: "#f2c318", frame: "#d9ab0c", glass: "#a9c4d4", number: "43", ink: "#1b212b" },
   teine: { body: "#2272bd", frame: "#1a5c9c", glass: "#8fb0d0" },
+  hakkoda: { body: "#b7bfc5", frame: "#e3e8ec", glass: "#86aab4", stripe: "#d4202e", number: "八甲田山", ink: "#b81426" },
 };
 
 // A skin over rounded rectangles stacked from the bottom up, closed at both
@@ -168,14 +169,57 @@ const tramShape = () => {
   };
 };
 
+// 八甲田's ropeway, from the official site's photo: a wide silver car for 101,
+// glazed all round above a red sweep along each side, its name on sides and
+// ends, under a tall lattice hanger and a long row of wheels.
+const hakkodaShape = () => {
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const strut = (a, b, thick) => {
+    const from = new THREE.Vector3(...a);
+    const way = new THREE.Vector3(...b).sub(from);
+    const geometry = new THREE.BoxGeometry(thick, thick, way.length());
+    geometry.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), way.clone().normalize()));
+    return geometry.translate(...way.multiplyScalar(0.5).add(from).toArray());
+  };
+  const sides = [-1, 1];
+  // The red sweep: full height for most of the side, cut away on a slant.
+  const sweep = (x) => {
+    const shape = new THREE.Shape([[-4.1, -0.62], [1.2, -0.62], [3, 0.62], [-4.1, 0.62]].map(([z, y]) => new THREE.Vector2(z, y)));
+    return new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: false }).rotateY(-Math.PI / 2)
+      .translate(x * 2.76 + 0.04, -9.85, 0).toNonIndexed();
+  };
+  const label = (turn, out, z) => new THREE.PlaneGeometry(3, 0.85).translate(z, -9.85, out).rotateY(turn);
+  return {
+    shell: [loft([[-11.4, 2, 3.6], [-10.9, 2.6, 4.3], [-9.15, 2.72, 4.5]])],
+    pane: [loft([[-9.15, 2.65, 4.42], [-6.95, 2.5, 4.25]])],
+    rim: [
+      loft([[-9.2, 2.76, 4.54], [-9.02, 2.76, 4.54]]), // the sill
+      loft([[-7, 2.62, 4.38], [-6.65, 2.55, 4.3], [-6.4, 1.8, 3.3]]), // the roof
+      ...sides.flatMap((x) => [-3.2, -1.1, 1.1, 3.2].map((z) => strut([x * 2.7, -9.1, z], [x * 2.56, -6.9, z], 0.16))),
+      ...sides.flatMap((z) => [-1.5, 0, 1.5].map((x) => strut([x, -9.1, z * 4.48], [x * 0.94, -6.9, z * 4.3], 0.16))),
+    ],
+    stripe: [...sides.map(sweep), loft([[-10.88, 2.64, 4.34], [-10.7, 2.69, 4.4]]).toNonIndexed()],
+    arm: [
+      ...sides.flatMap((z) => [strut([0, -6.45, z * 1.7], [0, -0.5, z * 0.55], 0.36)]),
+      ...[-5.2, -3.6, -2].map((y, i) => box(0.3, 0.22, 2.9 - i * 0.55, 0, y, 0)),
+      strut([0, -5.2, -1.5], [0, -3.6, 1.15], 0.18), strut([0, -3.6, -1.2], [0, -2, 0.85], 0.18),
+      box(0.7, 0.55, 5.4, 0, -0.35, 0), // the carriage, and its wheels
+      ...[-2.4, -1.6, -0.8, 0.8, 1.6, 2.4].map((z) => new THREE.CylinderGeometry(0.34, 0.34, 0.6, 10).rotateZ(Math.PI / 2).translate(0, 0.05, z)),
+    ],
+    // On the sides the plane's local x runs along the car; on the ends, across.
+    number: [label(0, 4.56, 0), label(Math.PI, 4.56, 0)],
+    white: [label(Math.PI / 2, 2.86, 0.9), label(-Math.PI / 2, 2.86, -0.9)], // on the red
+  };
+};
+
 const numberPaint = ({ number, ink }) => {
-  const canvas = Object.assign(document.createElement("canvas"), { width: 128, height: 72 });
+  const canvas = Object.assign(document.createElement("canvas"), { width: Math.max(128, number.length * 66), height: 72 });
   const pen = canvas.getContext("2d");
   pen.font = "bold 64px sans-serif";
   pen.textAlign = "center";
   pen.textBaseline = "middle";
   pen.fillStyle = ink;
-  pen.fillText(number, 64, 39);
+  pen.fillText(number, canvas.width / 2, 39);
   const map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace;
   return map;
@@ -201,11 +245,14 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
     const way = vertices[i + 1].clone().sub(vertices[i]).normalize();
     return { at, side: new THREE.Vector2(-way.y, way.x), turn: Math.atan2(way.x, way.y) };
   };
-  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], shell: [], rim: [], pane: [], arm: [], number: [], tram: [], red: [], blue: [], green: [], stripe: [], other: [] };
+  const parts = { steel: [], frame: [], seat: [], pad: [], hood: [], shell: [], rim: [], pane: [], arm: [], number: [], white: [], tram: [], red: [], blue: [], green: [], stripe: [], other: [] };
   const cabin = CABINS[livery] ?? CABINS.nanae;
   const put = (list, geometry, position, turn) => list.push(geometry.rotateY(turn).translate(position.x, position.y, position.z));
 
-  const spans = Math.ceil(total / 75);
+  // 八甲田's big cars travel far above the trees, on fewer and taller towers.
+  const high = livery === "hakkoda" ? 20 : 0;
+  const cableUp = CABLE_UP + high;
+  const spans = Math.ceil(total / (high ? 190 : 75));
   const towers = Array.from({ length: spans + 1 }, (_, i) => along((total * i) / spans));
   towers.forEach(({ at, turn }, i) => {
     const foot = place(at.x, at.y);
@@ -218,21 +265,21 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
       put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, low, 0), foot, turn);
       return;
     }
-    put(parts.steel, new THREE.CylinderGeometry(0.55, 0.85, 17, 10).translate(0, 6.5, 0), foot, turn);
+    put(parts.steel, new THREE.CylinderGeometry(0.55, high ? 1.4 : 0.85, 17 + high, 10).translate(0, 6.5 + high / 2, 0), foot, turn);
     put(parts.pad, new THREE.CylinderGeometry(1.25, 1.25, 3.6, 12).translate(0, 1.6, 0), foot, turn);
-    put(parts.steel, new THREE.BoxGeometry(GAUGE * 2 + 1.6, 0.8, 0.9).translate(0, 15.6, 0), foot, turn);
+    put(parts.steel, new THREE.BoxGeometry(GAUGE * 2 + 1.6, 0.8, 0.9).translate(0, 15.6 + high, 0), foot, turn);
     // Sheave wheels the cables run under.
     for (const side of [-GAUGE, GAUGE]) {
-      put(parts.frame, new THREE.BoxGeometry(0.35, 0.45, 3).translate(side, 15.1, 0), foot, turn);
+      put(parts.frame, new THREE.BoxGeometry(0.35, 0.45, 3).translate(side, 15.1 + high, 0), foot, turn);
       for (const z of [-1, 0, 1]) {
-        put(parts.frame, new THREE.CylinderGeometry(0.42, 0.42, 0.45, 10).rotateZ(Math.PI / 2).translate(side, 14.8, z), foot, turn);
+        put(parts.frame, new THREE.CylinderGeometry(0.42, 0.42, 0.45, 10).rotateZ(Math.PI / 2).translate(side, 14.8 + high, z), foot, turn);
       }
     }
     // The bullwheel that turns the cable round at each end.
-    if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, CABLE_UP, 0), foot, turn);
+    if (end) put(parts.frame, new THREE.TorusGeometry(GAUGE, 0.3, 6, 28).rotateX(Math.PI / 2).translate(0, cableUp, 0), foot, turn);
   });
 
-  const shape = kind === "cable" ? {} : kind === "tram" ? tramShape() : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
+  const shape = kind === "cable" ? {} : kind === "tram" ? (livery === "hakkoda" ? hakkodaShape() : tramShape()) : kind === "gondola" ? cabinShape(cabin) : kind === "quad" ? quadShape() : kind === "four" ? quadShape(false) : chairShape();
   const chair = Object.entries(shape).map(([part, list]) => [part, mergeGeometries(list)]);
   const gap = kind === "gondola" ? 62 : kind === "quad" ? 42 : kind === "four" ? 38 : 30;
   // Metres a second: a touch quicker than life, to be seen from across the hill.
@@ -248,7 +295,7 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
   }
   for (const offset of [-GAUGE, GAUGE]) {
     const cable = towers.map(({ at, side }, i) => place(at.x, at.y).add(new THREE.Vector3(side.x * offset,
-      ((i === 0 || i === spans) && STATION[kind]) || CABLE_UP, side.y * offset)));
+      ((i === 0 || i === spans) && STATION[kind]) || cableUp, side.y * offset)));
     if (level) {
       for (const [p, k] of [[LEVEL, 1], [total - LEVEL, cable.length]]) {
         const { at, side } = along(p);
@@ -290,10 +337,10 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
       for (const [part, geometry] of chair) put(parts[part === "rim" && cabin.other && i % 2 ? "other" : part], geometry.clone(), hook, turn);
     }
   }
-  const paints = [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"], ["stripe", cabin.stripe], ["other", cabin.other], ["tram", "#1c222b"], ["red", "#c8362f"], ["blue", "#2a62c4"], ["green", "#2f9a62"]];
+  const paints = [["steel", "#5b6777"], ["frame", "#262d38"], ["seat", "#3b4556"], ["pad", "#f2bd1d"], ["hood", "#d9772b"], ["shell", cabin.body], ["rim", cabin.frame], ["pane", cabin.glass], ["arm", "#8f9aa6"], ["number", "#ffffff"], ["white", "#ffffff"], ["stripe", cabin.stripe], ["other", cabin.other], ["tram", "#1c222b"], ["red", "#c8362f"], ["blue", "#2a62c4"], ["green", "#2f9a62"]];
   const paint = (name) => {
     const material = solid(paints.find(([part]) => part === name)[1]);
-    if (name === "number") Object.assign(material, { color: new THREE.Color("#ffffff"), map: numberPaint(cabin), alphaTest: 0.5 });
+    if (name === "number" || name === "white") Object.assign(material, { color: new THREE.Color("#ffffff"), map: numberPaint(name === "white" ? { ...cabin, ink: "#ffffff" } : cabin), alphaTest: 0.5 });
     // Light and a little clear, so the far side shows through.
     if (name === "pane") Object.assign(material, { transparent: true, opacity: moving ? 0.45 : 0.72 });
     if (name === "hood") Object.assign(material, { transparent: true, opacity: 0.8, side: THREE.DoubleSide });
@@ -472,10 +519,15 @@ export function buildLift(scene, points, { place, line, kind = "pair", cabin: li
         onCar?.(i, car.matrix, door, doorSide);
       }
     } else {
-      // The big ropeway's two cars shuttle, passing each other half way.
+      // The big ropeway's two cars shuttle: both leave their stations together,
+      // pass half way, and wait at the other end before starting back.
+      const ride = total / 12;
+      const wait = 8;
+      const u = (seconds + wait + ride * 0.3) % (2 * (ride + wait));
+      const climb = u < wait ? 0 : u < wait + ride ? ease((u - wait) / ride)
+        : u < 2 * wait + ride ? 1 : 1 - ease((u - 2 * wait - ride) / ride);
       for (const { offset, back, hung } of riders) {
-        const climb = 0.5 - 0.47 * Math.cos((seconds * 10) / total);
-        const d = total * (offset > 0 ? climb : 1 - climb);
+        const d = total * (0.015 + 0.97 * (offset > 0 ? climb : 1 - climb));
         car.position.copy(hung(d));
         car.rotation.y = along(d).turn + back;
         car.updateMatrix();
