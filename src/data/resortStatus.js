@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -1079,8 +1079,8 @@ export const resortStatus = {
    {
     "officialName": "渋峠第１ロマンス",
     "name": "渋峠第１ロマンス",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "09:00～15:15",
     "note": "渋峠"
    }
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 10:00"
+  "checkedAt": "2027-01-02 10:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1836,8 +1836,8 @@ export const resortStatus = {
   "courses": [
    {
     "officialName": "Iwatake Back Bowl",
-    "status": "部分開放",
-    "officialStatus": "部分開放"
+    "status": "關閉",
+    "officialStatus": "關閉"
    },
    {
     "officialName": "サウス / Five Side",
@@ -1875,12 +1875,12 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 10:30"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 09:08",
+  "updatedAt": "2027.01.02 10:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 10:16"
+  "checkedAt": "2027-01-02 10:30"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：運行中 ※天候により、運行が止まる可能性があります。弊社ウェブサイトで最新の情報をご確認ください。"
    }
   ],
-  "checkedAt": "2027-01-02 09:31"
+  "checkedAt": "2027-01-02 10:30"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
