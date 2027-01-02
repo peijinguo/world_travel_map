@@ -38,14 +38,14 @@ export const zaoLiftStatuses = [
   {
     "number": 6,
     "name": "温泉第２クワット",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 7,
     "name": "温泉第３パラレルＡＢ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -66,7 +66,7 @@ export const zaoLiftStatuses = [
   {
     "number": 14,
     "name": "中央第１ペアＡＢ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:40",
     "closeTime": "16:00"
   },
@@ -94,42 +94,42 @@ export const zaoLiftStatuses = [
   {
     "number": 22,
     "name": "ユートピア第２ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 23,
     "name": "横倉ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 27,
     "name": "アストリア第２ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 28,
     "name": "アストリア第３ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 29,
     "name": "サンライズペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "08:30",
     "closeTime": "16:00"
   },
   {
     "number": 30,
     "name": "中森第２ペア",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
@@ -171,14 +171,14 @@ export const zaoLiftStatuses = [
   {
     "number": 38,
     "name": "大森クワトロ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   },
   {
     "number": 39,
     "name": "黒姫第１クワトロ",
-    "officialStatus": "運行中",
+    "officialStatus": "本日営業終了",
     "openTime": "09:00",
     "closeTime": "16:00"
   }
@@ -212,27 +212,27 @@ export const zaoMapLayers = [
   "lift/lg_4056_03.gif",
   "lift/lg_4057_03.gif",
   "lift/lg_4058_03.gif",
-  "lift/lg_4059_03.gif",
-  "lift/lg_4060_03.gif",
+  "lift/lg_4059_01.gif",
+  "lift/lg_4060_01.gif",
   "lift/lg_4061_01.gif",
   "lift/lg_4062_01.gif",
   "lift/lg_4063_01.gif",
-  "lift/lg_4064_03.gif",
+  "lift/lg_4064_01.gif",
   "lift/lg_4065_01.gif",
   "lift/lg_4066_01.gif",
   "lift/lg_4067_01.gif",
-  "lift/lg_4068_03.gif",
-  "lift/lg_4069_03.gif",
-  "lift/lg_4072_03.gif",
-  "lift/lg_4073_03.gif",
-  "lift/lg_4074_03.gif",
-  "lift/lg_4075_03.gif",
+  "lift/lg_4068_01.gif",
+  "lift/lg_4069_01.gif",
+  "lift/lg_4072_01.gif",
+  "lift/lg_4073_01.gif",
+  "lift/lg_4074_01.gif",
+  "lift/lg_4075_01.gif",
   "lift/lg_4076_03.gif",
   "lift/lg_4077_01.gif",
   "lift/lg_4078_01.gif",
   "lift/lg_4079_03.gif",
-  "lift/lg_4080_03.gif",
-  "lift/lg_4081_03.gif",
+  "lift/lg_4080_01.gif",
+  "lift/lg_4081_01.gif",
   "map_info01.png"
 ];
 
