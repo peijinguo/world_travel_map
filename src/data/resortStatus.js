@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 11:45"
+  "checkedAt": "2027-01-02 12:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 11:45"
+  "checkedAt": "2027-01-02 12:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1965,7 +1965,7 @@ export const resortStatus = {
  "fus": {
   "resort": "Fu's Snow Area",
   "sourceUrl": "https://www.fujino-yagai-sports.jp/",
-  "updatedAt": "2027.01.02 11:00",
+  "updatedAt": "2027.01.02 12:00",
   "note": "官網目前標示：営業中09:00～16:00",
   "lifts": [
    {
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 12:31"
+  "checkedAt": "2027-01-02 12:45"
  },
  "santa": {
   "resort": "Santa Present Park",
