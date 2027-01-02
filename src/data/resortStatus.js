@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：本日の運行は終了しました。"
    }
   ],
-  "checkedAt": "2027-01-02 19:45"
+  "checkedAt": "2027-01-02 20:45"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
