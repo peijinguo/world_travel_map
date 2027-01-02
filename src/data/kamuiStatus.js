@@ -1,14 +1,14 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2027.01.02 13:15",
+  "updatedAt": "2027.01.02 14:05",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
       "name": "Kamui 纜車 Gondola",
-      "hours": "11:30～15:00",
-      "officialStatus": "一時見合わせ",
-      "status": "暫停運行",
+      "hours": "",
+      "officialStatus": "運休",
+      "status": "停止運行",
       "note": "3名乗車にて運行中"
     },
     {
@@ -834,8 +834,7 @@ export const kamuiStatus = {
           "d": "M896.34 80.8L779.51 720.86",
           "fill": "none",
           "stroke": "#FFFFFF",
-          "stroke-width": "15",
-          "stroke-dasharray": "18 7"
+          "stroke-width": "11"
         }
       ],
       [
@@ -843,9 +842,8 @@ export const kamuiStatus = {
         {
           "d": "M896.34 80.8L779.51 720.86",
           "fill": "none",
-          "stroke": "#7C5844",
-          "stroke-width": "10",
-          "stroke-dasharray": "18 7"
+          "stroke": "#B1B0B0",
+          "stroke-width": "6"
         }
       ],
       [
