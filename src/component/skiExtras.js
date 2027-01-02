@@ -15,10 +15,29 @@ const glowPicture = () => {
   return new THREE.CanvasTexture(canvas);
 };
 
-// Night-skiing lamps as real hills have them: a tall galvanised pole with an
-// eight-sided top carrying four floodlights, each facing its own way and tipped
-// down at the snow. Everything of one colour is merged.
-export function floodlights(scene, spots, { place }) {
+// Night-skiing lamps as real hills have them: a tall galvanised pole with a
+// crossbar carrying four floodlights in a row, turned across to the nearest run
+// and down the hill, and tipped down at the snow. Everything of one colour is merged.
+// heading: the compass turn the opening picture looks from, which is downhill.
+const toward = (x, z, runs, heading) => {
+  let best = null;
+  for (const points of runs) {
+    for (let i = 1; i < points.length; i += 1) {
+      const [ax, az] = points[i - 1];
+      const dx = points[i][0] - ax;
+      const dz = points[i][1] - az;
+      const share = THREE.MathUtils.clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+      const way = [ax + dx * share - x, az + dz * share - z];
+      const far = Math.hypot(...way);
+      if (!best || far < best.far) best = { far, way };
+    }
+  }
+  const [wx, wz] = best ? [best.way[0] / (best.far || 1), best.way[1] / (best.far || 1)] : [0, 0];
+  const down = THREE.MathUtils.degToRad(heading);
+  return Math.atan2(wx + 1.6 * Math.sin(down), wz + 1.6 * Math.cos(down));
+};
+
+export function floodlights(scene, spots, { place, runs, heading }) {
   if (!spots.length) return;
   const steel = [];
   const dark = [];
@@ -26,18 +45,18 @@ export function floodlights(scene, spots, { place }) {
   const halos = [];
   for (const [x, z] of spots) {
     const foot = place(x, z);
+    const turn = toward(x, z, runs, heading);
     const put = (list, geometry) => list.push(geometry.toNonIndexed().translate(foot.x, foot.y, foot.z));
-    put(steel, new THREE.CylinderGeometry(0.2, 0.32, 12, 8).translate(0, 6, 0));
+    put(steel, new THREE.CylinderGeometry(0.2, 0.32, 12.5, 8).translate(0, 6.25, 0));
     put(dark, new THREE.BoxGeometry(0.9, 0.5, 0.9).translate(0, 0.2, 0));
-    put(dark, new THREE.CylinderGeometry(1.35, 1.35, 0.22, 8).translate(0, 12, 0));
-    for (let i = 0; i < 4; i += 1) {
-      const turn = (i * Math.PI) / 2 + 0.55;
-      const head = (geometry) => geometry.rotateX(0.5).translate(0, 12.7, 1.5).rotateY(turn);
-      put(dark, head(new THREE.BoxGeometry(1.5, 1.15, 0.6)));
-      put(lit, head(new THREE.PlaneGeometry(1.28, 0.93).translate(0, 0, 0.31)));
-      put(steel, head(new THREE.BoxGeometry(1.6, 0.12, 0.7).translate(0, 0.64, 0.08)));
+    put(steel, new THREE.BoxGeometry(6.4, 0.24, 0.24).translate(0, 12.4, 0).rotateY(turn));
+    for (const side of [-2.6, -0.9, 0.9, 2.6]) {
+      const head = (geometry) => geometry.rotateX(0.5).rotateY(side * 0.1).translate(side, 12.9, 0.3).rotateY(turn);
+      put(dark, head(new THREE.BoxGeometry(1.4, 1.1, 0.6)));
+      put(lit, head(new THREE.PlaneGeometry(1.18, 0.88).translate(0, 0, 0.31)));
+      put(steel, head(new THREE.BoxGeometry(1.5, 0.12, 0.7).translate(0, 0.61, 0.08)));
     }
-    halos.push(foot.x, foot.y + 12.8, foot.z);
+    halos.push(foot.x, foot.y + 13, foot.z);
   }
   const parts = [[steel, new THREE.MeshLambertMaterial({ color: "#8f9bab" })],
     [dark, new THREE.MeshLambertMaterial({ color: "#39424f" })],

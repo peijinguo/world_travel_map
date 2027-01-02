@@ -320,7 +320,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     scene.add(treePatch(list, frost));
   }
 
-  floodlights(scene, data.lamps ?? [], { place });
+  floodlights(scene, data.lamps ?? [], { place, runs: data.runs.map((run) => run.points), heading: view.heading });
   for (const [x, z] of data.bells ?? []) scene.add(peakBell(place(x, z)));
   for (const [x, z] of data.towers ?? []) scene.add(lookout(place(x, z)));
   for (const building of data.buildings) scene.add(house(building, { ground, width, depth }));
