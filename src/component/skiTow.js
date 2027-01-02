@@ -10,7 +10,8 @@ import { figure, OUTFITS } from "./skiRiders";
 // from the rope down to the snow. At the bottom the low machine under its
 // tarpaulins and a small shed; orange netting along the outside. Riders stay on
 // their skis and are pulled up: a hand on the black tape, the grey hook behind
-// their bottom. A tow that is not running has nobody on it.
+// their bottom. Near the top they let go, ski down beside the tow and come
+// round to take the rope again. A tow that is not running has nobody on it.
 const ROPE_UP = 1.8; // metres above the snow, drawn over size like the people
 const ROPE_GAUGE = 1.3;
 const SIZE = 1; // of a figure
@@ -19,6 +20,9 @@ const ROPE = "#333d4a";
 const BACK = 4.6; // from the middle line out to the returning rope
 const NET = 7; // and to the net, outside it
 const BESIDE = 1.25;
+const GRAB = 3.5; // metres from the bottom wheel to where the rope is taken
+const DROP = 5; // and short of the top one, where it is let go
+const SCHUSS = 7; // metres a second, coming down
 
 // A snowboarder being towed: side on, facing the rope, front foot (uphill, +z)
 // strapped in and leading, head turned up the hill.
@@ -42,7 +46,7 @@ const boarder = (outfit) => () => {
   add(new THREE.BoxGeometry(0.85, 0.3, 1.0), "#14161c", -0.68, 0.33); // front binding
   group.rotation.y = Math.PI / 2;
   return group;
-}; // from the rope to the rider's middle
+};
 
 export function buildRopeTow(scene, points, { place, line, moving, boards = true }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
@@ -152,9 +156,45 @@ export function buildRopeTow(scene, points, { place, line, moving, boards = true
     mesh.setMatrixAt(i, dummy.matrix);
   };
 
-  // People on the way up, well apart, each at one of the handles.
-  const count = Math.max(2, Math.round(total / 75));
-  const each = Math.max(2, Math.round(total / count / 30)); // handles per rider
+  // The way down, for someone who has let go: out to the open side, down in
+  // wide turns and round to face up the hill at the bottom. Points are [metres
+  // out from the middle line, metres up from the bottom].
+  const beside = ROPE_GAUGE + BESIDE;
+  const release = total - DROP;
+  const turns = Math.max(1, Math.round((release - 20) / 22));
+  const way = new THREE.CatmullRomCurve3([
+    [beside, release], [beside + 2.5, release + 2.5], [beside + 7, release + 1], [beside + 9, release - 6],
+    ...Array.from({ length: turns - 1 }, (_, i) => [beside + (i % 2 ? 11 : 5), release - 6 - ((release - 20) * (i + 1)) / turns]),
+    [beside + 8, 13], [beside + 6, 5], [beside + 3, 1], [beside, GRAB],
+  ].map(([out, up]) => new THREE.Vector3(out, 0, up)), false, "centripetal");
+  const down = way.getSpacedPoints(Math.ceil(way.getLength())).map((q) => spot(climbing > 0 ? q.z : total - q.z, climbing * q.x, 0));
+  // When each of those points is reached: easy at both ends, fast in between.
+  const reached = [0];
+  for (let i = 1; i < down.length; i += 1) {
+    const from = Math.min(i, down.length - i) * (way.getLength() / (down.length - 1));
+    reached.push(reached[i - 1] + down[i].distanceTo(down[i - 1]) / Math.min(SCHUSS, SPEED + from * 0.25));
+  }
+
+  // One trip is up and down again. It lasts a whole number of handles, so that
+  // whoever comes round finds the next one just arriving.
+  const handles = Math.max(4, Math.round(total / 30));
+  const gap = total / handles / SPEED; // seconds from one handle to the next
+  const riding = (release - GRAB) / SPEED;
+  const beats = Math.ceil((riding + reached.at(-1)) / gap);
+  const trip = beats * gap;
+  const pace = reached.at(-1) / (trip - riding);
+  const count = THREE.MathUtils.clamp(Math.round((trip * SPEED) / 75), 2, beats);
+  // Where someone coming down is, `seconds` after letting go.
+  const skiing = (seconds) => {
+    const t = seconds * pace;
+    let i = 1;
+    while (i < down.length - 1 && reached[i] < t) i += 1;
+    const from = down[i - 1];
+    const to = down[i];
+    const at = from.clone().lerp(to, THREE.MathUtils.clamp((t - reached[i - 1]) / (reached[i] - reached[i - 1]), 0, 1));
+    const heading = new THREE.Vector2(to.x - from.x, to.z - from.z);
+    return { at, heading, lean: -Math.atan2(to.y - from.y, heading.length()) };
+  };
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   const crowd = (build) => (!moving ? [] : OUTFITS.map((outfit) => instances(bake(build(outfit)).solid, material, Math.ceil(count / OUTFITS.length))));
   // Skiers and, where the hill lets them on this tow, every other one a snowboarder.
@@ -181,44 +221,54 @@ export function buildRopeTow(scene, points, { place, line, moving, boards = true
   ]), solid("#ffcf1f"), count) : null;
   // Handles every so often: a pale hook hanging to the snow, black tape beside
   // it. They travel with the rope, up one side and back down the other.
-  const handles = count * each;
   const hook = instances(mergeGeometries([
     new THREE.BoxGeometry(1.3, 0.34, 0.34).translate(0, ROPE_UP, 0),
     new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3),
   ]), solid("#7d8695"), handles);
   const tape = instances(new THREE.BoxGeometry(0.45, 0.45, 1.4).translate(0, ROPE_UP, 1.4), solid("#2b3440"), handles * 2);
   const tick = (seconds) => {
+    const taken = new Set();
+    for (let i = 0; moving && i < count; i += 1) {
+      // How far into their trip this rider is; it starts at the grab.
+      const own = (((seconds - Math.round((i * beats) / count) * gap) % trip) + trip) % trip;
+      const towed = own < riding;
+      let rider;
+      let heading;
+      let lean = -0.1;
+      if (towed) {
+        const up = GRAB + own * SPEED;
+        const d = climbing > 0 ? up : total - up;
+        heading = uphill(d);
+        // The rider stands beside the rope, outside the tow.
+        rider = spot(d, climbing * beside, 0);
+        const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
+        for (const mesh of [seat, held, hand]) set(mesh, i, rope, heading);
+        // The handle they hold: the one at their place on the rope just now.
+        taken.add(Math.round(wrap(up - seconds * SPEED) / (total / handles)) % handles);
+      } else {
+        ({ at: rider, heading, lean } = skiing(own - riding));
+        for (const mesh of [seat, held, hand]) set(mesh, i, rider, heading, 0);
+      }
+      const slot = Math.floor(i / OUTFITS.length);
+      // Each rider has a place in both sets; the one they are not is left empty.
+      set(people[i % OUTFITS.length], slot, rider, heading, onBoard(i) ? 0 : SIZE, lean);
+      if (boards) set(surfers[i % OUTFITS.length], slot, rider, heading, onBoard(i) ? SIZE : 0, lean);
+    }
     for (let i = 0; i < handles; i += 1) {
       lanes.forEach((lane, j) => {
         const along = wrap((total * i) / handles + (j ? -1 : 1) * seconds * SPEED);
         const d = climbing > 0 ? along : total - along;
         const at = spot(d, lane, 0);
         // A handle someone is holding is drawn with them instead.
-        const taken = moving && j === 0 && i % each === 0;
-        set(tape, i * 2 + j, at, uphill(d), taken ? 0 : 1);
+        const size = j === 0 && taken.has(i) ? 0 : 1;
+        set(tape, i * 2 + j, at, uphill(d), size);
         // Coming back down, only the black tape shows on the rope.
-        if (j === 0) set(hook, i, at, uphill(d), taken ? 0 : 1);
+        if (j === 0) set(hook, i, at, uphill(d), size);
       });
-    }
-    for (let i = 0; i < count; i += 1) {
-      const start = (total * i) / count;
-      // Where the rider is, counted from the bottom wheel.
-      const up = wrap(start + seconds * SPEED);
-      const d = climbing > 0 ? up : total - up;
-      const way = uphill(d);
-      // The rider stands beside the rope, outside the tow.
-      const rider = spot(d, climbing * (ROPE_GAUGE + BESIDE), 0);
-      const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
-      if (!moving) continue;
-      for (const mesh of [seat, held, hand]) set(mesh, i, rope, way);
-      const slot = Math.floor(i / OUTFITS.length);
-      // Each rider has a place in both sets; the one they are not is left empty.
-      set(people[i % OUTFITS.length], slot, rider, way, onBoard(i) ? 0 : SIZE, -0.1);
-      if (boards) set(surfers[i % OUTFITS.length], slot, rider, way, onBoard(i) ? SIZE : 0, -0.1);
     }
     for (const mesh of [hook, tape, seat, held, hand, ...people, ...surfers].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
-  tick(total / count / SPEED / 2);
+  tick(gap / 2);
   return { middle: along(total / 2).at, tick: moving ? tick : null, ride: null, posts };
 }
