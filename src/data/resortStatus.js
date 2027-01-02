@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:15"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:15"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:15"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1775,8 +1775,8 @@ export const resortStatus = {
    {
     "officialName": "ゴンドラリフト",
     "name": "ゴンドラリフト",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "５線サウス",
@@ -1875,12 +1875,12 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 13:15"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 12:08",
+  "updatedAt": "2027.01.02 13:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:15"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:15"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 12:16"
+  "checkedAt": "2027-01-02 13:16"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
