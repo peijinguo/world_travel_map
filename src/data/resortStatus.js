@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 15:31"
+  "checkedAt": "2027-01-02 16:30"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 15:31"
+  "checkedAt": "2027-01-02 16:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -623,24 +623,24 @@ export const resortStatus = {
    {
     "officialName": "一の瀬クワッド",
     "name": "一の瀬クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
    {
     "officialName": "一の瀬第2ペアA線",
     "name": "一の瀬第2ペアA線",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
    {
     "officialName": "一の瀬第2ペアB線",
     "name": "一の瀬第2ペアB線",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
@@ -655,8 +655,8 @@ export const resortStatus = {
    {
     "officialName": "一の瀬ダイヤモンドペア",
     "name": "一の瀬ダイヤモンドペア",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "一の瀬ダイヤモンド"
    },
@@ -671,16 +671,16 @@ export const resortStatus = {
    {
     "officialName": "一の瀬山の神第2",
     "name": "一の瀬山の神第2",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:10",
     "note": "一の瀬山の神"
    },
    {
     "officialName": "一の瀬第8クワッド",
     "name": "一の瀬第8クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "タンネの森オコジョ"
    }
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 16:00"
+  "checkedAt": "2027-01-02 16:30"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -781,16 +781,16 @@ export const resortStatus = {
    {
     "officialName": "高天ヶ原第2トリプル",
     "name": "高天ヶ原第2トリプル",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "高天ヶ原マンモス"
    },
    {
     "officialName": "高天ヶ原クワッド",
     "name": "高天ヶ原クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:40～16:20",
     "note": "高天ヶ原マンモス"
    }
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 15:46"
+  "checkedAt": "2027-01-02 16:30"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 15:31"
+  "checkedAt": "2027-01-02 16:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 15:31"
+  "checkedAt": "2027-01-02 16:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 15:31"
+  "checkedAt": "2027-01-02 16:30"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1691,8 +1691,8 @@ export const resortStatus = {
    {
     "officialName": "とおみ第2ペアリフト",
     "name": "とおみ第2ペアリフト",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "とおみ第2ペアリフト（ナイター営業時）",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 16:00"
+  "checkedAt": "2027-01-02 16:30"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
