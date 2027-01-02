@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 09:16"
+  "checkedAt": "2027-01-02 10:16"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 09:16"
+  "checkedAt": "2027-01-02 10:16"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 09:12"
+  "checkedAt": "2027-01-02 10:16"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2040,7 +2040,7 @@ export const resortStatus = {
  "hakkoda": {
   "resort": "八甲田滑雪場",
   "sourceUrl": "https://hakkoda-ropeway.jp/",
-  "updatedAt": "2027.01.02 9:00",
+  "updatedAt": "2027.01.02 10:00",
   "lifts": [
    {
     "officialName": "八甲田ロープウェー",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 09:12"
+  "checkedAt": "2027-01-02 10:16"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 09:12"
+  "checkedAt": "2027-01-02 10:16"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",

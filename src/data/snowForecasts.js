@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-forecasts.mjs 自動產生，請勿手動修改。
 export const snowForecasts = {
-  "fetchedAt": "2027-01-01T22:16:17.342Z",
+  "fetchedAt": "2027-01-02T01:16:56.324Z",
   "resorts": {
     "nanae/0": "HakodateNanae",
     "hakodate/0": "HakodateNanae",
