@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "01/02 8:45",
+  "updatedAt": "01/02 9:00",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
@@ -63,37 +63,37 @@ export const bankeiStatus = {
     {
       "officialName": "グリーンAコース",
       "status": "開放",
-      "hours": "10:00-15:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "グリーンBコース",
       "status": "開放",
-      "hours": "10:00-15:00"
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "イーストAコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "10:00-15:00"
     },
     {
       "officialName": "イーストBコース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "10:00-15:00"
     },
     {
       "officialName": "オレンジ連絡コース",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "10:00-15:00"
     },
     {
       "officialName": "スラロームバーン",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "モーグルバーン",
-      "status": "關閉",
-      "hours": ""
+      "status": "開放",
+      "hours": "9:00-21:00"
     },
     {
       "officialName": "モーグルパーク",
@@ -108,12 +108,12 @@ export const bankeiStatus = {
     {
       "officialName": "ウエストAコース",
       "status": "開放",
-      "hours": "10:00-15:00"
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "ウエスト林間コース",
       "status": "開放",
-      "hours": "10:00-15:00"
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "わくわくスノーランド",

@@ -104,8 +104,8 @@ export const resortStatus = {
    {
     "officialName": "ビレッジエクスプレス",
     "name": "ビレッジエクスプレス",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "9:00～19:00",
     "note": ""
    },
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:00"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -623,8 +623,8 @@ export const resortStatus = {
    {
     "officialName": "一の瀬クワッド",
     "name": "一の瀬クワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:20",
     "note": "一の瀬ファミリー"
    },
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:00"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -865,7 +865,7 @@ export const resortStatus = {
     "note": "寺小屋"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 09:00"
  },
  "higashidate": {
   "resort": "志賀高原－東館山／發哺溫泉",
@@ -883,16 +883,16 @@ export const resortStatus = {
    {
     "officialName": "ブナ平ゴンドラ",
     "name": "ブナ平ゴンドラ",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:45～16:30",
     "note": "発哺ブナ平"
    },
    {
     "officialName": "西館山クワッド",
     "name": "西館山クワッド",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:30",
     "note": "西館山"
    },
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 09:00"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1047,16 +1047,16 @@ export const resortStatus = {
    {
     "officialName": "横手山第3スカイ",
     "name": "横手山第3スカイ",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "09:00～15:40",
     "note": "横手山"
    },
    {
     "officialName": "横手山第4ペア",
     "name": "横手山第4ペア",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:45～16:10",
     "note": "横手山"
    },
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:00"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1380,8 +1380,8 @@ export const resortStatus = {
    {
     "officialName": "丸池第2ペアリフト",
     "name": "丸池第2ペアリフト",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:30",
     "note": "丸池"
    },
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:00"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1520,8 +1520,8 @@ export const resortStatus = {
    {
     "officialName": "パノラマペア",
     "name": "パノラマペア",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "国際第3ペア",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 08:15"
+  "checkedAt": "2027-01-02 09:00"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1760,11 +1760,11 @@ export const resortStatus = {
    {
     "officialName": "高速ペアリフトLine-E",
     "name": "高速ペアリフトLine-E",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:00"
  },
  "iwatake": {
   "resort": "白馬岩岳 Snow Field",
@@ -1960,13 +1960,13 @@ export const resortStatus = {
     "status": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 09:01"
  },
  "fus": {
   "resort": "Fu's Snow Area",
   "sourceUrl": "https://www.fujino-yagai-sports.jp/",
   "updatedAt": "2027.01.02 07:30",
-  "note": "官網目前標示：準備中",
+  "note": "官網目前標示：営業中09:00～16:00",
   "lifts": [
    {
     "officialName": "第１ペアリフト",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 09:01"
  },
  "santa": {
   "resort": "Santa Present Park",
@@ -2035,7 +2035,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 08:00"
+  "checkedAt": "2027-01-02 09:01"
  },
  "hakkoda": {
   "resort": "八甲田滑雪場",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 08:01"
+  "checkedAt": "2027-01-02 09:01"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2122,7 +2122,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 08:01"
+  "checkedAt": "2027-01-02 09:01"
  },
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 08:01"
+  "checkedAt": "2027-01-02 09:01"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
@@ -2153,6 +2153,6 @@ export const resortStatus = {
     "status": "請洽官方"
    }
   ],
-  "checkedAt": "2027-01-02 08:01"
+  "checkedAt": "2027-01-02 09:01"
  }
 };

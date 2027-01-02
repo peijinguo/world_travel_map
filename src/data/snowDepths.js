@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-snow-depths.mjs 自動產生，請勿手動修改。
 export const snowDepths = {
-  "fetchedAt": "2027-01-01T23:46:44.901Z",
+  "fetchedAt": "2027-01-02T00:01:37.642Z",
   "depths": {
     "sapporo/0": {
       "top": 210,
@@ -24,7 +24,7 @@ export const snowDepths = {
       "url": "https://bankei.co.jp/"
     },
     "mori/0": {
-      "top": 35,
+      "top": 41,
       "bottom": null,
       "updatedAt": null,
       "source": "Greenpia Onuma",
@@ -178,7 +178,7 @@ export const snowDepths = {
       "url": "https://aomorispring.com/ja/ski/lift-course-status"
     },
     "sapporo/5": {
-      "top": 55,
+      "top": 60,
       "bottom": null,
       "updatedAt": null,
       "source": "Takino Snow World",
