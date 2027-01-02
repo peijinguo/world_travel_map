@@ -18,9 +18,33 @@ const SPEED = 2.5; // metres a second
 const ROPE = "#333d4a";
 const BACK = 4.6; // from the middle line out to the returning rope
 const NET = 7; // and to the net, outside it
-const BESIDE = 1.25; // from the rope to the rider's middle
+const BESIDE = 1.25;
 
-export function buildRopeTow(scene, points, { place, line, moving }) {
+// A snowboarder being towed: side on, facing the rope, front foot (uphill, +z)
+// strapped in and leading, head turned up the hill.
+const boarder = (outfit) => () => {
+  const group = figure(outfit, false, false)();
+  const parts = group.children.slice();
+  const turn = new THREE.Vector3(0, 1, 0);
+  for (const mesh of parts.slice(0, 2)) mesh.position.x *= 1.5;
+  // Everything after the legs, body and arms is the head.
+  for (const mesh of parts.slice(5)) {
+    mesh.position.applyAxisAngle(turn, -Math.PI / 2);
+    mesh.rotateOnWorldAxis(turn, -Math.PI / 2);
+  }
+  const add = (geometry, color, x, y) => {
+    const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }));
+    mesh.position.set(x, y, 0);
+    group.add(mesh);
+  };
+  add(new THREE.BoxGeometry(3.6, 0.18, 1.1), "#2ad0c8", 0, 0.12);
+  for (const x of [-1.8, 1.8]) add(new THREE.CylinderGeometry(0.55, 0.55, 0.18, 12), "#2ad0c8", x, 0.12);
+  add(new THREE.BoxGeometry(0.85, 0.3, 1.0), "#14161c", -0.68, 0.33); // front binding
+  group.rotation.y = Math.PI / 2;
+  return group;
+}; // from the rope to the rider's middle
+
+export function buildRopeTow(scene, points, { place, line, moving, boards = true }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
   const lengths = vertices.slice(1).map((v, i) => v.distanceTo(vertices[i]));
   const total = lengths.reduce((sum, n) => sum + n, 0);
@@ -132,7 +156,11 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   const count = Math.max(2, Math.round(total / 75));
   const each = Math.max(2, Math.round(total / count / 30)); // handles per rider
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const people = !moving ? [] : OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true, false)).solid, material, Math.ceil(count / OUTFITS.length)));
+  const crowd = (build) => (!moving ? [] : OUTFITS.map((outfit) => instances(bake(build(outfit)).solid, material, Math.ceil(count / OUTFITS.length))));
+  // Skiers and, where the hill lets them on this tow, every other one a snowboarder.
+  const people = crowd((outfit) => figure(outfit, false, true, false));
+  const surfers = boards ? crowd(boarder) : [];
+  const onBoard = (i) => boards && i % 2 === 1;
   // A rider's handle, drawn from the rope (the rider stands at -x, facing +z).
   const bar = (from, to, thick) => {
     const way = new THREE.Vector3(...to).sub(new THREE.Vector3(...from));
@@ -183,9 +211,12 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
       const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
       if (!moving) continue;
       for (const mesh of [seat, held, hand]) set(mesh, i, rope, way);
-      set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
+      const slot = Math.floor(i / OUTFITS.length);
+      // Each rider has a place in both sets; the one they are not is left empty.
+      set(people[i % OUTFITS.length], slot, rider, way, onBoard(i) ? 0 : SIZE, -0.1);
+      if (boards) set(surfers[i % OUTFITS.length], slot, rider, way, onBoard(i) ? SIZE : 0, -0.1);
     }
-    for (const mesh of [hook, tape, seat, held, hand, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [hook, tape, seat, held, hand, ...people, ...surfers].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
   tick(total / count / SPEED / 2);

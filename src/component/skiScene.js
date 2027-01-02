@@ -430,7 +430,7 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     return [foot.x, foot.z, 0.35];
   });
   for (const lift of data.lifts) {
-    const { middle, tick, ride, posts: towers } = (lift.kind === "rope" ? buildRopeTow : buildLift)(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name) });
+    const { middle, tick, ride, posts: towers } = (lift.kind === "rope" ? buildRopeTow : buildLift)(scene, lift.points, { place, line, kind: lift.kind, cabin: lift.cabin ?? resort, moving: live.running.has(lift.name), boards: lift.boards });
     if (tick) carriers.push({ tick, kind: lift.kind ?? "pair", ride });
     posts.push(...towers);
     tag(lift.name, place(middle.x, middle.y, 20), 2, {});
