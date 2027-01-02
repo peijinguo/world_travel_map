@@ -206,7 +206,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "hanazono": {
   "resort": "Niseko Hanazono",
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -865,7 +865,7 @@ export const resortStatus = {
     "note": "寺小屋"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "higashidate": {
   "resort": "志賀高原－東館山／發哺溫泉",
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1679,8 +1679,8 @@ export const resortStatus = {
    {
     "officialName": "とおみスカイフォーリフト（ナイター営業時）",
     "name": "とおみスカイフォーリフト（ナイター営業時）",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "とおみ第1ペアリフト",
@@ -1697,8 +1697,8 @@ export const resortStatus = {
    {
     "officialName": "とおみ第2ペアリフト（ナイター営業時）",
     "name": "とおみ第2ペアリフト（ナイター営業時）",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "ミルキーフォーリフト",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1764,7 +1764,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "iwatake": {
   "resort": "白馬岩岳 Snow Field",
@@ -1875,7 +1875,7 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
@@ -1960,7 +1960,7 @@ export const resortStatus = {
     "status": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "fus": {
   "resort": "Fu's Snow Area",
@@ -2035,7 +2035,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "hakkoda": {
   "resort": "八甲田滑雪場",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2122,7 +2122,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 17:00"
+  "checkedAt": "2027-01-02 18:00"
  },
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
@@ -2153,6 +2153,6 @@ export const resortStatus = {
     "status": "請洽官方"
    }
   ],
-  "checkedAt": "2027-01-02 17:01"
+  "checkedAt": "2027-01-02 18:01"
  }
 };
