@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -613,7 +613,7 @@ export const resortStatus = {
     "note": "焼額山"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "ichinose": {
   "resort": "志賀高原－一之瀨",
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1192,7 +1192,7 @@ export const resortStatus = {
     "note": "渋峠"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "kumanoyu": {
   "resort": "志賀高原－熊之湯",
@@ -1354,7 +1354,7 @@ export const resortStatus = {
     "note": "熊の湯"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 17:30"
  },
  "sunvalley": {
   "resort": "志賀高原－Sun Valley／丸池／蓮池",
