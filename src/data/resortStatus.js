@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:00"
  },
  "village": {
   "resort": "Niseko Village",
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:00"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:00"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -865,7 +865,7 @@ export const resortStatus = {
     "note": "寺小屋"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:00"
  },
  "higashidate": {
   "resort": "志賀高原－東館山／發哺溫泉",
@@ -1550,8 +1550,8 @@ export const resortStatus = {
    {
     "officialName": "スカイライン第2ペア",
     "name": "スカイライン第2ペア",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "八方リーゼンクワッド",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 13:15"
+  "checkedAt": "2027-01-02 14:00"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:00"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1960,7 +1960,7 @@ export const resortStatus = {
     "status": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 14:01"
  },
  "fus": {
   "resort": "Fu's Snow Area",
@@ -2035,7 +2035,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 13:01"
+  "checkedAt": "2027-01-02 14:01"
  },
  "hakkoda": {
   "resort": "八甲田滑雪場",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 13:01"
+  "checkedAt": "2027-01-02 14:01"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2122,7 +2122,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 13:01"
+  "checkedAt": "2027-01-02 14:01"
  },
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
@@ -2153,6 +2153,6 @@ export const resortStatus = {
     "status": "請洽官方"
    }
   ],
-  "checkedAt": "2027-01-02 13:01"
+  "checkedAt": "2027-01-02 14:01"
  }
 };
