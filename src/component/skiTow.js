@@ -140,11 +140,10 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
     geometry.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), way.clone().normalize()));
     return geometry.translate(...way.multiplyScalar(0.5).add(new THREE.Vector3(...from)).toArray());
   };
-  // The grey hook: down off the rope and round behind the rider's bottom.
+  // The grey handle: down off the rope, on the rider's left, to behind their bottom.
   const seat = moving ? instances(mergeGeometries([
     bar([0, 0, -0.1], [-0.45, -0.2, -1.05], 0.34),
-    bar([-0.3, -0.2, -1.05], [-BESIDE - 1.05, -0.25, -1.05], 0.6),
-    bar([-BESIDE - 1.05, -0.25, -1.05], [-BESIDE - 1.2, 0.2, -0.4], 0.45),
+    bar([-0.3, -0.2, -1.05], [-BESIDE - 0.2, -0.25, -1.05], 0.6), // ends there: the right side is open
   ]), solid("#7d8695"), count) : null;
   // The black tape on the rope, and the hand closed round it.
   const held = moving ? instances(new THREE.BoxGeometry(0.4, 0.4, 1.5).translate(0, 0, 0.8), solid("#2b3440"), count) : null;
