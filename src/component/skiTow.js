@@ -3,16 +3,21 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { bake } from "./brickSkiers";
 import { figure, OUTFITS } from "./skiRiders";
 
-// A rope tow (ロープ塔), which should not look like a chairlift: a thick tan rope
-// at waist height, out of a motor hut at the bottom, over small rollers on low
-// posts, round two upright pulleys on a timber frame at the top. Riders stay on
-// their skis on the snow and are pulled up, a red grip behind their hips. A tow
-// that is not running is the bare rope.
-const ROPE_UP = 2.5; // metres above the snow, drawn over size like the people
+// A rope tow (ロープ塔), drawn from a frame of the one at とうま山 (video
+// 48H0WqtSBuY at 2:32), and on purpose nothing like a chairlift: two thin ropes
+// at knee height, far apart, each over the groove skis have worn, a snow bank
+// between them and no posts or crossbars on the way. Pale hooked handles hang
+// from the rope down to the snow. At the bottom the low machine under its
+// tarpaulins and a small shed; orange netting along the outside. Riders stay on
+// their skis and are pulled up, a red bar behind their hips; a tow that is not
+// running has nobody on it.
+const ROPE_UP = 1.8; // metres above the snow, drawn over size like the people
 const ROPE_GAUGE = 1.3;
 const SIZE = 1; // of a figure
 const SPEED = 2.5; // metres a second
-const ROPE = "#a8743a";
+const ROPE = "#333d4a";
+const BACK = 4.6; // from the middle line out to the returning rope
+const NET = 7; // and to the net, outside it
 const BESIDE = 1.5; // from the rope to the rider's middle
 
 export function buildRopeTow(scene, points, { place, line, moving }) {
@@ -34,53 +39,87 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
   const uphill = (distance) => along(distance).way.clone().multiplyScalar(climbing);
 
-  // Everything that stands on the snow, gathered by colour.
-  const parts = { timber: [], steel: [], snow: [], dark: [] };
-  const stand = (d) => {
-    const foot = spot(d, 0, 0);
+  // The side the rope comes back down: away from the riders.
+  const back = -climbing;
+  const lanes = [climbing * ROPE_GAUGE, back * BACK];
+  const parts = { yellow: [], blue: [], shed: [], snow: [], grey: [], dark: [], net: [] };
+  const put = (list, d, offset, geometry) => {
+    const foot = spot(d, offset, 0);
     const way = uphill(d);
-    const turn = Math.atan2(way.x, way.y);
-    // x across the tow, z up the hill.
-    return [foot, (list, geometry) => list.push(geometry.toNonIndexed().rotateY(turn).translate(foot.x, foot.y, foot.z))];
+    list.push(geometry.toNonIndexed().rotateY(Math.atan2(way.x, way.y)).translate(foot.x, foot.y, foot.z));
   };
   const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+  const bottom = climbing > 0 ? 0 : total;
+  const top = total - bottom;
+  const inward = bottom === 0 ? 1 : -1; // along the distance, away from the machine
 
-  // The motor hut the rope runs out of, just below the start.
-  const [hut, atHut] = stand(climbing > 0 ? 0 : total);
-  atHut(parts.timber, box(4.4, 4.4, 4.2, 0, 1.6, -2.1));
-  for (const side of [-1, 1]) {
-    atHut(parts.snow, new THREE.BoxGeometry(2.9, 0.45, 5).rotateZ(-side * 0.5).translate(side * 1.2, 4.4, -2.1));
-    atHut(parts.dark, box(0.8, 0.8, 0.12, side * ROPE_GAUGE, ROPE_UP, 0.03));
+  // The machine at the start, and the shed beside the way back.
+  const middle = (lanes[0] + lanes[1]) / 2;
+  put(parts.yellow, bottom, middle, box(4.6, 0.9, 2.6, 0, 0.5, -1.6));
+  for (const x of [-2, 2]) put(parts.yellow, bottom, middle, box(0.3, 2.2, 0.3, x, 1.1, -0.4));
+  put(parts.blue, bottom, middle, box(2.6, 0.9, 2.4, 0.7, 1.4, -1.7));
+  put(parts.dark, bottom, middle, new THREE.CylinderGeometry(1, 1, 0.35, 14).translate(-1.1, 1.55, -1.2));
+  const beyond = back * (NET + 3);
+  put(parts.shed, bottom, beyond, box(3.6, 3.2, 4, 0, 1.4, -1));
+  put(parts.snow, bottom, beyond, box(4.1, 0.6, 4.5, 0, 3.2, -1));
+  // A wheel on a short stake turns the rope round at the top.
+  put(parts.dark, top, middle, box(0.35, ROPE_UP + 0.4, 0.35, 0, ROPE_UP / 2 - 0.2, 0));
+  put(parts.dark, top, middle, new THREE.CylinderGeometry(0.6, 0.6, 0.25, 14).translate(0, ROPE_UP, 0));
+
+  // Handles every so often: a pale hook hanging to the snow, black tape beside it.
+  const handles = Math.max(3, Math.round(total / 16));
+  for (let i = 0; i < handles; i += 1) {
+    const d = (total * (i + 0.5)) / handles;
+    for (const lane of lanes) {
+      put(parts.grey, d, lane, box(1.3, 0.34, 0.34, 0, ROPE_UP, 0));
+      put(parts.grey, d, lane, new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3));
+      put(parts.dark, d, lane, box(0.45, 0.45, 1.4, 0, ROPE_UP, 1.4));
+    }
   }
 
-  // At the top, a timber frame holding a pulley for each side.
-  const [head, atHead] = stand(climbing > 0 ? total : 0);
-  for (const side of [-1, 1]) {
-    atHead(parts.timber, box(0.4, 4.4, 0.4, side * 2.3, 1.9, 0));
-    atHead(parts.dark, new THREE.TorusGeometry(0.55, 0.16, 6, 16).rotateY(Math.PI / 2).translate(side * ROPE_GAUGE, ROPE_UP - 0.55, 0));
-  }
-  atHead(parts.timber, box(5.2, 0.4, 0.4, 0, ROPE_UP - 0.55, 0));
+  // Ground-hugging strips along the tow: across is a list of [offset, up].
+  const strip = (across, color, options) => {
+    const vertices = [];
+    const pieces = Math.ceil(total / 4);
+    const at = (i) => across.map(([offset, up]) => spot((total * i) / pieces, offset, up));
+    for (let i = 0; i < pieces; i += 1) {
+      const here = at(i);
+      const next = at(i + 1);
+      for (let j = 1; j < across.length; j += 1) {
+        for (const q of [here[j - 1], here[j], next[j - 1], next[j - 1], here[j], next[j]]) vertices.push(q.x, q.y, q.z);
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.computeVertexNormals();
+    scene.add(new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...options })));
+  };
+  // The grooves under both ropes, wider where riders stand beside theirs.
+  const worn = { transparent: true, opacity: 0.75, depthWrite: false };
+  strip([[lanes[0] - climbing * 0.6, 0.4], [lanes[0] + climbing * 2.8, 0.4]], "#a9bad6", worn);
+  strip([[lanes[1] - 1, 0.4], [lanes[1] + 1, 0.4]], "#a9bad6", worn);
+  // The bank of snow left between them, one face lit and one in shade.
+  const bank = (lanes[0] + lanes[1]) / 2 - climbing * 0.4;
+  strip([[bank - 1.5, 0.2], [bank, 1.25]], "#ffffff");
+  strip([[bank, 1.25], [bank + 1.5, 0.2]], "#c3d0e8");
 
-  // Low posts on the way, a roller under each side of the rope.
-  const spans = Math.max(1, Math.round(total / 35));
-  for (let i = 1; i < spans; i += 1) {
-    const [, put] = stand((total * i) / spans);
-    put(parts.steel, new THREE.CylinderGeometry(0.16, 0.22, ROPE_UP, 6).translate(0, ROPE_UP / 2 - 0.4, 0));
-    put(parts.steel, box(ROPE_GAUGE * 2, 0.18, 0.18, 0, ROPE_UP - 0.45, 0));
-    for (const side of [-1, 1]) put(parts.dark, new THREE.CylinderGeometry(0.22, 0.22, 0.3, 10).rotateZ(Math.PI / 2).translate(side * ROPE_GAUGE, ROPE_UP - 0.22, 0));
+  // The orange net outside the way back, on thin stakes.
+  const bays = Math.max(1, Math.round(total / 8));
+  for (let i = 0; i <= bays; i += 1) {
+    const d = THREE.MathUtils.clamp((total * i) / bays + inward * 2, 3, total - 3);
+    put(parts.net, d, back * NET, new THREE.CylinderGeometry(0.11, 0.11, 2.5, 5).translate(0, 1, 0));
   }
-  for (const [name, color] of [["timber", "#9a6539"], ["steel", "#6a7686"], ["snow", "#f3f7fc"], ["dark", "#2b3440"]]) {
-    if (!parts[name].length) continue;
+  strip([[back * NET, 0.6], [back * NET, 2]], "#f26b21", { transparent: true, opacity: 0.8 });
+  for (const [name, color] of [["yellow", "#e0a92a"], ["blue", "#2a64b8"], ["shed", "#d8d6cc"], ["snow", "#f3f7fc"], ["grey", "#7d8695"], ["dark", "#2b3440"], ["net", "#d9541e"]]) {
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), solid(color)));
     parts[name].forEach((geometry) => geometry.dispose());
   }
-  const posts = [[hut.x, hut.z, 4], [head.x, head.z, 2.6]];
+  const posts = [spot(bottom, middle, 0), spot(bottom, beyond, 0), spot(top, middle, 0)].map((at) => [at.x, at.z, 3.6]);
+
+  // The ropes, low all the way, joined round each end.
   const steps = Math.ceil(total / 5);
-  for (const offset of [-ROPE_GAUGE, ROPE_GAUGE]) {
-    line(Array.from({ length: steps + 1 }, (_, i) => spot((total * i) / steps, offset, ROPE_UP)), ROPE, 2.6, 3);
-  }
-  const end = climbing > 0 ? total : 0;
-  line([spot(end, -ROPE_GAUGE, ROPE_UP), spot(end, ROPE_GAUGE, ROPE_UP)], ROPE, 2.6, 3);
+  for (const offset of lanes) line(Array.from({ length: steps + 1 }, (_, i) => spot((total * i) / steps, offset, ROPE_UP)), ROPE, 1.4, 3);
+  for (const d of [bottom, top]) line(lanes.map((offset) => spot(d, offset, ROPE_UP)), ROPE, 1.4, 3);
 
   const wrap = (d) => ((d % total) + total) % total;
   const dummy = new THREE.Object3D();

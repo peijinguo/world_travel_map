@@ -18,21 +18,6 @@ runs = [{"course": "當麻山ゲレンデ", "level": "blue", "width": 70, "label
 lifts = [{"name": "拖繩", "kind": "rope", "points": [hill.metres(p) for p in ([142.53745, 43.83622], [142.53448, 43.83573])]}]
 
 
-def aside(line, off, start=0.05, end=0.95):
-    """A stretch of a straight line, moved off to one side."""
-    (ax, az), (bx, bz) = line
-    long = math.hypot(bx - ax, bz - az)
-    ox, oz = -(bz - az) / long * off, (bx - ax) / long * off
-    return [[round(ax + (bx - ax) * t + ox, 1), round(az + (bz - az) * t + oz, 1)] for t in (start, end)]
-
-
-nets = [aside(lifts[0]["points"], -7, 0.05, 0.9)]
-lodge = {"points": traced([(798, 524), (834, 492), (861, 520), (824, 556)]), "height": 7, "wall": "#efe9dc", "roof": "#3f7f6f"}
-parking = [traced([(815, 335), (960, 325), (1012, 385), (975, 440), (900, 490), (835, 432)])]
-places = [{"at": centre(lodge["points"]), "name": "ロッジ", "up": 16, "priority": 3},
-          {"at": centre(parking[0]), "name": "停車場", "up": 8, "priority": 4}]
-
-
 def osm(south, west, north, east):
     query = f'[out:json];(way["building"]({south},{west},{north},{east});way["highway"]({south},{west},{north},{east}););out geom;'
     # overpass-api.de often refuses; this mirror answers.
@@ -65,7 +50,7 @@ for way in osm(43.8260, 142.5220, 43.8460, 142.5500):
         roads.append({"points": points, "width": 12 if way["tags"]["highway"] in ("primary", "secondary") else 7})
 
 finish(hill, "tohma", runs, lifts, clearings=[clearing], buildings=[lodge], parking=parking,
-       roads=roads, town=town, nets=nets, places=places,
+       roads=roads, town=town, places=places,
        view={**view(hill, lifts, centre(lodge["points"]), 220), "near": 360, "polar": 52,
              # The slope faces east: lit from there, or it lies in shade.
              "sun": [0.8, 0.55, 0.35]})
