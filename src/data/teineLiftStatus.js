@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-teine-lift-status.mjs 自動產生，請勿手動修改。
 export const teineLiftStatus = {
-  "updatedAt": "2027.01.02 9:28",
+  "updatedAt": "2027.01.02 9:36",
   "sourceUrl": "https://sapporo-teine.com/snow/gelande-report",
   "lifts": [
     {
@@ -16,8 +16,8 @@ export const teineLiftStatus = {
       "zone": "Highland Zone",
       "name": "Panorama No. 2",
       "officialName": "パノラマ2号",
-      "status": "運行予定",
-      "detail": "9:00〜15:30 運行予定"
+      "status": "運行中",
+      "detail": "9:00〜15:30 運行中"
     },
     {
       "id": 3,

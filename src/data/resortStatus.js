@@ -3,7 +3,7 @@ export const resortStatus = {
  "hirafu": {
   "resort": "Niseko Tokyu Grand HIRAFU",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.02 09:30",
+  "updatedAt": "2027.01.02 09:32",
   "lifts": [
    {
     "officialName": "エースゴンドラ(10人乗り)",
@@ -48,8 +48,8 @@ export const resortStatus = {
    {
     "officialName": "キング第３シックス",
     "name": "キング第３シックス",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "8:40～15:15",
     "note": ""
    },
@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 09:45"
  },
  "village": {
   "resort": "Niseko Village",
@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 08:46"
+  "checkedAt": "2027-01-02 09:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1709,8 +1709,8 @@ export const resortStatus = {
    {
     "officialName": "いいもり第1高速ペアリフト",
     "name": "いいもり第1高速ペアリフト",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "いいもり第6ペアリフト",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 09:30"
+  "checkedAt": "2027-01-02 09:45"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
