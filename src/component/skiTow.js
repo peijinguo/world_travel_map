@@ -5,7 +5,8 @@ import { figure, OUTFITS } from "./skiRiders";
 
 // A rope tow (ロープ塔): a rope at waist height running up one side and back the
 // other round a wheel at each end, with red T-shaped grips. Riders stay on their
-// skis on the snow, the grip behind their hips, and are pulled up.
+// skis on the snow, the grip behind their hips, and are pulled up. A tow that
+// is not running has nobody on it: only its grips hang from the rope.
 const ROPE_UP = 2.5; // metres above the snow, drawn over size like the people
 const ROPE_GAUGE = 1.3;
 const SIZE = 1; // of a figure
@@ -70,7 +71,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   // People on the way up, well apart; the free grips come back down.
   const count = Math.max(2, Math.round(total / 45));
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const people = OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true)).solid, material, Math.ceil(count / OUTFITS.length)));
+  const people = !moving ? [] : OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true)).solid, material, Math.ceil(count / OUTFITS.length)));
   // From the rope across and down to behind a rider (who is at -x, heading up):
   // an arm, a stem, then the cross bar against the back of the thighs.
   const grip = mergeGeometries([
@@ -79,8 +80,8 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
     new THREE.BoxGeometry(2.6, 0.45, 0.45).translate(-BESIDE, -1.1, -0.9),
   ]);
   const red = solid("#c8362f");
-  const held = instances(grip, red, count);
-  const free = instances(new THREE.BoxGeometry(0.35, 1.1, 0.35).translate(0, -0.55, 0), red, count);
+  const held = moving ? instances(grip, red, count) : null;
+  const free = instances(new THREE.BoxGeometry(0.35, 1.1, 0.35).translate(0, -0.55, 0), red, moving ? count : count * 2);
   const tick = (seconds) => {
     for (let i = 0; i < count; i += 1) {
       const start = (total * i) / count;
@@ -91,12 +92,14 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
       // The grip reaches across from the rope to the rider, outside the tow.
       const rider = spot(d, climbing * (ROPE_GAUGE + BESIDE), 0);
       const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
-      set(held, i, rope, way);
-      set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
+      if (moving) {
+        set(held, i, rope, way);
+        set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
+      } else set(free, count + i, rope, way);
       const back = climbing > 0 ? total - up : up;
       set(free, i, spot(back, -climbing * ROPE_GAUGE, ROPE_UP), way);
     }
-    for (const mesh of [held, free, ...people]) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [held, free, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
   tick(total / count / SPEED / 2);
