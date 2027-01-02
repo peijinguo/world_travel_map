@@ -125,6 +125,11 @@ const CJK_PATTERN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const normalizeName = (name) =>
   name.toLocaleLowerCase().replace(/[\s・·,，.()（）-]/g, "");
 
+// A kind of shop, not a name. As a part of a longer name it must not be
+// searched for: 「SOUP CURRY BEGIRAMA」 was pinned on a Tokyo shop called
+// 「SOUP CURRY」.
+const GENERIC_NAME_PATTERN = /^(?:soup|curry|soupcurry|スープ|カレー|スープカレー|湯咖哩|咖哩|ramen|ラーメン|拉麵|sushi|寿司|壽司|yakiniku|焼肉|燒肉|yakitori|焼鳥|izakaya|居酒屋|cafe|café|coffee|カフェ|珈琲|咖啡|restaurant|レストラン|餐廳|食堂|bar|dining|kitchen|bakery|sweets|burger|pizza|steak|bbq|hotel|ホテル|飯店|酒店|shop|store|market)+$/u;
+
 // Photon matches loosely and can return a different place with a similar name
 // (鹿部温泉 -> 鹿塩温泉). A wrong pin is worse than "not found", so Japanese and
 // Chinese queries must name the result. A query that is only part of the stop's
@@ -135,6 +140,7 @@ function isSamePlaceName(name, query, fullName, matchEnglish = false) {
   if (!matchEnglish && !CJK_PATTERN.test(query)) return true;
   const resultName = normalizeName(name);
   if (resultName.length < 3) return false;
+  if (query !== fullName && GENERIC_NAME_PATTERN.test(resultName)) return false;
   // A generic word left over from a partial name ("Yakiniku") must not match a
   // place that is merely called that.
   if (query !== fullName && resultName.length < normalizeName(fullName).length / 2) return false;
