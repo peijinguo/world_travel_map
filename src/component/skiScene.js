@@ -490,6 +490,9 @@ export async function createSkiScene(holder, { resort, onPick, onLive, slopes })
     opens: live.opens,
     running: live.running.size,
     lifts: data.lifts.length,
+    // What carries skiers here, by name: chairs and cabins, rope tows, or both.
+    carries: [["纜車", (lift) => lift.kind !== "rope"], ["拖繩", (lift) => lift.kind === "rope"]]
+      .flatMap(([word, is]) => (data.lifts.some(is) ? [word] : [])),
     crowd: live.state === "open" ? busy.word : null,
   });
 

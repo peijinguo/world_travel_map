@@ -3,14 +3,16 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { bake } from "./brickSkiers";
 import { figure, OUTFITS } from "./skiRiders";
 
-// A rope tow (ロープ塔): a rope at waist height running up one side and back the
-// other round a wheel at each end, with red T-shaped grips. Riders stay on their
-// skis on the snow, the grip behind their hips, and are pulled up. A tow that
-// is not running has nobody on it: only its grips hang from the rope.
+// A rope tow (ロープ塔), which should not look like a chairlift: a thick tan rope
+// at waist height, out of a motor hut at the bottom, over small rollers on low
+// posts, round two upright pulleys on a timber frame at the top. Riders stay on
+// their skis on the snow and are pulled up, a red grip behind their hips. A tow
+// that is not running is the bare rope.
 const ROPE_UP = 2.5; // metres above the snow, drawn over size like the people
 const ROPE_GAUGE = 1.3;
 const SIZE = 1; // of a figure
 const SPEED = 2.5; // metres a second
+const ROPE = "#a8743a";
 const BESIDE = 1.5; // from the rope to the rider's middle
 
 export function buildRopeTow(scene, points, { place, line, moving }) {
@@ -29,27 +31,57 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   };
   const solid = (color) => new THREE.MeshLambertMaterial({ color });
 
-  // The wheels, each on a short frame: nothing else stands along the way.
-  const steel = [];
-  const posts = [0, total].map((d) => {
-    const foot = spot(d, 0, 0);
-    const { way } = along(d);
-    const turn = Math.atan2(way.x, way.y);
-    const put = (geometry) => steel.push(geometry.rotateY(turn).translate(foot.x, foot.y, foot.z));
-    put(new THREE.CylinderGeometry(0.25, 0.35, ROPE_UP + 1, 8).translate(0, ROPE_UP / 2 - 0.5, 0));
-    put(new THREE.TorusGeometry(ROPE_GAUGE, 0.18, 6, 22).rotateX(Math.PI / 2).translate(0, ROPE_UP, 0));
-    for (const x of [-1.1, 1.1]) put(new THREE.BoxGeometry(0.2, ROPE_UP + 0.9, 0.2).rotateZ(x * 0.3).translate(x, ROPE_UP / 2 - 0.3, 0));
-    return [foot.x, foot.z, 1.6];
-  });
-  scene.add(new THREE.Mesh(mergeGeometries(steel), solid("#5b6777")));
-  steel.forEach((geometry) => geometry.dispose());
-  const steps = Math.ceil(total / 5);
-  for (const offset of [-ROPE_GAUGE, ROPE_GAUGE]) {
-    line(Array.from({ length: steps + 1 }, (_, i) => spot((total * i) / steps, offset, ROPE_UP)), "#2b3440", 1.8, 3);
-  }
-
   const climbing = place(...points[0]).y <= place(...points.at(-1)).y ? 1 : -1;
   const uphill = (distance) => along(distance).way.clone().multiplyScalar(climbing);
+
+  // Everything that stands on the snow, gathered by colour.
+  const parts = { timber: [], steel: [], snow: [], dark: [] };
+  const stand = (d) => {
+    const foot = spot(d, 0, 0);
+    const way = uphill(d);
+    const turn = Math.atan2(way.x, way.y);
+    // x across the tow, z up the hill.
+    return [foot, (list, geometry) => list.push(geometry.toNonIndexed().rotateY(turn).translate(foot.x, foot.y, foot.z))];
+  };
+  const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+
+  // The motor hut the rope runs out of, just below the start.
+  const [hut, atHut] = stand(climbing > 0 ? 0 : total);
+  atHut(parts.timber, box(4.4, 4.4, 4.2, 0, 1.6, -2.1));
+  for (const side of [-1, 1]) {
+    atHut(parts.snow, new THREE.BoxGeometry(2.9, 0.45, 5).rotateZ(-side * 0.5).translate(side * 1.2, 4.4, -2.1));
+    atHut(parts.dark, box(0.8, 0.8, 0.12, side * ROPE_GAUGE, ROPE_UP, 0.03));
+  }
+
+  // At the top, a timber frame holding a pulley for each side.
+  const [head, atHead] = stand(climbing > 0 ? total : 0);
+  for (const side of [-1, 1]) {
+    atHead(parts.timber, box(0.4, 4.4, 0.4, side * 2.3, 1.9, 0));
+    atHead(parts.dark, new THREE.TorusGeometry(0.55, 0.16, 6, 16).rotateY(Math.PI / 2).translate(side * ROPE_GAUGE, ROPE_UP - 0.55, 0));
+  }
+  atHead(parts.timber, box(5.2, 0.4, 0.4, 0, ROPE_UP - 0.55, 0));
+
+  // Low posts on the way, a roller under each side of the rope.
+  const spans = Math.max(1, Math.round(total / 35));
+  for (let i = 1; i < spans; i += 1) {
+    const [, put] = stand((total * i) / spans);
+    put(parts.steel, new THREE.CylinderGeometry(0.16, 0.22, ROPE_UP, 6).translate(0, ROPE_UP / 2 - 0.4, 0));
+    put(parts.steel, box(ROPE_GAUGE * 2, 0.18, 0.18, 0, ROPE_UP - 0.45, 0));
+    for (const side of [-1, 1]) put(parts.dark, new THREE.CylinderGeometry(0.22, 0.22, 0.3, 10).rotateZ(Math.PI / 2).translate(side * ROPE_GAUGE, ROPE_UP - 0.22, 0));
+  }
+  for (const [name, color] of [["timber", "#9a6539"], ["steel", "#6a7686"], ["snow", "#f3f7fc"], ["dark", "#2b3440"]]) {
+    if (!parts[name].length) continue;
+    scene.add(new THREE.Mesh(mergeGeometries(parts[name]), solid(color)));
+    parts[name].forEach((geometry) => geometry.dispose());
+  }
+  const posts = [[hut.x, hut.z, 4], [head.x, head.z, 2.6]];
+  const steps = Math.ceil(total / 5);
+  for (const offset of [-ROPE_GAUGE, ROPE_GAUGE]) {
+    line(Array.from({ length: steps + 1 }, (_, i) => spot((total * i) / steps, offset, ROPE_UP)), ROPE, 2.6, 3);
+  }
+  const end = climbing > 0 ? total : 0;
+  line([spot(end, -ROPE_GAUGE, ROPE_UP), spot(end, ROPE_GAUGE, ROPE_UP)], ROPE, 2.6, 3);
+
   const wrap = (d) => ((d % total) + total) % total;
   const dummy = new THREE.Object3D();
   dummy.rotation.order = "YXZ";
@@ -68,7 +100,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
     mesh.setMatrixAt(i, dummy.matrix);
   };
 
-  // People on the way up, well apart; the free grips come back down.
+  // People on the way up, well apart.
   const count = Math.max(2, Math.round(total / 45));
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
   const people = !moving ? [] : OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true)).solid, material, Math.ceil(count / OUTFITS.length)));
@@ -81,8 +113,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   ]);
   const red = solid("#c8362f");
   const held = moving ? instances(grip, red, count) : null;
-  const free = instances(new THREE.BoxGeometry(0.35, 1.1, 0.35).translate(0, -0.55, 0), red, moving ? count : count * 2);
-  const tick = (seconds) => {
+    const tick = (seconds) => {
     for (let i = 0; i < count; i += 1) {
       const start = (total * i) / count;
       // Where the rider is, counted from the bottom wheel.
@@ -92,14 +123,11 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
       // The grip reaches across from the rope to the rider, outside the tow.
       const rider = spot(d, climbing * (ROPE_GAUGE + BESIDE), 0);
       const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
-      if (moving) {
-        set(held, i, rope, way);
-        set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
-      } else set(free, count + i, rope, way);
-      const back = climbing > 0 ? total - up : up;
-      set(free, i, spot(back, -climbing * ROPE_GAUGE, ROPE_UP), way);
+      if (!moving) continue;
+      set(held, i, rope, way);
+      set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
     }
-    for (const mesh of [held, free, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [held, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
   tick(total / count / SPEED / 2);

@@ -74,6 +74,7 @@ export default function SkiScene3D({ resort, courses }) {
   }, [full]);
 
   const course = courses.find((item) => item.name === picked);
+  const word = live?.carries?.join("・") || "纜車";
   return (
     <div className={`ski3d${full ? " is-full" : ""}`}>
       <div className="ski3d-view" ref={holderRef} />
@@ -102,11 +103,11 @@ export default function SkiScene3D({ resort, courses }) {
           </div>
           {live && (
             <p className={`ski3d-live${live.state === "open" ? " is-open" : ""}`}>
-              {live.state === "open" ? `纜車 ${live.running}／${live.lifts} 運行中${live.crowd ? ` · 人流推估：${live.crowd}` : ""}`
-                : live.state === "early" ? `纜車 ${live.opens} 開始營運（日本時間）`
-                : live.state === "over" ? "今天纜車已收班"
-                : live.state === "closed" ? "纜車目前未運行"
-                : live.state === "stale" ? "纜車資料未更新" : "無即時纜車資料"}
+              {live.state === "open" ? `${word} ${live.running}／${live.lifts} 運行中${live.crowd ? ` · 人流推估：${live.crowd}` : ""}`
+                : live.state === "early" ? `${word} ${live.opens} 開始營運（日本時間）`
+                : live.state === "over" ? `今天${word}已收班`
+                : live.state === "closed" ? `${word}目前未運行`
+                : live.state === "stale" ? `${word}資料未更新` : `無即時${word}資料`}
             </p>
           )}
           {course ? (
@@ -120,7 +121,7 @@ export default function SkiScene3D({ resort, courses }) {
           ) : (
             <ul className="ski3d-legend" aria-label="雪道難度">
               {LEGENDS[resort].map(([level, label]) => <li key={level} style={{ "--dot": LEVEL_COLORS[level] }}>{label}</li>)}
-              <li className="is-lift">纜車</li>
+              {(live?.carries ?? ["纜車"]).map((name) => <li key={name} className="is-lift">{name}</li>)}
               {courses.some((course) => course.maximum) && <li className="is-slope">° 最大坡度</li>}
             </ul>
           )}
@@ -130,7 +131,7 @@ export default function SkiScene3D({ resort, courses }) {
         <summary aria-label="資料來源">i</summary>
         <p>
           地形・空照 國土地理院 · 雪道 © OpenStreetMap
-          <br />纜車依官網狀態{live?.updatedAt ? `（${formatTime(live.updatedAt)}${live.checkedAt ? `，最後檢查 ${formatTime(live.checkedAt)}` : ""} 日本時間）` : ""}；滑雪客人數依平假日與時段推估，非實際人數。
+          <br />{word}依官網狀態{live?.updatedAt ? `（${formatTime(live.updatedAt)}${live.checkedAt ? `，最後檢查 ${formatTime(live.checkedAt)}` : ""} 日本時間）` : ""}；滑雪客人數依平假日與時段推估，非實際人數。
         </p>
       </details>
     </div>
