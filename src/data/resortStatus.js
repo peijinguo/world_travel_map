@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 12:45"
+  "checkedAt": "2027-01-02 13:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -263,8 +263,8 @@ export const resortStatus = {
    {
     "officialName": "第1ペアリフト",
     "name": "第 1 雙人吊椅",
-    "officialStatus": "減速運行",
-    "status": "減速運行",
+    "officialStatus": "停止運行",
+    "status": "停止運行",
     "hours": "8:30-15:30"
    },
    {
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 13:00"
+  "checkedAt": "2027-01-02 13:45"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 12:45"
+  "checkedAt": "2027-01-02 13:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 12:45"
+  "checkedAt": "2027-01-02 13:46"
  },
  "santa": {
   "resort": "Santa Present Park",
