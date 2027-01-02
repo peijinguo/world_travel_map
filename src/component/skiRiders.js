@@ -15,7 +15,7 @@ const LEAVING = 7; // seconds someone is followed after getting off
 const smooth = (t) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); };
 
 // Sitting (origin on the seat) or standing (origin at the feet), facing +z.
-export const figure = ([shirt, legs, hat], sitting, skis) => () => {
+export const figure = ([shirt, legs, hat], sitting, skis, poles = true) => () => {
   const group = new THREE.Group();
   const add = (geometry, color, x = 0, y = 0, z = 0) => {
     const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }));
@@ -38,7 +38,7 @@ export const figure = ([shirt, legs, hat], sitting, skis) => () => {
   for (const x of [-0.24, 0.24]) add(box(0.16, 0.16, 0.08), "#14161c", x, hips + 2.4, 0.68);
   add(new THREE.SphereGeometry(0.76, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), hat, 0, hips + 2.6);
   // Poles, planted while standing.
-  if (skis && !sitting) for (const x of [-1.35, 1.35]) add(box(0.12, 2.5, 0.12), "#3a414d", x, 1.25, 0.65).rotation.x = -0.12;
+  if (poles && skis && !sitting) for (const x of [-1.35, 1.35]) add(box(0.12, 2.5, 0.12), "#3a414d", x, 1.25, 0.65).rotation.x = -0.12;
   return group;
 };
 

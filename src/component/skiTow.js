@@ -9,8 +9,8 @@ import { figure, OUTFITS } from "./skiRiders";
 // between them and no posts or crossbars on the way. Pale hooked handles hang
 // from the rope down to the snow. At the bottom the low machine under its
 // tarpaulins and a small shed; orange netting along the outside. Riders stay on
-// their skis and are pulled up, a red bar behind their hips; a tow that is not
-// running has nobody on it.
+// their skis and are pulled up: a hand on the black tape, the grey hook behind
+// their bottom. A tow that is not running has nobody on it.
 const ROPE_UP = 1.8; // metres above the snow, drawn over size like the people
 const ROPE_GAUGE = 1.3;
 const SIZE = 1; // of a figure
@@ -18,7 +18,7 @@ const SPEED = 2.5; // metres a second
 const ROPE = "#333d4a";
 const BACK = 4.6; // from the middle line out to the returning rope
 const NET = 7; // and to the net, outside it
-const BESIDE = 1.5; // from the rope to the rider's middle
+const BESIDE = 1.25; // from the rope to the rider's middle
 
 export function buildRopeTow(scene, points, { place, line, moving }) {
   const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
@@ -128,22 +128,33 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
     mesh.setMatrixAt(i, dummy.matrix);
   };
 
-  // People on the way up, well apart.
-  const count = Math.max(2, Math.round(total / 45));
+  // People on the way up, well apart, each at one of the handles.
+  const count = Math.max(2, Math.round(total / 75));
+  const each = Math.max(2, Math.round(total / count / 30)); // handles per rider
   const material = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const people = !moving ? [] : OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true)).solid, material, Math.ceil(count / OUTFITS.length)));
-  // From the rope across and down to behind a rider (who is at -x, heading up):
-  // an arm, a stem, then the cross bar against the back of the thighs.
-  const grip = mergeGeometries([
-    new THREE.BoxGeometry(BESIDE, 0.3, 0.3).translate(-BESIDE / 2, 0, -0.9),
-    new THREE.BoxGeometry(0.35, 1.1, 0.35).translate(-BESIDE, -0.55, -0.9),
-    new THREE.BoxGeometry(2.6, 0.45, 0.45).translate(-BESIDE, -1.1, -0.9),
-  ]);
-  const red = solid("#c8362f");
-  const held = moving ? instances(grip, red, count) : null;
-    // Handles every so often: a pale hook hanging to the snow, black tape beside
+  const people = !moving ? [] : OUTFITS.map((outfit) => instances(bake(figure(outfit, false, true, false)).solid, material, Math.ceil(count / OUTFITS.length)));
+  // A rider's handle, drawn from the rope (the rider stands at -x, facing +z).
+  const bar = (from, to, thick) => {
+    const way = new THREE.Vector3(...to).sub(new THREE.Vector3(...from));
+    const geometry = new THREE.BoxGeometry(thick, thick, way.length());
+    geometry.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), way.clone().normalize()));
+    return geometry.translate(...way.multiplyScalar(0.5).add(new THREE.Vector3(...from)).toArray());
+  };
+  // The grey hook: down off the rope and round behind the rider's bottom.
+  const seat = moving ? instances(mergeGeometries([
+    bar([0, 0, -0.1], [-0.45, -0.2, -1.05], 0.34),
+    bar([-0.3, -0.2, -1.05], [-BESIDE - 1.05, -0.25, -1.05], 0.6),
+    bar([-BESIDE - 1.05, -0.25, -1.05], [-BESIDE - 1.2, 0.2, -0.4], 0.45),
+  ]), solid("#7d8695"), count) : null;
+  // The black tape on the rope, and the hand closed round it.
+  const held = moving ? instances(new THREE.BoxGeometry(0.4, 0.4, 1.5).translate(0, 0, 0.8), solid("#2b3440"), count) : null;
+  const hand = moving ? instances(mergeGeometries([
+    bar([-BESIDE + 1, 0.35, 0.55], [0, 0.05, 0.75], 0.3),
+    new THREE.BoxGeometry(0.55, 0.55, 0.5).translate(0, 0.05, 0.75),
+  ]), solid("#ffcf1f"), count) : null;
+  // Handles every so often: a pale hook hanging to the snow, black tape beside
   // it. They travel with the rope, up one side and back down the other.
-  const handles = Math.max(3, Math.round(total / 16));
+  const handles = count * each;
   const hook = instances(mergeGeometries([
     new THREE.BoxGeometry(1.3, 0.34, 0.34).translate(0, ROPE_UP, 0),
     new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3),
@@ -152,10 +163,12 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   const tick = (seconds) => {
     for (let i = 0; i < handles; i += 1) {
       lanes.forEach((lane, j) => {
-        const along = wrap((total * (i + 0.5)) / handles + (j ? -1 : 1) * seconds * SPEED);
+        const along = wrap((total * i) / handles + (j ? -1 : 1) * seconds * SPEED);
         const d = climbing > 0 ? along : total - along;
         const at = spot(d, lane, 0);
-        for (const mesh of [hook, tape]) set(mesh, i * 2 + j, at, uphill(d));
+        // A handle someone is holding is drawn with them instead.
+        const taken = moving && j === 0 && i % each === 0;
+        for (const mesh of [hook, tape]) set(mesh, i * 2 + j, at, uphill(d), taken ? 0 : 1);
       });
     }
     for (let i = 0; i < count; i += 1) {
@@ -164,14 +177,14 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
       const up = wrap(start + seconds * SPEED);
       const d = climbing > 0 ? up : total - up;
       const way = uphill(d);
-      // The grip reaches across from the rope to the rider, outside the tow.
+      // The rider stands beside the rope, outside the tow.
       const rider = spot(d, climbing * (ROPE_GAUGE + BESIDE), 0);
       const rope = spot(d, climbing * ROPE_GAUGE, ROPE_UP);
       if (!moving) continue;
-      set(held, i, rope, way);
+      for (const mesh of [seat, held, hand]) set(mesh, i, rope, way);
       set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
     }
-    for (const mesh of [hook, tape, held, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [hook, tape, seat, held, hand, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
   tick(total / count / SPEED / 2);
