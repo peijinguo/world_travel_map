@@ -3356,7 +3356,10 @@
     "雪道（官方圖未分級）"
    ]
   ],
-  "map": "assets/hakkoda-course-map.png"
+  "map": "assets/hakkoda-course-map.png",
+  "max": {"ダイレクトコース": 30, "フォレストコース": 30, "スラローム": 30, "ふりこ坂": 27, "寒水沢": 23},
+  "view": {"heading": -80},
+  "tails": {"フォレストコース": [[140.83152, 40.68099]]}
  },
  "goryu": {
   "name": "ABLE 白馬五龍",

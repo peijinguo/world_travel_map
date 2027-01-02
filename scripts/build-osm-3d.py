@@ -75,6 +75,8 @@ def build(key):
         p, c = f["properties"], f["geometry"]["coordinates"]
         if p["kind"] != "run":
             continue
+        # Where OSM stops a run short of where the official map takes it.
+        c = c + resort.get("tails", {}).get(p["name"], [])
         start = f"@{c[0][0]:.5f},{c[0][1]:.5f}"
         # Unnamed OSM runs are matched to the official map one by one, by "@start>end".
         exact = f"{start}>{c[-1][0]:.5f},{c[-1][1]:.5f}"

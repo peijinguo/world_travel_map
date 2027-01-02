@@ -705,6 +705,24 @@ const ski3dCourses = (key) => {
   const levels = Object.fromEntries(legend);
   return [...new Map(Object.values(runs)).entries()].map(([name, level]) => ({ name, level: levels[level], maximum: max[name] ?? null }));
 };
+// 八甲田：照八甲田ロープウェー（https://hakkoda-ropeway.jp/ski/）與八甲田国際スキー場
+// （http://www.hakkouda-p.com/cn21/pg110.html）的コース案內。
+const hakkodaCourseGroups = [
+  { title: "八甲田ロープウェー滑雪場（非壓雪，中級～上級）", courses: [
+    { name: "ダイレクトコース", facts: [["全長", "3.5 km"], ["平均坡度", "11°"], ["最大坡度", "30°"]] },
+    { name: "フォレストコース", facts: [["全長", "5.0 km"], ["平均坡度", "8°"], ["最大坡度", "30°"]] },
+  ] },
+  { title: "隔壁的八甲田国際スキー場（有壓雪）", courses: [
+    { name: "寒水沢コース", facts: [["全長", "1,100 m"], ["最大坡度", "23°"]] },
+    { name: "ふりこ坂コース", facts: [["全長", "700 m"], ["最大坡度", "27°"]] },
+    { name: "スラロームコース", facts: [["全長", "700 m"], ["最大坡度", "30°"]] },
+  ] },
+  { title: "山岳滑雪路線（ツアールート，管理區域外）", courses: [
+    ["宮様ルート", "3 月上旬", "5.0 km", 5, 30], ["中央ルート", "3 月上旬", "4.0 km", 6, 25],
+    ["城ヶ倉ルート", "3 月上旬", "4.0 km", 8, 20], ["銅像ルート", "4 月上旬", "3.6 km", 10, 25],
+    ["八甲田温泉ルート", "4 月上旬", "5.3 km", 8, 20], ["箒場岱ルート", "4 月上旬", "6.3 km", 7, 25],
+  ].map(([name, opens, length, average, maximum]) => ({ name, level: `例年 ${opens}開放`, facts: [["全長", length], ["平均坡度", `${average}°`], ["最大坡度", `${maximum}°`]] })) },
+];
 const asariCourseMapImage = `${import.meta.env.BASE_URL}assets/asari-course-map.webp`;
 const bankeiCourseMapImage = `${import.meta.env.BASE_URL}assets/bankei-course-map.webp`;
 // The status feed spells one name differently, so match on the official name.
@@ -798,6 +816,43 @@ const appiCourseStatusLayers = [
 // 累積雪量: the resort's reported snow depth (Snow-Forecast's 「雪の状態」),
 // top and base when both are given. Most resorts report none: that reads 未提供,
 // with the recent new snow when known.
+function HakkodaCourseGuide() {
+  return (
+    <section className="sapporo-moiwa-course-guide greenpia-course-guide canmore-course-guide" aria-label="雪道資訊">
+      {hakkodaCourseGroups.map((group) => (
+        <div key={group.title}>
+          <div className="sapporo-moiwa-course-guide-heading">
+            <div>
+              <h3>{group.title}</h3>
+            </div>
+            <small>{group.courses.length} 條</small>
+          </div>
+          <div className="sapporo-moiwa-course-guide-grid">
+            {group.courses.map((course, index) => (
+              <article key={course.name}>
+                <b>{index + 1}</b>
+                <div><strong>{course.name}</strong>{course.level && <small>{course.level}</small>}</div>
+                <dl>
+                  {course.facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+                </dl>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="zao-sarukura-course-note">山岳路線沒有壓雪、沒有巡邏，下山後到別的地方，官網要求不要單獨進入，事故自行負責；3D 圖沒有畫出。</p>
+      <details className="weather-source">
+        <summary aria-label="資料來源">i</summary>
+        <p>
+          資料來源：<a href="https://hakkoda-ropeway.jp/ski/" target="_blank" rel="noreferrer">八甲田ロープウェー スキー情報 ↗</a>
+          {" · "}
+          <a href="http://www.hakkouda-p.com/cn21/pg110.html" target="_blank" rel="noreferrer">八甲田国際スキー場 コース情報 ↗</a>
+        </p>
+      </details>
+    </section>
+  );
+}
+
 function SnowDepth({ depth }) {
   if (depth?.top != null || depth?.bottom != null) {
     if (depth.top != null && depth.bottom != null && depth.top !== depth.bottom) {
@@ -2544,6 +2599,7 @@ function ResortDetail() {
               />
             ) : (
               ski3dKey ? (
+                <>
                 <Trail3DMap
                   key={ski3dKey}
                   resort={ski3dKey}
@@ -2552,6 +2608,8 @@ function ResortDetail() {
                   officialMapUrl={assetUrl(ski3dResorts[ski3dKey].map)}
                   officialMapImage={assetUrl(ski3dResorts[ski3dKey].map)}
                 />
+                {ski3dKey === "hakkoda" && <HakkodaCourseGuide />}
+                </>
               ) : resort === "町營中山滑雪場" ? (
                 <Trail3DMap
                   resort="nakayama"
