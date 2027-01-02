@@ -13,13 +13,13 @@ export const onzeStatus = {
     "snowQuality": "乾燥雪"
   },
   "summary": "氣溫 -9℃ · 風速 8m · 積雪 65cm · 雪質 乾燥雪",
-  "comment": "本日山頂付近強風のためペアリフトのみの運行となります。 天候回復次第、クワッドリフト運航開始いたします。",
+  "comment": "12時よりクワッドリフト運航開始予定です。",
   "lifts": [
     {
       "id": 1,
       "officialName": "４人乗りクワッドリフト",
       "name": "Panorama 四人座吊椅",
-      "hours": "9:00–22:45",
+      "hours": "12:00–22:45",
       "status": "停止"
     },
     {
