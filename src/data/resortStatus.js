@@ -1364,32 +1364,32 @@ export const resortStatus = {
    {
     "officialName": "法坂第1クワッド",
     "name": "法坂第1クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "サンバレー"
    },
    {
     "officialName": "丸池第1トリプルリフト",
     "name": "丸池第1トリプルリフト",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "丸池"
    },
    {
     "officialName": "丸池第2ペアリフト",
     "name": "丸池第2ペアリフト",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:30",
     "note": "丸池"
    },
    {
     "officialName": "蓮池トリプル",
     "name": "蓮池トリプル",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "準備中",
+    "status": "準備中",
     "hours": "08:30～16:20",
     "note": "蓮池"
    },
@@ -1503,7 +1503,7 @@ export const resortStatus = {
     "note": "ジャイアント"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 16:45"
  },
  "happo": {
   "resort": "白馬八方尾根",
@@ -1715,8 +1715,8 @@ export const resortStatus = {
    {
     "officialName": "いいもり第6ペアリフト",
     "name": "いいもり第6ペアリフト",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "LAND ROVER コスモフォーリフト",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 16:30"
+  "checkedAt": "2027-01-02 16:45"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
@@ -1945,7 +1945,7 @@ export const resortStatus = {
     "note": "官網：本日の運行は終了しました。"
    }
   ],
-  "checkedAt": "2027-01-02 15:46"
+  "checkedAt": "2027-01-02 16:45"
  },
  "takino": {
   "resort": "Takino Snow World Family Ski Resort",
