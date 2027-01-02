@@ -1,6 +1,6 @@
 // 此檔案由 scripts/sync-bankei-status.mjs 自動產生，請勿手動修改。
 export const bankeiStatus = {
-  "updatedAt": "01/02 11:30",
+  "updatedAt": "01/02 11:45",
   "sourceUrl": "https://www.bankei.co.jp/ski/",
   "lifts": [
     {
@@ -16,7 +16,7 @@ export const bankeiStatus = {
     {
       "officialName": "ウエストペア",
       "status": "運行中",
-      "hours": "9:00-21:00"
+      "hours": "9:00-16:00"
     },
     {
       "officialName": "イーストペア",

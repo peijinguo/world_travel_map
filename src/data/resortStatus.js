@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "village": {
   "resort": "Niseko Village",
@@ -211,7 +211,7 @@ export const resortStatus = {
  "hanazono": {
   "resort": "Niseko Hanazono",
   "sourceUrl": "https://www.niseko.ne.jp/ja/niseko-lift-status/",
-  "updatedAt": "2027.01.02 08:15",
+  "updatedAt": "2027.01.02 11:31",
   "lifts": [
    {
     "officialName": "HANAZONOシンフォニーゴンドラ",
@@ -240,13 +240,13 @@ export const resortStatus = {
    {
     "officialName": "花園第3クワッド フード付",
     "name": "花園第3クワッド フード付",
-    "officialStatus": "減速運行",
-    "status": "減速運行",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1661,8 +1661,8 @@ export const resortStatus = {
    {
     "officialName": "アルプス第2・第4ペアリフト",
     "name": "アルプス第2・第4ペアリフト",
-    "officialStatus": "待機調査中",
-    "status": "待機調査中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "とおみスカイフォーリフト",
@@ -1725,7 +1725,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 10:45"
+  "checkedAt": "2027-01-02 11:45"
  },
  "hakuba47": {
   "resort": "Hakuba 47",
