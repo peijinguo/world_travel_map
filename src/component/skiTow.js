@@ -158,7 +158,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   const hook = instances(mergeGeometries([
     new THREE.BoxGeometry(1.3, 0.34, 0.34).translate(0, ROPE_UP, 0),
     new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3),
-  ]), solid("#7d8695"), handles * 2);
+  ]), solid("#7d8695"), handles);
   const tape = instances(new THREE.BoxGeometry(0.45, 0.45, 1.4).translate(0, ROPE_UP, 1.4), solid("#2b3440"), handles * 2);
   const tick = (seconds) => {
     for (let i = 0; i < handles; i += 1) {
@@ -168,7 +168,9 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
         const at = spot(d, lane, 0);
         // A handle someone is holding is drawn with them instead.
         const taken = moving && j === 0 && i % each === 0;
-        for (const mesh of [hook, tape]) set(mesh, i * 2 + j, at, uphill(d), taken ? 0 : 1);
+        set(tape, i * 2 + j, at, uphill(d), taken ? 0 : 1);
+        // Coming back down, only the black tape shows on the rope.
+        if (j === 0) set(hook, i, at, uphill(d), taken ? 0 : 1);
       });
     }
     for (let i = 0; i < count; i += 1) {
