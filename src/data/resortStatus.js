@@ -32,8 +32,8 @@ export const resortStatus = {
    {
     "officialName": "エース第3クワッド",
     "name": "エース第3クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:40～15:15",
     "note": ""
    },
@@ -48,8 +48,8 @@ export const resortStatus = {
    {
     "officialName": "キング第３シックス",
     "name": "キング第３シックス",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:40～15:15",
     "note": ""
    },
@@ -72,13 +72,13 @@ export const resortStatus = {
    {
     "officialName": "スインギングモンキー",
     "name": "スインギングモンキー",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:40～15:15",
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 15:01"
+  "checkedAt": "2027-01-02 15:15"
  },
  "village": {
   "resort": "Niseko Village",
@@ -232,21 +232,21 @@ export const resortStatus = {
    {
     "officialName": "花園第2クワッド",
     "name": "花園第2クワッド",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    },
    {
     "officialName": "花園第3クワッド フード付",
     "name": "花園第3クワッド フード付",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:40～15:15",
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 14:45"
+  "checkedAt": "2027-01-02 15:15"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -416,7 +416,7 @@ export const resortStatus = {
     "note": "奥志賀高原"
    }
   ],
-  "checkedAt": "2027-01-02 14:15"
+  "checkedAt": "2027-01-02 15:15"
  },
  "yakebitai": {
   "resort": "志賀高原－燒額山",
@@ -1550,8 +1550,8 @@ export const resortStatus = {
    {
     "officialName": "スカイライン第2ペア",
     "name": "スカイライン第2ペア",
-    "officialStatus": "運行中",
-    "status": "運行中"
+    "officialStatus": "非營運時間",
+    "status": "非營運時間"
    },
    {
     "officialName": "八方リーゼンクワッド",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 15:01"
+  "checkedAt": "2027-01-02 15:15"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1799,8 +1799,8 @@ export const resortStatus = {
    {
     "officialName": "ビュー2",
     "name": "ビュー2",
-    "officialStatus": "準備中",
-    "status": "準備中"
+    "officialStatus": "運行中",
+    "status": "運行中"
    },
    {
     "officialName": "沢",
@@ -1875,12 +1875,12 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 14:15"
+  "checkedAt": "2027-01-02 15:15"
  },
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 14:08",
+  "updatedAt": "2027.01.02 15:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 14:15"
+  "checkedAt": "2027-01-02 15:15"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 14:15"
+  "checkedAt": "2027-01-02 15:16"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 14:16"
+  "checkedAt": "2027-01-02 15:16"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
