@@ -42,7 +42,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   // The side the rope comes back down: away from the riders.
   const back = -climbing;
   const lanes = [climbing * ROPE_GAUGE, back * BACK];
-  const parts = { yellow: [], blue: [], shed: [], snow: [], grey: [], dark: [], net: [] };
+  const parts = { yellow: [], blue: [], shed: [], snow: [], dark: [], net: [] };
   const put = (list, d, offset, geometry) => {
     const foot = spot(d, offset, 0);
     const way = uphill(d);
@@ -65,17 +65,6 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   // A wheel on a short stake turns the rope round at the top.
   put(parts.dark, top, middle, box(0.35, ROPE_UP + 0.4, 0.35, 0, ROPE_UP / 2 - 0.2, 0));
   put(parts.dark, top, middle, new THREE.CylinderGeometry(0.6, 0.6, 0.25, 14).translate(0, ROPE_UP, 0));
-
-  // Handles every so often: a pale hook hanging to the snow, black tape beside it.
-  const handles = Math.max(3, Math.round(total / 16));
-  for (let i = 0; i < handles; i += 1) {
-    const d = (total * (i + 0.5)) / handles;
-    for (const lane of lanes) {
-      put(parts.grey, d, lane, box(1.3, 0.34, 0.34, 0, ROPE_UP, 0));
-      put(parts.grey, d, lane, new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3));
-      put(parts.dark, d, lane, box(0.45, 0.45, 1.4, 0, ROPE_UP, 1.4));
-    }
-  }
 
   // Ground-hugging strips along the tow: across is a list of [offset, up].
   const strip = (across, color, options) => {
@@ -110,7 +99,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
     put(parts.net, d, back * NET, new THREE.CylinderGeometry(0.11, 0.11, 2.5, 5).translate(0, 1, 0));
   }
   strip([[back * NET, 0.6], [back * NET, 2]], "#f26b21", { transparent: true, opacity: 0.8 });
-  for (const [name, color] of [["yellow", "#e0a92a"], ["blue", "#2a64b8"], ["shed", "#d8d6cc"], ["snow", "#f3f7fc"], ["grey", "#7d8695"], ["dark", "#2b3440"], ["net", "#d9541e"]]) {
+  for (const [name, color] of [["yellow", "#e0a92a"], ["blue", "#2a64b8"], ["shed", "#d8d6cc"], ["snow", "#f3f7fc"], ["dark", "#2b3440"], ["net", "#d9541e"]]) {
     scene.add(new THREE.Mesh(mergeGeometries(parts[name]), solid(color)));
     parts[name].forEach((geometry) => geometry.dispose());
   }
@@ -152,7 +141,23 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
   ]);
   const red = solid("#c8362f");
   const held = moving ? instances(grip, red, count) : null;
-    const tick = (seconds) => {
+    // Handles every so often: a pale hook hanging to the snow, black tape beside
+  // it. They travel with the rope, up one side and back down the other.
+  const handles = Math.max(3, Math.round(total / 16));
+  const hook = instances(mergeGeometries([
+    new THREE.BoxGeometry(1.3, 0.34, 0.34).translate(0, ROPE_UP, 0),
+    new THREE.BoxGeometry(0.42, ROPE_UP, 0.42).rotateX(0.35).translate(0, ROPE_UP / 2, -0.3),
+  ]), solid("#7d8695"), handles * 2);
+  const tape = instances(new THREE.BoxGeometry(0.45, 0.45, 1.4).translate(0, ROPE_UP, 1.4), solid("#2b3440"), handles * 2);
+  const tick = (seconds) => {
+    for (let i = 0; i < handles; i += 1) {
+      lanes.forEach((lane, j) => {
+        const along = wrap((total * (i + 0.5)) / handles + (j ? -1 : 1) * seconds * SPEED);
+        const d = climbing > 0 ? along : total - along;
+        const at = spot(d, lane, 0);
+        for (const mesh of [hook, tape]) set(mesh, i * 2 + j, at, uphill(d));
+      });
+    }
     for (let i = 0; i < count; i += 1) {
       const start = (total * i) / count;
       // Where the rider is, counted from the bottom wheel.
@@ -166,7 +171,7 @@ export function buildRopeTow(scene, points, { place, line, moving }) {
       set(held, i, rope, way);
       set(people[i % OUTFITS.length], Math.floor(i / OUTFITS.length), rider, way, SIZE, -0.1);
     }
-    for (const mesh of [held, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [hook, tape, held, ...people].filter(Boolean)) mesh.instanceMatrix.needsUpdate = true;
   };
   // Standing still, as on a tow that has stopped, until the feed says it runs.
   tick(total / count / SPEED / 2);
