@@ -5,7 +5,7 @@ export const nanaeLiftStatus = {
     "url": "https://hakodate-nanae.jp/wp-content/uploads/2027/01/20270102_071104-scaled.jpg",
     "takenAt": "1/2 07:11"
   },
-  "updatedAt": "2027.01.02 07:30",
+  "updatedAt": "2027.01.02 12:00",
   "lifts": [
     {
       "officialName": "ゴンドラ",
@@ -29,7 +29,7 @@ export const nanaeLiftStatus = {
       "hours": "17:00〜20:30",
       "officialStatus": "×",
       "status": "停止運行",
-      "note": "暴風雪予報の為調整中"
+      "note": "今晩・暴風雪予報の為明日から営業開始"
     },
     {
       "officialName": "第１高速リフト",
