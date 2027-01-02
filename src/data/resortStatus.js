@@ -224,8 +224,8 @@ export const resortStatus = {
    {
     "officialName": "HANAZONO第1リフト フード付",
     "name": "HANAZONO第1リフト フード付",
-    "officialStatus": "運行中",
-    "status": "運行中",
+    "officialStatus": "已收班",
+    "status": "已收班",
     "hours": "8:30～14:45",
     "note": "8:30～14:45"
    },
@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 13:45"
+  "checkedAt": "2027-01-02 14:45"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -275,7 +275,7 @@ export const resortStatus = {
     "hours": "8:30-15:30"
    }
   ],
-  "checkedAt": "2027-01-02 13:45"
+  "checkedAt": "2027-01-02 14:45"
  },
  "okushiga": {
   "resort": "志賀高原－奧志賀高原",
@@ -811,7 +811,7 @@ export const resortStatus = {
     "note": "高天ヶ原マンモス"
    }
   ],
-  "checkedAt": "2027-01-02 13:45"
+  "checkedAt": "2027-01-02 14:45"
  },
  "terakoya": {
   "resort": "志賀高原－寺小屋",
@@ -944,8 +944,8 @@ export const resortStatus = {
    },
    {
     "officialName": "東館山・一の瀬ファミリー連絡コース",
-    "status": "關閉",
-    "officialStatus": "關閉",
+    "status": "部分開放",
+    "officialStatus": "部分開放",
     "level": "初級",
     "note": "東館山"
    },
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 14:15"
+  "checkedAt": "2027-01-02 14:45"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "開放"
    }
   ],
-  "checkedAt": "2027-01-02 13:46"
+  "checkedAt": "2027-01-02 14:45"
  },
  "santa": {
   "resort": "Santa Present Park",
