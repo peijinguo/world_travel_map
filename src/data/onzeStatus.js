@@ -20,13 +20,13 @@ export const onzeStatus = {
       "officialName": "４人乗りクワッドリフト",
       "name": "Panorama 四人座吊椅",
       "hours": "12:00–22:45",
-      "status": "停止"
+      "status": "運行中"
     },
     {
       "id": 2,
       "officialName": "２人乗りペアリフト",
       "name": "Sunshine 雙人座吊椅",
-      "hours": "9:00–22:45",
+      "hours": "9:00–12:30",
       "status": "運行中"
     }
   ],

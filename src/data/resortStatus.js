@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 10:16"
+  "checkedAt": "2027-01-02 11:15"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 10:16"
+  "checkedAt": "2027-01-02 11:15"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 10:16"
+  "checkedAt": "2027-01-02 11:16"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 10:16"
+  "checkedAt": "2027-01-02 11:16"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
