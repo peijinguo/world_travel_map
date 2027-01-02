@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 08:15"
+  "checkedAt": "2027-01-02 09:12"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2040,7 +2040,7 @@ export const resortStatus = {
  "hakkoda": {
   "resort": "八甲田滑雪場",
   "sourceUrl": "https://hakkoda-ropeway.jp/",
-  "updatedAt": "2027.01.02 8:00",
+  "updatedAt": "2027.01.02 9:00",
   "lifts": [
    {
     "officialName": "八甲田ロープウェー",
@@ -2050,7 +2050,7 @@ export const resortStatus = {
     "note": "官網：山頂駅付近強風悪天候の為、運休となっております。"
    }
   ],
-  "checkedAt": "2027-01-02 09:01"
+  "checkedAt": "2027-01-02 09:12"
  },
  "moya": {
   "resort": "Moya Hills",
@@ -2127,7 +2127,7 @@ export const resortStatus = {
  "hyakuzawa": {
   "resort": "岩木山百澤滑雪場",
   "sourceUrl": "https://www.hyakuzawa-ski.com/",
-  "updatedAt": "2027.01.01",
+  "updatedAt": "2027.01.02",
   "note": "12月25日（金）に予定しておりました今シーズンのオープンは、積雪不足のため延期いたします。 今後、十分な積雪が確保でき次第、オープンに向けた準備を進めてまいります。 官網只公布全場狀況，沒有逐條纜車的狀態。",
   "lifts": [
    {
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 09:01"
+  "checkedAt": "2027-01-02 09:12"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
