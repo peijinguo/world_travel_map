@@ -78,7 +78,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "village": {
   "resort": "Niseko Village",
@@ -150,7 +150,7 @@ export const resortStatus = {
     "note": ""
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "annupuri": {
   "resort": "Niseko Annupuri",
@@ -246,7 +246,7 @@ export const resortStatus = {
     "note": "8:40～15:15"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "moiwa": {
   "resort": "Niseko Moiwa",
@@ -1632,7 +1632,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "goryu": {
   "resort": "ABLE 白馬五龍",
@@ -1880,7 +1880,7 @@ export const resortStatus = {
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 16:08",
+  "updatedAt": "2027.01.02 17:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "非營運時間"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
@@ -1930,7 +1930,7 @@ export const resortStatus = {
     "hours": "悪天候のため終日運休"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "asahidake": {
   "resort": "旭岳 Ropeway 滑雪路線",
@@ -2019,7 +2019,7 @@ export const resortStatus = {
     "officialStatus": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "santa": {
   "resort": "Santa Present Park",
@@ -2137,7 +2137,7 @@ export const resortStatus = {
     "status": "關閉"
    }
   ],
-  "checkedAt": "2027-01-02 16:16"
+  "checkedAt": "2027-01-02 17:15"
  },
  "sarukura": {
   "resort": "藏王猿倉滑雪場",
