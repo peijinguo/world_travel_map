@@ -4,9 +4,10 @@ import { useEffect, lazy, Suspense, useState } from "react";
 const SkiScene3D = lazy(() => import("./SkiScene3D"));
 
 // A resort's trail map: our 3D model, or the resort's own drawing. Where the
-// drawing carries live lift status (children), that view is the one shown first.
-export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage, children, tab, officialNote, officialLabel = "官方雪道圖" }) {
-  const [view, setView] = useState(children ? "official" : "3d");
+// drawing carries live lift status (children), that view is the one shown first,
+// unless it is only our own sketch.
+export default function Trail3DMap({ resort, name, courses, officialMapUrl, officialMapImage, children, tab, officialNote, officialLabel = "官方雪道圖", sketch = false }) {
+  const [view, setView] = useState(children && !sketch ? "official" : "3d");
   // Picking the lift status tab brings the live drawing back.
   const [lastTab, setLastTab] = useState(tab);
   if (tab !== lastTab) {

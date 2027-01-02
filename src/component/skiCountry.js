@@ -105,7 +105,7 @@ export function farMountains(far, hole, { width, depth, base, rise, next }) {
 
 // The picture on the ground around the hill: the same snow under woods, with a
 // crown and its shadow dabbed everywhere a tree would stand.
-export function woodsPicture(around, { width, depth, floor, next, size }) {
+export function woodsPicture(around, { width, depth, built, floor, next, size }) {
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = Math.round((size * around.depth) / around.width);
@@ -117,7 +117,7 @@ export function woodsPicture(around, { width, depth, floor, next, size }) {
     for (let x = around.x; x < around.x + around.width; x += 17) {
       const tx = x + (next() - 0.5) * 17;
       const tz = z + (next() - 0.5) * 17;
-      if (tx > 0 && tx < width && tz > 0 && tz < depth) continue;
+      if ((tx > 0 && tx < width && tz > 0 && tz < depth) || built(tx, tz)) continue;
       // Gaps here and there, so it is woods and not a printed pattern.
       if (Math.sin(tx / 210) + Math.cos(tz / 170) + next() * 1.6 < -0.5) continue;
       const u = (tx - around.x) * scale;
