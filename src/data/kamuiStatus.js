@@ -1,7 +1,7 @@
 // 此檔案由 scripts/sync-kamui-status.mjs 自動產生，請勿手動修改。
 export const kamuiStatus = {
   "sourceUrl": "https://www.kamui-skilinks.com/today/",
-  "updatedAt": "2027.01.02 08:44",
+  "updatedAt": "2027.01.02 09:12",
   "lifts": [
     {
       "officialName": "カムイゴンドラ",
@@ -22,7 +22,7 @@ export const kamuiStatus = {
     {
       "officialName": "第2リフト",
       "name": "第 2 吊椅",
-      "hours": "9:30～15:15",
+      "hours": "9:10～15:15",
       "officialStatus": "運行中",
       "status": "運行中",
       "note": ""

@@ -171,7 +171,7 @@ export const zaoLiftStatuses = [
   {
     "number": 38,
     "name": "大森クワトロ",
-    "officialStatus": "準備中",
+    "officialStatus": "運行中",
     "openTime": "09:15",
     "closeTime": "16:00"
   },
@@ -231,7 +231,7 @@ export const zaoMapLayers = [
   "lift/lg_4077_01.gif",
   "lift/lg_4078_03.gif",
   "lift/lg_4079_01.gif",
-  "lift/lg_4080_02.gif",
+  "lift/lg_4080_03.gif",
   "lift/lg_4081_03.gif",
   "map_info01.png"
 ];

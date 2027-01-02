@@ -655,8 +655,8 @@ export const resortStatus = {
    {
     "officialName": "一の瀬ダイヤモンドペア",
     "name": "一の瀬ダイヤモンドペア",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:30",
     "note": "一の瀬ダイヤモンド"
    },
@@ -671,8 +671,8 @@ export const resortStatus = {
    {
     "officialName": "一の瀬山の神第2",
     "name": "一の瀬山の神第2",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "08:30～16:10",
     "note": "一の瀬山の神"
    },
@@ -716,8 +716,8 @@ export const resortStatus = {
    },
    {
     "officialName": "パーフェクターコース",
-    "status": "關閉",
-    "officialStatus": "關閉",
+    "status": "開放",
+    "officialStatus": "開放",
     "level": "高級",
     "note": "一の瀬ファミリー"
    },
@@ -771,7 +771,7 @@ export const resortStatus = {
     "note": "タンネの森オコジョ"
    }
   ],
-  "checkedAt": "2027-01-02 09:00"
+  "checkedAt": "2027-01-02 09:16"
  },
  "takamagahara": {
   "resort": "志賀高原－高天原",
@@ -875,8 +875,8 @@ export const resortStatus = {
    {
     "officialName": "東館山ゴンドラ",
     "name": "東館山ゴンドラ",
-    "officialStatus": "準備中",
-    "status": "準備中",
+    "officialStatus": "運行中",
+    "status": "運行中",
     "hours": "09:00～16:10",
     "note": "東館山"
    },
@@ -1013,7 +1013,7 @@ export const resortStatus = {
     "note": "西館山"
    }
   ],
-  "checkedAt": "2027-01-02 09:00"
+  "checkedAt": "2027-01-02 09:16"
  },
  "yokote": {
   "resort": "志賀高原－橫手山・澀峠",
@@ -1880,7 +1880,7 @@ export const resortStatus = {
  "sanosaka": {
   "resort": "白馬 Sanosaka 滑雪場",
   "sourceUrl": "https://www.hakubavalley.com/weather/#lift",
-  "updatedAt": "2027.01.02 08:08",
+  "updatedAt": "2027.01.02 09:08",
   "note": "雪場整體：全面可滑",
   "lifts": [
    {
@@ -1908,7 +1908,7 @@ export const resortStatus = {
     "status": "運行中"
    }
   ],
-  "checkedAt": "2027-01-02 08:31"
+  "checkedAt": "2027-01-02 09:16"
  },
  "tenguyama": {
   "resort": "小樽天狗山滑雪場",
